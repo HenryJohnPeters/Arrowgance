@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Proves Core and Content compile against plain .NET Standard 2.1 with no engine references. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>ArrowDynamics.CoreCheck</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/ArrowDynamics/Core/**/*.cs" />
+    <Compile Include="../../Assets/ArrowDynamics/Content/**/*.cs" />
+  </ItemGroup>
+</Project>
