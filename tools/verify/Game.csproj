@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the runtime against the real Unity 6000.3 engine and UI assemblies. Compile check only: nothing here can run.
+       UNITY_REF must point at an extracted Editor/Data folder; UNITY_UI at a built UnityEngine.UI.dll.
+       Platform: Editor (default), Android or iOS selects the scripting defines.
+       Stub=true swaps era content and audio synthesis for signature-only stubs so the runtime can be checked while those are mid-edit. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>ArrowDynamics.GameCheck</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Platform Condition="'$(Platform)' == '' Or '$(Platform)' == 'AnyCPU'">Editor</Platform>
+    <UNITY_REF Condition="'$(UNITY_REF)' == ''">/root/unity-ref/opt/unity/Editor/Data</UNITY_REF>
+    <UNITY_UI Condition="'$(UNITY_UI)' == ''">/root/unity-ref/ui/bin/Release/netstandard2.1/UnityEngine.UI.dll</UNITY_UI>
+    <CommonDefines>UNITY_6000_3_OR_NEWER;UNITY_6000_0_OR_NEWER;UNITY_2023_1_OR_NEWER;UNITY_2022_3_OR_NEWER</CommonDefines>
+    <DefineConstants Condition="'$(Platform)' == 'Editor'">$(CommonDefines);UNITY_EDITOR;UNITY_STANDALONE</DefineConstants>
+    <DefineConstants Condition="'$(Platform)' == 'Android'">$(CommonDefines);UNITY_ANDROID</DefineConstants>
+    <DefineConstants Condition="'$(Platform)' == 'iOS'">$(CommonDefines);UNITY_IOS</DefineConstants>
+    <NoWarn>CS1591;CS0649;CS0414;CS0067</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/ArrowDynamics/Game/**/*.cs" />
+    <Compile Include="../../Assets/ArrowDynamics/Content/EraDefs.cs" />
+    <Reference Include="$(UNITY_REF)/Managed/UnityEngine/UnityEngine.*.dll" />
+    <Reference Include="$(UNITY_UI)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Platform)' == 'Editor'">
+    <Compile Include="../../Assets/ArrowDynamics/Editor/**/*.cs" />
+    <Reference Include="$(UNITY_REF)/Managed/UnityEngine/UnityEditor.*.dll" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Stub)' == 'true'">
+    <Compile Include="../../Assets/ArrowDynamics/Core/**/*.cs" Exclude="../../Assets/ArrowDynamics/Core/Audio/**/*.cs" />
+    <Compile Include="stubs/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Stub)' != 'true'">
+    <Compile Include="../../Assets/ArrowDynamics/Core/**/*.cs" />
+    <Compile Include="../../Assets/ArrowDynamics/Content/Eras/**/*.cs" />
+    <Compile Include="../../Assets/ArrowDynamics/Content/ContentRegistry.cs" />
+  </ItemGroup>
+</Project>

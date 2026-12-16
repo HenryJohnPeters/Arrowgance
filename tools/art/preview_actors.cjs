@@ -1,0 +1,124 @@
+// Rig-assembled previews of the actor sheets: cuts every part out of the finished PNG using exactly
+// the cells/anchors in docs/ART_PIPELINE.md and poses it the way the runtime will (far-side limbs
+// darkened and behind). If a figure here has a floating head or detached legs, the sheet is wrong.
+//   node tools/art/preview_actors.cjs [outDir]      (uses the PNGs already in Resources/Art/Actors)
+// gen_actors.cjs calls build() automatically after generating.
+const fs = require('node:fs');
+const path = require('node:path');
+const L = require('./lib.cjs');
+
+// ---- the contract (docs/ART_PIPELINE.md)
+const HUM = {
+  head: { c: [0, 0, 192, 192], a: [96, 150] }, torso: { c: [192, 0, 128, 128], a: [64, 30] },
+  armU: { c: [320, 0, 64, 64], a: [32, 14] }, armL: { c: [384, 0, 64, 64], a: [32, 12] },
+  legU: { c: [320, 64, 64, 64], a: [32, 12] }, legL: { c: [384, 64, 64, 64], a: [22, 10] },
+  shield: { c: [448, 0, 64, 128], a: [32, 64] }, held: { c: [192, 128, 256, 64], a: [40, 32] },
+  // joints in torso space (origin = torso neck) and limb lengths
+  shoulder: [0, 8], hip: [0, 52], armLen: 30, legLen: 38, shinLen: 30, sole: 40,
+};
+const QUAD = {
+  body: { c: [0, 0, 288, 160], a: [0, 0] }, head: { c: [288, 0, 160, 128], a: [36, 70] },
+  legF: { c: [448, 0, 64, 128], a: [32, 14] }, legR: { c: [448, 128, 64, 128], a: [32, 14] }, tail: { c: [288, 128, 128, 64], a: [112, 32] },
+  neck: [236, 60], hipF: [214, 112], hipR: [66, 112], tailRoot: [30, 58], legLen: 104,
+};
+// ActorInfo.scale, for the game-size strip (ActorCatalog.cs).
+const SCALE = { med_peasant: 0.95, med_knight: 1.08, med_baron: 1.3, med_boar: 1.4, pre_caveman: 1.02, pre_brute: 1.25, pre_gatherer: 0.95, pre_chief: 1.35, pre_mammoth: 2.6, pre_sabretooth: 1.3, rom_gladiator: 1.08, rom_citizen: 0.97, rom_champion: 1.32, rom_lion: 1.35, west_gunslinger: 1.02, west_heavy: 1.2, west_miner: 0.95, west_baron: 1.25, west_bear: 1.7, six_enforcer: 1.2, six_hardhat: 1.02, six_civilian: 0.98, six_boss: 1.25, six_dog: 0.9, fut_mech: 1.35, fut_clerk: 0.97, fut_overseer: 1.5, fut_hound: 0.95 };
+
+let _n = 0;
+const part = (img, p) => `<svg x="${-p.a[0]}" y="${-p.a[1]}" width="${p.c[2]}" height="${p.c[3]}" viewBox="${p.c[0]} ${p.c[1]} ${p.c[2]} ${p.c[3]}"><use href="#${img}"/></svg>`;
+const at = (x, y, deg, inner, dark) => `<g transform="translate(${x} ${y}) rotate(${deg})"${dark ? ' filter="url(#far)"' : ''}>${inner}</g>`;
+const defImg = (file, w, h) => { const id = 'im' + (_n++); return [id, `<image id="${id}" width="${w}" height="${h}" href="data:image/png;base64,${fs.readFileSync(file).toString('base64')}"/>`]; };
+
+/** Humanoid assembled with its feet at (0,0). pose: {head, aU, aL, faU, faL, lU, lL, flU, flL, shield, held} (degrees, clockwise). */
+function humanoid(file, pose = {}, marks = false) {
+  const [id, def] = defImg(file, 512, 256), p = { head: 0, aU: 0, aL: 0, faU: 0, faL: 0, lU: 0, lL: 0, flU: 0, flL: 0, held: true, shield: false, ...pose };
+  const limb = (j, up, lo, a1, a2, len, dark, extra = '') => at(j[0], j[1], a1, part(id, up) + at(0, len, a2, extra + part(id, lo)), dark);
+  const o = [];
+  o.push(limb(HUM.shoulder, HUM.armU, HUM.armL, p.faU, p.faL, HUM.armLen, true));
+  o.push(limb(HUM.hip, HUM.legU, HUM.legL, p.flU, p.flL, HUM.legLen, true));
+  o.push(limb(HUM.hip, HUM.legU, HUM.legL, p.lU, p.lL, HUM.legLen, false));
+  o.push(part(id, HUM.torso));
+  o.push(at(0, 0, p.head, part(id, HUM.head)));
+  if (p.shield) {
+    const r = d => d * Math.PI / 180, a1 = r(p.faU), a2 = r(p.faU + p.faL);
+    const hx = HUM.shoulder[0] - Math.sin(a1) * 30 - Math.sin(a2) * 30, hy = HUM.shoulder[1] + Math.cos(a1) * 30 + Math.cos(a2) * 30;
+    o.push(at(hx, hy, 0, part(id, HUM.shield)));
+  }
+  o.push(limb(HUM.shoulder, HUM.armU, HUM.armL, p.aU, p.aL, HUM.armLen, false, p.held ? at(0, 30, 0, part(id, HUM.held)) : ''));
+  if (marks) for (const j of [[0, 0], HUM.shoulder, HUM.hip]) o.push(`<circle cx="${j[0]}" cy="${j[1]}" r="2" fill="#f0f"/>`);
+  // feet: hip + thigh + shin + sole below the torso neck
+  const feet = HUM.hip[1] + HUM.legLen + HUM.sole;
+  return { def, body: `<g transform="translate(0 ${-feet})">${o.join('')}</g>` };
+}
+/** Quadruped assembled with its soles at y = 0 and the body cell's left edge at x = 0. */
+function quadruped(file, pose = {}) {
+  const [id, def] = defImg(file, 512, 256), p = { head: 0, f: 0, r: 0, ff: 0, fr: 0, tail: 0, ...pose };
+  const o = [];
+  o.push(at(QUAD.tailRoot[0], QUAD.tailRoot[1], p.tail, part(id, QUAD.tail)));
+  o.push(at(QUAD.hipF[0] + 14, QUAD.hipF[1], p.ff, part(id, QUAD.legF), true), at(QUAD.hipR[0] + 14, QUAD.hipR[1], p.fr, part(id, QUAD.legR), true));
+  o.push(part(id, QUAD.body));
+  o.push(at(QUAD.hipF[0], QUAD.hipF[1], p.f, part(id, QUAD.legF)), at(QUAD.hipR[0], QUAD.hipR[1], p.r, part(id, QUAD.legR)));
+  o.push(at(QUAD.neck[0], QUAD.neck[1], p.head, part(id, QUAD.head)));
+  return { def, body: `<g transform="translate(0 ${-(QUAD.hipF[1] + QUAD.legLen)})">${o.join('')}</g>` };
+}
+
+const STAND = { aU: -6, aL: -8, faU: 8, faL: -6, flU: 5 };
+const STRIDE = { head: -4, aU: 32, aL: -46, faU: -58, faL: -62, lU: -30, lL: 24, flU: 26, flL: 30, shield: true };
+const FAR = '<filter id="far"><feColorMatrix type="matrix" values="0.62 0 0 0 0  0 0.6 0 0 0  0 0 0.64 0 0  0 0 0 1 0"/></filter>';
+const BG = '#74828e';
+
+async function page(figs, cellW, cellH, cols, out, footY) {
+  // figs: [{def, body, label, s}]
+  const rows = Math.ceil(figs.length / cols), W = cols * cellW, Hh = rows * cellH, o = [`<rect width="${W}" height="${Hh}" fill="${BG}"/>`];
+  let defs = FAR;
+  figs.forEach((f, i) => {
+    const x = (i % cols) * cellW, y = Math.floor(i / cols) * cellH;
+    defs += f.def;
+    o.push(`<rect x="${x}" y="${y + footY}" width="${cellW}" height="${cellH - footY}" fill="#5c6872"/>`);
+    o.push(`<g transform="translate(${x + (f.x ?? cellW / 2)} ${y + footY}) scale(${f.s || 1})">${f.body}</g>`);
+    if (f.label) o.push(`<text x="${x + 6}" y="${y + cellH - 6}" font-family="sans-serif" font-size="12" fill="#fff">${f.label}</text>`);
+  });
+  await L.render(L.svg(W, Hh, o, defs), out);
+}
+
+/** written: [{file, label, group}] from gen_actors, or null to scan Resources/Art/Actors. */
+async function build(written, outDir) {
+  const names = [];
+  const hum = written.filter(w => w.group === 'humanoid'), quad = written.filter(w => w.group === 'quadruped'), single = written.filter(w => w.group === 'single');
+  // 1) full-size: standing (with held item) + stride (with shield raised), four characters per row
+  for (let i = 0; i < hum.length; i += 12) {
+    const figs = [];
+    for (const h of hum.slice(i, i + 12)) {
+      figs.push({ ...humanoid(h.file, STAND), label: h.label, x: 110 });
+      figs.push({ ...humanoid(h.file, STRIDE), label: '', x: 100 });
+    }
+    const name = `rig_humanoids_${1 + i / 12}.png`;
+    await page(figs, 250, 330, 8, path.join(outDir, name), 300); names.push(name);
+  }
+  if (quad.length) {
+    const figs = [];
+    for (const q of quad) {
+      figs.push({ ...quadruped(q.file, {}), label: q.label, x: 30, s: 0.9 });
+      figs.push({ ...quadruped(q.file, { head: -10, f: -22, r: 20, ff: 18, fr: -18, tail: 14 }), label: '', x: 30, s: 0.9 });
+    }
+    await page(figs, 400, 290, 4, path.join(outDir, 'rig_quadrupeds.png'), 262); names.push('rig_quadrupeds.png');
+  }
+  // 2) game size: everybody at roughly the on-screen size (1.8 m = 80 px), scaled by ActorInfo.scale
+  const figs = [];
+  for (const h of hum) figs.push({ ...humanoid(h.file, STAND), label: h.label.replace(/^hero_/, 'h_'), s: 80 / 182 * (SCALE[h.label] || 1), x: 44 });
+  for (const q of quad) figs.push({ ...quadruped(q.file, {}), label: q.label, s: 80 / 182 * (SCALE[q.label] || 1), x: 4 });
+  for (const d of single) { const [id, def] = defImg(d.file, 256, 128); figs.push({ def, body: `<g transform="translate(-128 -190)"><use href="#${id}"/></g>`, label: d.label, s: 80 / 182, x: 60 }); }
+  if (figs.length) { await page(figs, 130, 190, 13, path.join(outDir, 'rig_gamesize.png'), 168); names.push('rig_gamesize.png'); }
+  return names;
+}
+
+module.exports = { build, humanoid, quadruped, HUM, QUAD };
+
+if (require.main === module) (async () => {
+  const outDir = process.argv[2] || '/tmp/claude-0/s/546216622752/scratchpad/art_actors';
+  const dir = path.join(L.ROOT, 'Actors'), Q = require('./actors_quadruped.cjs');
+  const written = fs.readdirSync(dir).filter(f => f.endsWith('.png')).sort().map(f => { const label = f.replace('.png', ''); return { file: path.join(dir, f), label, group: label === 'fut_drone' ? 'single' : Q.BEASTS[label] ? 'quadruped' : 'humanoid' }; });
+  fs.mkdirSync(outDir, { recursive: true });
+  console.log('Wrote', (await build(written, outDir)).join(', '));
+  await L.close();
+})().catch(e => { console.error(e); process.exit(1); });
