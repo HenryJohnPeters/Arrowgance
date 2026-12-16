@@ -69,9 +69,38 @@ async function main() {
   sheets.push(...await PREVIEW.wildlife(written, outDir, fs.existsSync(heroFile) ? heroFile : null));
 
   await L.close();
+  if (!only) contractCheck();
   const count = dir => written.filter(w => w.rel.startsWith(dir + '/')).length;
   console.log(`Actors: ${count('Actors')}  Gear: ${count('Gear')}  Wildlife: ${count('Wildlife')}  (total ${written.length} PNGs, all sizes verified)`);
   console.log(`Contact sheets in ${outDir}: ${sheets.join(', ')}`);
+}
+
+/**
+ * Reads the required names straight from the game source (ActorCatalog.cs, Balance.cs, EraDefs.cs) and
+ * checks every file exists at its contract size. Throws on anything missing or mis-sized.
+ */
+function contractCheck() {
+  const src = f => fs.readFileSync(path.join(__dirname, '../../Assets/ArrowDynamics', f), 'utf8');
+  const cat = src('Core/Data/ActorCatalog.cs'), bal = src('Core/Data/Balance.cs'), eras = src('Content/EraDefs.cs');
+  const need = [];   // [rel, w, h]
+  for (const m of cat.matchAll(/^\s+(H|Q)\("[a-z]*", "([a-z0-9_]+)"/gm)) need.push([m[2], m[1] === 'Q' ? 'quad' : 'hum']);
+  for (const m of cat.matchAll(/Add\(new ActorInfo \{[^}]*?id = "([a-z0-9_]+)"([^}]*)\}/g)) need.push([m[1], /Rig\.Single/.test(m[2]) ? 'single' : /Rig\.Quadruped/.test(m[2]) ? 'quad' : 'hum']);
+  const files = need.filter(([id]) => id !== 'hero').map(([id, k]) => [`Actors/${id}.png`, ...(k === 'single' ? [256, 128] : [512, 256])]);
+  const ids = (re, text) => [...text.matchAll(re)].map(m => m[1]);
+  for (const o of ids(/new OutfitInfo \{ id = "([a-z_]+)"/g, bal)) files.push([`Actors/hero_${o}.png`, 512, 256]);
+  for (const b of ids(/new BowInfo \{ id = "([a-z_]+)"/g, bal)) files.push([`Gear/bow_${b}.png`, 64, 192]);
+  for (const a of ids(/new ArrowTypeInfo \{[^}]*?id = "([a-z_]+)"/g, bal)) files.push([`Gear/arrow_${a}.png`, 128, 32]);
+  for (const m of eras.matchAll(/wildlife = new\[\] \{([^}]*)\}/g)) for (const k of ids(/"([a-z_]+)"/g, m[1])) files.push([`Wildlife/${k}.png`, 128, 64]);
+  const bad = [];
+  for (const [rel, w, h] of files) {
+    const f = path.join(L.ROOT, rel);
+    if (!fs.existsSync(f)) { bad.push(`${rel} missing`); continue; }
+    const [pw, ph] = A.pngSize(f);
+    if (pw !== w || ph !== h) bad.push(`${rel} is ${pw}x${ph}, want ${w}x${h}`);
+  }
+  if (bad.length) throw new Error('Contract check failed:\n  ' + bad.join('\n  '));
+  const n = d => files.filter(f => f[0].startsWith(d)).length;
+  console.log(`Contract check: all ${files.length} required files present at spec size (Actors ${n('Actors/')}, Gear ${n('Gear/')}, Wildlife ${n('Wildlife/')}), names read from ActorCatalog.cs, Balance.cs, EraDefs.cs`);
 }
 
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });

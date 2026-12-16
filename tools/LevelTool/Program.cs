@@ -22,8 +22,9 @@ namespace ArrowDynamics.Tools
                 case "render": Render(args.Length > 1 ? args[1] : "out", args.Length > 2 ? int.Parse(args[2]) : 0); return 0;
                 case "catalog": Catalog(); return 0;
                 case "stats": Stats(); return 0;
+                case "shots": Shots(); return 0;
                 default:
-                    Console.WriteLine("usage: LevelTool validate [--quiet] | render <dir> [missionIndex] | catalog | stats");
+                    Console.WriteLine("usage: LevelTool validate [--quiet] | render <dir> [missionIndex] | catalog | stats | shots");
                     return 2;
             }
         }
@@ -113,6 +114,22 @@ namespace ArrowDynamics.Tools
             Console.WriteLine("ACTORS (kind, era, rig, scale, hp, helmet, armour, points) — name");
             foreach (var a in ActorCatalog.All)
                 Console.WriteLine("  " + a.id.PadRight(16) + (a.era == "" ? "any" : a.era).PadRight(12) + a.rig.ToString().PadRight(10) + a.scale.ToString("0.00").PadRight(6) + ("hp" + a.hp).PadRight(7) + (a.helmet ? "helmet " : "       ") + (a.armour ? "armour " : "       ") + a.points.ToString().PadRight(6) + "— " + a.name);
+        }
+
+        private static void Shots()
+        {
+            Console.WriteLine("Unsteered base-stat arcs vs terrain only. 'plain' = objectives a plain arc reaches directly.");
+            foreach (var era in EraCatalog.All)
+            {
+                int total = 0, direct = 0;
+                foreach (var m in era.Missions)
+                {
+                    var r = ShotSolver.Solve(m);
+                    total += r.objectives; direct += r.direct;
+                    Console.WriteLine(m.id.PadRight(15) + ("plain " + r.direct + "/" + r.objectives).PadRight(12) + ("max range " + (int)r.bestRange + "m").PadRight(16) + (r.steerOnly.Count > 0 ? "steer: " + string.Join(", ", r.steerOnly) : ""));
+                }
+                Console.WriteLine("== " + era.name + ": " + direct + "/" + total + " objectives reachable without steering (" + (total == 0 ? 0 : direct * 100 / total) + "%)");
+            }
         }
 
         private static void Stats()

@@ -18,7 +18,12 @@ tools/level.sh <Era> render <dir> [n]      # SVG blueprint per mission (n = one 
 node tools/svg2png.cjs <dir>/<id>.svg      # PNG of a blueprint, for eyeballing
 tools/level.sh all catalog                 # props / decor / actors with sizes and notes
 tools/level.sh <Era> stats                 # one line per mission
+tools/level.sh <Era> shots                 # which objectives a plain (unsteered) arc can reach
 ```
+
+`shots` fires a fan of base-stat arrows at every angle and draw against the terrain. Early missions
+should have most objectives reachable by a plain arc. Later ones should depend more on steering
+and indirect routes, and the per-era percentage it prints is a quick way to check the curve.
 
 Era names: `Medieval Prehistoric Roman West Sixties Future`. With an era name only that era's
 files are compiled, so eras can be worked on independently.
