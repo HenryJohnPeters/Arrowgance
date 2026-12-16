@@ -157,14 +157,14 @@ namespace ArrowDynamics.Content
             // Regulator one: on the first floating garden, behind its parapet. A panel hangs beyond it.
             m.Block(Mat.Metal, 84, 22, 96, 26);
             m.Block(Mat.Metal, 84, 26, 85, 30);
-            m.Prop("server_rack", 93, 26).Hp(12).Static();
+            m.Prop("server_rack", 93, 26).Hp(12).Static().Fragile();
             m.Block(Mat.Metal, 103.5f, 27.5f, 104.5f, 29);
             m.Prop("mirror_panel", 104, 29).Rot(8);
 
             // Regulator two: bolted to the ceiling in an alcove, with a blinking beam across the mouth.
             m.Block(Mat.Metal, 124, 60, 125, 72);
             m.Block(Mat.Metal, 135, 60, 136, 72);
-            m.Prop("server_rack", 130, 69.8f).Hp(12).Static().Rot(180);
+            m.Prop("server_rack", 130, 69.8f).Hp(12).Static().Fragile().Rot(180);
             m.Laser(125, 59, 135, 59.5f).Blink(1.5f, 1.5f);
 
             // Regulator three: end chamber behind a barrier. Switch under the second garden; portal by the roof.

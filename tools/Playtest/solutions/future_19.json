@@ -1,0 +1,186 @@
+{
+  "mission": "future_19",
+  "stars": 3,
+  "arrows": 4,
+  "by": "hand",
+  "kit": "fair",
+  "note": "Fair kit (base cannot reach all four: the shots to the atrium, the executive lobby and the slow lane each need one of the three early boosts). Skylight dive onto mainframe A; dive into the light well onto B's power cell; under the turnstile laser into the inverted lobby, rising onto C's cell; up the slow lane, U-turn past the directors' portal and back through it, then down the boardroom onto the master breaker (300 m+).",
+  "shots": [
+    {
+      "wait": 1.0,
+      "angle": 26,
+      "draw": 1,
+      "steerStart": 0.6,
+      "route": [
+        {
+          "X": 40,
+          "Y": 28
+        },
+        {
+          "X": 70,
+          "Y": 31
+        },
+        {
+          "X": 89.5,
+          "Y": 31
+        },
+        {
+          "X": 92.3,
+          "Y": 7
+        }
+      ],
+      "why": "over the lobby roof, dive through the skylight onto mainframe A"
+    },
+    {
+      "wait": 2,
+      "angle": 26,
+      "draw": 1,
+      "steerStart": 0.6,
+      "route": [
+        {
+          "X": 40,
+          "Y": 28
+        },
+        {
+          "X": 80,
+          "Y": 32
+        },
+        {
+          "X": 110,
+          "Y": 34
+        },
+        {
+          "X": 122,
+          "Y": 33
+        },
+        {
+          "X": 130.5,
+          "Y": 29.5
+        },
+        {
+          "X": 135.4,
+          "Y": 7
+        }
+      ],
+      "why": "over the lobby, dive into the light well under the deflector onto B's power cell"
+    },
+    {
+      "wait": 0.5,
+      "angle": 25,
+      "draw": 1,
+      "steerStart": 0.6,
+      "route": [
+        {
+          "X": 40,
+          "Y": 28
+        },
+        {
+          "X": 80,
+          "Y": 32
+        },
+        {
+          "X": 112,
+          "Y": 36
+        },
+        {
+          "X": 150,
+          "Y": 34
+        },
+        {
+          "X": 178,
+          "Y": 30
+        },
+        {
+          "X": 191,
+          "Y": 25
+        },
+        {
+          "X": 214,
+          "Y": 24.5
+        },
+        {
+          "X": 236,
+          "Y": 34
+        },
+        {
+          "X": 241.4,
+          "Y": 39.5
+        }
+      ],
+      "why": "boosts at 150/178 into the executive lobby below the 214 laser; inverted gravity lifts it onto C's ceiling cell"
+    },
+    {
+      "wait": 0.5,
+      "angle": 40.5,
+      "draw": 1,
+      "steerStart": 0.6,
+      "route": [
+        {
+          "X": 40,
+          "Y": 32
+        },
+        {
+          "X": 80,
+          "Y": 44
+        },
+        {
+          "X": 96,
+          "Y": 50
+        },
+        {
+          "X": 120,
+          "Y": 58
+        },
+        {
+          "X": 140,
+          "Y": 62
+        },
+        {
+          "X": 170,
+          "Y": 64
+        },
+        {
+          "X": 215,
+          "Y": 64
+        },
+        {
+          "X": 220,
+          "Y": 61.5
+        },
+        {
+          "X": 215,
+          "Y": 59
+        },
+        {
+          "X": 195,
+          "Y": 67
+        },
+        {
+          "X": 176,
+          "Y": 68
+        },
+        {
+          "X": 168,
+          "Y": 68.5
+        },
+        {
+          "X": 266.5,
+          "Y": 30
+        },
+        {
+          "X": 265,
+          "Y": 26
+        },
+        {
+          "X": 270,
+          "Y": 24
+        },
+        {
+          "X": 334,
+          "Y": 6.8
+        }
+      ],
+      "why": "boosts at 96/140 into the slow lane, U-turn at 220 and back through the directors' portal (exits in the boardroom), turn and dive onto the master breaker lever"
+    }
+  ]
+}

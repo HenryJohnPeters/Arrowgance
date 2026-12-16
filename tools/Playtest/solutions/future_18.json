@@ -1,0 +1,113 @@
+{
+  "mission": "future_18",
+  "stars": 2,
+  "arrows": 3,
+  "by": "hand",
+  "kit": "base",
+  "note": "Three levers: through the booth glass onto the crusher lever; boost-chain under the shelf into the hanging container; boost-chain the length of the plant onto the end-wall button that drops the lift pad into the smelter.",
+  "shots": [
+    {
+      "wait": 1.0,
+      "angle": 4,
+      "draw": 1,
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 30,
+          "Y": 28
+        },
+        {
+          "X": 70,
+          "Y": 21
+        },
+        {
+          "X": 100,
+          "Y": 17.2
+        },
+        {
+          "X": 110.3,
+          "Y": 16.8
+        }
+      ],
+      "why": "low through the booth window onto the crusher release lever"
+    },
+    {
+      "wait": 0.5,
+      "angle": 12,
+      "draw": 1,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 30,
+          "Y": 30
+        },
+        {
+          "X": 54,
+          "Y": 32
+        },
+        {
+          "X": 96,
+          "Y": 34
+        },
+        {
+          "X": 140,
+          "Y": 30
+        },
+        {
+          "X": 160,
+          "Y": 32.8
+        },
+        {
+          "X": 171,
+          "Y": 33
+        }
+      ],
+      "why": "boosts at 54/96/140, then under the shelf into the precarious container over the belt mech"
+    },
+    {
+      "wait": 0.5,
+      "angle": 8,
+      "draw": 1,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 30,
+          "Y": 30
+        },
+        {
+          "X": 54,
+          "Y": 32
+        },
+        {
+          "X": 96,
+          "Y": 34
+        },
+        {
+          "X": 140,
+          "Y": 30
+        },
+        {
+          "X": 180,
+          "Y": 24
+        },
+        {
+          "X": 226,
+          "Y": 26
+        },
+        {
+          "X": 254,
+          "Y": 22
+        },
+        {
+          "X": 290,
+          "Y": 17
+        },
+        {
+          "X": 305.6,
+          "Y": 15
+        }
+      ],
+      "why": "boosts at 140/180/226/254 down the plant to the end-wall button: the pad sinks into the smelter"
+    }
+  ]
+}

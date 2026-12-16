@@ -1,0 +1,21 @@
+{
+  "mission": "future_09",
+  "stars": 2,
+  "arrows": 2,
+  "by": "hand",
+  "kit": "base",
+  "note": "Loose at ~2.4 s so the ripple gap carries the arrow through the laser corridor, then dive onto the power cell between the first racks; a soft lob into the service portal blows Hall B.",
+  "shots": [
+    {
+      "wait": 2.4, "angle": 5, "draw": 1, "steerStart": 0.2,
+      "route": [{"X":60,"Y":9},{"X":80,"Y":10},{"X":86,"Y":10.5},{"X":89.8,"Y":5}],
+      "steerGoal": null,
+      "why": "through the laser corridor with the gap, dive onto the power cell at 87.5: Hall A goes"
+    },
+    {
+      "wait": 0.5, "angle": 50, "draw": 0.35, "steerStart": 0.05,
+      "route": null, "steerGoal": null,
+      "why": "lob into the service portal at (40,20); it exits in Hall B onto a power cell"
+    }
+  ]
+}
