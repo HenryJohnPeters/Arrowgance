@@ -89,7 +89,7 @@ function slab(x, y, w, h, fill, sw = 3, r = 2, o = {}) {
 }
 /** Text in the house serif, unlined. */
 function label(x, y, s, size, fill, o = {}) {
-  return L.text(x, y, s, { fontFamily: o.font || 'Georgia, "DejaVu Serif", serif', fontSize: size, fontWeight: o.weight || 'bold', fill, textAnchor: o.anchor || 'middle', letterSpacing: o.ls, opacity: o.op, stroke: o.stroke, strokeWidth: o.strokeWidth, paintOrder: o.stroke ? 'stroke' : undefined, transform: o.transform });
+  return L.text(x, y, s, { fontFamily: o.font || "Georgia, 'DejaVu Serif', serif", fontSize: size, fontWeight: o.weight || 'bold', fill, textAnchor: o.anchor || 'middle', letterSpacing: o.ls, opacity: o.op, stroke: o.stroke, strokeWidth: o.strokeWidth, paintOrder: o.stroke ? 'stroke' : undefined, transform: o.transform });
 }
 /** Soft blurred copy of some markup (neon tubes, hologram edges). */
 function bloom(inner, std = 4, op = 0.8) { const id = 'db' + DEFS.length; DEFS.push(`<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${std}"/></filter>`); return `<g filter="url(#${id})" opacity="${op}">${inner}</g>`; }

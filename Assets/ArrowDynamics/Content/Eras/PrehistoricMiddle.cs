@@ -51,7 +51,7 @@ namespace ArrowDynamics.Content
 
             m.Decor("cycad", 14, 30, 1.1f, -2).Decor("fern", 24, At(g, 24)).Decor("standing_stone", 60, 41.2f, 0.9f, -1).Decor("crystals", 55.6f, 22.5f, 0.6f)
              .Decor("mushrooms", 72, 4).Decor("cave_painting", 104, 8.5f, 1.1f, -2).Decor("skull_pile", 100, 5).Decor("bones", 89, 5)
-             .Decor("fern", 120, 33 - 3.6f, 0.9f, -2).Decor("cycad", 132, 29.5f, 1f, -2).Decor("rock_small", 44, At(g, 44));
+             .Decor("fern", 120, 31.4f, 0.9f, -2).Decor("cycad", 132, 29.5f, 1f, -2).Decor("rock_small", 44, At(g, 44));
             m.Wildlife("pterosaur", 70, 50, 2).Wildlife("dragonfly", 28, 31, 3).Wildlife("lizard", 102, 33.2f, 1);
 
             m.Optional(OptKind.Distance, 70).Optional(OptKind.ChainReaction, 2);
@@ -75,11 +75,12 @@ namespace ArrowDynamics.Content
             m.Ground(g);
             // The knoll: the path runs through it, out of reach of anything that isn't steered.
             m.Solid(Mat.Stone, 41, 13.5f, 58, 17.8f, 61, 21, 54, 26, 46, 25.5f, 39, 19);
+            m.Backdrop(Mat.Stone, 41, At(g, 41), 41, 13.5f, 58, 17.8f, 58, At(g, 58));
 
             // The tribute-takers, starting at the foot of the path. Over the landing at x 97 they are home.
-            m.Target("pre_caveman", 31, At(g, 31)).March(97, 0).Bark("Heavy. Heavy is good. Heavy is ours now.");
-            m.Target("pre_caveman", 28.4f, At(g, 28.4f)).March(97, 0.6f);
-            m.Target("pre_spearman", 33.5f, At(g, 33.5f)).March(97, 1.2f);
+            m.Target("pre_caveman", 51, At(g, 51)).March(97, 0).Bark("Heavy. Heavy is good. Heavy is ours now.");
+            m.Target("pre_caveman", 47.6f, At(g, 47.6f)).March(97, 0.5f);
+            m.Target("pre_spearman", 44.2f, At(g, 44.2f)).March(97, 1f);
             m.Guard("pre_spearman", 50, 25.75f).Sentry();
 
             // The logs: a log and a boulder on the top slope, tied off to a standing stone.
@@ -91,10 +92,10 @@ namespace ArrowDynamics.Content
             m.Prop("hide_tent", 136, 31);
             m.Prop("campfire", 131, 31);
 
-            m.Boost(44, 46).Boost(78, 44);
-            m.Coins(56, 46, 70, 45.5f, 3);
+            m.Boost(44, 46).Boost(72, 43);
+            m.Coins(52, 46.2f, 64, 45, 3);
             m.Focus(96, 38);
-            m.Relic(51, 27.3f);
+            m.Relic(50, 14.6f);
 
             m.Decor("cycad", 4, 26, 1.1f, -2).Decor("bush", 12, 26).Decor("nest", 50.6f, 25.6f, 0.8f).Decor("fern", 66, At(g, 66))
              .Decor("standing_stone", 88, At(g, 88), 0.8f, -2).Decor("grass_tuft", 30, At(g, 30)).Decor("skull_pile", 127, At(g, 127))
@@ -154,7 +155,8 @@ namespace ArrowDynamics.Content
 
             m.Decor("geyser", 46, 6, 1.2f).Decor("geyser", 86, 6, 1.6f).Decor("rock_small", 28.5f, 6).Decor("crystals", 60, 6)
              .Decor("fern", 16, 6).Decor("bones", 70, 6).Decor("nest", 92, 46, 0.9f).Decor("standing_stone", 150, 46, 1f, -2)
-             .Decor("skull_pile", 112, 46).Decor("mushrooms", 106.6f, 32).Decor("cycad", 140, 46, 1.1f, -2).Decor("geyser", 66, 6, 0.8f, -2);
+             .Decor("skull_pile", 112, 46).Decor("mushrooms", 106.6f, 32).Decor("cycad", 140, 46, 1.1f, -2).Decor("geyser", 66, 6, 0.8f, -2)
+             .Decor("bush", 56, 6).Decor("fern", 78, 6, 0.9f).Decor("rock_small", 92, 6).Decor("giant_ribcage", 36, 6, 0.7f, -2);
             m.Wildlife("pterosaur", 110, 54, 4).Wildlife("dragonfly", 20, 8, 3).Wildlife("lizard", 74, 6, 1);
 
             m.Optional(OptKind.ArrowsAtMost, 3).Optional(OptKind.Pickups, 4);
@@ -202,7 +204,8 @@ namespace ArrowDynamics.Content
 
             m.Decor("standing_stone", 20, 12, 1f, -2).Decor("rock_small", 34, At(new float[] { -10, 12, 30, 12, 40, 8 }, 34)).Decor("bush", 50, 8, 0.8f)
              .Decor("crystals", 71, 8).Decor("crystals", 115.6f, 8, 0.7f).Decor("giant_ribcage", 100, 8, 0.8f, -2).Decor("bones", 90, 8)
-             .Decor("skull_pile", 79, 8).Decor("crystals", 130, 36.6f, 1.2f, -1).Decor("bones", 120, 35.6f);
+             .Decor("skull_pile", 79, 8).Decor("crystals", 130, 36.6f, 1.2f, -1).Decor("bones", 120, 35.6f)
+             .Decor("rock_small", 52, 8).Decor("bones", 58, 8, 0.8f);
             m.Wildlife("pterosaur", 70, 48, 2).Wildlife("lizard", 81, 8, 1);
 
             m.Optional(OptKind.NoCivilianHarm).Optional(OptKind.Headshots, 1);

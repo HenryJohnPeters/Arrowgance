@@ -1,0 +1,68 @@
+# Arrow Dynamics: Hood Behaviour
+
+*Fire recklessly. Steer responsibly.*
+
+A 2D side-scrolling mobile archery game for iOS and Android, built in Unity 6. You play an unnamed
+medieval mercenary whose enchanted bow bends time and keeps dropping him somewhere else in history.
+Drag back to draw and release to fire. Once the arrow is in the air, hold the screen to slow time
+and drag to steer it. Each era is a chapter of 20 contracts, 120 in total: Medieval Mayhem,
+Prehistoric Problems, Roman Ruin, Wild West, Criminal Sixties and Future Imperfect.
+
+## Opening the project
+
+1. Install **Unity 6000.3** (see `ProjectSettings/ProjectVersion.txt`) with the Android and/or iOS build modules.
+2. Open this folder in Unity Hub. On first import, `ProjectSetup` configures the rest:
+   - creates the stage scene and the build settings
+   - sets landscape orientation, IL2CPP, the bundle id and the app icon
+   - applies texture import rules to the generated art
+3. Press Play in `Assets/ArrowDynamics/Scenes/Main.unity`. Before the scene loads, the game builds itself (`Game.Boot`): services, camera and UI are all created in code, so no scene wiring is needed.
+
+Menu **Arrow Dynamics →** has *Configure Project*, *Validate All Missions*, *Open Save Folder* and
+*Delete Save and Audio Cache*.
+
+### Builds
+
+```
+Unity -batchmode -quit -projectPath . -executeMethod ArrowDynamics.EditorTools.Builds.Android   # AAB=1 for an app bundle
+Unity -batchmode -quit -projectPath . -executeMethod ArrowDynamics.EditorTools.Builds.IOS
+```
+
+Every player build runs the mission validator first and fails if any of the 120 missions has an error.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `Assets/ArrowDynamics/Core` | Engine-independent rules: data model, level DSL, flight model, impact rules, scoring, progression and saves, achievements, daily challenges, validator, GIF encoder, procedural audio synthesis. No `UnityEngine` references (`noEngineReferences`). |
+| `Assets/ArrowDynamics/Content` | The six eras and their 120 missions, written as C# data with `MissionBuilder`. |
+| `Assets/ArrowDynamics/Game` | Unity runtime: boot, services (save, audio, sprites/atlases, haptics, ads/store seams, sharing), world simulation (pieces, ropes, hinges, movers, zones, switches, explosions, fire), characters and ragdolls, arrows, camera, mission session, replays, UI. |
+| `Assets/ArrowDynamics/Editor` | Project setup, art import rules, build gate and build entry points. |
+| `Assets/ArrowDynamics/Tests/EditMode` | NUnit suite for Core and Content. |
+| `Assets/ArrowDynamics/Resources/Art` | Generated sprites, sheets, backgrounds, tiles, effects and UI art. |
+| `Assets/ArrowDynamics/Resources/Fonts` | Almendra and Alegreya Sans (SIL OFL; licences alongside). |
+| `tools/` | Command-line tooling that needs no Unity install (see below). |
+| `docs/` | Level design guide, art pipeline spec, architecture, monetisation. |
+
+## Tooling without Unity
+
+Requires the .NET 8 SDK and Node 18+ with Playwright/Chromium.
+
+```
+dotnet test tools/Tests                          # the EditMode suite under plain .NET
+tools/level.sh all validate                      # validate all 120 missions
+tools/level.sh Roman render out 7                # SVG blueprint of roman_07 (node tools/svg2png.cjs for PNG)
+tools/level.sh all catalog                       # every prop, scenery item and character
+dotnet run --project tools/AudioTool -- out/     # render and measure every sound and track
+node tools/art/gen_<group>.cjs                   # regenerate a group of art (props, actors, ui, …)
+```
+
+`tools/verify/` compile-checks the runtime against the Unity engine assemblies. This catches API
+mistakes without opening the editor. See the comment in `tools/verify/Game.csproj`.
+
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the pieces fit together, and the reasoning behind them.
+- [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): authoring missions, and what every element does at runtime.
+- [docs/ART_PIPELINE.md](docs/ART_PIPELINE.md): house style, and the file and sheet contract the runtime relies on.
+- [docs/MONETISATION.md](docs/MONETISATION.md): rewarded ads, the ad-free upgrade and cosmetics, and how to connect real SDKs.
+- [docs/ADDING_AN_ERA.md](docs/ADDING_AN_ERA.md): step by step guide to a seventh chapter.

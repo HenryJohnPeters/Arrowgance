@@ -48,18 +48,20 @@ namespace ArrowDynamics.Content
 
             m.Ground(-10, 32, 18, 32, 30, 6, 178, 6, 186, 16, 230, 16);
 
-            // Settling tower at the head of the arcade, the channel deck, and its piers.
-            m.Block(Mat.Stone, 33, 6, 38, 30);
-            m.Block(Mat.Stone, 38, 27, 206, 28.5f);
+            // The arcade: an end pier, the channel deck (broken where the private branch drops away), its piers.
+            m.Block(Mat.Stone, 38, 6, 40.6f, 27);
+            m.Block(Mat.Stone, 38, 27, 126, 28.5f);
+            m.Block(Mat.Stone, 136, 27, 206, 28.5f);
             foreach (float x in new[] { 50f, 68f, 86f, 104f, 122f, 140f, 158f, 176f })
                 m.Block(Mat.Stone, x - 1.3f, 6, x + 1.3f, 27);
-            m.Water(38, 28.5f, 200, 29.5f);
+            m.Water(38, 28.5f, 126, 29.5f);
+            m.Water(136, 28.5f, 200, 29.5f);
 
             // The covered run, with one inspection hatch. The sluice is deep inside it.
-            m.Block(Mat.Stone, 64, 33, 90, 34.2f);
-            m.Block(Mat.Stone, 94, 33, 142, 34.2f);
-            m.Prop("sluice_gate", 118, 28.5f).Hp(RomanKit.Brittle).Objective();
-            m.Guard("rom_legionary", 100, 34.2f).Patrol(95.5f, 112).Shield().Bark("Nobody goes down the hatch. Nobody fits.");
+            m.Block(Mat.Stone, 64, 33, 86, 34.2f);
+            m.Block(Mat.Stone, 90, 33, 120, 34.2f);
+            m.Prop("sluice_gate", 112, 28.5f).Hp(RomanKit.Brittle).Objective();
+            m.Guard("rom_legionary", 100, 34.2f).Patrol(91.5f, 118).Shield().Bark("Nobody goes down the hatch. Nobody fits.");
 
             // The header tank in the arch bay, staging over it with the plumbers' brazier, lamp oil beside it.
             m.Box(Mat.Wood, 131, 6, 3.2f, 2.4f).Objective().Flammable().Hp(40);
@@ -89,15 +91,15 @@ namespace ArrowDynamics.Content
             m.Wind(40, 38, 200, 64, 7, 2);
 
             m.Boost(60, 55.5f);
-            m.Focus(78, 31.2f);
-            m.Focus(92, 40);
+            m.Focus(76, 31.2f);
+            m.Focus(88, 40);
             m.Focus(162, 36);
-            m.Coins(67, 31, 86, 31, 4);
+            m.Coins(67, 31, 84, 31, 4);
             m.Coins(144, 40, 180, 32, 4);
-            m.Relic(42, 9);
+            m.Relic(210, 32.5f);
 
             m.Decor("cypress", 4, 32, 1.1f, -2).Decor("bust", 12, 32).Decor("fountain", 156, 6, 1f, -1).Decor("vine_trellis", 168, 6, 1f, -2)
-             .Decor("market_cart", 98, 6, 1f, -1).Decor("rope_coil", 108, 34.2f).Decor("laurel_banner", 196, 28.5f, 1f, -1).Decor("torch_stand", 211, 16)
+             .Decor("market_cart", 98, 6, 1f, -1).Decor("rope_coil", 96, 34.2f).Decor("laurel_banner", 196, 28.5f, 1f, -1).Decor("torch_stand", 211, 16)
              .Decor("cypress", 218, 16, 1.1f, -2).Decor("eagle_standard", 202, 35.2f).Decor("rock_small", 26, 14).Decor("grass_tuft", 60, 6);
             m.Wildlife("dove", 110, 40, 3).Wildlife("goat", 214, 16, 2).Wildlife("dove", 156, 9, 2);
 
