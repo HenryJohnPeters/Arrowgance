@@ -1,12 +1,12 @@
 {
   "mission": "sixties_09",
-  "stars": 2,
+  "stars": 3,
   "arrows": 1,
   "by": "bot",
   "note": null,
   "shots": [
     {
-      "wait": 1.5,
+      "wait": 5,
       "angle": 45.5,
       "draw": 0.9,
       "steerGoal": null,

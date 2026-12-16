@@ -1,0 +1,82 @@
+{
+  "mission": "prehistoric_20",
+  "stars": 2,
+  "arrows": 7,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 7.5,
+      "angle": 54.5,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "pre_chief head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 15.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "pre_chief head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "pre_chief head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 17,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "pre_chief body",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 17,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "pre_chief head",
+      "lever": false
+    },
+    {
+      "wait": 7,
+      "angle": 21.5,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 99,
+        "Y": 37
+      },
+      "steerStart": 0.93333334,
+      "route": null,
+      "why": "rope r3 (over target) (steered) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 23,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "pre_chief head",
+      "lever": false
+    }
+  ]
+}

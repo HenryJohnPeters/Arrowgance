@@ -262,7 +262,7 @@ namespace ArrowDynamics.Playtest
             var other = otherFix.UserData as SimPiece;
             var myBody = p.carrier != null ? p.carrier.body : p.body;
             if (myBody != null && myBody.BodyType == BodyType.KinematicBody && otherFix.Body.BodyType == BodyType.KinematicBody) return;
-            if (Bot.Verbose && TraceCollisions && speed > 2f) log.Add($"{time:0.00}s hit {p.def.skin ?? p.def.mat.ToString()}@({p.def.pos.x:0},{p.def.pos.y:0}) by {(other != null ? (other.def.skin ?? other.def.mat.ToString()) + "@(" + other.def.pos.x.ToString("0") + "," + other.def.pos.y.ToString("0") + ")" : otherFix.UserData?.GetType().Name ?? otherFix.Body.BodyType.ToString())} v{speed:0.0}");
+            if (Bot.Verbose && TraceCollisions && speed > 2f) log.Add($"{time:0.00}s hit {p.def.skin ?? p.def.mat.ToString()}@({p.def.pos.x:0},{p.def.pos.y:0}) by {(other != null ? (other.def.skin ?? other.def.mat.ToString()) + "@(" + other.def.pos.x.ToString("0") + "," + other.def.pos.y.ToString("0") + ")" : otherFix.UserData is SimActor ta ? ta.def.kind + (ta.Alive ? "" : " (down)") + (ta.LastCause.IsPlayer ? " shot " + ta.LastCause.shot : " no cause") : otherFix.UserData?.GetType().Name ?? otherFix.Body.BodyType.ToString())} v{speed:0.0}");
             if (other != null && other != p)
             {
                 var oc = other.CurrentCause(this);

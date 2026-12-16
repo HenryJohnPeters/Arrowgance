@@ -1,0 +1,83 @@
+{
+  "mission": "west_11",
+  "stars": 2,
+  "arrows": 4,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.7200003,
+      "route": [
+        {
+          "X": 72.73643,
+          "Y": 19.691044
+        },
+        {
+          "X": 83.22653,
+          "Y": 11.348469
+        },
+        {
+          "X": 106.25,
+          "Y": 10.75
+        },
+        {
+          "X": 105.7,
+          "Y": 7.35
+        }
+      ],
+      "why": "dynamite (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 18.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "objective Wood",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 18.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "objective Wood",
+      "lever": false
+    },
+    {
+      "wait": 3,
+      "angle": 41,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.819167,
+      "route": [
+        {
+          "X": 73.46399,
+          "Y": 19.784334
+        },
+        {
+          "X": 84.207146,
+          "Y": 10.7
+        },
+        {
+          "X": 141.25,
+          "Y": 8.75
+        },
+        {
+          "X": 142,
+          "Y": 7.8
+        }
+      ],
+      "why": "objective Wood (routed)",
+      "lever": false
+    }
+  ]
+}

@@ -154,6 +154,7 @@ namespace ArrowDynamics.Playtest
                     break;
                 case State.Alarmed:
                     if (def.role == ActorRole.Civilian) break;
+                    if (Riding) break; // mirror of Actor: holds on to its vehicle
                     move = _speed * 1.7f;
                     _turnTimer -= dt;
                     if (_turnTimer <= 0f) { _turnTimer = sim.rng.Range(0.5f, 1.6f); _dir = -_dir; }
@@ -230,6 +231,9 @@ namespace ArrowDynamics.Playtest
                 _airTime = 0f;
                 var gb = hit.Value.body;
                 if (gb != _ground) { _ground = gb; _groundLast = gb.GetPosition(); }
+                // Mirror of Actor: ground the player set moving carries the shot to whoever stands on it.
+                if (gb.BodyType == BodyType.DynamicBody && gb.LinearVelocity.LengthSquared() > 0.25f && gb.UserData is SimPiece gpc && gpc.CurrentCause(sim).IsPlayer)
+                    NoteCause(gpc.CurrentCause(sim).Next());
                 if (gb.BodyType == BodyType.DynamicBody && (gb.LinearVelocity.LengthSquared() > 9f || MathF.Abs(gb.AngularVelocity) > 120f * MathF.PI / 180f) && Impact.Upends(gb.Mass, info.scale))
                 {
                     if (gb.UserData is SimPiece gp2) NoteCause(gp2.CurrentCause(sim));
@@ -268,9 +272,13 @@ namespace ArrowDynamics.Playtest
 
         private (Vector2 point, Body body)? FirstGround(Vector2 a, Vector2 b)
         {
+            // Mirror of Actor.Down: a rider stays on its own vehicle, not one passing in its lane.
+            var vehicle = def.on != null ? sim.FindPiece(def.on) : null;
+            if (vehicle != null && (vehicle.destroyed || vehicle.mover == null)) vehicle = null;
             foreach (var h in sim.RayAll(a, b, Cat.World | Cat.Piece))
             {
                 if (h.f.IsSensor) continue;
+                if (vehicle != null && h.f.UserData is SimPiece hp && hp != vehicle && hp.mover != null) continue;
                 return (h.point, h.f.Body);
             }
             return null;
@@ -362,6 +370,7 @@ namespace ArrowDynamics.Playtest
         private void NoteCause(Cause c) { if (!c.IsPlayer) return; _lastCause = c; _lastCauseTime = sim.time; }
         public void Credit(Cause c) => NoteCause(c);
         public Body Ground => _ground;
+        private bool Riding => def.on != null && _ground?.UserData is SimPiece gp && gp.def.id == def.on;
 
         public void Damage(Hit hit)
         {

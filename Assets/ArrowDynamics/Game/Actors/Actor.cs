@@ -188,7 +188,7 @@ namespace ArrowDynamics.Game
                 case State.Sit: return Pose.Sit;
                 case State.Sentry: return Pose.Sentry;
                 case State.Busy: return Pose.Busy;
-                case State.Alarmed: return def.role == ActorRole.Civilian ? Pose.Cower : (_burning > 0f ? Pose.Panic : Pose.Run);
+                case State.Alarmed: return def.role == ActorRole.Civilian || Riding ? Pose.Cower : (_burning > 0f ? Pose.Panic : Pose.Run);
                 case State.Freed: return _stateTime < 0.9f ? Pose.Cheer : Pose.Run;
                 default: return Pose.Idle;
             }
@@ -238,6 +238,7 @@ namespace ArrowDynamics.Game
                     break;
                 case State.Alarmed:
                     if (def.role == ActorRole.Civilian) break; // cowers on the spot
+                    if (Riding) break;                         // holds on: pacing a moving roof walks off the front of it
                     move = _speed * 1.7f;
                     _turnTimer -= dt;
                     if (_turnTimer <= 0f) { _turnTimer = Random.Range(0.5f, 1.6f); _dir = -_dir; }
@@ -313,6 +314,10 @@ namespace ArrowDynamics.Game
                 _airTime = 0f;
                 var grb = hit.rigidbody;
                 if (grb != _ground) { _ground = grb; if (grb != null) _groundLast = grb.position; }
+                // Ground the player set moving (a tipped plank, a dropped bridge) carries the shot to
+                // whoever is still standing on it, wherever they end up.
+                if (grb != null && grb.bodyType == RigidbodyType2D.Dynamic && grb.linearVelocity.sqrMagnitude > 0.25f && grb.TryGetComponent<Piece>(out var gpc) && gpc.CurrentCause.IsPlayer)
+                    NoteCause(gpc.CurrentCause.Next());
                 // Standing on something that is itself tumbling is as good as falling.
                 if (grb != null && grb.bodyType == RigidbodyType2D.Dynamic && (grb.linearVelocity.sqrMagnitude > 9f || Mathf.Abs(grb.angularVelocity) > 120f) && Impact.Upends(grb.mass, Info.scale))
                 {
@@ -427,6 +432,8 @@ namespace ArrowDynamics.Game
 
         /// <summary>What the actor is standing on, if it is a body.</summary>
         public Rigidbody2D Ground => _ground;
+        /// <summary>Standing on the vehicle it was placed on (a car, a cart, a lift).</summary>
+        private bool Riding => def.on != null && _ground != null && _ground.TryGetComponent<Piece>(out var gp) && gp.def.id == def.on;
 
         /// <summary>Something the player did will be how this actor dies, if it dies soon.</summary>
         public void Credit(Cause c) => NoteCause(c);
@@ -561,11 +568,11 @@ namespace ArrowDynamics.Game
         /// </summary>
         private bool Footing(Vector2 pos, out RaycastHit2D hit)
         {
-            hit = Physics2D.Raycast(pos + new Vector2(0f, 0.9f), Vector2.down, 2.4f, Layers.GroundMask);
+            hit = Down(pos + new Vector2(0f, 0.9f));
             bool mid = hit.collider != null && hit.point.y > pos.y - 1.1f;
             float foot = 0.25f * Info.scale;
-            var l = Physics2D.Raycast(pos + new Vector2(-foot, 0.9f), Vector2.down, 2.4f, Layers.GroundMask);
-            var r = Physics2D.Raycast(pos + new Vector2(foot, 0.9f), Vector2.down, 2.4f, Layers.GroundMask);
+            var l = Down(pos + new Vector2(-foot, 0.9f));
+            var r = Down(pos + new Vector2(foot, 0.9f));
             float floor = mid ? hit.point.y + 0.3f : pos.y - 1.1f;
             if (l.collider != null && r.collider != null && l.point.y > floor && r.point.y > floor)
             {
@@ -573,6 +580,24 @@ namespace ArrowDynamics.Game
                 return true;
             }
             return mid;
+        }
+
+        /// <summary>
+        /// First ground straight down. A rider stays on its own vehicle: another one passing in the
+        /// same lane is not somewhere to stand, or it would carry the rider off with it.
+        /// </summary>
+        private RaycastHit2D Down(Vector2 from)
+        {
+            var vehicle = def.on != null && level != null ? level.FindPiece(def.on) : null;
+            if (vehicle == null || vehicle.destroyed || vehicle.mover == null)
+                return Physics2D.Raycast(from, Vector2.down, 2.4f, Layers.GroundMask);
+            foreach (var h in Physics2D.RaycastAll(from, Vector2.down, 2.4f, Layers.GroundMask))
+            {
+                var p = h.collider.GetComponentInParent<Piece>();
+                if (p != null && p != vehicle && p.mover != null) continue;
+                return h;
+            }
+            return default;
         }
 
         public void KnockDown(Vector2 velocity)
