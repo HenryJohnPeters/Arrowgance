@@ -4,7 +4,7 @@
   "arrows": 3,
   "by": "hand",
   "kit": "base",
-  "note": "Under the generator tower and up through the fuel hatch onto the breaker; along the lane under the gale (first boost), over the second boost and down through the studio skylight onto the valves; then the same lane with the second boost, up the mast updraught onto the aerial coil.",
+  "note": "Under the generator tower and up through the fuel hatch (focus pickup inside) onto the breaker; along the lane under the gale (first boost), over the second boost and down through the studio skylight onto the valves; then the same lane with the second boost, up the mast updraught onto the aerial coil.",
   "shots": [
     {
       "wait": 1.5,
@@ -42,7 +42,7 @@
         }
       ],
       "steerGoal": null,
-      "why": "low dive under tower A, up through the fuel hatch onto the breaker lever"
+      "why": "low dive under tower A, up through the fuel hatch (focus pickup just inside) onto the breaker lever"
     },
     {
       "wait": 1.0,

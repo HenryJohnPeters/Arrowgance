@@ -190,7 +190,7 @@ namespace ArrowDynamics.Content
             m.Focus(155, 28);
             m.Focus(155, 42);
             m.Coins(159, 47, 166, 46.5f, 3);
-            m.Focus(48, 14);
+            m.Focus(62.5f, 17.5f);                         // just inside the fuel hatch: focus for the turn onto the breaker
             m.Coins(52, 12, 58, 11, 3);
             m.Relic(62.5f, 12.5f);
 
