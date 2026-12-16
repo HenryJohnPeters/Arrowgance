@@ -1,0 +1,77 @@
+{
+  "mission": "west_20",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 38,
+      "angle": 6.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.2183334,
+      "route": [
+        {
+          "X": 49.533543,
+          "Y": 22.05452
+        },
+        {
+          "X": 56,
+          "Y": 20
+        },
+        {
+          "X": 57.75,
+          "Y": 21.25
+        },
+        {
+          "X": 59,
+          "Y": 21.5
+        }
+      ],
+      "why": "rope r2 (routed) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 6.5,
+      "angle": 41,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 2.7625003,
+      "route": [
+        {
+          "X": 73.748634,
+          "Y": 34.549904
+        },
+        {
+          "X": 84.19967,
+          "Y": 26.033558
+        },
+        {
+          "X": 159.25,
+          "Y": 24.75
+        },
+        {
+          "X": 168.75,
+          "Y": 20.25
+        },
+        {
+          "X": 170,
+          "Y": 21.1
+        }
+      ],
+      "why": "precarious boulder (uphill) (routed) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 0.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "west_baron head",
+      "lever": false
+    }
+  ]
+}

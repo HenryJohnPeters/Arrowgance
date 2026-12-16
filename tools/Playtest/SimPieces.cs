@@ -8,7 +8,7 @@ namespace ArrowDynamics.Playtest
 {
     public static class PieceExt
     {
-        public static Cause CurrentCause(this SimPiece p, Sim s) => s.time - p.causeTime < 8f ? p.cause : Cause.None;
+        public static Cause CurrentCause(this SimPiece p, Sim s) => s.time - p.causeTime < CauseWindow.For(p.Dynamic) ? p.cause : Cause.None;
     }
 
     // Transcribed from Game/World/Piece.cs and Game/World/Contraptions.cs (Rope, Explosion).
@@ -17,7 +17,7 @@ namespace ArrowDynamics.Playtest
         public void NoteCause(SimPiece p, Cause c)
         {
             if (!c.IsPlayer) return;
-            p.cause = time - p.causeTime < 8f ? Cause.Prefer(p.cause, c) : c;
+            p.cause = time - p.causeTime < CauseWindow.For(p.Dynamic) ? Cause.Prefer(p.cause, c) : c;
             p.causeTime = time;
         }
 
@@ -165,6 +165,7 @@ namespace ArrowDynamics.Playtest
             if (p.Has(PieceFlags.Explosive) && !p.frozen) { Detonate(p, cause); return; }
             Cause c = Cause.Prefer(cause, p.CurrentCause(this));
             Vector2 pos = p.Position;
+            if (!c.IsPlayer) c = aftershocks.Near(C(pos), time); // mirror of Piece.Break
             Vanish(p, c);
             if (p.Has(PieceFlags.Cryo)) Frost(pos, p.def.blastRadius > 0f ? p.def.blastRadius : 4f, c);
             if (p.Has(PieceFlags.Electrified)) Shock(pos, 3.2f, c);
@@ -318,6 +319,13 @@ namespace ArrowDynamics.Playtest
                     break;
             }
             NoteCause(p, cause);
+            // Mirror of Level.CreditRiders: whoever sets a vehicle going answers for its cargo and passengers.
+            if (p.mover != null && verb != Verb.Stop && cause.IsPlayer)
+            {
+                var next = cause.Next();
+                foreach (var q in pieces) if (q != p && !q.destroyed && q.def.on == p.def.id) NoteCause(q, next);
+                foreach (var a in actors) if (a.Alive && ((p.body != null && a.Ground == p.body) || a.def.on == p.def.id)) a.Credit(next);
+            }
         }
 
         // ------------------------------------------------------------------ ropes
@@ -357,6 +365,7 @@ namespace ArrowDynamics.Playtest
         // ------------------------------------------------------------------ explosions (Contraptions.cs Explosion)
         public void Explode(Vector2 pos, float radius, Cause cause, DamageKind kind = DamageKind.Blast, float power = 1f, bool incendiary = true)
         {
+            if (!cause.IsPlayer) cause = aftershocks.Near(C(pos), time); // mirror of Explosion.Do
             Cause next = cause.IsPlayer ? cause.Next() : cause;
             log.Add($"{time:0.0}s EXPLOSION r{radius:0.0} at ({pos.X:0},{pos.Y:0}){(cause.IsPlayer ? " shot " + cause.shot + " +" + cause.links : "")}");
             score.OnExplosion(cause, C(pos));

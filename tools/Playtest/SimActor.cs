@@ -199,16 +199,20 @@ namespace ArrowDynamics.Playtest
                     }
                 }
                 if (!roaming) prop = false;
-                if (wall != null || prop || (ledge && roaming))
+                // Mirror of Actor: fire and lava ahead are a wall (already in them, keep going).
+                var feet = sim.SampleZones(target + new Vector2(0f, 0.5f));
+                var ahead = sim.SampleZones(target + new Vector2(_dir * (0.6f * info.scale + 0.3f), 0.5f));
+                bool burns = (ahead.fire || ahead.lava) && !(feet.fire || feet.lava);
+                if (wall != null || prop || ((ledge || burns) && roaming))
                 {
-                    if (Bot.Verbose && Sim.TraceCollisions) sim.log.Add($"{sim.time:0.00}s {def.kind} turns at ({target.X:0.0},{target.Y:0.0}): {(wall != null ? "wall " + (wall.Value.f.UserData?.GetType().Name ?? "?") : "")}{(prop ? "prop " : "")}{(ledge ? "ledge" : "")}");
+                    if (Bot.Verbose && Sim.TraceCollisions) sim.log.Add($"{sim.time:0.00}s {def.kind} turns at ({target.X:0.0},{target.Y:0.0}): {(wall != null ? "wall " + (wall.Value.f.UserData?.GetType().Name ?? "?") : "")}{(prop ? "prop " : "")}{(ledge ? "ledge" : "")}{(burns ? "fire" : "")}");
                     _dir = -_dir;
                     if (_state == State.Patrol) { if (_dir > 0f) patrolMin = target.X; else patrolMax = target.X; }
                 }
-                else if (ledge || harm)
+                else if (ledge || harm || burns)
                 {
                     // Mirror of Actor: marchers and the freed wait at a drop or spikes rather than walk on.
-                    if (!_haltedAtLedge) sim.log.Add($"{sim.time:0.00}s {def.kind} halts at a {(ledge ? "drop" : "hazard")} ({target.X:0.0},{target.Y:0.0})");
+                    if (!_haltedAtLedge) sim.log.Add($"{sim.time:0.00}s {def.kind} halts at a {(ledge ? "drop" : burns ? "fire" : "hazard")} ({target.X:0.0},{target.Y:0.0})");
                     _haltedAtLedge = true;
                 }
                 else

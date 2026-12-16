@@ -1,0 +1,42 @@
+{
+  "mission": "sixties_03",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "oil_drum",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 17,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.3999994,
+      "route": [
+        {
+          "X": 49.261223,
+          "Y": 6.9190025
+        },
+        {
+          "X": 98.75,
+          "Y": 16.25
+        },
+        {
+          "X": 102,
+          "Y": 13.8
+        }
+      ],
+      "why": "objective crate_large (lit)",
+      "lever": false
+    }
+  ]
+}

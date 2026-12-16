@@ -1,0 +1,32 @@
+{
+  "mission": "medieval_04",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 26,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 1.8166656,
+      "route": [
+        {
+          "X": 57.36,
+          "Y": 10.153476
+        },
+        {
+          "X": 74.75,
+          "Y": 11.25
+        },
+        {
+          "X": 74.6,
+          "Y": 8.55
+        }
+      ],
+      "why": "powder_keg (lit)",
+      "lever": true
+    }
+  ]
+}

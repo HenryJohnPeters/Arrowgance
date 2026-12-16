@@ -1,0 +1,59 @@
+{
+  "mission": "roman_18",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 50,
+      "draw": 0.35,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "objective Wood",
+      "lever": false
+    },
+    {
+      "wait": 5,
+      "angle": 5,
+      "draw": 0.8,
+      "steerGoal": {
+        "X": 110,
+        "Y": 6.7
+      },
+      "steerStart": 2.3920002,
+      "route": null,
+      "why": "objective Wood (steered)",
+      "lever": false
+    },
+    {
+      "wait": 10,
+      "angle": 5,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.8700001,
+      "route": [
+        {
+          "X": 65.490295,
+          "Y": 23.974234
+        },
+        {
+          "X": 74.890625,
+          "Y": 17.28125
+        },
+        {
+          "X": 88.25,
+          "Y": 10.25
+        },
+        {
+          "X": 150,
+          "Y": 6.7
+        }
+      ],
+      "why": "objective Wood (routed)",
+      "lever": false
+    }
+  ]
+}

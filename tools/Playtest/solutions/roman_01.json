@@ -1,0 +1,19 @@
+{
+  "mission": "roman_01",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "weak support Wood",
+      "lever": true
+    }
+  ]
+}

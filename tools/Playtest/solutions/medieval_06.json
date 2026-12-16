@@ -1,0 +1,32 @@
+{
+  "mission": "medieval_06",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 9.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.0483334,
+      "route": [
+        {
+          "X": 43.781914,
+          "Y": 7.847749
+        },
+        {
+          "X": 49.733925,
+          "Y": 6.548214
+        },
+        {
+          "X": 74.6,
+          "Y": 13.2
+        }
+      ],
+      "why": "precarious boulder_large (uphill) (routed)",
+      "lever": true
+    }
+  ]
+}

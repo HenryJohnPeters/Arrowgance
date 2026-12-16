@@ -1,0 +1,67 @@
+{
+  "mission": "medieval_14",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 20.112055,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 17.3
+        },
+        {
+          "X": 53.25,
+          "Y": 29.75
+        },
+        {
+          "X": 101.75,
+          "Y": 26.25
+        },
+        {
+          "X": 128.75,
+          "Y": 10.25
+        },
+        {
+          "X": 132,
+          "Y": 12.400001
+        }
+      ],
+      "why": "precarious stone_block (routed)",
+      "lever": true
+    },
+    {
+      "wait": 10,
+      "angle": 35,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 1.6900002,
+      "route": [
+        {
+          "X": 51.518364,
+          "Y": 27.764505
+        },
+        {
+          "X": 76.03571,
+          "Y": 12.464286
+        },
+        {
+          "X": 76.75,
+          "Y": 11.75
+        },
+        {
+          "X": 80.6,
+          "Y": 10.6
+        }
+      ],
+      "why": "switch Lever (routed)",
+      "lever": true
+    }
+  ]
+}

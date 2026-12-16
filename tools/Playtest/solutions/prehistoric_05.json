@@ -1,0 +1,40 @@
+{
+  "mission": "prehistoric_05",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 20.399017,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 31.3
+        },
+        {
+          "X": 57.25,
+          "Y": 45.75
+        },
+        {
+          "X": 93.25,
+          "Y": 34.75
+        },
+        {
+          "X": 92.75,
+          "Y": 12.25
+        },
+        {
+          "X": 97,
+          "Y": 6.55
+        }
+      ],
+      "why": "pre_shaman head (routed)",
+      "lever": false
+    }
+  ]
+}

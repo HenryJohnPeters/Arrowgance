@@ -1,0 +1,35 @@
+{
+  "mission": "future_07",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 17,
+      "angle": 48.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 88.95128,
+        "Y": 31.04
+      },
+      "steerStart": 2.5733335,
+      "route": null,
+      "why": "fut_bot body (steered)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 45.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 92.68105,
+        "Y": 31.54
+      },
+      "steerStart": 1.8200002,
+      "route": null,
+      "why": "fut_worker head (steered)",
+      "lever": false
+    }
+  ]
+}

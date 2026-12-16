@@ -1,0 +1,36 @@
+{
+  "mission": "sixties_11",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 8.137815,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 11.3
+        },
+        {
+          "X": 64.75,
+          "Y": 15.25
+        },
+        {
+          "X": 89.75,
+          "Y": 16.75
+        },
+        {
+          "X": 112,
+          "Y": 27
+        }
+      ],
+      "why": "rope r3 (cage) (routed)",
+      "lever": true
+    }
+  ]
+}

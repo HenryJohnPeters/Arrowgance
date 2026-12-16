@@ -1,0 +1,63 @@
+{
+  "mission": "prehistoric_15",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 39.5,
+      "angle": 2.9117923,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 45.3
+        },
+        {
+          "X": 89.75,
+          "Y": 43.75
+        },
+        {
+          "X": 89.25,
+          "Y": 33.25
+        },
+        {
+          "X": 83.84,
+          "Y": 32.475
+        }
+      ],
+      "why": "rope r20 (routed) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.6916668,
+      "route": [
+        {
+          "X": 72.02766,
+          "Y": 52.210674
+        },
+        {
+          "X": 82.684944,
+          "Y": 43.91807
+        },
+        {
+          "X": 91.75,
+          "Y": 43.75
+        },
+        {
+          "X": 116.19316,
+          "Y": 31.55
+        }
+      ],
+      "why": "pre_spearman head (routed)",
+      "lever": false
+    }
+  ]
+}

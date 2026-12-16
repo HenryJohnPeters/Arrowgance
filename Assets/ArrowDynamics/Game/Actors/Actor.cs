@@ -290,14 +290,18 @@ namespace ArrowDynamics.Game
                     }
                 }
                 if (!roaming) prop = false;
-                if (wall.collider != null || prop || (ledge && roaming))
+                // Fire and lava ahead are a wall to anyone with sense (already in them, keep going to get out).
+                var feet = level.SampleZones(pos + new Vector2(0f, 0.5f));
+                var ahead = level.SampleZones(pos + new Vector2(_dir * (0.6f * Info.scale + 0.3f), 0.5f));
+                bool burns = (ahead.fire || ahead.lava) && !(feet.fire || feet.lava);
+                if (wall.collider != null || prop || ((ledge || burns) && roaming))
                 {
                     _dir = -_dir;
                     if (_state == State.Patrol) { if (_dir > 0f) def.patrolMin = pos.x; else def.patrolMax = pos.x; }
                 }
                 // Marchers and the freed keep to their route, but nobody walks off a cliff or onto spikes
                 // on purpose: with the bridge gone, or the portcullis down, they wait.
-                else if (ledge || harm) { }
+                else if (ledge || harm || burns) { }
                 else pos.x += _dir * move * dt * TerrainSpeed(pos);
                 rig.Face(_dir < 0f);
             }

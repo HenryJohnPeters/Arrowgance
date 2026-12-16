@@ -1,0 +1,45 @@
+{
+  "mission": "medieval_17",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 51.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 70.5,
+        "Y": 30.6
+      },
+      "steerStart": 2.8060002,
+      "route": null,
+      "why": "switch Lever (steered)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 17,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.7708335,
+      "route": [
+        {
+          "X": 63.60124,
+          "Y": 13.49279
+        },
+        {
+          "X": 72.246475,
+          "Y": 9.370422
+        },
+        {
+          "X": 142,
+          "Y": 17.8
+        }
+      ],
+      "why": "rope r12 (routed)",
+      "lever": true
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "mission": "sixties_12",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 9.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "oil_drum",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 12.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.1616668,
+      "route": [
+        {
+          "X": 44.921223,
+          "Y": 24.723991
+        },
+        {
+          "X": 51.5,
+          "Y": 23.5
+        },
+        {
+          "X": 55.75,
+          "Y": 23.75
+        },
+        {
+          "X": 84.25,
+          "Y": 14.75
+        },
+        {
+          "X": 95.75,
+          "Y": 15.25
+        },
+        {
+          "X": 103.3,
+          "Y": 12.6
+        }
+      ],
+      "why": "oil_drum (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 12.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.1616668,
+      "route": [
+        {
+          "X": 45.122253,
+          "Y": 24.770313
+        },
+        {
+          "X": 51.535713,
+          "Y": 23.535713
+        },
+        {
+          "X": 54.75,
+          "Y": 23.75
+        },
+        {
+          "X": 84.75,
+          "Y": 14.75
+        },
+        {
+          "X": 134.3,
+          "Y": 15.6
+        }
+      ],
+      "why": "oil_drum (routed)",
+      "lever": true
+    }
+  ]
+}

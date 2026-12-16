@@ -480,9 +480,10 @@ namespace ArrowDynamics.Content
 
             // The ravine: a log pile on a stake up the near slope, a footbridge shedding stones over the floor.
             m.Box(Mat.Wood, 106, 10.6f, 0.4f, 2.4f).Static().Hp(10).Flammable();
-            m.Ball(Mat.Wood, 104.9f, 11.75f, 0.6f).Heavy().Density(2.5f).Flammable();
-            m.Ball(Mat.Wood, 103.6f, 12.4f, 0.6f).Heavy().Density(2.5f).Flammable();
-            m.Ball(Mat.Wood, 102.3f, 13.05f, 0.6f).Heavy().Density(2.5f).Flammable();
+            // Placed where they settle (tools/Playtest settle): touching, the first against the stake.
+            m.Ball(Mat.Wood, 105.2f, 11.47f, 0.6f).Heavy().Density(2.5f).Flammable();
+            m.Ball(Mat.Wood, 104.13f, 12.01f, 0.6f).Heavy().Density(2.5f).Flammable();
+            m.Ball(Mat.Wood, 103.07f, 12.55f, 0.6f).Heavy().Density(2.5f).Flammable();
             m.Block(Mat.Stone, 127, 13, 143, 14);
             m.Backdrop(Mat.Stone, 127, 4, 127, 13, 128.4f, 13, 128.4f, 4);
             m.Backdrop(Mat.Stone, 141.6f, 4, 141.6f, 13, 143, 13, 143, 4);

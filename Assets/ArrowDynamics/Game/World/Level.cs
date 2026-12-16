@@ -264,6 +264,15 @@ namespace ArrowDynamics.Game
         /// bounds, not contacts: a stack that has slept since the level loaded reports none.
         /// </summary>
         /// <summary>Credits a released piece, what rests on it and what is hinged to it.</summary>
+        /// <summary>Credits the cargo and passengers of a vehicle the player set going (or stopped dead).</summary>
+        public void CreditRiders(Piece vehicle, Cause c)
+        {
+            if (!c.IsPlayer || vehicle == null) return;
+            var next = c.Next();
+            foreach (var q in pieces) if (q != null && q != vehicle && !q.destroyed && q.def.on == vehicle.def.id) q.NoteCause(next);
+            foreach (var a in actors) if (a != null && a.Alive && ((vehicle.rb != null && a.Ground == vehicle.rb) || a.def.on == vehicle.def.id)) a.Credit(next);
+        }
+
         public void CreditLoad(Piece p, Cause c) { if (c.IsPlayer && p != null && p.rb != null && p.rb.bodyType == RigidbodyType2D.Dynamic) CreditLoad(p.rb, c); }
 
         private void CreditLoad(Rigidbody2D root, Cause c)

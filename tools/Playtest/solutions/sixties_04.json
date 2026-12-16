@@ -1,0 +1,22 @@
+{
+  "mission": "sixties_04",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 5,
+      "angle": 35,
+      "draw": 1,
+      "steerGoal": {
+        "X": 72,
+        "Y": 14.5
+      },
+      "steerStart": 0.8575,
+      "route": null,
+      "why": "rope r2 (steered)",
+      "lever": true
+    }
+  ]
+}

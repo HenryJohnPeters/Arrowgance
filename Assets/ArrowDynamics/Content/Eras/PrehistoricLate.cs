@@ -457,9 +457,10 @@ namespace ArrowDynamics.Content
             m.Prop("gas_pod", 113, 40 - 1.2f);
             // Big hit three: Grok's firewood, tied off on the slope above the right-hand floor.
             var g2 = g;
-            var log1 = m.Prop("log", 172, Roll(g2, 172, 0.6f)).Rot(5);
-            m.Prop("log", 173.3f, Roll(g2, 173.3f, 0.6f)).Rot(5);
-            m.Prop("log", 174.6f, Roll(g2, 174.6f, 0.6f)).Rot(5);
+            // Placed touching, where they settle (tools/Playtest settle).
+            var log1 = m.Prop("log", 171.78f, Roll(g2, 171.78f, 0.6f)).Rot(5);
+            m.Prop("log", 172.85f, Roll(g2, 172.85f, 0.6f)).Rot(5);
+            m.Prop("log", 173.92f, Roll(g2, 173.92f, 0.6f)).Rot(5);
             // Tied off uphill: the logs lean downhill on the lowest one, and the rope holds it back.
             m.Block(Mat.Stone, 177.4f, At(g, 177.4f) - 1, 178.4f, At(g, 178.4f) + 2.6f);
             m.Rope(177.9f, At(g, 177.9f) + 2.2f, log1);

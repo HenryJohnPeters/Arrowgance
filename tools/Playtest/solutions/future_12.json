@@ -1,0 +1,22 @@
+{
+  "mission": "future_12",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 42.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 113.1,
+        "Y": 40
+      },
+      "steerStart": 1.3358334,
+      "route": null,
+      "why": "switch Button (steered)",
+      "lever": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "mission": "future_16",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 35,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 225.6,
+        "Y": 30.6
+      },
+      "steerStart": 1.9716668,
+      "route": null,
+      "why": "switch Button (steered)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 9.5,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.5200002,
+      "route": [
+        {
+          "X": 55.252518,
+          "Y": 14.4192295
+        },
+        {
+          "X": 221.78288,
+          "Y": 54.78493
+        },
+        {
+          "X": 224.75,
+          "Y": 55.25
+        },
+        {
+          "X": 225.6,
+          "Y": 54.6
+        }
+      ],
+      "why": "switch Button (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 19.068485,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 21.3
+        },
+        {
+          "X": 212.25,
+          "Y": 76.25
+        },
+        {
+          "X": 223.75,
+          "Y": 79.75
+        },
+        {
+          "X": 225.6,
+          "Y": 78.6
+        }
+      ],
+      "why": "switch Button (routed)",
+      "lever": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "mission": "roman_05",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 36.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r4 (cage)",
+      "lever": true
+    }
+  ]
+}

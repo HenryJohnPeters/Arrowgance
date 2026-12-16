@@ -1,0 +1,19 @@
+{
+  "mission": "medieval_08",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 5,
+      "angle": 33.5,
+      "draw": 0.5,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r7 (over target)",
+      "lever": true
+    }
+  ]
+}

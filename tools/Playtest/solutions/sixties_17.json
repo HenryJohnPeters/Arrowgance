@@ -1,0 +1,32 @@
+{
+  "mission": "sixties_17",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 8,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "six_enforcer head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 42.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 88,
+        "Y": 23
+      },
+      "steerStart": 1.1666667,
+      "route": null,
+      "why": "rope r3 (steered)",
+      "lever": true
+    }
+  ]
+}

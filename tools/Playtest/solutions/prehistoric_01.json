@@ -1,0 +1,42 @@
+{
+  "mission": "prehistoric_01",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 35,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "pre_caveman head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 35,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 87.230255,
+        "Y": 9.55
+      },
+      "steerStart": 0.95666677,
+      "route": null,
+      "why": "pre_spearman head (steered)",
+      "lever": false
+    },
+    {
+      "wait": 5,
+      "angle": 32,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "pre_brute body",
+      "lever": false
+    }
+  ]
+}

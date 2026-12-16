@@ -1,0 +1,29 @@
+{
+  "mission": "medieval_01",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 12.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "med_guard head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 65,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "med_guard head",
+      "lever": false
+    }
+  ]
+}

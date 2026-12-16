@@ -1,0 +1,42 @@
+{
+  "mission": "roman_12",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 8,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "oil_amphora",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": -10,
+      "draw": 0.35,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "objective Wood",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 35,
+      "draw": 1,
+      "steerGoal": {
+        "X": 116.94937,
+        "Y": 9.046251
+      },
+      "steerStart": 0.6733335,
+      "route": null,
+      "why": "oil_amphora (lit)",
+      "lever": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "mission": "sixties_01",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 14,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "six_goon head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 23,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.4733335,
+      "route": [
+        {
+          "X": 51.624393,
+          "Y": 10.69959
+        },
+        {
+          "X": 58.607147,
+          "Y": 8.535715
+        },
+        {
+          "X": 63.25,
+          "Y": 11.75
+        },
+        {
+          "X": 64,
+          "Y": 11.900001
+        }
+      ],
+      "why": "rope r2 (over target) (routed)",
+      "lever": true
+    }
+  ]
+}

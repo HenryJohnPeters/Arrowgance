@@ -1,0 +1,67 @@
+{
+  "mission": "west_06",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 3.0688035,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 10.3
+        },
+        {
+          "X": 72.75,
+          "Y": 9.25
+        },
+        {
+          "X": 85.75,
+          "Y": 12.25
+        },
+        {
+          "X": 88.6,
+          "Y": 8.35
+        }
+      ],
+      "why": "dynamite (routed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 26,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.9266669,
+      "route": [
+        {
+          "X": 62.70505,
+          "Y": 13.239079
+        },
+        {
+          "X": 71.75,
+          "Y": 9.25
+        },
+        {
+          "X": 77.75,
+          "Y": 12.75
+        },
+        {
+          "X": 96.75,
+          "Y": 8.25
+        },
+        {
+          "X": 98,
+          "Y": 7.6
+        }
+      ],
+      "why": "objective Wood (routed)",
+      "lever": false
+    }
+  ]
+}

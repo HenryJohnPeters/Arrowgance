@@ -19,6 +19,8 @@ namespace ArrowDynamics.Playtest
         {
             ContentRegistry.EnsureLoaded();
             Bot.Verbose = args.Contains("--verbose");
+            Record = args.Contains("--record");
+            Bot.Deep = args.Contains("--deep");
             Sim.TraceCollisions = args.Contains("--trace"); if (args.Contains("--trace")) Idle.TraceFrames = 90;
             string cmd = args.Length > 0 ? args[0] : "play";
             if (cmd == "reach")
@@ -108,6 +110,37 @@ namespace ArrowDynamics.Playtest
                 Console.WriteLine(s.Complete ? "COMPLETE" : s.failed ? "FAILED " + s.failReason : "not complete");
                 return 0;
             }
+            if (cmd == "try")
+            {
+                // try <mission> <solution.json>: replay a hand-written shot script and show what it does.
+                var m = Select(new[] { args[1] })[0];
+                var r = Solutions.Verify(m, EraCatalog.Get(m.eraId), args[2]);
+                Console.WriteLine(Line(r, "play"));
+                foreach (var p in r.plans) Console.WriteLine("  " + p);
+                foreach (var l in r.log) Console.WriteLine("   " + l);
+                Console.WriteLine($"left: targets {r.targetsLeft}, objectives {r.objectivesLeft}, captives {r.captivesLeft}");
+                return r.solved ? 0 : 1;
+            }
+            if (cmd == "settle")
+            {
+                // settle <mission>: wake everything, let it come to rest, and print where loose pieces end
+                // up, so a level can place them there in the first place.
+                foreach (var m in Select(args.Skip(1).Where(a => !a.StartsWith("--")).ToArray()))
+                {
+                    var s = new Sim(m, EraCatalog.Get(m.eraId));
+                    foreach (var p in s.pieces) if (p.Dynamic) p.body.IsAwake = true;
+                    var start = s.pieces.Where(p => p.Dynamic).ToDictionary(p => p, p => p.body.GetPosition());
+                    Play.StepFor(s, 6f);
+                    foreach (var (p, p0) in start)
+                    {
+                        if (p.destroyed) { Console.WriteLine($"{m.id} {p.def.id} {p.def.skin ?? p.def.mat.ToString()} broke"); continue; }
+                        var q = p.body.GetPosition();
+                        if (Vector2.Distance(q, p0) < 0.1f) continue;
+                        Console.WriteLine($"{m.id} {p.def.id} {p.def.skin ?? p.def.mat.ToString()} def ({p.def.pos.x:0.00},{p.def.pos.y:0.00}) body ({p0.X:0.00},{p0.Y:0.00}) → ({q.X:0.00},{q.Y:0.00}) rot {p.body.GetAngle() * 57.2958f:0.0}°, moved {Vector2.Distance(q, p0):0.00} m");
+                    }
+                }
+                return 0;
+            }
             if (cmd == "fan")
             {
                 // Where plain shots land: furthest reach per draw, and what each first touches.
@@ -192,10 +225,12 @@ namespace ArrowDynamics.Playtest
             if (report != null) File.WriteAllText(report, summary);
             // --strict (for CI): a level that misbehaves untouched, or a crash, fails the run.
             // "Disturbed" settling is reported but tolerated: see docs/PLAYTEST.md.
-            if (args.Contains("--strict") && ordered.Any(r => r.error != null || r.idleIssues.Count > 0))
+            // With verify, a mission whose recorded win no longer wins (or has none) fails too.
+            bool Bad(MissionResult r) => r.error != null || r.idleIssues.Count > 0 || (cmd == "verify" && !r.solved);
+            if (args.Contains("--strict") && ordered.Any(Bad))
             {
-                foreach (var r in ordered.Where(r => r.error != null || r.idleIssues.Count > 0))
-                    Console.Error.WriteLine($"{r.def.id}: {r.error ?? string.Join("; ", r.idleIssues)}");
+                foreach (var r in ordered.Where(Bad))
+                    Console.Error.WriteLine($"{r.def.id}: {r.error ?? (r.idleIssues.Count > 0 ? string.Join("; ", r.idleIssues) : r.failReason)}");
                 return 1;
             }
             return 0;
@@ -211,6 +246,7 @@ namespace ArrowDynamics.Playtest
                 try
                 {
                     if (cmd == "mech") { r = new MissionResult { def = m }; Mech.Audit(m, era, r); }
+                    else if (cmd == "verify") r = Solutions.Verify(m, era);
                     else
                     {
                         r = cmd == "idle" ? new MissionResult { def = m } : new Bot(m, era).Run();
@@ -219,6 +255,7 @@ namespace ArrowDynamics.Playtest
                 }
                 catch (Exception e) { r = new MissionResult { def = m, error = e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace }; }
                 results[m.id] = r;
+                if (cmd == "play" && Record && Solutions.Offer(r)) r.plans.Add("(recorded as the mission's solution)");
                 File.WriteAllText(Path.Combine(outDir, m.id + ".txt"), Detail(r));
                 if (json != null)
                 {
@@ -230,6 +267,8 @@ namespace ArrowDynamics.Playtest
                 lock (Console.Out) Console.WriteLine($"[{n}/{total}] {Line(r, cmd)}");
             }
         }
+
+        private static bool Record;
 
         private static string Arg(string[] a, string k) { int i = Array.IndexOf(a, k); return i >= 0 && i + 1 < a.Length ? a[i + 1] : null; }
 

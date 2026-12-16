@@ -1,0 +1,19 @@
+{
+  "mission": "west_04",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 74,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "precarious boulder (uphill)",
+      "lever": true
+    }
+  ]
+}

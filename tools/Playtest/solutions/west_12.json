@@ -1,0 +1,32 @@
+{
+  "mission": "west_12",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 17,
+      "angle": 3.1590717,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 17.3
+        },
+        {
+          "X": 113.75,
+          "Y": 15.75
+        },
+        {
+          "X": 131.79906,
+          "Y": 7.3610005
+        }
+      ],
+      "why": "west_gunslinger body (routed)",
+      "lever": false
+    }
+  ]
+}

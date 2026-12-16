@@ -1,0 +1,36 @@
+{
+  "mission": "roman_15",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 17,
+      "angle": 3.7726405,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 31.3
+        },
+        {
+          "X": 20.75,
+          "Y": 31.25
+        },
+        {
+          "X": 44.75,
+          "Y": 11.25
+        },
+        {
+          "X": 50.8573,
+          "Y": 9.55
+        }
+      ],
+      "why": "rom_senator head (routed)",
+      "lever": false
+    }
+  ]
+}

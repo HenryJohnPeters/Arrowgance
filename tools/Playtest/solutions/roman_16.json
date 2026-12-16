@@ -1,0 +1,63 @@
+{
+  "mission": "roman_16",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 2.868434,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 31.3
+        },
+        {
+          "X": 137.25,
+          "Y": 28.75
+        },
+        {
+          "X": 156.75,
+          "Y": 15.25
+        },
+        {
+          "X": 163.25,
+          "Y": 17.75
+        },
+        {
+          "X": 164,
+          "Y": 17.7
+        }
+      ],
+      "why": "rope r25 (cage) (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 71,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "weak support beam",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 36.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 118,
+        "Y": 13.55
+      },
+      "steerStart": 3.6033337,
+      "route": null,
+      "why": "rom_senator head (steered)",
+      "lever": false
+    }
+  ]
+}

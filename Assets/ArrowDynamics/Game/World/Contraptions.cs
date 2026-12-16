@@ -482,6 +482,8 @@ namespace ArrowDynamics.Game
         /// <summary>A blast: damage with falloff, shove, ignition, rope cutting, loosened rocks, noise.</summary>
         public static void Do(Level level, Vector2 pos, float radius, Cause cause, DamageKind kind = DamageKind.Blast, float power = 1f, bool incendiary = true)
         {
+            // Set off by nobody in particular, right after the player broke or blew up something close by: theirs.
+            if (!cause.IsPlayer && level != null) cause = level.aftershocks.Near(pos.C(), Time.time);
             Cause next = cause.IsPlayer ? cause.Next() : cause;
             Game.Fx.Play(FxType.Explosion, pos, radius, default, kind == DamageKind.Shock ? new Color(0.5f, 0.9f, 1f) : new Color(1f, 0.62f, 0.2f));
             Game.Audio.PlayAt(radius >= 5f ? Sfx.ExplosionBig : Sfx.Explosion, pos, 1f);
