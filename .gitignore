@@ -34,3 +34,4 @@ node_modules/
 
 # Playtest per-mission output (regenerate with tools/Playtest)
 tools/Playtest/playtest-out/
+.claude/worktrees/
