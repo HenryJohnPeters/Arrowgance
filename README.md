@@ -79,3 +79,4 @@ mistakes without opening the editor. See the comment in `tools/verify/Game.cspro
 - [docs/ART_PIPELINE.md](docs/ART_PIPELINE.md): house style, and the file and sheet contract the runtime relies on.
 - [docs/MONETISATION.md](docs/MONETISATION.md): rewarded ads, the ad-free upgrade and cosmetics, and how to connect real SDKs.
 - [docs/ADDING_AN_ERA.md](docs/ADDING_AN_ERA.md): step by step guide to a seventh chapter.
+- [docs/PREMIUM_ERAS.md](docs/PREMIUM_ERAS.md): proposal for five premium eras and their 100 contracts.
