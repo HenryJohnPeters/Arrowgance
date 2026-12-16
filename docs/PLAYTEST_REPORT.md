@@ -2,38 +2,56 @@
 
 All 120 missions were played headless on Box2D, the physics engine Unity's Physics2D wraps. The
 game's own Core rules were used throughout. See [PLAYTEST.md](PLAYTEST.md) for how to run it.
-There are three passes:
+There are four passes:
 
 - **idle** checks that each level holds together untouched and that every march route is
   walkable.
 - **play** has an automated player try to win each mission at base stats with standard arrows.
 - **mech** pulls every lever in every level, one at a time.
+- **verify** replays a recorded winning shot script for every mission.
 
 This file records the latest results, every bug the passes found and fixed, and what is still
 open.
 
 ## Latest results
 
+**Every mission has a recorded win.** `tools/Playtest/solutions/` holds one winning shot script
+per mission, and CI replays all 120 (`verify all --strict`) on every push, so a level change
+that breaks the way through fails the build.
+
 | Check | Result |
 |---|---|
-| `idle all` | **0 missions misbehave untouched.** 2 sub-metre settles when every body is woken at once: the medieval_14 log pile (0.7–0.9 m against its stake) and the prehistoric_20 firewood (0.8 m). Both are harmless; check them in the editor. Every march in every mission walks its route. |
-| `play all` | **66 / 120 solved, 161 / 360 stars**, 0 errors, in 1.8 min. |
-| `mech all` | **584 of 740 mechanisms do something** (ropes, loose rocks, explosives, weak supports, flammables, switches). That is up from 526 before the fixes below. Every mission has at least one working mechanism except medieval_01, the tutorial, whose two crates are only props. |
+| `verify all` | **120 / 120 win, 295 / 360 stars.** 99 at base stats (81 found by the bot, 18 by hand), 21 with the fair kit (20 by the bot, 1 by hand). |
+| `idle all` | **0 missions misbehave untouched, 0 disturbed settles.** Every march in every mission walks its route. |
+| `play all` (fresh, base stats) | 79 / 120 solved, 198 / 360 stars, 0 errors. The bot is greedy, so a fresh run is a lower bound; the recorded solutions are the proof. |
+| `mech all` | 582 of 740 mechanisms do something. **No kill in any chain goes uncredited.** |
 | `level.sh all validate` | 120 missions, 0 errors, 0 warnings. |
-| `dotnet test tools/Tests` | 37 / 37 pass. |
+| `dotnet test tools/Tests` | 38 / 38 pass. |
 | `tools/verify/Game.csproj` | Runtime builds against Unity 6000.3, 0 warnings. |
 
-| Era | Solved by the bot | Avg arrows | Stars |
+| Era | Recorded wins | Avg arrows | Stars |
 |---|---|---|---|
-| Medieval | 12/20 | 1.5 | 31/60 |
-| Prehistoric | 9/20 | 1.9 | 21/60 |
-| Roman | 15/20 | 2.3 | 38/60 |
-| West | 13/20 | 2.3 | 30/60 |
-| Sixties | 11/20 | 1.9 | 24/60 |
-| Future | 6/20 | 2.3 | 17/60 |
+| Medieval | 20/20 | 1.9 | 54/60 |
+| Prehistoric | 20/20 | 2.7 | 46/60 |
+| Roman | 20/20 | 2.4 | 51/60 |
+| West | 20/20 | 2.2 | 47/60 |
+| Sixties | 20/20 | 2.2 | 50/60 |
+| Future | 20/20 | 2.9 | 47/60 |
 
-Over the playtest the bot went from 48 to 51, 65 and then 66 solved. Part of that is a better
-bot; part is levels that were broken and are now fixed.
+**The fair kit.** A player reaches the late eras with upgrades, so the bot also plays with what a
+player who cleared every earlier mission could have bought: about 300 coins a mission plus boss
+bonuses, spent cheapest level first, and the previous era's bow (`tools/Playtest/Kit.cs`). The
+21 missions that need it:
+
+- prehistoric 07, 12, 13, 17, 18, 19
+- medieval 19
+- roman 14, 19, 20
+- west 08, 16, 17
+- sixties 14, 16
+- future 03, 14, 15, 17, 19
+
+future_19 is the only one shown to need it: two of its targets lie beyond any boost an
+unboosted arrow can reach. The others are bot wins and may well fall at base stats to a person.
 
 ## Bugs found and fixed
 
@@ -127,67 +145,63 @@ player-caused break, blast or cut.
   with body size.
 - prehistoric_03's near rock hurts the mammoth but no longer kills it; the big boulder does.
 
+### Closing what was still open
+
+- **Riders.**
+  - sixties_09: an alarmed rider paced along the roof of his moving car, walked off the front
+    and was run over, which blew up the car. Riders now hold on.
+  - roman_08: when two chariots passed in the same lane, the driver's footing switched to the
+    other chariot, which carried him off. A rider now stands only on its own vehicle.
+- **Credit.**
+  - A loose piece keeps the shot's credit for 30 s (fixed pieces for 8 s), so a slow roll still
+    counts.
+  - Breaks and blasts with no cause fall back to a nearby aftershock.
+  - A mover set going by a switch credits whatever it carries.
+  - Whoever stands on ground the player set moving takes the credit (west_14's bear on the
+    tipped bridge).
+  - A lever that drops a trapdoor credits what rests on it.
+  - The mech audit's 15 uncredited mechanisms are now 0.
+- **Walkers stop at fire and lava** instead of walking in (prehistoric_10's fleeing caveman).
+- **Settles.**
+  - medieval_14's log pile and prehistoric_20's firewood now start where they come to rest.
+  - The validator measured ball pairs by their bounding boxes and called touching balls on a
+    slope overlapping. It now measures the circles.
+- **Two levels could not be won as built.**
+  - **medieval_16:** the trapdoor cage started asleep 2 cm above its leaf, so it never woke.
+    Once woken by hand, it slid down a leaf that jammed against a 4 m cell floor and landed too
+    slowly to burst. The cell is now 7 m deep and the cage sits flush on the leaf.
+  - **future_13:** two regulator racks were metal with 12 hp. Metal takes a fifth of arrow
+    damage, so the racks needed more hits than the quiver holds. They are now fragile, like the
+    other racks in the era.
+- **The bot.**
+  - It times shots and levers.
+  - It shoots through portals. Each planning probe used to put the real portal on cooldown, so
+    every later probe ignored it.
+  - It can play with the fair kit, and `--deep` searches harder.
+  - 19 missions it could not crack were solved by hand with `try`. Each hand solution was
+    checked against small changes in angle, draw and timing.
+
 ## Still open
 
-### Kills not credited in long chains (15 mechanisms in 8 missions)
+Nothing found by the playtest is left unfixed. What a headless harness cannot settle:
 
-| Mission | Mechanisms with an uncredited kill |
-|---|---|
-| west_08 | rope r19, both boulders, the beam |
-| sixties_09 | the car and two oil drums |
-| prehistoric_10 | the hide tent (fire spread), a stalactite |
-| roman_08 | the burning chariot, an oil amphora |
-| prehistoric_06 | rope r7 |
-| roman_15 | the stone block in the cutting |
-| west_14 | a TNT barrel |
-| future_18 | a button's chain |
-
-In each, the chain passes through a piece that topples with no recorded cause, or the death
-comes more than 6 s later (slow fire spread). The mission still completes; only score
-attribution is affected. Fixing these needs a cause on contact for every dynamic piece, which
-is a bigger change than the bug.
-
-### Missions the bot did not solve
-
-The bot is a lower bound: it plays at base stats, with standard arrows, without upgrades, and
-does not time levers against moving targets.
-
-**Provably winnable.** For 9 of the 54 unsolved missions, the mech audit shows a single
-mechanism that completes the mission by itself: future_02, future_05, future_17, medieval_17,
-prehistoric_16, sixties_10, west_08, west_12, west_20. The bot did not find the shot.
-
-**Checked by hand:**
-
-- **medieval_14:** the bot hits the pit lever when the boar isn't on the trapdoor. Pulled at
-  8.5 s, the lever drops the boar onto the spikes.
-- **medieval_17:** in the previous run the bot solved it in 3 arrows. This run it timed shot 3
-  differently and hit the knight's armour. This is bot variance, not a level change.
-- **prehistoric_05:** the smoke-hole shot needs two 90° turns in one flight. That is an expert
-  shot.
-
-**Needs a person.** The remaining unsolved missions need a person with the editor:
-
-| Era | Missions |
-|---|---|
-| Medieval | 12, 15, 16, 18, 19, 20 |
-| Prehistoric | 06, 07, 08, 12, 13, 14, 17, 18, 19, 20 |
-| Roman | 13, 14, 17, 19, 20 |
-| West | 11, 16, 17, 18 |
-| Sixties | 08, 13, 14, 15, 16, 18, 19, 20 |
-| Future | 03, 04, 09, 10, 11, 13, 14, 15, 18, 19, 20 |
-
-Most are late-era missions built around steering through tight gaps, multi-stage objectives
-or bosses with several phases. The mech audit shows their mechanisms work (bosses take about
-a third of their health per big drop). It cannot show whether a person can thread the
-required shots. Expect these to be the hardest in the campaign, and tune them from real play
-data.
-
-### Simulation fidelity
-
-The harness uses Box2D directly, not Unity. Solver iterations, contact offsets and
-interpolation differ slightly, so confirm in the editor:
-
-- rope bridges under load
-- catapult releases
-- ragdolls on moving vehicles
-- the two sub-metre settles listed above
+- **Physics feel in the editor.** The harness uses Box2D directly. Its settings match the
+  runtime's (60 Hz fixed step, 8 velocity and 4 position iterations, the same gravity,
+  continuous collision on heavy and round bodies, bodies that start asleep), but Unity's Box2D
+  build and interpolation are not bit-identical. Confirm these in the editor:
+  - rope bridges under load
+  - catapult releases
+  - ragdolls on moving vehicles
+- **Tight hand solutions.** They win in the harness, but a person may find them fiddly. Tune
+  them from real play data, for example by adding a focus pickup or widening a gap:
+  - prehistoric_14: the last shot is a 190 m shot that wins at about 4 of 7 angles within
+    ±0.6°.
+  - prehistoric_08: the second shot must be loosed within 0.6 s.
+  - sixties_18: the first shot wins only between 3° and 4.5°.
+  - future_13: the third shot uses a narrow line that a person would simply steer over.
+- **Harness limits worth knowing.**
+  - Between shots the harness waits until the world is calm (up to 14 s); a player can shoot
+    sooner.
+  - `fly` is a dry run that ignores pickups (see PLAYTEST.md).
+  - The bot's route-following wastes focus on long multi-turn routes, which is why hand
+    solutions were needed.
