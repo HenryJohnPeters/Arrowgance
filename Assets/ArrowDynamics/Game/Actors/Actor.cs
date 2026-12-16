@@ -269,7 +269,9 @@ namespace ArrowDynamics.Game
                 // Walls and ledges turn us round rather than walking into them or off them.
                 Vector2 probe = pos + new Vector2(0f, 0.5f * Info.scale);
                 var wall = Physics2D.Raycast(probe, new Vector2(_dir, 0f), 0.6f * Info.scale + 0.2f, Layers.WorldMask);
-                bool ledge = !Physics2D.Raycast(pos + new Vector2(_dir * 0.7f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask);
+                // Two probes, so a seam (a trapdoor's gap, two blocks butted together) isn't a cliff.
+                bool ledge = !Physics2D.Raycast(pos + new Vector2(_dir * 0.7f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask)
+                          && !Physics2D.Raycast(pos + new Vector2(_dir * 0.45f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask);
                 // Patrols turn at props too, rather than bulldozing barrels and walking into live
                 // power cells. Marchers and the freed keep going: their route is the objective.
                 bool roaming = _state != State.March && _state != State.Freed;
@@ -289,13 +291,15 @@ namespace ArrowDynamics.Game
                     _dir = -_dir;
                     if (_state == State.Patrol) { if (_dir > 0f) def.patrolMin = pos.x; else def.patrolMax = pos.x; }
                 }
+                // Marchers and the freed keep to their route, but nobody walks off a cliff on purpose:
+                // with the bridge gone they wait at the edge.
+                else if (ledge) { }
                 else pos.x += _dir * move * dt * TerrainSpeed(pos);
                 rig.Face(_dir < 0f);
             }
 
             // Stay on the ground; if it has gone, fall.
-            var hit = Physics2D.Raycast(pos + new Vector2(0f, 0.9f), Vector2.down, 2.4f, Layers.GroundMask);
-            if (hit.collider != null && hit.point.y > pos.y - 1.1f)
+            if (Footing(pos, out var hit))
             {
                 pos.y = Mathf.MoveTowards(pos.y, hit.point.y, 6f * dt);
                 _airTime = 0f;
@@ -542,6 +546,27 @@ namespace ArrowDynamics.Game
 
         // ------------------------------------------------------------------ ragdoll
         /// <summary>Off their feet but not necessarily dead: falls, heavy shoves, collapsing floors.</summary>
+        /// <summary>
+        /// Ground under the body. Normally straight down from the middle; but where both feet find
+        /// ground well above that (a bridge's end gap, a trapdoor's edge) the body spans the seam
+        /// and stands on the feet. One foot on something higher is a step, not a seam.
+        /// </summary>
+        private bool Footing(Vector2 pos, out RaycastHit2D hit)
+        {
+            hit = Physics2D.Raycast(pos + new Vector2(0f, 0.9f), Vector2.down, 2.4f, Layers.GroundMask);
+            bool mid = hit.collider != null && hit.point.y > pos.y - 1.1f;
+            float foot = 0.25f * Info.scale;
+            var l = Physics2D.Raycast(pos + new Vector2(-foot, 0.9f), Vector2.down, 2.4f, Layers.GroundMask);
+            var r = Physics2D.Raycast(pos + new Vector2(foot, 0.9f), Vector2.down, 2.4f, Layers.GroundMask);
+            float floor = mid ? hit.point.y + 0.3f : pos.y - 1.1f;
+            if (l.collider != null && r.collider != null && l.point.y > floor && r.point.y > floor)
+            {
+                hit = l.point.y >= r.point.y ? l : r;
+                return true;
+            }
+            return mid;
+        }
+
         public void KnockDown(Vector2 velocity)
         {
             // Knocked off its feet just after, and right beside, something the player did: that is why.

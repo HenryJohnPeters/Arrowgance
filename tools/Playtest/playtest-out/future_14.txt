@@ -1,0 +1,5 @@
+future_14 "Rail Replacement Service" [Ambush] quiver 5
+NOT SOLVED: ; left targets 0, objectives 0, captives 0
+events:
+idle issues:
+  marching fut_bot (Target) died on the way, untouched

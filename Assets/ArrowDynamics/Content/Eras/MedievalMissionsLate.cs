@@ -446,7 +446,7 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 170, 8, 206, 10);
             m.Platform(Mat.Stone, 176, 206, 22, 0.6f);
             var powderGallery = m.Box(Mat.Wood, 171, 21.6f, 10, 0.4f).Unbreakable();
-            var latch = m.Hinge(powderGallery, 176, 21.8f).Limits(0, 95).Latched();
+            var latch = m.Hinge(powderGallery, 176, 21.8f).Limits(-95, 95).Latched();
             m.Prop("powder_keg", 168.6f, 22);
             m.Prop("powder_keg", 169.7f, 22);
             m.Guard("med_archer", 192, 22).Bark("For the Baron! Mostly for the wages!");

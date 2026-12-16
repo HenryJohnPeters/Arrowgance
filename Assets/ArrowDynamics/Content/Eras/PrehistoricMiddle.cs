@@ -346,7 +346,7 @@ namespace ArrowDynamics.Content
 
             // The slab, pinned to the far rim and held level by one rope to the vault.
             var slab = m.Box(Mat.Stone, 110, 11, 14, 0.6f).Unbreakable().Density(2f);
-            m.Hinge(slab, 116.7f, 11.3f).Limits(-2, 95);
+            m.Hinge(slab, 116.7f, 11.3f).Limits(-95, 95);
             m.Rope(null, 103.8f, 24.9f, slab, 103.6f, 11.6f);
             m.Target("pre_brute", 109.5f, 11.6f).Sit().Bark("Bring meat. Bring more meat. Bring... rope looks fine.");
             m.Prop("stalactite", 109.5f, 25.4f - 2.2f);

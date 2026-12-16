@@ -162,8 +162,9 @@ namespace ArrowDynamics.Content
             m.Prop("stalactite", 167, 39 - 2.2f);
 
             // The bridge: eight hinged planks, a vine from each end up to a stone post.
-            m.Block(Mat.Stone, 82.6f, 30, 84, 35);
-            m.Block(Mat.Stone, 116, 30, 117.4f, 35);
+            // The vine posts stand beside the path, not across it (solid, they stopped the envoy dead).
+            m.Backdrop(Mat.Stone, 82.6f, 30, 84, 30, 84, 35, 82.6f, 35);
+            m.Backdrop(Mat.Stone, 116, 30, 117.4f, 30, 117.4f, 35, 116, 35);
             const float l = 84, r = 116, y = 30, gap = 0.25f;
             const int planks = 8;
             float w = (r - l - gap * 2f) / planks;
@@ -182,9 +183,9 @@ namespace ArrowDynamics.Content
             m.Prop("torch", 118.4f, 30);
 
             // The envoy and his escort, walking in from Grok's side. At the arch they have arrived.
-            m.Target("pre_shaman", 204, 30).March(64, 0, 1.3f).Bark("Father says: give Grok everything. Father also says: please.");
-            m.Target("pre_brute", 208, 30).March(64, 0.4f, 1.3f);
-            m.Target("pre_spearman", 212, 30).March(64, 0.8f, 1.3f);
+            m.Target("pre_shaman", 181, 30).March(64, 0, 1.6f).Bark("Father says: give Grok everything. Father also says: please.");
+            m.Target("pre_brute", 185, 30).March(64, 0.4f, 1.6f);
+            m.Target("pre_spearman", 189, 30).March(64, 0.8f, 1.6f);
             m.Guard("pre_caveman", 162, 48.5f).Sit();
             m.Prop("hide_tent", 228, 30);
             m.Prop("campfire", 222, 30);

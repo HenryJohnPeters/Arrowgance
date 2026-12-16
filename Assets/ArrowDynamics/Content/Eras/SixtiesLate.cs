@@ -41,9 +41,9 @@ namespace ArrowDynamics.Content
 
             // The lifting bridge over the lock: two steel leaves, latched, hinged at the quay walls.
             var leafL = m.Box(Mat.Metal, 112.5f, 5.7f, 8.9f, 0.3f).Unbreakable();
-            var hingeL = m.Hinge(leafL, 108.1f, 5.85f).Limits(-95f, 0f).Latched();
+            var hingeL = m.Hinge(leafL, 108.1f, 5.85f).Limits(-95f, 95f).Latched();
             var leafR = m.Box(Mat.Metal, 121.5f, 5.7f, 8.9f, 0.3f).Unbreakable();
-            var hingeR = m.Hinge(leafR, 125.9f, 5.85f).Limits(0f, 95f).Latched();
+            var hingeR = m.Hinge(leafR, 125.9f, 5.85f).Limits(-95f, 95f).Latched();
 
             // Keeper's hut on stilts over the far quay wall. One small window towards the archer.
             m.Backdrop(Mat.Wood, 127.5f, 6, 128.2f, 6, 128.2f, 11, 127.5f, 11);

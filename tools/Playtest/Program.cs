@@ -66,6 +66,13 @@ namespace ArrowDynamics.Playtest
                 foreach (var t in a.touches) Console.WriteLine($"touch {t.kind} at ({t.at.X:0.0},{t.at.Y:0.0})");
                 return 0;
             }
+            if (cmd == "pull")
+            {
+                // pull <mission> <trigger label part> [--at seconds] [--then seconds]
+                var m = Select(new[] { args[1] })[0];
+                Mech.Pull(m, EraCatalog.Get(m.eraId), args[2], float.Parse(Arg(args, "--at") ?? "1"), float.Parse(Arg(args, "--then") ?? "0"));
+                return 0;
+            }
             if (cmd == "break")
             {
                 // break <mission> <x> <y>: destroy the piece nearest a point, as a perfect arrow would, and watch.
@@ -256,7 +263,7 @@ namespace ArrowDynamics.Playtest
             sb.AppendLine();
             if (cmd == "mech")
             {
-                sb.AppendLine($"Every rope cut, loose rock dropped, explosive set off, weak support broken, cage opened and switch thrown, one at a time, perfectly, one second in. {rs.Sum(r => r.shots)} of {rs.Sum(r => r.quiver)} do something.");
+                sb.AppendLine($"Every rope cut, loose rock dropped, explosive set off, weak support broken, cage opened and switch thrown, one at a time, perfectly, at the best moment in the first minute (1.5 s steps). {rs.Sum(r => r.shots)} of {rs.Sum(r => r.quiver)} do something.");
             }
             else if (cmd != "idle")
             {

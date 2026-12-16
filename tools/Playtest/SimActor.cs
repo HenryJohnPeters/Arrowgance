@@ -22,6 +22,7 @@ namespace ArrowDynamics.Playtest
         public Body body;       // kinematic, standing
         public Body rag;        // dynamic, knocked down / dead
         public float hp, maxHp;
+        private bool _haltedAtLedge;
         private State _state, _home;
         private float _speed, _dir = -1f, _stateTime, _turnTimer, _marchDelay, _airTime;
         private Body _ground; private Vector2 _groundLast;
@@ -181,7 +182,9 @@ namespace ArrowDynamics.Playtest
                 var probe = target + new Vector2(0f, 0.5f * info.scale);
                 var wall = sim.RayFirst(probe, probe + new Vector2(_dir * (0.6f * info.scale + 0.2f), 0f), Cat.World);
                 var ledgeFrom = target + new Vector2(_dir * 0.7f, 0.6f);
-                bool ledge = sim.RayFirst(ledgeFrom, ledgeFrom - new Vector2(0f, 2.2f), Cat.World | Cat.Piece) == null;
+                var ledgeNear = target + new Vector2(_dir * 0.45f, 0.6f);
+                bool ledge = sim.RayFirst(ledgeFrom, ledgeFrom - new Vector2(0f, 2.2f), Cat.World | Cat.Piece) == null
+                          && sim.RayFirst(ledgeNear, ledgeNear - new Vector2(0f, 2.2f), Cat.World | Cat.Piece) == null;
                 bool roaming = _state != State.March && _state != State.Freed;
                 bool prop = false;
                 if (roaming)
@@ -196,19 +199,26 @@ namespace ArrowDynamics.Playtest
                 }
                 if (wall != null || prop || (ledge && roaming))
                 {
+                    if (Bot.Verbose && Sim.TraceCollisions) sim.log.Add($"{sim.time:0.00}s {def.kind} turns at ({target.X:0.0},{target.Y:0.0}): {(wall != null ? "wall " + (wall.Value.f.UserData?.GetType().Name ?? "?") : "")}{(prop ? "prop " : "")}{(ledge ? "ledge" : "")}");
                     _dir = -_dir;
                     if (_state == State.Patrol) { if (_dir > 0f) patrolMin = target.X; else patrolMax = target.X; }
                 }
+                else if (ledge)
+                {
+                    // Mirror of Actor: marchers and the freed wait at a drop rather than walk off it.
+                    if (!_haltedAtLedge) sim.log.Add($"{sim.time:0.00}s {def.kind} halts at a drop ({target.X:0.0},{target.Y:0.0})");
+                    _haltedAtLedge = true;
+                }
                 else
                 {
+                    _haltedAtLedge = false;
                     float tar = sim.SampleZones(target + new Vector2(0f, 0.3f)).tar ? 0.1f : 1f;
                     target.X += _dir * move * dt * tar;
                 }
             }
             // Stay on the ground; if it has gone, fall.
-            var from = target + new Vector2(0f, 0.9f);
-            var hit = FirstGround(from, from - new Vector2(0f, 2.4f));
-            if (hit != null && hit.Value.point.Y > target.Y - 1.1f)
+            var hit = Footing(target);
+            if (hit != null)
             {
                 target.Y = MoveTowards(target.Y, hit.Value.point.Y, 6f * dt);
                 _airTime = 0f;
@@ -232,6 +242,22 @@ namespace ArrowDynamics.Playtest
                 }
             }
             body.SetLinearVelocity((target - pos) / dt);
+        }
+
+        /// <summary>Mirror of Actor.Footing: the middle, unless both feet span a seam over higher ground.</summary>
+        private (Vector2 point, Body body)? Footing(Vector2 pos)
+        {
+            var from = pos + new Vector2(0f, 0.9f);
+            var h = FirstGround(from, from - new Vector2(0f, 2.4f));
+            bool mid = h != null && h.Value.point.Y > pos.Y - 1.1f;
+            float foot = 0.25f * info.scale;
+            var lf = pos + new Vector2(-foot, 0.9f); var rf = pos + new Vector2(foot, 0.9f);
+            var l = FirstGround(lf, lf - new Vector2(0f, 2.4f));
+            var r = FirstGround(rf, rf - new Vector2(0f, 2.4f));
+            float floor = mid ? h.Value.point.Y + 0.3f : pos.Y - 1.1f;
+            if (l != null && r != null && l.Value.point.Y > floor && r.Value.point.Y > floor)
+                return l.Value.point.Y >= r.Value.point.Y ? l : r;
+            return mid ? h : null;
         }
 
         private (Vector2 point, Body body)? FirstGround(Vector2 a, Vector2 b)

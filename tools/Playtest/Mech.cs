@@ -15,7 +15,43 @@ namespace ArrowDynamics.Playtest
     {
         private sealed class Trigger { public string label; public Action<Sim> pull; }
 
-        public static void Audit(MissionDef def, EraDef era, MissionResult res)
+        /// <summary>pull: one lever at one moment, with the actors' whereabouts and the event log.</summary>
+        public static void Pull(MissionDef def, EraDef era, string label, float at, float then = 0f)
+        {
+            var t = Triggers(def, era).FirstOrDefault(x => x.label.Contains(label));
+            if (t == null) { Console.WriteLine("no trigger matching " + label + "; have: " + string.Join(" | ", Triggers(def, era).Select(x => x.label))); return; }
+            var s = new Sim(def, era);
+            Play.StepFor(s, at);
+            Console.WriteLine($"at {at}s before: " + string.Join(", ", s.actors.Select(a => $"{a.def.kind} ({a.Position.X:0.0},{a.Position.Y:0.0})")));
+            t.pull(s);
+            var watch = Environment.GetEnvironmentVariable("PT_WATCH")?.Split(',') ?? Array.Empty<string>();
+            for (int i = 0; i < 6; i++)
+            {
+                for (int k = 0; k < 5; k++)
+                {
+                    Play.StepFor(s, watch.Length > 0 && Environment.GetEnvironmentVariable("PT_FINE") != null ? 1f / 60f : 0.1f);
+                    foreach (var w in watch)
+                    {
+                        var wp = s.pieces.FirstOrDefault(p => p.def.id == w);
+                        if (wp?.body != null) Console.WriteLine($"    {s.time:0.0}s {w} ({wp.Position.X:0.00},{wp.Position.Y:0.00}) rot {wp.body.GetAngle() * 57.3f:0.0} v=({wp.body.LinearVelocity.X:0.0},{wp.body.LinearVelocity.Y:0.0}) w={wp.body.AngularVelocity * 57.3f:0}");
+                    }
+                    if (watch.Length > 0) Console.WriteLine("      " + string.Join(", ", s.actors.Take(2).Select(a => $"{a.def.kind} ({a.Position.X:0.00},{a.Position.Y:0.00})")));
+                }
+                Console.WriteLine($"  +{(i + 1) * 0.5f}s: " + string.Join(", ", s.actors.Select(a => $"{a.def.kind} {(a.Alive ? "" : "DEAD ")}({a.Position.X:0.0},{a.Position.Y:0.0})")));
+            }
+            if (then > 0f)
+            {
+                // Keep watching: marches take a while to reach what the lever changed.
+                Play.StepFor(s, then);
+                Console.WriteLine($"  +{3f + then:0.#}s: " + string.Join(", ", s.actors.Select(a => $"{a.def.kind} {(a.Alive ? "" : "DEAD ")}({a.Position.X:0.0},{a.Position.Y:0.0})")));
+            }
+            Play.Aftermath(s);
+            foreach (var l in s.log) Console.WriteLine("   " + l);
+            foreach (var p in s.pieces.Where(p => !p.destroyed && p.body != null && Vector2.Distance(p.Position, Sim.V(p.def.pos)) > 0.3f))
+                Console.WriteLine($"   moved {p.def.id} {p.def.skin ?? p.def.mat.ToString()}: ({p.def.pos.x:0.0},{p.def.pos.y:0.0}) → ({p.Position.X:0.0},{p.Position.Y:0.0})");
+        }
+
+        private static List<Trigger> Triggers(MissionDef def, EraDef era)
         {
             var probe = new Sim(def, era);
             var triggers = new List<Trigger>();
@@ -42,16 +78,25 @@ namespace ArrowDynamics.Playtest
                 if (sw.def.kind == SwitchKind.PressurePlate) continue;
                 triggers.Add(new Trigger { label = $"switch {sw.def.kind} {sw.def.id}", pull = s => s.TriggerSwitch(s.switches[k], cause) });
             }
+            return triggers;
+        }
+
+        public static void Audit(MissionDef def, EraDef era, MissionResult res)
+        {
+            var triggers = Triggers(def, era);
 
             int useful = 0;
+            var baselines = new Dictionary<float, Sim>();
             foreach (var t in triggers)
             {
                 // Moving targets and trains are not in place at once: try the lever at several moments.
                 string best = null; int bestScore = -1; float bestAt = 0f;
-                foreach (float at in new[] { 1f, 5f, 12f, 25f })
+                // Marches and bosses take their time across big maps: give every lever a minute.
+                const float until = 61f;
+                for (float at = 1f; at <= until; at += 1.5f)
                 {
-                    var bs = new Sim(def, era);
-                    Play.StepFor(bs, at); Play.Aftermath(bs);
+                    if (bestScore >= 50) break;
+                    if (!baselines.TryGetValue(at, out var bs)) { bs = new Sim(def, era); Play.StepFor(bs, at); Play.Aftermath(bs); baselines[at] = bs; }
                     var b = Snap(bs);
                     var s = new Sim(def, era);
                     Play.StepFor(s, at);
@@ -64,6 +109,12 @@ namespace ArrowDynamics.Playtest
                     if (a.targets < b.targets) { bits.Add($"targets −{b.targets - a.targets}"); score += 10 * (b.targets - a.targets); }
                     if (a.objectives < b.objectives) { bits.Add($"objectives −{b.objectives - a.objectives}"); score += 10 * (b.objectives - a.objectives); }
                     if (a.captives < b.captives) { bits.Add($"captives freed {b.captives - a.captives}"); score += 10 * (b.captives - a.captives); }
+                    if (a.targets == b.targets && a.targetHp < b.targetHp - 0.5f)
+                    {
+                        // Bosses shrug off one big hit (a third of their health at most): count the wound.
+                        int pct = (int)MathF.Round(100f * (b.targetHp - a.targetHp) / MathF.Max(1f, b.targetHpMax));
+                        bits.Add($"target wounded {pct}%"); score += 1 + pct / 10;
+                    }
                     if (a.guards < b.guards) { bits.Add($"guards −{b.guards - a.guards}"); score += b.guards - a.guards; }
                     if (a.civilians < b.civilians) { bits.Add($"CIVILIANS −{b.civilians - a.civilians}"); score -= 5; }
                     if (s.failed) { bits.Add("FAILS: " + s.failReason); score -= 20; }
@@ -84,7 +135,7 @@ namespace ArrowDynamics.Playtest
             res.solved = triggers.Count > 0;
         }
 
-        private struct Snapshot { public int targets, objectives, captives, guards, civilians, kills; }
+        private struct Snapshot { public int targets, objectives, captives, guards, civilians, kills; public float targetHp, targetHpMax; }
 
         private static Snapshot Snap(Sim s) => new Snapshot
         {
@@ -92,6 +143,8 @@ namespace ArrowDynamics.Playtest
             guards = s.actors.Count(a => a.Alive && a.def.role == ActorRole.Guard),
             civilians = s.actors.Count(a => a.Alive && a.def.role == ActorRole.Civilian),
             kills = s.actors.Count(a => !a.Alive),
+            targetHp = s.actors.Where(a => a.Alive && (a.def.role == ActorRole.Target || a.def.role == ActorRole.Boss)).Sum(a => a.hp),
+            targetHpMax = s.actors.Where(a => a.def.role == ActorRole.Target || a.def.role == ActorRole.Boss).Sum(a => a.maxHp),
         };
     }
 }

@@ -1,0 +1,7 @@
+roman_15 "Return to Sender" [Ambush] quiver 5
+NOT SOLVED: ; left targets 0, objectives 0, captives 0
+events:
+idle issues:
+  marching rom_senator (Target) stuck at (110.0,8.0) after 177 s, short of 190
+  marching rom_legionary (Guard) stuck at (110.0,8.0) after 177 s, short of 190
+  marching rom_legionary (Guard) stuck at (110.0,8.0) after 177 s, short of 190

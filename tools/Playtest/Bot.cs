@@ -568,6 +568,21 @@ namespace ArrowDynamics.Playtest
                 if (moved > (hanging ? 1.5f : 0.6f)) res.unstable.Add($"{p.def.skin ?? p.def.mat.ToString()} at ({p.def.pos.x:0.0},{p.def.pos.y:0.0}) {(p.destroyed ? "broke" : "moved " + moved.ToString("0.0") + " m")} once disturbed");
             }
             foreach (var a in w.actors) if (a.def.behaviour != Behaviour.March && !a.Alive) res.unstable.Add($"{a.def.kind} ({a.def.role}) died once the scene was disturbed");
+
+            // 3. Marches, left alone for up to three minutes: every route should be walkable, with no
+            //    wall across it and no drop in it, and nobody should die on the way.
+            if (s.actors.Any(a => a.def.behaviour == Behaviour.March))
+            {
+                var mr = new Sim(def, era);
+                for (float t = 0f; t < 180f && !mr.failed && !mr.Complete; t += 1f) Play.StepFor(mr, 1f);
+                foreach (var line in mr.log.Where(l => l.Contains("halts at a drop")).Take(3)) res.idleIssues.Add("march route has a drop: " + line);
+                foreach (var a in mr.actors.Where(a => a.def.behaviour == Behaviour.March))
+                {
+                    if (!a.Alive) res.idleIssues.Add($"marching {a.def.kind} ({a.def.role}) died on the way, untouched");
+                    else if (!a.Escaped && !mr.failed && !mr.Complete && Math.Abs(a.Position.X - a.def.exitX) > 2f)
+                        res.idleIssues.Add($"marching {a.def.kind} ({a.def.role}) stuck at ({a.Position.X:0.0},{a.Position.Y:0.0}) after {mr.time:0} s, short of {a.def.exitX:0}");
+                }
+            }
         }
     }
 }
