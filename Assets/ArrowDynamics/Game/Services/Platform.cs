@@ -123,6 +123,14 @@ namespace ArrowDynamics.Game
         /// <summary>Raised after an interstitial closes, so the UI can mention the ad-free option once.</summary>
         public event Action InterstitialClosed;
 
+        /// <summary>
+        /// Set by an advert adapter whose consent tool (Google UMP) requires a way back to the privacy choices.
+        /// Settings shows a button while PrivacyOptionsRequired returns true.
+        /// </summary>
+        public Action ShowPrivacyOptions;
+        public Func<bool> PrivacyOptionsRequired;
+        public bool PrivacyOptionsAvailable => ShowPrivacyOptions != null && !Game.Profile.AdsRemoved && (PrivacyOptionsRequired == null || PrivacyOptionsRequired());
+
         public void ShowRewarded(string placement, Action<bool> done)
         {
             if (Game.Profile.IsPremium) { done?.Invoke(true); return; }

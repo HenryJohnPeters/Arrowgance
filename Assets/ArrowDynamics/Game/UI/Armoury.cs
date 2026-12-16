@@ -413,6 +413,8 @@ namespace ArrowDynamics.Game
                     Game.ApplySettings();
                     Game.Flow.MainMenu();
                 }, BtnStyle.Red), "icon_cross", 28).RT().At(1f, 0f, -60f, 40f, 400f, 100f);
+            if (Game.Ads.PrivacyOptionsAvailable)
+                UiKit.Btn(panel, "Ad privacy choices", BtnStyle.Wood, () => Game.Ads.ShowPrivacyOptions?.Invoke(), "icon_info", 26).RT().At(0f, 0f, 60f, 160f, 400f, 90f);
             UiKit.Txt(panel, "v" + Application.version + "  ·  progress saved on this device", 24, UiKit.Ink.WithA(0.6f), Font3.Body, TextAnchor.MiddleRight).RT().At(1f, 0f, -60f, 150f, 800f, 40f);
         }
     }

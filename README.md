@@ -49,6 +49,7 @@ Every player build runs the mission validator first and fails if any of the 120 
 | `Assets/ArrowDynamics/Core` | Engine-independent rules: data model, level DSL, flight model, impact rules, scoring, progression and saves, achievements, daily challenges, validator, GIF encoder, procedural audio synthesis. No `UnityEngine` references (`noEngineReferences`). |
 | `Assets/ArrowDynamics/Content` | The six eras and their 120 missions, written as C# data with `MissionBuilder`. |
 | `Assets/ArrowDynamics/Game` | Unity runtime: boot, services (save, audio, sprites/atlases, haptics, ads/store seams, sharing), world simulation (pieces, ropes, hinges, movers, zones, switches, explosions, fire), characters and ragdolls, arrows, camera, mission session, replays, UI. |
+| `Assets/ArrowDynamics/Monetisation` | Unity IAP and AdMob adapters (compiled only when those packages are installed). |
 | `Assets/ArrowDynamics/Editor` | Project setup, art import rules, build gate and build entry points. |
 | `Assets/ArrowDynamics/Tests/EditMode` | NUnit suite for Core and Content. |
 | `Assets/ArrowDynamics/Resources/Art` | Generated sprites, sheets, backgrounds, tiles, effects and UI art. |
@@ -77,5 +78,5 @@ mistakes without opening the editor. See the comment in `tools/verify/Game.cspro
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the pieces fit together, and the reasoning behind them.
 - [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): authoring missions, and what every element does at runtime.
 - [docs/ART_PIPELINE.md](docs/ART_PIPELINE.md): house style, and the file and sheet contract the runtime relies on.
-- [docs/MONETISATION.md](docs/MONETISATION.md): rewarded ads, the ad-free upgrade and cosmetics, and how to connect real SDKs.
+- [docs/MONETISATION.md](docs/MONETISATION.md): the free game and the Royal Warrant (the full game, bought once), adverts, store products, the Unity IAP and AdMob adapters, and the release checklist.
 - [docs/ADDING_AN_ERA.md](docs/ADDING_AN_ERA.md): step by step guide to a seventh chapter.

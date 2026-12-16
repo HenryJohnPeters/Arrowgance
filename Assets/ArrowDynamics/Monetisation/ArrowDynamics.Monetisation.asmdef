@@ -1,0 +1,17 @@
+{
+    "name": "ArrowDynamics.Monetisation",
+    "rootNamespace": "ArrowDynamics.Platform",
+    "references": ["ArrowDynamics.Core", "ArrowDynamics.Content", "ArrowDynamics.Game", "Unity.Purchasing", "Unity.Purchasing.Stores"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [
+        { "name": "com.unity.purchasing", "expression": "5.0.0", "define": "ARROW_UNITY_IAP" },
+        { "name": "com.google.ads.mobile", "expression": "11.0.0", "define": "ARROW_ADMOB" }
+    ],
+    "noEngineReferences": false
+}

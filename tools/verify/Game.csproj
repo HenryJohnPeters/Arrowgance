@@ -29,6 +29,15 @@
     <Compile Include="../../Assets/ArrowDynamics/Editor/**/*.cs" />
     <Reference Include="$(UNITY_REF)/Managed/UnityEngine/UnityEditor.*.dll" />
   </ItemGroup>
+  <!-- Sdk=true also type-checks Assets/ArrowDynamics/Monetisation (store and advert adapters) against
+       sdk/SdkStubs.cs, signature stand-ins for Unity IAP 5.6 and Google Mobile Ads 11.7. -->
+  <PropertyGroup Condition="'$(Sdk)' == 'true'">
+    <DefineConstants>$(DefineConstants);ARROW_SDK_STUBS;ARROW_UNITY_IAP;ARROW_ADMOB</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/ArrowDynamics/Monetisation/**/*.cs" />
+    <Compile Include="sdk/*.cs" />
+  </ItemGroup>
   <ItemGroup Condition="'$(Stub)' == 'true'">
     <Compile Include="../../Assets/ArrowDynamics/Core/**/*.cs" Exclude="../../Assets/ArrowDynamics/Core/Audio/**/*.cs" />
     <Compile Include="stubs/*.cs" />

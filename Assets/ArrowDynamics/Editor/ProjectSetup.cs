@@ -85,6 +85,7 @@ namespace ArrowDynamics.EditorTools
             Physics2D.gravity = new Vector2(0f, -Balance.Gravity);
 
             SetIcon();
+            MonetisationSetup.ApplyAdMobAppIds();
             EnsureAlwaysIncludedShader("ArrowDynamics/Additive");
             AssetDatabase.SaveAssets();
             if (verbose) Debug.Log("[Arrow Dynamics] Project configured.");
@@ -238,7 +239,46 @@ namespace ArrowDynamics.EditorTools
             Run(BuildTarget.iOS, "Builds/iOS");
         }
 
-        private static void Run(BuildTarget target, string path)
+        // The paid "Royal Edition": the whole game unlocked from the first launch (the Royal Warrant) and no
+        // advert code, for a separate store listing. Most releases only need the free build with the in-app
+        // Royal Warrant. See docs/MONETISATION.md.
+        public const string RoyalBundleId = "com.arrowgance.arrowdynamics.royal";
+        public const string RoyalDefine = "ARROW_PREMIUM_EDITION";
+
+        [MenuItem("Arrow Dynamics/Build/Royal Edition (Android)", priority = 60)]
+        public static void AndroidRoyal()
+        {
+            ProjectSetup.Configure(true);
+            EditorUserBuildSettings.buildAppBundle = Environment.GetEnvironmentVariable("AAB") != "0";
+            Royal(BuildTarget.Android, NamedBuildTarget.Android, "Builds/Android/ArrowDynamics-Royal" + (EditorUserBuildSettings.buildAppBundle ? ".aab" : ".apk"));
+        }
+
+        [MenuItem("Arrow Dynamics/Build/Royal Edition (iOS)", priority = 61)]
+        public static void IOSRoyal()
+        {
+            ProjectSetup.Configure(true);
+            Royal(BuildTarget.iOS, NamedBuildTarget.iOS, "Builds/iOS-Royal");
+        }
+
+        private static void Royal(BuildTarget target, NamedBuildTarget named, string path)
+        {
+            string id = PlayerSettings.GetApplicationIdentifier(named), name = PlayerSettings.productName;
+            try
+            {
+                MonetisationSetup.PremiumEditionBuild = true;
+                PlayerSettings.SetApplicationIdentifier(named, RoyalBundleId);
+                PlayerSettings.productName = "Arrow Dynamics: Royal Edition";
+                Run(target, path, new[] { RoyalDefine });
+            }
+            finally
+            {
+                MonetisationSetup.PremiumEditionBuild = false;
+                PlayerSettings.SetApplicationIdentifier(named, id);
+                PlayerSettings.productName = name;
+            }
+        }
+
+        private static void Run(BuildTarget target, string path, string[] defines = null)
         {
             var options = new BuildPlayerOptions
             {
@@ -246,6 +286,7 @@ namespace ArrowDynamics.EditorTools
                 locationPathName = path,
                 target = target,
                 options = Environment.GetEnvironmentVariable("DEVELOPMENT") == "1" ? BuildOptions.Development : BuildOptions.None,
+                extraScriptingDefines = defines,
             };
             var report = BuildPipeline.BuildPlayer(options);
             Debug.Log("[Arrow Dynamics] Build " + report.summary.result + " → " + path + " (" + report.summary.totalSize / (1024 * 1024) + " MB)");
