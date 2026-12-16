@@ -74,6 +74,7 @@ namespace ArrowDynamics.Game
             if (s.Level.boss != null) { _bossRoot.gameObject.SetActive(true); _bossName.text = s.Level.boss.Info.name; }
             BuildQuiver();
             UpdateObjectives();
+            BuildWind();
             OnState();
             TitleCard();
         }
@@ -134,6 +135,19 @@ namespace ArrowDynamics.Game
                 x += (sel ? 130f : 112f) + 14f;
             }
             if (types.Count == 0) UiKit.Txt(_quiver, "Quiver empty", 34, UiKit.Red, Font3.Bold, _left ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft).RT().Fill();
+        }
+
+        /// <summary>A small vane under the score showing the level's prevailing wind.</summary>
+        private void BuildWind()
+        {
+            Vector2 w = _s.Mission.wind.V() + _s.Rules.extraWind;
+            if (w.magnitude < 0.5f) return;
+            var chip = UiKit.Frame(Root, "chip", 28, new Color(0.08f, 0.07f, 0.06f, 0.7f)).RT().At(1f, 1f, -34f, -110f, 230f, 70f);
+            var arrow = UiKit.Img(chip, SpriteBank.Get("Gear/arrow_standard", 0.5f, 0.5f, 100f, 128, 32), UiKit.Cream, "vane");
+            arrow.RT().At(0f, 0.5f, 60f, 0f, 96f, 24f);
+            arrow.RT().localRotation = Quaternion.Euler(0f, 0f, U.Angle(w));
+            string strength = w.magnitude < 3f ? "Breeze" : w.magnitude < 6f ? "Wind" : "Gale";
+            UiKit.Txt(chip, strength, 28, UiKit.Cream, Font3.Bold, TextAnchor.MiddleRight).RT().Fill(110f, 0f, 20f, 0f);
         }
 
         private void UpdateObjectives()
@@ -257,6 +271,7 @@ namespace ArrowDynamics.Game
                 case "aim": text = "Drag back anywhere to draw · release to loose"; break;
                 case "focus": text = "<b>Hold</b> the screen to slow time\n<b>Drag</b> to steer · <b>let go</b> to carry on"; break;
                 case "ropes": text = "Ropes can be cut · look up"; break;
+                case "specials": text = "Special arrows are in your quiver · tap one to nock it"; break;
                 default: text = key; break;
             }
             var f = UiKit.Frame(_promptRoot, "panel_dark", 32);

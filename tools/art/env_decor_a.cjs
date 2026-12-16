@@ -234,7 +234,7 @@ function fern(W, H, r) {
   const B = H - 3, c1 = '#7a8a34', c2 = '#5f7a2c', c3 = '#8f9e44';
   let s = '';
   const fr = [[110, 100, 14, 70, c2, 16], [110, 140, 180, 60, c2, 16], [110, 40, 60, 30, c1, 18], [110, 180, 70, 120, c1, 18], [110, 100, 10, 40, c3, 17], [110, 80, 210, 110, c3, 16], [110, 140, 120, 24, c1, 18], [110, 70, 150, 10, c3, 16]];
-  for (const [ax, cx, bx, by, col, wd] of fr) s += frondO(ax, B, (ax + bx) / 2 + (cx - 110) * 0.3, Math.min(B, by) - 10, bx, by, wd, col, shade(col, -0.35));
+  for (const [ax, cx, bx, by, col, wd] of fr) s += frondO(ax, B, (ax + bx) / 2 + (cx - 110) * 0.3, Math.min(B, by) - 10, bx, by, wd + 6, col, shade(col, -0.35));
   s += BAR('M100,176 Q98,150 108,140 Q116,136 114,146 Q110,150 106,146', 4, c3, 2.5) + BAR('M124,176 Q128,154 120,146 Q114,142 116,150', 4, c1, 2.5);
   return s;
 }
@@ -286,8 +286,8 @@ function cycad(W, H, r) {
 function skull_pile(W, H, r) {
   const B = H - 3;
   let s = bone(10, B - 6, 70, B - 10, 7) + bone(96, B - 8, 150, B - 4, 7);
-  s += beastSkull(46, 48, 0.9, true, true, shade(BONE, -0.06)) + beastSkull(118, 46, 0.85, true, false, shade(BONE, -0.06));
-  s += beastSkull(80, 70, 1.15, true, false);
+  s += beastSkull(44, 54, 1.05, true, true, shade(BONE, -0.1)) + beastSkull(120, 52, 1.0, true, false, shade(BONE, -0.1));
+  s += beastSkull(80, 68, 1.35, true, false);
   s += PO(`M4,${B} Q30,${B - 8} 60,${B - 4} Q100,${B - 10} 156,${B}Z`, '#6a5444', 2.5);
   return s;
 }

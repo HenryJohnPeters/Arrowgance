@@ -190,14 +190,19 @@ function torch_stand(W, H, r) {
 // ================================================================== west
 function tumbleweed(W, H, r) {
   const B = H - 3, cx = 60, cy = 62, R = 52, tw = '#c8a868', paths = [];
-  for (let i = 0; i < 26; i++) {
-    const a1 = r.range(0, Math.PI * 2), a2 = a1 + r.range(1.4, 3.2), r1 = R * r.range(0.6, 1), r2 = R * r.range(0.6, 1), am = (a1 + a2) / 2 + r.range(-0.6, 0.6), rm = R * r.range(0, 0.6);
-    const pt = (a, rr) => [cx + Math.cos(a) * rr, Math.min(B - 3, cy + Math.sin(a) * rr)];
-    const [x1, y1] = pt(a1, r1), [x2, y2] = pt(a2, r2), [xm, ym] = pt(am, rm);
-    paths.push([`M${n(x1)},${n(y1)} Q${n(xm)},${n(ym)} ${n(x2)},${n(y2)}`, i % 3 ? 3 : 4, i % 4 ? tw : shade(tw, -0.2)]);
+  const pt = (a, rr) => [cx + Math.cos(a) * rr, Math.min(B - 3, cy + Math.sin(a) * rr)];
+  for (let i = 0; i < 7; i++) {            // rim arcs give the ball its round silhouette
+    const a1 = i / 7 * Math.PI * 2 + r.range(-0.2, 0.2), a2 = a1 + r.range(1.1, 1.6), rr = R * r.range(0.86, 0.98);
+    const [x1, y1] = pt(a1, rr), [x2, y2] = pt(a2, rr), [xm, ym] = pt((a1 + a2) / 2, rr * 1.12);
+    paths.push([`M${n(x1)},${n(y1)} Q${n(xm)},${n(ym)} ${n(x2)},${n(y2)}`, 4, shade(tw, -0.12)]);
   }
-  for (let i = 0; i < 9; i++) { const a = r.range(0, Math.PI * 2), x = cx + Math.cos(a) * R * 0.92, y = Math.min(B - 4, cy + Math.sin(a) * R * 0.92); paths.push([`M${n(x)},${n(y)} L${n(x + Math.cos(a + 0.6) * 9)},${n(y + Math.sin(a + 0.6) * 9)}`, 2.5, tw]); }
-  return BARS(paths, tw, 2.5) + HI('M24,40 Q36,18 60,14', 2.5, 0.4);
+  for (let i = 0; i < 20; i++) {
+    const a1 = r.range(0, Math.PI * 2), a2 = a1 + r.range(1.4, 3.2), r1 = R * r.range(0.55, 0.95), r2 = R * r.range(0.55, 0.95), am = (a1 + a2) / 2 + r.range(-0.6, 0.6), rm = R * r.range(0, 0.6);
+    const [x1, y1] = pt(a1, r1), [x2, y2] = pt(a2, r2), [xm, ym] = pt(am, rm);
+    paths.push([`M${n(x1)},${n(y1)} Q${n(xm)},${n(ym)} ${n(x2)},${n(y2)}`, i % 3 ? 2.5 : 3.5, i % 4 ? tw : shade(tw, 0.15)]);
+  }
+  for (let i = 0; i < 10; i++) { const a = r.range(0, Math.PI * 2), [x, y] = pt(a, R * 0.95); paths.push([`M${n(x)},${n(y)} L${n(x + Math.cos(a + 0.5) * 10)},${n(Math.min(B - 2, y + Math.sin(a + 0.5) * 10))}`, 2.5, tw]); }
+  return BARS(paths, tw, 2) + HI('M24,40 Q36,18 60,14', 2.5, 0.45);
 }
 function wanted_poster(W, H, r) {
   const pp = '#e8d6a8', ink = '#3a2a1e';

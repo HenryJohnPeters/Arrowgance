@@ -286,6 +286,13 @@ namespace ArrowDynamics.Game
                 SetState(Phase.Aiming);
                 if (Mission.tutorial == "aim") Prompt?.Invoke("aim", true);
                 if (Mission.tutorial == "ropes") Prompt?.Invoke("ropes", true);
+                // The first time a special arrow is packed, point at the quiver.
+                if (Mission.tutorial == null && !Game.Profile.HasFlag("tut:specials") && Quiver.Exists(t => t != ArrowType.Standard))
+                {
+                    Game.Profile.SetFlag("tut:specials");
+                    Prompt?.Invoke("specials", true);
+                    Runner.After(4f, () => Prompt?.Invoke("specials", false));
+                }
             }
         }
 

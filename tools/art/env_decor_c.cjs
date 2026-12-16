@@ -145,7 +145,7 @@ function dustbin(W, H, r) {
 function palm_pot(W, H, r) {
   const B = H - 3, g1 = '#5a9a6a', g2 = '#4a8058';
   let s = BAR('M50,150 Q46,120 52,92', 6, '#8a6a42', 2.5);
-  for (const [bx, by, cx, cy, col] of [[6, 128, 20, 70, g2], [94, 124, 82, 66, g2], [12, 64, 28, 40, g1], [88, 60, 74, 38, g1], [36, 10, 40, 40, g1], [66, 12, 62, 42, g2], [50, 6, 50, 40, g1]]) s += frondO(52, 92, cx, cy, bx, by, 9, col, shade(col, -0.35), 2.5);
+  for (const [bx, by, cx, cy, col] of [[6, 128, 20, 70, g2], [94, 124, 82, 66, g2], [12, 64, 28, 40, g1], [88, 60, 74, 38, g1], [36, 10, 40, 40, g1], [66, 12, 62, 42, g2], [50, 6, 50, 40, g1]]) s += frondO(52, 92, cx, cy, bx, by, 13, col, shade(col, -0.35), 2.5);
   const pot = `M22,150 L78,150 L70,${B} L30,${B}Z`;
   s += PO(pot, TEAL) + clipped(pot, FR(58, 148, 30, 60, '#000', 0.25) + FC(34, 170, 2.5, CREAM) + FC(46, 184, 2, CREAM) + FC(60, 166, 2.5, PINK) + FC(40, 160, 1.8, PINK) + FC(62, 186, 2, CREAM)) + PO(pot, 'none');
   s += RO(18, 144, 64, 10, shade(TEAL, 0.12), 2, 3) + HI('M28,160 L32,190', 2.5, 0.4);
@@ -160,19 +160,20 @@ function holo_sign(W, H, r) {
   const pn = 'M14,8 L246,8 L246,108 L14,108Z';
   s += F(pn, CYAN, 0.18) + clipped(pn, scan(14, 8, 232, 100, CYAN, 4, 0.35) + FR(14, 8, 232, 22, '#ffffff', 0.08));
   s += bloom(pathD(pn, { fill: 'none', stroke: CYAN, strokeWidth: 6 }), 4, 0.8) + pathD(pn, { fill: 'none', stroke: CYAN, strokeWidth: 2.5 }) + pathD('M14,8 L40,8 M14,8 L14,30 M246,108 L220,108 M246,108 L246,86', { fill: 'none', stroke: '#fff', strokeWidth: 3, strokeLinecap: 'round' });
-  s += bloom(label(130, 62, 'OPEN 25 HRS', 30, CYAN, { font: SANS, ls: 2 }), 3, 0.9) + label(130, 62, 'OPEN 25 HRS', 30, '#e8fffc', { font: SANS, ls: 2 });
-  s += label(130, 92, 'NOODLES  ·  REPAIRS  ·  REGRETS', 12, MAG, { font: SANS, ls: 1.2 });
+  s += bloom(label(130, 62, 'OPEN 25 HRS', 26, CYAN, { font: SANS, ls: 1 }), 3, 0.9) + label(130, 62, 'OPEN 25 HRS', 26, '#e8fffc', { font: SANS, ls: 1 });
+  s += label(130, 90, 'NOODLES · REPAIRS · REGRETS', 11, '#ff8ab8', { font: SANS, ls: 0.5 });
   s += emitter(130, B - 18, 44, B, CYAN);
   return s;
 }
 function antenna(W, H, r) {
   const B = H - 3, st = STEEL2;
   let s = BAR(`M10,${B - 4} L38,300 M70,${B - 4} L42,300`, 2, '#6a7c94', 1.5);
-  s += PO(`M40,40 L46,${B - 28} L34,${B - 28}Z`, st, 3) + D(`M39,60 L37,${B - 34}`, '#fff', 2, 0.3);
+  s += PO(`M36,40 L44,40 L52,${B - 28} L28,${B - 28}Z`, st, 3) + D(`M38,60 L33,${B - 34}`, '#fff', 2, 0.3);
+  let lt = ''; for (let y = 60; y < B - 40; y += 30) { const hw = 4 + (y - 40) / (B - 68) * 8; lt += `M${n(40 - hw)},${y} L${n(40 + hw + 1)},${y + 30} `; } s += pathD(lt, { fill: 'none', stroke: shade(st, -0.35), strokeWidth: 2 });
   s += slab(18, B - 30, 44, 30, STEEL, 3, 2);
   for (const [y, w] of [[80, 30], [116, 24], [150, 18]]) { s += BAR(`M${40 - w},${y} L${40 + w},${y}`, 3, st, 2); for (const x of [40 - w, 40 - w / 2, 40 + w / 2, 40 + w]) s += BAR(`M${x},${y} L${x},${y - 10}`, 2, st, 1.5); }
-  s += G(PO('M0,-22 Q18,0 0,22 Q-6,0 0,-22Z', '#c8d2dc', 2.5) + BAR('M2,0 L18,0', 2.5, st, 2) + CO(18, 0, 3, CYAN, 1.5), 'translate(16,220) rotate(-20)');
-  s += G(PO('M0,-18 Q-15,0 0,18 Q5,0 0,-18Z', '#c8d2dc', 2.5) + BAR('M-2,0 L-14,0', 2.5, st, 2) + CO(-14, 0, 2.5, MAG, 1.5), 'translate(64,300) rotate(15)');
+  s += G(BAR('M0,0 L20,0', 3, st, 2) + PO('M0,-28 Q22,0 0,28 Q-8,0 0,-28Z', '#c8d2dc', 2.5) + F('M2,-20 Q16,0 2,20 Q6,0 2,-20Z', '#8a9ab0', 0.6) + BAR('M4,0 L22,0', 2.5, st, 2) + CO(22, 0, 3.5, CYAN, 1.5), 'translate(12,220) rotate(-20)');
+  s += G(PO('M0,-22 Q-18,0 0,22 Q6,0 0,-22Z', '#c8d2dc', 2.5) + BAR('M-2,0 L-16,0', 2.5, st, 2) + CO(-16, 0, 3, MAG, 1.5), 'translate(66,300) rotate(15)');
   for (const y of [190, 250, 330, 380]) s += FC(40, y, 2.5, CYAN) + glow(40, y, 7, CYAN, 0.7);
   s += BAR('M40,40 L40,22', 3, st, 2) + glow(40, 16, 22, '#ff3050', 0.9) + CO(40, 16, 6, '#ff4060', 2.5) + FC(38, 14, 2, '#fff');
   return s;
