@@ -544,4 +544,32 @@ namespace ArrowDynamics.Tests
             return outp.ToArray();
         }
     }
+
+    public class CreditTests
+    {
+        [Test]
+        public void AftershocksCreditNearbyRecentDeathsOnly()
+        {
+            var a = new Aftershocks();
+            var shot = new Cause { shot = 2, links = 1 };
+            a.Note(new V2(10, 5), 2f, shot, 3f);
+            a.Note(new V2(40, 5), 2f, Cause.None, 3f);                       // ambient: ignored
+            var c = a.Near(new V2(14, 5), 5f);
+            Assert.AreEqual(2, c.shot);
+            Assert.AreEqual(2, c.links, "one link further down the chain");
+            Assert.IsFalse(a.Near(new V2(30, 5), 5f).IsPlayer, "too far away");
+            Assert.IsFalse(a.Near(new V2(14, 5), 3f + Aftershocks.Window + 0.1f).IsPlayer, "too long ago");
+            Assert.IsFalse(a.Near(new V2(40, 5), 4f).IsPlayer);
+        }
+
+        [Test]
+        public void BigAnimalsStandTheirGround()
+        {
+            Assert.AreEqual(7f, Impact.KnockdownImpulse(1f));
+            Assert.Greater(Impact.KnockdownImpulse(2.6f), 16f, "a mammoth is never bowled over by a falling weight");
+            Assert.IsTrue(Impact.Upends(0.5f, 1f), "anything rolling underfoot upends a man");
+            Assert.IsFalse(Impact.Upends(3f, 2.6f), "a rock between a mammoth's legs does not");
+            Assert.IsTrue(Impact.Upends(40f, 2.6f));
+        }
+    }
 }

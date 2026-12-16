@@ -233,6 +233,18 @@ namespace ArrowDynamics.Core
         }
 
         /// <summary>Damage a falling or flying body does when it lands on something.</summary>
+        /// <summary>
+        /// Impulse a blast or a falling weight needs to knock an actor off its feet. Big animals
+        /// stand their ground: a mammoth shrugs off what flattens a man.
+        /// </summary>
+        public static float KnockdownImpulse(float scale) => 7f * Math.Max(1f, scale);
+
+        /// <summary>
+        /// Whether something tumbling underfoot is big enough to upend an actor. Anything will do for
+        /// a man; a mammoth lets a pebble roll between its legs.
+        /// </summary>
+        public static bool Upends(float groundMass, float scale) => scale < 1.5f || groundMass > 4f * scale * scale;
+
         public static float CrushDamage(float relativeSpeed, float mass, bool heavy)
         {
             if (relativeSpeed < 2.5f) return 0f;

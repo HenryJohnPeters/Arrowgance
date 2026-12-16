@@ -43,6 +43,8 @@ namespace ArrowDynamics.Game
         public readonly List<Rope> ropes = new List<Rope>();
         public readonly List<Zone> zones = new List<Zone>();
         public readonly List<Actor> actors = new List<Actor>();
+        /// <summary>Recent breaks, blasts and cuts by the player, for crediting the deaths they lead to.</summary>
+        public readonly Aftershocks aftershocks = new Aftershocks();
         public readonly List<SwitchObj> switches = new List<SwitchObj>();
         public readonly List<Pickup> pickups = new List<Pickup>();
         public readonly List<Critter> critters = new List<Critter>();
@@ -205,17 +207,20 @@ namespace ArrowDynamics.Game
 
         public void OnPieceDestroyed(Piece p, Cause cause)
         {
+            aftershocks.Note(p.Position.C(), p.Extent, cause, Time.time);
+            // Whoever stood on it lost their footing to the shot that broke it.
+            if (cause.IsPlayer && p.rb != null) foreach (var a in actors) if (a != null && a.Ground == p.rb) a.Credit(cause.Next());
             score.OnPieceDestroyed(cause, p.Position.C(), p.Has(PieceFlags.Objective));
             if (p.Has(PieceFlags.Objective)) { objectivesLeft = Mathf.Max(0, objectivesLeft - 1); NoteDecisive(p.Position, null); ObjectivesChanged?.Invoke(); }
             if (p.Has(PieceFlags.Protected)) Fail("Something that had to survive did not.");
             // Whatever it was holding up is now loose.
             foreach (var r in ropes) if (!r.cut && r.Attaches(p)) r.Cut(cause, p.Position, false);
-            WakeAround(p.Position, p.Extent + 1.5f);
+            WakeAround(p.Position, p.Extent + 1.5f, cause);
             NoteActivity(1.5f);
         }
 
         public void OnRopeCut(Rope r, Cause cause, Vector2 point) => score.OnRopeCut(cause, point.C());
-        public void OnExplosion(Vector2 pos, float radius, Cause cause) { score.OnExplosion(cause, pos.C()); WakeAround(pos, radius * 1.6f); }
+        public void OnExplosion(Vector2 pos, float radius, Cause cause) { score.OnExplosion(cause, pos.C()); aftershocks.Note(pos.C(), radius, cause, Time.time); WakeAround(pos, radius * 1.6f); }
 
         public void OnSwitchTriggered(SwitchObj s, Cause cause)
         {
@@ -236,13 +241,76 @@ namespace ArrowDynamics.Game
 
         private static readonly Collider2D[] WakeBuf = new Collider2D[48];
 
-        public void WakeAround(Vector2 pos, float radius)
+        public void WakeAround(Vector2 pos, float radius) => WakeAround(pos, radius, Cause.None);
+
+        /// <summary>
+        /// Wakes what was resting near <paramref name="pos"/>. Loose pieces at or above it were held up
+        /// by what just went, so they carry the shot's credit: knock out a wedge and the column that
+        /// falls is the player's doing.
+        /// </summary>
+        public void WakeAround(Vector2 pos, float radius, Cause credit)
         {
             int n = Physics2D.OverlapCircle(pos, radius, new ContactFilter2D { useLayerMask = true, layerMask = Layers.PieceMask | Layers.RagdollMask, useTriggers = false }, WakeBuf);
             for (int i = 0; i < n; i++)
             {
                 var rb = WakeBuf[i] != null ? WakeBuf[i].attachedRigidbody : null;
-                if (rb != null && rb.bodyType == RigidbodyType2D.Dynamic) { rb.simulated = true; rb.WakeUp(); }
+                if (rb == null || rb.bodyType != RigidbodyType2D.Dynamic) continue;
+                rb.simulated = true; rb.WakeUp();
+                if (credit.IsPlayer && rb.position.y > pos.y - 0.2f) CreditLoad(rb, credit.Next());
+            }
+        }
+
+        private static readonly Collider2D[] LoadBuf = new Collider2D[24];
+        private readonly List<Collider2D> _loadCols = new List<Collider2D>();
+        private readonly HashSet<Rigidbody2D> _loadSeen = new HashSet<Rigidbody2D>();
+        private readonly Queue<Rigidbody2D> _loadQueue = new Queue<Rigidbody2D>();
+
+        private Bounds BodyBounds(Rigidbody2D rb)
+        {
+            _loadCols.Clear();
+            rb.GetAttachedColliders(_loadCols);
+            var b = new Bounds(rb.position, Vector3.zero);
+            for (int i = 0; i < _loadCols.Count; i++) if (!_loadCols[i].isTrigger) { if (i == 0) b = _loadCols[i].bounds; else b.Encapsulate(_loadCols[i].bounds); }
+            return b;
+        }
+
+        /// <summary>
+        /// Credits a released piece and the loose pieces stacked on it, up the load path. Found by
+        /// bounds, not contacts: a stack that has slept since the level loaded reports none.
+        /// </summary>
+        /// <summary>Credits a released piece, what rests on it and what is hinged to it.</summary>
+        public void CreditLoad(Piece p, Cause c) { if (c.IsPlayer && p != null && p.rb != null && p.rb.bodyType == RigidbodyType2D.Dynamic) CreditLoad(p.rb, c); }
+
+        private void CreditLoad(Rigidbody2D root, Cause c)
+        {
+            _loadSeen.Clear(); _loadQueue.Clear();
+            _loadSeen.Add(root); _loadQueue.Enqueue(root);
+            var filter = new ContactFilter2D { useLayerMask = true, layerMask = Layers.PieceMask, useTriggers = false };
+            while (_loadQueue.Count > 0 && _loadSeen.Count < 24)
+            {
+                var rb = _loadQueue.Dequeue();
+                var piece = rb.GetComponent<Piece>();
+                if (piece != null && !piece.destroyed)
+                {
+                    piece.NoteCause(c);
+                    // A bridge or a trapdoor falls as one: follow the hinges.
+                    foreach (var h in def.hinges)
+                    {
+                        string other = h.pieceA == piece.def.id ? h.pieceB : h.pieceB == piece.def.id ? h.pieceA : null;
+                        var op = FindPiece(other);
+                        if (op != null && !op.destroyed && op.rb != null && op.rb.bodyType == RigidbodyType2D.Dynamic && _loadSeen.Add(op.rb)) _loadQueue.Enqueue(op.rb);
+                    }
+                }
+                var bb = BodyBounds(rb);
+                Vector2 pad = new Vector2(0.12f, 0.12f);
+                int n = Physics2D.OverlapArea((Vector2)bb.min - pad, (Vector2)bb.max + pad, filter, LoadBuf);
+                for (int i = 0; i < n; i++)
+                {
+                    var o = LoadBuf[i] != null ? LoadBuf[i].attachedRigidbody : null;
+                    if (o == null || o.bodyType != RigidbodyType2D.Dynamic || _loadSeen.Contains(o) || o.GetComponent<Piece>() == null) continue;
+                    if (BodyBounds(o).min.y < bb.min.y + 0.1f) continue;   // alongside or below: not its load
+                    _loadSeen.Add(o); _loadQueue.Enqueue(o);
+                }
             }
         }
 

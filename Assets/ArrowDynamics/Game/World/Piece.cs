@@ -407,6 +407,7 @@ namespace ArrowDynamics.Game
 
         private void Vanish(Cause cause, bool debris)
         {
+            NoteCause(cause);
             destroyed = true;
             burning = false;
             _fuse = -1f;
@@ -462,7 +463,25 @@ namespace ArrowDynamics.Game
             if (other != null && other != this)
             {
                 Cause oc = other.CurrentCause;
-                if (oc.IsPlayer && speed > 2f) NoteCause(oc);
+                if (oc.IsPlayer && speed > 2f)
+                {
+                    // Freshly set going: so is everything stacked on it.
+                    bool fresh = !CurrentCause.IsPlayer;
+                    NoteCause(oc);
+                    if (fresh) level.CreditLoad(this, oc);
+                }
+            }
+            else if (other == null && speed > 2f)
+            {
+                // A body flung by the player's shot carries it too.
+                var relay = c.collider.GetComponent<RagdollRelay>();
+                if (relay != null && relay.actor != null && relay.actor.LastCause.IsPlayer)
+                {
+                    bool fresh = !CurrentCause.IsPlayer;
+                    var rc = relay.actor.LastCause.Next();
+                    NoteCause(rc);
+                    if (fresh) level.CreditLoad(this, rc);
+                }
             }
 
             if (Has(PieceFlags.Precarious) && !_dropped && speed > 2f) Drop(other != null ? other.CurrentCause : Cause.None);

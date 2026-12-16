@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using ArrowDynamics.Content;
@@ -41,6 +42,63 @@ namespace ArrowDynamics.Playtest
                     Console.WriteLine($"{m.id,-15} reach {reach,5:0} m   goals {near,4:0}..{far,4:0} m   beyond plain reach: {over}/{pts.Count}   boosts {m.pickups.Count(p => p.kind == PickupKind.Boost)}");
                 }
                 Console.WriteLine($"TOTAL beyond plain reach: {beyond}/{total}");
+                return 0;
+            }
+            if (cmd == "fly")
+            {
+                // fly <mission> <angle> <draw> <steerStart> x y [x y ...]: trace a routed shot.
+                var m = Select(new[] { args[1] })[0];
+                var s = new Sim(m, EraCatalog.Get(m.eraId));
+                var n = args.Skip(2).Where(a => !a.StartsWith("--")).Select(float.Parse).ToArray();
+                var route = new List<Vector2>();
+                for (int i = 3; i + 1 < n.Length; i += 2) route.Add(new Vector2(n[i], n[i + 1]));
+                var p = new ShotPlan { angle = n[0], draw = n[1], steerStart = n[2], route = route.Count >= 2 ? route : null, steerGoal = route.Count == 1 ? route[0] : null };
+                Play.StepFor(s, 1.5f);
+                var a = new SimArrow(s, ArrowType.Standard, Play.Muzzle(s, p.angle), Play.Dir(p.angle), ArrowFlight.LaunchSpeed(p.draw, Play.BaseStats.maxLaunchSpeed), Play.BaseStats, new Cause { shot = 99 }) { dryRun = true };
+                bool holding = false; int k = 0;
+                while (a.Flying && k++ < 2000)
+                {
+                    var input = Play.Steer(a, p, ref holding);
+                    bool focusing = input.hold && !a.flight.focusLocked && a.flight.focus > 0f;
+                    a.Tick(Sim.Dt, focusing ? Sim.Dt / Balance.FocusTimeScale : Sim.Dt, input);
+                    if (k % 3 == 0 || !a.Flying) Console.WriteLine($"t {a.flight.flightTime:0.00} pos ({a.Position.X:0.0},{a.Position.Y:0.0}) v {a.flight.Speed:0.0} hdg {a.flight.HeadingDeg:0} hold {input.hold} focus {a.flight.focus:0.00} leg {p.leg}");
+                }
+                foreach (var t in a.touches) Console.WriteLine($"touch {t.kind} at ({t.at.X:0.0},{t.at.Y:0.0})");
+                return 0;
+            }
+            if (cmd == "break")
+            {
+                // break <mission> <x> <y>: destroy the piece nearest a point, as a perfect arrow would, and watch.
+                var m = Select(new[] { args[1] })[0];
+                var s = new Sim(m, EraCatalog.Get(m.eraId));
+                var at = new Vector2(float.Parse(args[2]), float.Parse(args[3]));
+                Play.StepFor(s, 1f);
+                var victim = s.pieces.Where(p => !p.destroyed).OrderBy(p => Vector2.Distance(p.Position, at)).First();
+                Console.WriteLine($"breaking {victim.def.id} {victim.def.skin ?? victim.def.mat.ToString()} at ({victim.Position.X:0.0},{victim.Position.Y:0.0})");
+                s.Break(victim, new Cause { shot = 1 });
+                Play.Aftermath(s);
+                foreach (var p in s.pieces.Where(p => !p.destroyed && Vector2.Distance(p.Position, Sim.V(p.def.pos)) > 0.3f))
+                    Console.WriteLine($"   moved {p.def.id} {p.def.skin ?? p.def.mat.ToString()}: ({p.def.pos.x:0.0},{p.def.pos.y:0.0}) → ({p.Position.X:0.0},{p.Position.Y:0.0}) rot {(p.carrier == null && p.body != null ? p.body.GetAngle() * 57.3f : 0f):0}° cause {p.cause.shot}+{p.cause.links}");
+                foreach (var act in s.actors) Console.WriteLine($"   actor {act.def.kind} {(act.Alive ? $"alive hp {act.hp:0}" : "DEAD")} at ({act.Position.X:0.0},{act.Position.Y:0.0})");
+                Console.WriteLine(string.Join("\n", s.log));
+                return 0;
+            }
+            if (cmd == "shot")
+            {
+                // shot <mission> <angle> <draw> [<angle> <draw> ...]: fire plain shots and watch what moves.
+                var m = Select(new[] { args[1] })[0];
+                var s = new Sim(m, EraCatalog.Get(m.eraId));
+                var nums = args.Skip(2).Where(a => !a.StartsWith("--") && a != Arg(args, "--wait")).Select(float.Parse).ToArray();
+                for (int i = 0; i + 1 < nums.Length; i += 2)
+                {
+                    var a = Play.Fire(s, new ShotPlan { angle = nums[i], draw = nums[i + 1], wait = float.Parse(Arg(args, "--wait") ?? "1.5") });
+                    Console.WriteLine($"shot {nums[i]}° {nums[i + 1]}: {(a == null ? "not fired" : string.Join(", ", a.touches.Select(t => $"{t.kind} {(t.what is SimPiece tp ? tp.def.skin ?? tp.def.mat.ToString() : t.what is SimActor ta ? ta.def.kind : "")} ({t.at.X:0.0},{t.at.Y:0.0})")))}");
+                    foreach (var p in s.pieces.Where(p => !p.destroyed && Vector2.Distance(p.Position, Sim.V(p.def.pos)) > 0.3f))
+                        Console.WriteLine($"   moved {p.def.id} {p.def.skin ?? p.def.mat.ToString()}: ({p.def.pos.x:0.0},{p.def.pos.y:0.0}) → ({p.Position.X:0.0},{p.Position.Y:0.0}) rot {(p.carrier == null && p.body != null ? p.body.GetAngle() * 57.3f : 0f):0}° cause {p.cause.shot}+{p.cause.links}");
+                    foreach (var act in s.actors) Console.WriteLine($"   actor {act.def.kind} {(act.Alive ? $"alive hp {act.hp:0}" : "DEAD")} at ({act.Position.X:0.0},{act.Position.Y:0.0})");
+                }
+                Console.WriteLine(string.Join("\n", s.log));
+                Console.WriteLine(s.Complete ? "COMPLETE" : s.failed ? "FAILED " + s.failReason : "not complete");
                 return 0;
             }
             if (cmd == "fan")
@@ -137,8 +195,12 @@ namespace ArrowDynamics.Playtest
                 MissionResult r;
                 try
                 {
-                    r = cmd == "idle" ? new MissionResult { def = m } : new Bot(m, era).Run();
-                    Idle.Check(m, era, r);
+                    if (cmd == "mech") { r = new MissionResult { def = m }; Mech.Audit(m, era, r); }
+                    else
+                    {
+                        r = cmd == "idle" ? new MissionResult { def = m } : new Bot(m, era).Run();
+                        Idle.Check(m, era, r);
+                    }
                 }
                 catch (Exception e) { r = new MissionResult { def = m, error = e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace }; }
                 results[m.id] = r;
@@ -168,6 +230,7 @@ namespace ArrowDynamics.Playtest
             if (r.error != null) return $"{r.def.id} ERROR {r.error.Split('\n')[0]}";
             string idle = (r.idleIssues.Count > 0 ? $" idle:{r.idleIssues.Count}" : "") + (r.unstable.Count > 0 ? $" unstable:{r.unstable.Count}" : "");
             if (cmd == "idle") return $"{r.def.id}{idle}";
+            if (cmd == "mech") return $"{r.def.id} {r.shots}/{r.quiver} mechanisms do something";
             return $"{r.def.id} {(r.solved ? "SOLVED" : "unsolved")} {r.shots}/{r.quiver} arrows {(r.solved ? r.stars + "★" : "(" + r.failReason + ")")} {r.seconds:0}s{idle}  \"{r.def.title}\"";
         }
 
@@ -191,7 +254,11 @@ namespace ArrowDynamics.Playtest
             sb.AppendLine();
             sb.AppendLine($"Generated by `tools/Playtest` ({cmd}) in {took.TotalMinutes:0.0} min. Headless Box2D simulation of the runtime rules; automated player at base stats with standard arrows only.");
             sb.AppendLine();
-            if (cmd != "idle")
+            if (cmd == "mech")
+            {
+                sb.AppendLine($"Every rope cut, loose rock dropped, explosive set off, weak support broken, cage opened and switch thrown, one at a time, perfectly, one second in. {rs.Sum(r => r.shots)} of {rs.Sum(r => r.quiver)} do something.");
+            }
+            else if (cmd != "idle")
             {
                 int solved = rs.Count(r => r.solved), stars = rs.Sum(r => r.stars);
                 sb.AppendLine($"**Solved {solved} / {rs.Count}** · stars {stars} / {rs.Count * 3} · idle problems in {rs.Count(r => r.idleIssues.Count > 0)} missions · unstable setups in {rs.Count(r => r.unstable.Count > 0)} missions · errors {rs.Count(r => r.error != null)}");
@@ -211,7 +278,7 @@ namespace ArrowDynamics.Playtest
             {
                 sb.AppendLine($"### {r.def.id} {r.def.title}");
                 if (r.error != null) { sb.AppendLine("- **ERROR** " + r.error.Split('\n')[0]); continue; }
-                if (cmd != "idle") sb.AppendLine(r.solved ? $"- Solved with {r.shots}/{r.quiver} arrows, {r.stars}★" : $"- **Not solved**: {r.failReason} (targets left {r.targetsLeft}, objectives left {r.objectivesLeft}, captives left {r.captivesLeft})");
+                if (cmd != "idle" && cmd != "mech") sb.AppendLine(r.solved ? $"- Solved with {r.shots}/{r.quiver} arrows, {r.stars}★" : $"- **Not solved**: {r.failReason} (targets left {r.targetsLeft}, objectives left {r.objectivesLeft}, captives left {r.captivesLeft})");
                 foreach (var p in r.plans) sb.AppendLine("  - " + p);
                 foreach (var l in r.idleIssues) sb.AppendLine("- idle: " + l);
                 foreach (var l in r.unstable) sb.AppendLine("- disturbed: " + l);
