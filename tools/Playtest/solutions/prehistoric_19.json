@@ -1,0 +1,56 @@
+{
+  "mission": "prehistoric_19",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": "Blackthorne\u0027s Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 3",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 9.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "pre_brute head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 36.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 165.2,
+        "Y": 17.55
+      },
+      "steerStart": 1.5749999,
+      "route": null,
+      "why": "pre_shaman head (steered)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.5133338,
+      "route": [
+        {
+          "X": 108.78415,
+          "Y": 49.435642
+        },
+        {
+          "X": 124.077194,
+          "Y": 35.08745
+        },
+        {
+          "X": 247,
+          "Y": 28.5
+        }
+      ],
+      "why": "precarious boulder_large (routed)",
+      "lever": true
+    }
+  ]
+}

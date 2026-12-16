@@ -1,0 +1,23 @@
+{
+  "mission": "west_08",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": "Legion Composite; Fletching 5, Focus 4, Draw Weight 4, Quiver 2, Composure 4, Arrowheads 3",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 41,
+      "draw": 1,
+      "steerGoal": {
+        "X": 130,
+        "Y": 18.25
+      },
+      "steerStart": 1.47,
+      "route": null,
+      "why": "rope r19 (steered)",
+      "lever": true
+    }
+  ]
+}

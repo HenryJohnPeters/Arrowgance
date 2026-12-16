@@ -24,7 +24,10 @@ namespace ArrowDynamics.Playtest
 
     public static class Play
     {
-        public static ArrowStats BaseStats => ArrowStats.Default;
+        /// <summary>What the archer brings: set per mission (see Kit).</summary>
+        public static Kit Kit = Kit.Base;
+        public static ArrowStats BaseStats => Kit.stats;
+        public static int Quiver(MissionDef def) => def.quiver + Kit.extraArrows;
 
         public static void StepFor(Sim s, float seconds) { int n = (int)(seconds / Sim.Dt); for (int i = 0; i < n && !s.failed; i++) s.Step(); }
 
@@ -469,7 +472,7 @@ namespace ArrowDynamics.Playtest
         /// <summary>The end-of-mission screen: solved, stars, what is left.</summary>
         public static void Grade(Sim current, MissionDef def, MissionResult res, int arrowsUsed)
         {
-            if (current.Complete) current.score.Finish(def.quiver - arrowsUsed, current.time);
+            if (current.Complete) current.score.Finish(Play.Quiver(def) - arrowsUsed, current.time);
             res.solved = current.Complete;
             res.failed = current.failed;
             res.failReason = current.failed ? current.failReason : current.Complete ? null : "out of arrows";
@@ -487,11 +490,11 @@ namespace ArrowDynamics.Playtest
 
         public MissionResult Run()
         {
-            var res = new MissionResult { def = _def, quiver = _def.quiver };
+            var res = new MissionResult { def = _def, quiver = Play.Quiver(_def) };
             var sw = System.Diagnostics.Stopwatch.StartNew();
             Sim current = new Sim(_def, _era);
             int stalls = 0;
-            for (int shot = 0; shot < _def.quiver; shot++)
+            for (int shot = 0; shot < Play.Quiver(_def); shot++)
             {
                 float baseValue = Progress(current);
                 ShotPlan bestPlan = null; float bestValue = float.MinValue; Sim bestSim = null;

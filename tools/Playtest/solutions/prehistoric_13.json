@@ -1,0 +1,64 @@
+{
+  "mission": "prehistoric_13",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": "Blackthorne\u0027s Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 2",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 48.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.414167,
+      "route": [
+        {
+          "X": 93.2643,
+          "Y": 56.172638
+        },
+        {
+          "X": 106.79054,
+          "Y": 49.5473
+        },
+        {
+          "X": 141.25,
+          "Y": 47.25
+        },
+        {
+          "X": 139.1,
+          "Y": 37.95
+        }
+      ],
+      "why": "rope r4 (over target) (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 47,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.2583334,
+      "route": [
+        {
+          "X": 92.2613,
+          "Y": 55.650856
+        },
+        {
+          "X": 105.39206,
+          "Y": 50.071495
+        },
+        {
+          "X": 113.25,
+          "Y": 51.75
+        },
+        {
+          "X": 173.5,
+          "Y": 49.500004
+        }
+      ],
+      "why": "objective totem (routed)",
+      "lever": false
+    }
+  ]
+}

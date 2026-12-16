@@ -1,0 +1,95 @@
+{
+  "mission": "west_17",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": "Legion Composite; Fletching 5, Focus 4, Draw Weight 5, Quiver 2, Composure 4, Arrowheads 3",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.3433337,
+      "route": [
+        {
+          "X": 104.699265,
+          "Y": 56.70536
+        },
+        {
+          "X": 119.5488,
+          "Y": 43.937424
+        },
+        {
+          "X": 175.75,
+          "Y": 43.25
+        },
+        {
+          "X": 176,
+          "Y": 40.6
+        }
+      ],
+      "why": "switch Lever (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.3858337,
+      "route": [
+        {
+          "X": 105.93148,
+          "Y": 55.758415
+        },
+        {
+          "X": 120.70081,
+          "Y": 42.959015
+        },
+        {
+          "X": 130.75,
+          "Y": 42.75
+        },
+        {
+          "X": 165.75,
+          "Y": 29.25
+        },
+        {
+          "X": 166,
+          "Y": 26.6
+        }
+      ],
+      "why": "switch Lever (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 36.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.5700004,
+      "route": [
+        {
+          "X": 114.312965,
+          "Y": 46.568638
+        },
+        {
+          "X": 130.04333,
+          "Y": 30.876667
+        },
+        {
+          "X": 171.75,
+          "Y": 11.25
+        },
+        {
+          "X": 174,
+          "Y": 11.200001
+        }
+      ],
+      "why": "switch Lever (routed)",
+      "lever": true
+    }
+  ]
+}

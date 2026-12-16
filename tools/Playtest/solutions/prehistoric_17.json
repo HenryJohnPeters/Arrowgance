@@ -1,0 +1,99 @@
+{
+  "mission": "prehistoric_17",
+  "stars": 2,
+  "arrows": 4,
+  "by": "bot",
+  "note": "Blackthorne\u0027s Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 3",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 17,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.2750001,
+      "route": [
+        {
+          "X": 57.08457,
+          "Y": 25.81603
+        },
+        {
+          "X": 65.20135,
+          "Y": 25.125675
+        },
+        {
+          "X": 119.25,
+          "Y": 28.75
+        },
+        {
+          "X": 134.25,
+          "Y": 40.75
+        },
+        {
+          "X": 142.6,
+          "Y": 38.6
+        }
+      ],
+      "why": "gas_pod (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 0.5,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "objective dino_egg",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 17,
+      "draw": 0.8,
+      "steerGoal": {
+        "X": 107.4,
+        "Y": 24.5
+      },
+      "steerStart": 0.87500006,
+      "route": null,
+      "why": "objective dino_egg (steered)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 17,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.2750001,
+      "route": [
+        {
+          "X": 57.08457,
+          "Y": 25.81603
+        },
+        {
+          "X": 65.20135,
+          "Y": 25.125675
+        },
+        {
+          "X": 119.25,
+          "Y": 28.75
+        },
+        {
+          "X": 134.25,
+          "Y": 40.75
+        },
+        {
+          "X": 150.75,
+          "Y": 38.75
+        },
+        {
+          "X": 191.5,
+          "Y": 10.5
+        }
+      ],
+      "why": "objective dino_egg (routed)",
+      "lever": false
+    }
+  ]
+}

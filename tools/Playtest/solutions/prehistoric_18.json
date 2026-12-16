@@ -1,0 +1,154 @@
+{
+  "mission": "prehistoric_18",
+  "stars": 1,
+  "arrows": 6,
+  "by": "bot",
+  "note": "Blackthorne\u0027s Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 3",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 38,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 124,
+        "Y": 33.5
+      },
+      "steerStart": 1.19,
+      "route": null,
+      "why": "rope r9 (over target) (steered)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 38,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 3.159167,
+      "route": [
+        {
+          "X": 113.79387,
+          "Y": 35.070934
+        },
+        {
+          "X": 133.63962,
+          "Y": 24.56728
+        },
+        {
+          "X": 226,
+          "Y": 25.499998
+        }
+      ],
+      "why": "objective meat_rack (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 38,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 3.2016668,
+      "route": [
+        {
+          "X": 115.54829,
+          "Y": 34.20588
+        },
+        {
+          "X": 135.56189,
+          "Y": 23.265675
+        },
+        {
+          "X": 193.75,
+          "Y": 23.25
+        },
+        {
+          "X": 200,
+          "Y": 20.5
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 38,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 3.2016668,
+      "route": [
+        {
+          "X": 115.54829,
+          "Y": 34.20588
+        },
+        {
+          "X": 135.56189,
+          "Y": 23.265675
+        },
+        {
+          "X": 193.75,
+          "Y": 23.25
+        },
+        {
+          "X": 200,
+          "Y": 20.5
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 38,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 3.2016668,
+      "route": [
+        {
+          "X": 115.54829,
+          "Y": 34.20588
+        },
+        {
+          "X": 135.56189,
+          "Y": 23.265675
+        },
+        {
+          "X": 193.75,
+          "Y": 23.25
+        },
+        {
+          "X": 200,
+          "Y": 20.5
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 38,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 3.2016668,
+      "route": [
+        {
+          "X": 115.54829,
+          "Y": 34.20588
+        },
+        {
+          "X": 135.56189,
+          "Y": 23.265675
+        },
+        {
+          "X": 193.75,
+          "Y": 23.25
+        },
+        {
+          "X": 200,
+          "Y": 20.5
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    }
+  ]
+}

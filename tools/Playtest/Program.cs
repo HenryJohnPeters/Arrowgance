@@ -21,6 +21,7 @@ namespace ArrowDynamics.Playtest
             Bot.Verbose = args.Contains("--verbose");
             Record = args.Contains("--record");
             Bot.Deep = args.Contains("--deep");
+            KitName = Arg(args, "--kit") ?? "base";
             Sim.TraceCollisions = args.Contains("--trace"); if (args.Contains("--trace")) Idle.TraceFrames = 90;
             string cmd = args.Length > 0 ? args[0] : "play";
             if (cmd == "reach")
@@ -249,6 +250,7 @@ namespace ArrowDynamics.Playtest
                     else if (cmd == "verify") r = Solutions.Verify(m, era);
                     else
                     {
+                        Play.Kit = Kit.For(KitName, m);
                         r = cmd == "idle" ? new MissionResult { def = m } : new Bot(m, era).Run();
                         Idle.Check(m, era, r);
                     }
@@ -270,6 +272,7 @@ namespace ArrowDynamics.Playtest
 
         private static bool Record;
 
+        private static string KitName = "base";
         private static string Arg(string[] a, string k) { int i = Array.IndexOf(a, k); return i >= 0 && i + 1 < a.Length ? a[i + 1] : null; }
 
         private static List<MissionDef> Select(string[] sel)
@@ -291,7 +294,7 @@ namespace ArrowDynamics.Playtest
         private static string Detail(MissionResult r)
         {
             var sb = new StringBuilder();
-            sb.AppendLine($"{r.def.id} \"{r.def.title}\" [{r.def.type}] quiver {r.def.quiver}");
+            sb.AppendLine($"{r.def.id} \"{r.def.title}\" [{r.def.type}] quiver {r.def.quiver}" + (Play.Kit.name != "base" ? $" (+{Play.Kit.extraArrows}), kit {Play.Kit.name}: {Play.Kit.summary}" : ""));
             if (r.error != null) { sb.AppendLine("ERROR " + r.error); return sb.ToString(); }
             sb.AppendLine(r.solved ? $"SOLVED in {r.shots} arrows, {r.time:0.0}s game time, score {r.score}, {r.stars} stars (opt1 {r.opt1}, opt2 {r.opt2})" : $"NOT SOLVED: {r.failReason}; left targets {r.targetsLeft}, objectives {r.objectivesLeft}, captives {r.captivesLeft}");
             foreach (var p in r.plans) sb.AppendLine("  " + p);

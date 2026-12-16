@@ -1,0 +1,40 @@
+{
+  "mission": "west_16",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": "Legion Composite; Fletching 5, Focus 4, Draw Weight 5, Quiver 2, Composure 4, Arrowheads 3",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 18.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "west_gunslinger head",
+      "lever": false
+    },
+    {
+      "wait": 17,
+      "angle": 8,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "west_outlaw head",
+      "lever": false
+    },
+    {
+      "wait": 11,
+      "angle": 33.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r11 (over target) (timed)",
+      "lever": true
+    }
+  ]
+}

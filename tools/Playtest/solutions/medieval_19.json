@@ -1,0 +1,78 @@
+{
+  "mission": "medieval_19",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": "The Old Yew; Fletching 2, Focus 2, Draw Weight 2, Quiver 1, Composure 2, Arrowheads 2",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 63.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "powder_keg",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 42.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.1166668,
+      "route": [
+        {
+          "X": 87.16329,
+          "Y": 31.097528
+        },
+        {
+          "X": 99.23557,
+          "Y": 20.401442
+        },
+        {
+          "X": 114.25,
+          "Y": 20.25
+        },
+        {
+          "X": 125.75,
+          "Y": 16.25
+        },
+        {
+          "X": 133.8,
+          "Y": 11.150001
+        }
+      ],
+      "why": "powder_keg (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.9608335,
+      "route": [
+        {
+          "X": 86.75863,
+          "Y": 29.912876
+        },
+        {
+          "X": 99.19734,
+          "Y": 19.856115
+        },
+        {
+          "X": 198.25,
+          "Y": 18.25
+        },
+        {
+          "X": 201.8,
+          "Y": 15.150001
+        }
+      ],
+      "why": "powder_keg (routed)",
+      "lever": false
+    }
+  ]
+}

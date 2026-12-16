@@ -13,6 +13,7 @@ namespace ArrowDynamics.Playtest
         public int stars, arrows;
         public string by = "bot";          // "bot" or "hand": who found it
         public string note;
+        public string kit = "base";        // what the archer brought: see Kit
         public List<ShotPlan> shots = new List<ShotPlan>();
     }
 
@@ -51,17 +52,21 @@ namespace ArrowDynamics.Playtest
             if (!r.solved || r.solution == null || r.solution.Count == 0) return false;
             var old = Load(r.def.id);
             if (old != null && (old.stars > r.stars || (old.stars == r.stars && old.arrows <= r.shots))) return false;
-            Save(new Solution { mission = r.def.id, stars = r.stars, arrows = r.shots, shots = r.solution, by = "bot" });
+            // A win at base stats beats one that needed upgrades.
+            if (old != null && old.kit == "base" && Play.Kit.name != "base") return false;
+            if (old != null && old.kit != "base" && Play.Kit.name == "base") old = null;
+            Save(new Solution { mission = r.def.id, stars = r.stars, arrows = r.shots, shots = r.solution, by = "bot", kit = Play.Kit.name, note = Play.Kit.name == "base" ? null : Play.Kit.summary });
             return true;
         }
 
         /// <summary>Replays the recorded win from a fresh level.</summary>
         public static MissionResult Verify(MissionDef def, EraDef era, string file = null)
         {
-            var res = new MissionResult { def = def, quiver = def.quiver };
             var sol = file != null ? LoadFile(file) : Load(def.id);
+            Play.Kit = Kit.For(sol?.kit ?? "base", def);
+            var res = new MissionResult { def = def, quiver = Play.Quiver(def) };
             if (sol == null) { res.failReason = "no recorded solution"; return res; }
-            if (sol.shots.Count > def.quiver) { res.failReason = $"solution needs {sol.shots.Count} arrows, quiver holds {def.quiver}"; return res; }
+            if (sol.shots.Count > Play.Quiver(def)) { res.failReason = $"solution needs {sol.shots.Count} arrows, quiver holds {Play.Quiver(def)}"; return res; }
             var s = new Sim(def, era);
             int used = 0;
             foreach (var p in sol.shots)
