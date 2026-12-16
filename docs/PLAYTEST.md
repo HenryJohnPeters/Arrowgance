@@ -37,7 +37,7 @@ thread-safe. `--serial` runs everything in one process, which is easier to debug
 | `reach` | Plain-arrow reach against the distance to the farthest objective. |
 | `fan` | Where plain shots land, angle by angle. |
 | `shot <m> <ang> <draw>... [--wait s]` | Fire plain shots and print hits, moved pieces and the log. |
-| `fly <m> <ang> <draw> <steerStart> x y ...` | Fire and steer through waypoints, printing the flight. |
+| `fly <m> <ang> <draw> <steerStart> x y ...` | Fire and steer through waypoints, printing the flight. It is a dry run: it lists the boosts and focus pickups it passes but does not apply them, so a route that relies on a boost flies differently under `try`. |
 | `break <m> <x> <y>` | Destroy the piece nearest a point and watch what follows. |
 | `pull <m> <label> [--at s] [--then s]` | Pull one mechanism from `mech` (any part of its label, e.g. `"rope r7"` or `Lever`) at time `--at`. Prints everyone's whereabouts every 0.5 s for 3 s, then after `--then` more seconds, then the log. |
 
