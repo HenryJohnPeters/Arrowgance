@@ -122,6 +122,22 @@ namespace ArrowDynamics.Playtest
                 Console.WriteLine($"left: targets {r.targetsLeft}, objectives {r.objectivesLeft}, captives {r.captivesLeft}");
                 return r.solved ? 0 : 1;
             }
+            if (cmd == "robust")
+            {
+                // robust <mission ...> [--file f.json]: nudge each recorded shot and count the wins.
+                string file = Arg(args, "--file");
+                foreach (var m in Select(args.Skip(1).Where(a => !a.StartsWith("--") && a != file).ToArray()))
+                {
+                    var sol = file != null ? Solutions.LoadFile(file) : Solutions.Load(m.id);
+                    if (sol == null) { Console.WriteLine($"{m.id}: no recorded solution"); continue; }
+                    var era = EraCatalog.Get(m.eraId);
+                    if (!Solutions.Wins(m, era, sol)) { Console.WriteLine($"{m.id}: the recorded shots do not win"); continue; }
+                    var lines = Solutions.Robust(m, era, sol, out int w, out int t);
+                    Console.WriteLine($"{m.id}: {w}/{t} nudged shots still win ({100 * w / Math.Max(1, t)}%)");
+                    foreach (var l in lines) Console.WriteLine("  " + l);
+                }
+                return 0;
+            }
             if (cmd == "settle")
             {
                 // settle <mission>: wake everything, let it come to rest, and print where loose pieces end

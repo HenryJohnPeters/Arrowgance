@@ -59,6 +59,47 @@ namespace ArrowDynamics.Playtest
             return true;
         }
 
+        /// <summary>Does this shot script win from a fresh level?</summary>
+        public static bool Wins(MissionDef def, EraDef era, Solution sol)
+        {
+            Play.Kit = Kit.For(sol.kit ?? "base", def);
+            var s = new Sim(def, era);
+            foreach (var p in sol.shots) { if (s.failed || s.Complete) break; Play.Fire(s, p); }
+            return s.Complete && !s.failed;
+        }
+
+        private static ShotPlan Copy(ShotPlan p) => new ShotPlan { wait = p.wait, angle = p.angle, draw = p.draw, steerGoal = p.steerGoal, steerStart = p.steerStart, route = p.route != null ? new List<System.Numerics.Vector2>(p.route) : null, why = p.why, lever = p.lever };
+
+        /// <summary>
+        /// How forgiving is each shot? Each one in turn is loosed a little off (aim, draw, timing,
+        /// when the steering starts) with the rest as recorded. A person's thumb is not a protractor:
+        /// a shot that only wins dead on is a shot most players will miss.
+        /// </summary>
+        public static List<string> Robust(MissionDef def, EraDef era, Solution sol, out int wins, out int total)
+        {
+            var lines = new List<string>(); wins = 0; total = 0;
+            for (int i = 0; i < sol.shots.Count; i++)
+            {
+                var o = sol.shots[i];
+                var tries = new List<(string label, Action<ShotPlan> nudge)>();
+                foreach (float d in new[] { -2f, -1f, -0.5f, 0.5f, 1f, 2f }) tries.Add(($"angle {d:+0.0;-0.0}°", p => p.angle += d));
+                foreach (float d in new[] { -0.03f, 0.03f }) tries.Add(($"draw {d:+0.00;-0.00}", p => p.draw = Math.Clamp(p.draw + d, 0.1f, 1f)));
+                foreach (float d in new[] { -0.25f, 0.25f, 0.5f }) if (o.wait + d >= 0.05f) tries.Add(($"wait {d:+0.00;-0.00}s", p => p.wait += d));
+                if (o.route != null || o.steerGoal != null)
+                    foreach (float d in new[] { -0.15f, 0.15f }) if (o.steerStart + d >= 0f) tries.Add(($"steer {d:+0.00;-0.00}s", p => p.steerStart += d));
+                int w = 0; var fails = new List<string>();
+                foreach (var (label, nudge) in tries)
+                {
+                    var alt = new Solution { mission = sol.mission, kit = sol.kit, shots = sol.shots.Select(Copy).ToList() };
+                    nudge(alt.shots[i]);
+                    if (Wins(def, era, alt)) w++; else fails.Add(label);
+                }
+                wins += w; total += tries.Count;
+                lines.Add($"shot {i + 1}: {w}/{tries.Count} nudges still win" + (fails.Count > 0 ? "; fails at " + string.Join(", ", fails) : ""));
+            }
+            return lines;
+        }
+
         /// <summary>Replays the recorded win from a fresh level.</summary>
         public static MissionResult Verify(MissionDef def, EraDef era, string file = null)
         {
