@@ -181,6 +181,18 @@ player-caused break, blast or cut.
   - 19 missions it could not crack were solved by hand with `try`. Each hand solution was
     checked against small changes in angle, draw and timing.
 
+- **Fiddly hand solutions eased.** Four hand solutions won in the harness but were too tight for
+  a thumb. `robust` now measures this: each shot is loosed a little off (angle ±0.5/1/2°, draw
+  ±0.03, wait −0.25/+0.25/+0.5 s, steering start ±0.15 s) and the wins are counted. The levels
+  were changed until every nudge wins:
+
+  | Mission | Before | After | Change |
+  |---|---|---|---|
+  | prehistoric_14 | 27/35 (last shot 3/11) | 36/36 | The gas pod sits between the two stalactites, so one pop drops both; the timber is 2 m lower; a focus pickup at the foot of the climb. |
+  | prehistoric_08 | 21/26 (second shot 9/13) | 26/26 | The spearman turns under the cage (drop window 0.8 s → 1.7 s) and always hears the first crash; a longer vine on the ice block; a taller clear-ice window. |
+  | sixties_18 | 35/38 (first shot 9/12) | 38/38 | A focus pickup just inside the fuel hatch. |
+  | future_13 | 26/39 | 39/39 | A lower deflector, a slower laser blink, a lower garden block, a shorter drone patrol and a third focus pickup. |
+
 ## Still open
 
 Nothing found by the playtest is left unfixed. What a headless harness cannot settle:
@@ -192,13 +204,13 @@ Nothing found by the playtest is left unfixed. What a headless harness cannot se
   - rope bridges under load
   - catapult releases
   - ragdolls on moving vehicles
-- **Tight hand solutions.** They win in the harness, but a person may find them fiddly. Tune
-  them from real play data, for example by adding a focus pickup or widening a gap:
-  - prehistoric_14: the last shot is a 190 m shot that wins at about 4 of 7 angles within
-    ±0.6°.
-  - prehistoric_08: the second shot must be loosed within 0.6 s.
-  - sixties_18: the first shot wins only between 3° and 4.5°.
-  - future_13: the third shot uses a narrow line that a person would simply steer over.
+- **Other hand solutions still a little tight.** `robust` on the other 15 hand solutions finds
+  most shots survive ±1° and ±0.25 s, but these fail inside that range: sixties_13's first shot
+  (3/11: fails at ±0.5° and ±0.03 draw) and west_18's first shot (−1° and steering ±0.15 s),
+  which are being eased next; and, more mildly, medieval_12 and medieval_16 (−1°), prehistoric_06
+  (−0.5° on the third shot), prehistoric_16 (±0.03 draw), roman_17 (+0.5° and +1° on the second
+  shot) and future_09 (+0.25 s wait). Bot solutions were not tuned for this; they show only that
+  a line exists, and a player will find their own.
 - **Harness limits worth knowing.**
   - Between shots the harness waits until the world is calm (up to 14 s); a player can shoot
     sooner.
