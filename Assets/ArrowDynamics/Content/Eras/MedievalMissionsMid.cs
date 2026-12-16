@@ -320,9 +320,9 @@ namespace ArrowDynamics.Content
                 .Outro("hero", "The hoardings went up and the gate came down. Lady Mortlake has surrendered to Pemberton and asked who Blackthorne should send the bill to.")
                 .Hint("Light arrows at the camp torch. The wind over the walls pushes back. The gate: down the murder hole, or round through the bailey.");
 
-            m.Ground(-10, 10, 34, 10, 40, 6, 56, 6, 56, 1, 67.6f, 1, 67.6f, 6, 160, 6);
-            m.Water(56, 1, 67.6f, 4.5f);
-            m.Platform(Mat.Wood, 55.6f, 68, 6, 0.5f);                      // the bridge over the moat
+            m.Ground(-10, 10, 34, 10, 40, 6, 62, 6, 62, 1, 73.6f, 1, 73.6f, 6, 160, 6);
+            m.Water(62, 1, 73.6f, 4.5f);
+            m.Platform(Mat.Wood, 61.6f, 74, 6, 0.5f);                      // the bridge over the moat
 
             // Pemberton's camp: a torch on a pole, and the abandoned catapult.
             m.Block(Mat.Wood, 19.8f, 10, 20.2f, 12.6f);
@@ -331,44 +331,44 @@ namespace ArrowDynamics.Content
             m.Lever(32.6f, 10).Does(arm, Verb.Release);
 
             // Gatehouse: portcullis down, murder hole, the defenders' oil, and the gate.
-            m.Block(Mat.Stone, 68, 11, 71.4f, 22);
-            m.Block(Mat.Stone, 73.4f, 11, 78, 22);
-            m.Block(Mat.Stone, 68, 22, 68.8f, 23.2f);
-            m.Prop("portcullis", 69.7f, 6);
-            m.Prop("cauldron", 72.4f, 6);
-            m.Prop("gate", 75.4f, 6).Hp(60);
-            m.Box(Mat.Wood, 75.7f, 22, 4.6f, 2.6f).Static().Flammable().Hp(45).Objective();
-            m.Prop("powder_keg", 76.6f, 24.6f);
-            m.Guard("med_archer", 70, 22).Bark("Lady says it's a lock-in. Nobody in, nobody out, nobody paid.");
+            m.Block(Mat.Stone, 74, 11, 77.4f, 22);
+            m.Block(Mat.Stone, 79.4f, 11, 84, 22);
+            m.Block(Mat.Stone, 74, 22, 74.8f, 23.2f);
+            m.Prop("portcullis", 75.7f, 6);
+            m.Prop("cauldron", 78.4f, 6);
+            m.Prop("gate", 81.4f, 6).Hp(60);
+            m.Box(Mat.Wood, 81.7f, 22, 4.6f, 2.6f).Static().Flammable().Hp(45).Objective();
+            m.Prop("powder_keg", 82.6f, 24.6f);
+            m.Guard("med_archer", 76, 22).Bark("Lady says it's a lock-in. Nobody in, nobody out, nobody paid.");
 
             // The bailey.
-            m.Guard("med_guard", 90, 6).Patrol(82, 98);
-            m.Guard("med_knight", 100.5f, 6).Sentry();
-            m.Civilian("med_peasant", 94, 6).Busy().Bark("I just do the stables. Nobody besieges the stables.");
-            m.Prop("hay_bale", 85.6f, 6);
-            m.Prop("hay_bale", 85.6f, 7);
-            m.Prop("barrel", 87.4f, 6);
-            m.Prop("torch", 103.6f, 9.6f);
+            m.Guard("med_guard", 96, 6).Patrol(88, 104);
+            m.Guard("med_knight", 106.5f, 6).Sentry();
+            m.Civilian("med_peasant", 100, 6).Busy().Bark("I just do the stables. Nobody besieges the stables.");
+            m.Prop("hay_bale", 91.6f, 6);
+            m.Prop("hay_bale", 91.6f, 7);
+            m.Prop("barrel", 93.4f, 6);
+            m.Prop("torch", 109.6f, 9.6f);
 
             // The keep, with the second hoarding and the second keg.
-            m.Block(Mat.Stone, 104, 6, 112, 24);
-            m.Box(Mat.Wood, 108, 24, 9, 2.6f).Static().Flammable().Hp(45).Objective();
-            m.Prop("powder_keg", 109.6f, 26.6f);
-            m.Guard("med_archer", 106, 26.6f);
+            m.Block(Mat.Stone, 110, 6, 118, 24);
+            m.Box(Mat.Wood, 114, 24, 9, 2.6f).Static().Flammable().Hp(45).Objective();
+            m.Prop("powder_keg", 115.6f, 26.6f);
+            m.Guard("med_archer", 112, 26.6f);
 
             // The wind off the battlements.
-            m.Wind(62, 23, 124, 36, -8, 0);
+            m.Wind(68, 23, 130, 36, -8, 0);
 
             m.Focus(40, 18).Boost(46, 28);
-            m.Coins(52, 26, 66, 30, 3);                                    // up over the gatehouse
-            m.Coins(72.4f, 30, 72.4f, 23.5f, 3);                           // straight down the murder hole
-            m.Focus(88, 18).Coins(84, 14, 80, 9, 3);                       // or round through the bailey
-            m.Relic(72.4f, 16);                                            // halfway down the murder hole
+            m.Coins(56, 26, 70, 30, 3);                                    // up over the gatehouse
+            m.Coins(78.4f, 30, 78.4f, 23.5f, 3);                           // straight down the murder hole
+            m.Focus(94, 18).Coins(90, 14, 86, 9, 3);                       // or round through the bailey
+            m.Relic(78.4f, 16);                                            // halfway down the murder hole
 
-            m.Decor("tent", 8, 10, 1f, -2).Decor("banner", 24, 10, 1f, -1).Decor("cart", 38, 8.6f, 1f, -2).Decor("castle_window", 108, 15, 1f, 1)
-             .Decor("banner", 75, 13.5f, 1f, 1).Decor("shield_wall", 69.4f, 16, 1f, 1).Decor("well", 96, 6, 0.9f, -1).Decor("oak_tree", 124, 6, 1.2f, -2)
-             .Decor("oak_tree", 140, 6, 1.1f, -2).Decor("grass_tuft", 46, 6).Decor("rope_coil", 26, 10).Decor("bush", 118, 6);
-            m.Wildlife("crow", 108, 30, 4).Wildlife("chicken", 90, 6, 3).Wildlife("rabbit", 44, 6, 2);
+            m.Decor("tent", 8, 10, 1f, -2).Decor("banner", 24, 10, 1f, -1).Decor("cart", 38, 8.6f, 1f, -2).Decor("castle_window", 114, 15, 1f, 1)
+             .Decor("banner", 81, 13.5f, 1f, 1).Decor("shield_wall", 75.4f, 16, 1f, 1).Decor("well", 102, 6, 0.9f, -1).Decor("oak_tree", 128, 6, 1.2f, -2)
+             .Decor("oak_tree", 140, 6, 1.1f, -2).Decor("grass_tuft", 50, 6).Decor("rope_coil", 26, 10).Decor("bush", 122, 6);
+            m.Wildlife("crow", 114, 30, 4).Wildlife("chicken", 96, 6, 3).Wildlife("rabbit", 44, 6, 2);
 
             m.Optional(OptKind.StandardOnly).Optional(OptKind.SpareGuards);
             return m.Build();
