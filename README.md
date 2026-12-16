@@ -21,6 +21,8 @@ Composited from real mission data and the game's own art by `tools/art/preview_s
 
 ![The cast](docs/previews/09_cast.jpg)
 
+![Directed moments: opening titles, a target's name card, a boss's entrance, the final shot](docs/previews/10_cinematics.jpg)
+
 ## Opening the project
 
 1. Install **Unity 6000.3** (see `ProjectSettings/ProjectVersion.txt`) with the Android and/or iOS build modules.

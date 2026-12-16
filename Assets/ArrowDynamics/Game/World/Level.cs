@@ -72,6 +72,19 @@ namespace ArrowDynamics.Game
 
         public bool Complete => !failed && targetsLeft <= 0 && captivesLeft <= 0 && objectivesLeft <= 0;
 
+        /// <summary>Where the latest objective was settled (a mark down, a captive freed, a target destroyed), for the kill-cam.</summary>
+        public Vector2 DecisivePos { get; private set; }
+        /// <summary>The character involved in <see cref="DecisivePos"/>, if there was one.</summary>
+        public Actor DecisiveActor { get; private set; }
+        public float DecisiveTime { get; private set; } = -99f;
+
+        private void NoteDecisive(Vector2 at, Actor actor)
+        {
+            DecisivePos = at;
+            DecisiveActor = actor;
+            DecisiveTime = Time.unscaledTime;
+        }
+
         public Piece FindPiece(string id) => !string.IsNullOrEmpty(id) && _pieceById.TryGetValue(id, out var p) ? p : null;
 
         // ------------------------------------------------------------------ wiring
@@ -157,6 +170,7 @@ namespace ArrowDynamics.Game
             {
                 case ActorRole.Target: case ActorRole.Boss:
                     targetsLeft = Mathf.Max(0, targetsLeft - 1);
+                    NoteDecisive(a.Centre, a);
                     break;
                 case ActorRole.Hostage:
                     Fail("A captive was lost.");
@@ -177,6 +191,7 @@ namespace ArrowDynamics.Game
         public void OnCaptiveFreed(Actor a)
         {
             captivesLeft = Mathf.Max(0, captivesLeft - 1);
+            NoteDecisive(a.Centre, a);
             score.OnHostageFreed((a.Position + Vector2.up * 1.6f).C());
             Game.Audio.PlayAt(Sfx.Cheer, a.Position, 0.9f);
             Game.Fx.Play(FxType.Stars, a.Position + Vector2.up * 1.6f, 1f, default, new Color(0.6f, 0.9f, 1f));
@@ -191,7 +206,7 @@ namespace ArrowDynamics.Game
         public void OnPieceDestroyed(Piece p, Cause cause)
         {
             score.OnPieceDestroyed(cause, p.Position.C(), p.Has(PieceFlags.Objective));
-            if (p.Has(PieceFlags.Objective)) { objectivesLeft = Mathf.Max(0, objectivesLeft - 1); ObjectivesChanged?.Invoke(); }
+            if (p.Has(PieceFlags.Objective)) { objectivesLeft = Mathf.Max(0, objectivesLeft - 1); NoteDecisive(p.Position, null); ObjectivesChanged?.Invoke(); }
             if (p.Has(PieceFlags.Protected)) Fail("Something that had to survive did not.");
             // Whatever it was holding up is now loose.
             foreach (var r in ropes) if (!r.cut && r.Attaches(p)) r.Cut(cause, p.Position, false);
@@ -205,7 +220,7 @@ namespace ArrowDynamics.Game
         public void OnSwitchTriggered(SwitchObj s, Cause cause)
         {
             score.OnSwitch(((Vector2)s.transform.position).C(), s.def.objective);
-            if (s.def.objective) { objectivesLeft = Mathf.Max(0, objectivesLeft - 1); ObjectivesChanged?.Invoke(); }
+            if (s.def.objective) { objectivesLeft = Mathf.Max(0, objectivesLeft - 1); NoteDecisive(s.transform.position, null); ObjectivesChanged?.Invoke(); }
         }
 
         public void Bark(Actor a, string line) => Barked?.Invoke(a, line);

@@ -28,8 +28,27 @@ Game.Boot (before the first scene)
                          ├─ Level         builds MissionDef → GameObjects over several frames
                          ├─ Archer        slingshot aiming, trajectory guide, bow animation
                          ├─ ArrowController  Core.ArrowFlight + swept collision + Core.Impact
+                         ├─ Director      directed moments: intro titles, final shot, kill-cam, verdict
                          └─ ReplayRecorder   low-res second camera → RGB565 frames → GIF
 ```
+
+## Direction
+
+`Director` makes the moments that decide a contract look like a film. It asks the camera for
+framings, the clock for slow motion and the mixer to muffle. It tells the HUD to show letterbox
+bars and titles and to fade out its gauges. Ordinary aiming and flight are left alone.
+
+| Moment | When | What happens |
+|---|---|---|
+| Opening titles | First visit to a mission | A wide establishing shot under the contract's title. Then a close-up of each mark (boss, up to two targets, a captive), with a name card and the character's own line, slightly slowed. Then the long pan back to the archer. Tap to skip. Retries and dailies get one look at the mark and the pan. |
+| Final shot | The arrow is about 0.2 s of flight from the last mark | The world drops to 15% speed and the camera rides the arrow in at a 3° Dutch angle. |
+| Kill-cam | The contract is settled | The camera closes on whatever settled it and follows a falling body, then eases out. |
+| Boss turn | A boss changes phase | Bars, a beat of slow motion and a hard look at the boss. The boss bar stays visible. |
+| Verdict | Won or lost | "Contract fulfilled" is stamped over a slow push-in; "Contract failed" over a slow pull-back. |
+
+Every directed moment lasts under three seconds, apart from the skippable intro. The camera's
+tilt and handheld sway are reset when the session ends. The scene overlays follow the real
+camera transform, so a tilted or shaken view never shows their edges.
 
 ## The arrow
 

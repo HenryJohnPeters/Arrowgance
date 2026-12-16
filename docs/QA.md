@@ -27,8 +27,9 @@ This environment has no Unity licence, so the game has been compiled but not yet
 2. **Each mission's primary solution.** Play every mission once at base stats with standard arrows. The shot solver shows that targets are reachable, not that a contraption fires.
 3. **Performance.** Profile on a low-end Android (Mali-G52 class) at the "Balanced" tier. Watch the atlas packing time on load, the audio first-run render (about 4–6 s of worker time on first launch, cached after that), and the per-frame `Level.UpdateStreaming`.
 4. **Screens.** Check 16:9, 19.5:9 and 4:3 (iPad) with notches. The UI uses a safe-area root and a 1920×1080 reference matched on height.
-5. **Audio mix.** Listen on phone speakers: music level against effects, and whether the hero motif is recognisable across eras.
-6. **Monetisation.** Connect the real store and advert providers (see MONETISATION.md) and test purchase, restore and reward flows on TestFlight and Play internal testing.
+5. **Cinematics.** Time the first-visit intro on a typical mission (about 6–9 s before the skip). Check that the final-shot bullet time fires on the last mark and rarely on a miss, that the kill-cam stays fresh across a play session, that the title cards clear notches at 19.5:9, and that a tap always skips straight to the bow.
+6. **Audio mix.** Listen on phone speakers: music level against effects, and whether the hero motif is recognisable across eras.
+7. **Monetisation.** Connect the real store and advert providers (see MONETISATION.md) and test purchase, restore and reward flows on TestFlight and Play internal testing.
 
 ## Mobile performance assessment (December 2026)
 
@@ -65,6 +66,7 @@ The replay buffers are the largest single item. If low-end devices run short of 
 - Button press effects go idle once settled. Before, they rewrote every button's scale every frame.
 - The aim guide does at most 17 line casts against a fixed layer mask, and only while aiming.
 - The HUD's per-frame elements are on their own nested canvases: score pops and the touch indicators no longer force the main HUD canvas to rebuild.
+- Cinematics are cheap. The letterbox is two black quads on a nested canvas and changes only while it moves. Title cards exist only while they are on screen. The final-shot check is one ray cast per frame, and only while the last mark is the only one left.
 
 **What to profile first on a device**, most likely problems first:
 

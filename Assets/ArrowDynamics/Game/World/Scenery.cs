@@ -261,17 +261,23 @@ namespace ArrowDynamics.Game
 
             float focus = Game.Clock.Focus01;
             _focusTint.enabled = focus > 0.01f;
+            // Overlays ride the real camera (shake, tilt and all) so their edges never show.
+            var camT = cam.transform;
+            Vector3 cp = camT.position;
             for (int i = 0; i < _overlays.Length; i++)
             {
                 var o = _overlays[i];
                 if (o == null || !o.enabled) continue;
-                o.transform.position = new Vector3(c.x, c.y, 0f);
+                o.transform.SetPositionAndRotation(new Vector3(cp.x, cp.y, 0f), camT.rotation);
                 float unitsW = o.sprite.rect.width / o.sprite.pixelsPerUnit, unitsH = o.sprite.rect.height / o.sprite.pixelsPerUnit;
                 o.transform.localScale = new Vector3((hw * 2f + 0.5f) / unitsW, (hh * 2f + 0.5f) / unitsH, 1f);
             }
             if (_focusTint.enabled) _focusTint.color = new Color(0.08f, 0.2f, 0.45f, 0.16f * focus);
-            // Focus narrows the world: the vignette closes in as time slows.
-            _vignette.color = new Color(0f, 0f, 0f, Mathf.Min(0.85f, _vignetteAlpha + 0.28f * focus));
+            // Focus narrows the world: the vignette closes in as time slows, and a directed moment
+            // (letterboxed) closes it a little further.
+            var session = Game.Session;
+            float cinema = session != null && session.Director != null ? session.Director.Bars01 : 0f;
+            _vignette.color = new Color(0f, 0f, 0f, Mathf.Min(0.85f, _vignetteAlpha + 0.28f * focus + 0.12f * cinema));
             if (_sun != null)
             {
                 // The sun (or moon) breathes very slightly, so a still sky never looks frozen.

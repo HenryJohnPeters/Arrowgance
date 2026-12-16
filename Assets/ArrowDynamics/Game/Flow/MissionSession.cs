@@ -61,6 +61,8 @@ namespace ArrowDynamics.Game
         public Archer Archer { get; private set; }
         public Phase State { get; private set; } = Phase.Loading;
         public ReplayRecorder Recorder { get; private set; }
+        /// <summary>Directs the cinematic moments: intro, final shot, kill-cam, closing frame.</summary>
+        public Director Director { get; private set; }
 
         public readonly List<ArrowType> Quiver = new List<ArrowType>();
         public ArrowType Selected { get; private set; }
@@ -100,8 +102,6 @@ namespace ArrowDynamics.Game
         private Vector2 _poi;
         private float _poiUntil;
         private Vector2 _scoutPos;
-        private Vector2 _introFrom, _introTo;
-        private float _introLength;
         private bool _splitUsed;
         private float _wonAt = -1f;
         private bool _sawFocusPrompt, _focusPromptOpen;
@@ -157,25 +157,15 @@ namespace ArrowDynamics.Game
             _whistle = Game.Audio.StartLoop(Sfx.ArrowLoop, 0f);
             _focusLoop = Game.Audio.StartLoop(Sfx.FocusLoop, 0f);
 
-            // Opening pan: from whatever the contract is about, back to the archer.
-            _introTo = AimFraming(out float aimSize);
-            _introFrom = FirstPointOfInterest();
-            _introLength = Mathf.Clamp(Vector2.Distance(_introFrom, _introTo) / 26f, 1.4f, 3.6f) + 1.0f;
-            Game.Cam.Snap(_introFrom, 11f);
-            if (boss) Game.Audio.Sting("boss_intro", 0.9f);
+            // Opening titles: the full sequence on a first visit, a quick look at the mark on a retry.
+            Director = gameObject.AddComponent<Director>();
+            Director.Bind(this);
+            Director.BeginIntro(Daily == null && profile.Record(Mission.id) == null);
             SetState(Phase.Intro);
         }
 
-        private Vector2 FirstPointOfInterest()
-        {
-            foreach (var a in Level.actors) if (a.def.role == ActorRole.Boss) return a.Centre;
-            foreach (var a in Level.actors) if (a.def.role == ActorRole.Target || a.def.role == ActorRole.Hostage) return a.Centre;
-            foreach (var p in Level.pieces) if (p.Has(PieceFlags.Objective)) return p.Position;
-            foreach (var s in Level.switches) if (s.def.objective) return s.transform.position;
-            return new Vector2(Level.Bounds.xMax * 0.7f, Level.ArcherFeet.y + 6f);
-        }
-
-        private Vector2 AimFraming(out float size)
+        /// <summary>Where the camera sits while aiming: the archer on the left third, looking down the shot.</summary>
+        internal Vector2 AimFraming(out float size)
         {
             size = CameraRig.BaseSize + Archer.Draw01 * 2.2f;
             float hw = size * Game.Cam.Cam.aspect;
@@ -245,6 +235,7 @@ namespace ArrowDynamics.Game
             Archer.SetNocked(Selected, true);
             FailReason = null;
             _finishedRaised = false;
+            Director.Resume();
             QuiverChanged?.Invoke();
             SetState(Phase.Aiming);
         }
@@ -267,6 +258,8 @@ namespace ArrowDynamics.Game
                 case Phase.Won: case Phase.Lost: TickEnded(); break;
             }
             UpdateLoops();
+            // Last, so a directed framing overrides the ordinary one this frame.
+            Director.Tick(real);
         }
 
         private void TickClock(float dt)
@@ -281,12 +274,9 @@ namespace ArrowDynamics.Game
 
         private void TickIntro()
         {
-            float hold = 0.9f;
-            float k = Mathf.Clamp01((_phaseTime - hold) / Mathf.Max(0.1f, _introLength - hold));
-            k = k * k * (3f - 2f * k);
-            Game.Cam.Want(Vector2.Lerp(_introFrom, _introTo, k), Mathf.Lerp(11f, CameraRig.BaseSize, k), 0.25f);
             bool skip = Pointer.Down && !Pointer.StartedOnUi && _phaseTime > 0.4f;
-            if (_phaseTime >= _introLength || skip)
+            if (skip) Director.SkipIntro();
+            if (!Director.InIntro)
             {
                 Pointer.Reset();
                 SetState(Phase.Aiming);
@@ -409,6 +399,7 @@ namespace ArrowDynamics.Game
                 Vector2 lead = Vector2.ClampMagnitude(v * 0.32f, 9f);
                 float size = Mathf.Lerp(9.5f, 13.5f, Mathf.InverseLerp(12f, 50f, speed)) * (flight.focusing ? 0.86f : 1f);
                 Game.Cam.Want(Arrow.Position + lead, size, flight.focusing ? 0.1f : 0.16f);
+                Director.WatchFlight(Arrow);
             }
             else
             {
@@ -465,6 +456,7 @@ namespace ArrowDynamics.Game
             Game.Fx.Play(FxType.Stars, at + Vector2.up * 0.8f, 2.2f, default, new Color(1f, 0.85f, 0.35f));
             Game.Fx.Play(FxType.Ring, at, 2.6f, default, new Color(1f, 0.92f, 0.6f, 0.7f));
             Game.Cam.Punch(0.7f);
+            Director.Verdict(true, at, null);
             Game.Audio.PlayMusic(null);
             Game.Audio.Sting("victory");
             Haptics.Play(Haptic.Success);
@@ -477,6 +469,7 @@ namespace ArrowDynamics.Game
             FailReason = string.IsNullOrEmpty(reason) ? "The contract fell through." : reason;
             Score.stats.arrowsLeft = Quiver.Count;
             Score.stats.time = Elapsed;
+            Director.Verdict(false, Time.unscaledTime < _poiUntil ? _poi : Game.Cam.Position, FailReason);
             Game.Audio.Sting("defeat", 0.8f);
             Haptics.Play(Haptic.Failure);
             SetState(Phase.Lost);
@@ -485,8 +478,9 @@ namespace ArrowDynamics.Game
         private void TickEnded()
         {
             Game.Cam.Want(Time.unscaledTime < _poiUntil ? _poi : Game.Cam.Position, 11f, 0.5f);
-            if (_finishedRaised || _phaseTime < 1.3f) return;
+            if (_finishedRaised || _phaseTime < Director.VerdictSeconds) return;
             _finishedRaised = true;
+            Director.Release();
             Finished?.Invoke(State == Phase.Won);
         }
 
@@ -502,8 +496,10 @@ namespace ArrowDynamics.Game
 
         private void OnObjectives()
         {
-            // The last target dropping deserves a beat of slow motion.
-            if (Level.Complete && State != Phase.Won) Game.Clock.SlowFor(0.25f, 0.7f);
+            // The last target dropping gets the kill-cam.
+            if (!Level.Complete || State == Phase.Won) return;
+            bool fresh = Time.unscaledTime - Level.DecisiveTime < 0.5f;
+            Director.KillCam(fresh ? Level.DecisivePos : (Time.unscaledTime < _poiUntil ? _poi : ArrowPosition), fresh ? Level.DecisiveActor : null);
         }
 
         private void UpdateLoops()

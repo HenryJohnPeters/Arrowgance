@@ -489,6 +489,7 @@ namespace ArrowDynamics.Game
                 level.RunActions(def.phases[i].actions, cause);
                 Game.Audio.PlayAt(Info.machine ? Sfx.RobotDeath : Sfx.BeastRoar, Position, 0.8f, 0.7f);
                 Game.Cam.Shake(0.5f, Position);
+                if (def.role == ActorRole.Boss && Game.Session != null && Game.Session.Director != null) Game.Session.Director.Beat(this);
             }
         }
 

@@ -48,6 +48,7 @@ namespace ArrowDynamics.Game
         private string _wantMusic, _playingMusic;
         private float _musicFade = 1f;
         private float _focus;
+        private float _cinema;
         private float _duck;
         private string _cacheDir;
         private int _sfxTotal, _sfxDone;
@@ -247,7 +248,7 @@ namespace ArrowDynamics.Game
             v.loop = false;
             v.volume = Mathf.Clamp01(volume) * SfxVolume;
             // Slow motion drags pitch down with it; a little random detune keeps repeats from sounding stamped.
-            v.pitch = pitch * Mathf.Lerp(1f, 0.62f, _focus) * (1f + ((float)_random.NextDouble() - 0.5f) * 0.06f);
+            v.pitch = pitch * Mathf.Lerp(1f, 0.62f, Muffle) * (1f + ((float)_random.NextDouble() - 0.5f) * 0.06f);
             v.panStereo = Mathf.Clamp(pan, -1f, 1f);
             v.Play();
         }
@@ -310,6 +311,14 @@ namespace ArrowDynamics.Game
         /// <summary>0 = normal time, 1 = fully focused: muffles the score and drops effect pitch.</summary>
         public void SetFocus(float amount) => _focus = Mathf.Clamp01(amount);
 
+        /// <summary>
+        /// 0..1 how far a directed moment (kill-cam, closing shot) pulls the mix under, the same way
+        /// focus does. The deeper of the two wins.
+        /// </summary>
+        public void SetCinema(float amount) => _cinema = Mathf.Clamp01(amount);
+
+        private float Muffle => Mathf.Max(_focus, _cinema);
+
         private void Update()
         {
             DrainReady();
@@ -334,16 +343,17 @@ namespace ArrowDynamics.Game
             _musicFade = Mathf.MoveTowards(_musicFade, 1f, dt / 1.6f);
             var cur = _aIsCurrent ? _musicA : _musicB;
             var old = _aIsCurrent ? _musicB : _musicA;
-            float master = MusicVolume * 0.8f * (1f - 0.6f * _duck) * (1f - 0.25f * _focus);
+            float muffle = Muffle;
+            float master = MusicVolume * 0.8f * (1f - 0.6f * _duck) * (1f - 0.25f * muffle);
             cur.volume = _playingMusic == null ? Mathf.MoveTowards(cur.volume, 0f, dt) : master * _musicFade;
             old.volume = Mathf.MoveTowards(old.volume, 0f, dt * MusicVolume / 1.6f + 0.0005f);
             if (old.volume <= 0.001f && old.isPlaying) old.Stop();
             if (_playingMusic == null && cur.volume <= 0.001f && cur.isPlaying) cur.Stop();
 
-            float cutoff = Mathf.Lerp(22000f, 900f, _focus * _focus);
+            float cutoff = Mathf.Lerp(22000f, 900f, muffle * muffle);
             _lowPassA.cutoffFrequency = Mathf.Lerp(_lowPassA.cutoffFrequency, cutoff, U.Damp(10f, dt));
             _lowPassB.cutoffFrequency = _lowPassA.cutoffFrequency;
-            float musicPitch = Mathf.Lerp(1f, 0.94f, _focus);
+            float musicPitch = Mathf.Lerp(1f, 0.94f, muffle);
             cur.pitch = Mathf.Lerp(cur.pitch, musicPitch, U.Damp(8f, dt));
 
             for (int i = 0; i < _loops.Count; i++)
