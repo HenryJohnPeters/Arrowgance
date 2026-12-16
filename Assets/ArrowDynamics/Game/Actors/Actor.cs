@@ -269,31 +269,35 @@ namespace ArrowDynamics.Game
                 // Walls and ledges turn us round rather than walking into them or off them.
                 Vector2 probe = pos + new Vector2(0f, 0.5f * Info.scale);
                 var wall = Physics2D.Raycast(probe, new Vector2(_dir, 0f), 0.6f * Info.scale + 0.2f, Layers.WorldMask);
-                // Two probes, so a seam (a trapdoor's gap, two blocks butted together) isn't a cliff.
+                // Two probes 0.4 m apart, so a seam (a trapdoor's gap, a rope bridge's end) isn't a cliff.
                 bool ledge = !Physics2D.Raycast(pos + new Vector2(_dir * 0.7f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask)
-                          && !Physics2D.Raycast(pos + new Vector2(_dir * 0.45f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask);
+                          && !Physics2D.Raycast(pos + new Vector2(_dir * 0.3f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask);
                 // Patrols turn at props too, rather than bulldozing barrels and walking into live
                 // power cells. Marchers and the freed keep going: their route is the objective.
                 bool roaming = _state != State.March && _state != State.Freed;
-                bool prop = false;
-                if (roaming)
+                bool prop = false, harm = false;
+                // Look as far ahead as the body reaches (a hound's head is well forward) at knee and chest height.
+                float reach = (Info.rig == Rig.Quadruped ? 1.3f : 0.6f) * Info.scale + 0.2f;
+                foreach (float h in PropProbeHeights)
                 {
-                    // Look as far ahead as the body reaches (a hound's head is well forward) at knee and chest height.
-                    float reach = (Info.rig == Rig.Quadruped ? 1.3f : 0.6f) * Info.scale + 0.2f;
-                    foreach (float h in PropProbeHeights)
+                    int n = Physics2D.Raycast(pos + new Vector2(0f, h * Info.scale), new Vector2(_dir, 0f), PropFilter, PropHits, reach);
+                    for (int i = 0; i < n; i++)
                     {
-                        int n = Physics2D.Raycast(pos + new Vector2(0f, h * Info.scale), new Vector2(_dir, 0f), PropFilter, PropHits, reach);
-                        for (int i = 0; i < n && !prop; i++) prop = PropHits[i].rigidbody != _ground || PropHits[i].rigidbody == null;
+                        if (PropHits[i].rigidbody == _ground && PropHits[i].rigidbody != null) continue;
+                        prop = true;
+                        var hp = PropHits[i].collider.GetComponentInParent<Piece>();
+                        if (hp != null && (hp.Has(PieceFlags.Hazard) || hp.Has(PieceFlags.Electrified))) harm = true;
                     }
                 }
+                if (!roaming) prop = false;
                 if (wall.collider != null || prop || (ledge && roaming))
                 {
                     _dir = -_dir;
                     if (_state == State.Patrol) { if (_dir > 0f) def.patrolMin = pos.x; else def.patrolMax = pos.x; }
                 }
-                // Marchers and the freed keep to their route, but nobody walks off a cliff on purpose:
-                // with the bridge gone they wait at the edge.
-                else if (ledge) { }
+                // Marchers and the freed keep to their route, but nobody walks off a cliff or onto spikes
+                // on purpose: with the bridge gone, or the portcullis down, they wait.
+                else if (ledge || harm) { }
                 else pos.x += _dir * move * dt * TerrainSpeed(pos);
                 rig.Face(_dir < 0f);
             }

@@ -84,7 +84,7 @@ namespace ArrowDynamics.Content
             m.Prop("crate", 40, 6);
             m.Prop("crate", 41.1f, 6);
             m.Prop("crate", 40.5f, 7);
-            m.Prop("barrel", 104, 6);
+            m.Prop("barrel", 44.6f, 6);                         // with the crates, off the walkers' line
             m.Prop("crate_large", 226, 6);
 
             m.Coins(36, 17, 74, 15, 5);

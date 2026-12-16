@@ -1,5 +1,3 @@
 prehistoric_15 "Burning Bridges" [Ambush] quiver 5
 NOT SOLVED: ; left targets 0, objectives 0, captives 0
 events:
-idle issues:
-  marching pre_shaman (Target) died on the way, untouched

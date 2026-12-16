@@ -574,12 +574,22 @@ namespace ArrowDynamics.Playtest
             if (s.actors.Any(a => a.def.behaviour == Behaviour.March))
             {
                 var mr = new Sim(def, era);
+                var props0 = mr.pieces.Where(p => p.Dynamic && p.def.skin != null).ToDictionary(p => p, p => p.body.GetPosition());
                 for (float t = 0f; t < 180f && !mr.failed && !mr.Complete; t += 1f) Play.StepFor(mr, 1f);
-                foreach (var line in mr.log.Where(l => l.Contains("halts at a drop")).Take(3)) res.idleIssues.Add("march route has a drop: " + line);
+                foreach (var kv in props0)
+                {
+                    if (kv.Key.mover != null || kv.Key.carrier != null || kv.Key.def.on != null || w.hinges.Any(h => h.def.pieceA == kv.Key.def.id) || w.ropes.Any(r => r.def.pieceA == kv.Key.def.id || r.def.pieceB == kv.Key.def.id)) continue;
+                    float moved = kv.Key.destroyed ? 99f : Vector2.Distance(kv.Key.body.GetPosition(), kv.Value);
+                    if (moved > 1f && !res.idleIssues.Any(l => l.Contains($"({kv.Key.def.pos.x:0},{kv.Key.def.pos.y:0})")))
+                        res.idleIssues.Add($"{kv.Key.def.skin} at ({kv.Key.def.pos.x:0.0},{kv.Key.def.pos.y:0.0}) {(kv.Key.destroyed ? "broken" : "shoved " + moved.ToString("0.0") + " m")} by the march: it is in the way");
+                }
+                if (Bot.Verbose) foreach (var line in mr.log) Console.WriteLine("    march log: " + line);
+                foreach (var line in mr.log.Where(l => l.Contains("halts at a drop") || l.Contains("halts at a hazard")).Take(3)) res.idleIssues.Add("march route is blocked: " + line);
                 foreach (var a in mr.actors.Where(a => a.def.behaviour == Behaviour.March))
                 {
+                    if (a.Escaped) continue;
                     if (!a.Alive) res.idleIssues.Add($"marching {a.def.kind} ({a.def.role}) died on the way, untouched");
-                    else if (!a.Escaped && !mr.failed && !mr.Complete && Math.Abs(a.Position.X - a.def.exitX) > 2f)
+                    else if (!mr.failed && !mr.Complete && Math.Abs(a.Position.X - a.def.exitX) > 2f)
                         res.idleIssues.Add($"marching {a.def.kind} ({a.def.role}) stuck at ({a.Position.X:0.0},{a.Position.Y:0.0}) after {mr.time:0} s, short of {a.def.exitX:0}");
                 }
             }

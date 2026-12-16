@@ -182,31 +182,33 @@ namespace ArrowDynamics.Playtest
                 var probe = target + new Vector2(0f, 0.5f * info.scale);
                 var wall = sim.RayFirst(probe, probe + new Vector2(_dir * (0.6f * info.scale + 0.2f), 0f), Cat.World);
                 var ledgeFrom = target + new Vector2(_dir * 0.7f, 0.6f);
-                var ledgeNear = target + new Vector2(_dir * 0.45f, 0.6f);
+                var ledgeNear = target + new Vector2(_dir * 0.3f, 0.6f);
                 bool ledge = sim.RayFirst(ledgeFrom, ledgeFrom - new Vector2(0f, 2.2f), Cat.World | Cat.Piece) == null
                           && sim.RayFirst(ledgeNear, ledgeNear - new Vector2(0f, 2.2f), Cat.World | Cat.Piece) == null;
                 bool roaming = _state != State.March && _state != State.Freed;
-                bool prop = false;
-                if (roaming)
+                bool prop = false, harm = false;
+                float reach = (info.rig == Rig.Quadruped ? 1.3f : 0.6f) * info.scale + 0.2f;
+                foreach (float ph in new[] { 0.3f, 0.8f })
                 {
-                    float reach = (info.rig == Rig.Quadruped ? 1.3f : 0.6f) * info.scale + 0.2f;
-                    foreach (float ph in new[] { 0.3f, 0.8f })
+                    var eye = target + new Vector2(0f, ph * info.scale);
+                    foreach (var h in sim.RayAll(eye, eye + new Vector2(_dir * reach, 0f), Cat.Piece))
                     {
-                        var eye = target + new Vector2(0f, ph * info.scale);
-                        foreach (var h in sim.RayAll(eye, eye + new Vector2(_dir * reach, 0f), Cat.Piece))
-                            if (!h.f.IsSensor && h.f.Body != _ground) { prop = true; break; }
+                        if (h.f.IsSensor || h.f.Body == _ground) continue;
+                        prop = true;
+                        if (h.f.UserData is SimPiece hp && (hp.Has(PieceFlags.Hazard) || hp.Has(PieceFlags.Electrified))) harm = true;
                     }
                 }
+                if (!roaming) prop = false;
                 if (wall != null || prop || (ledge && roaming))
                 {
                     if (Bot.Verbose && Sim.TraceCollisions) sim.log.Add($"{sim.time:0.00}s {def.kind} turns at ({target.X:0.0},{target.Y:0.0}): {(wall != null ? "wall " + (wall.Value.f.UserData?.GetType().Name ?? "?") : "")}{(prop ? "prop " : "")}{(ledge ? "ledge" : "")}");
                     _dir = -_dir;
                     if (_state == State.Patrol) { if (_dir > 0f) patrolMin = target.X; else patrolMax = target.X; }
                 }
-                else if (ledge)
+                else if (ledge || harm)
                 {
-                    // Mirror of Actor: marchers and the freed wait at a drop rather than walk off it.
-                    if (!_haltedAtLedge) sim.log.Add($"{sim.time:0.00}s {def.kind} halts at a drop ({target.X:0.0},{target.Y:0.0})");
+                    // Mirror of Actor: marchers and the freed wait at a drop or spikes rather than walk on.
+                    if (!_haltedAtLedge) sim.log.Add($"{sim.time:0.00}s {def.kind} halts at a {(ledge ? "drop" : "hazard")} ({target.X:0.0},{target.Y:0.0})");
                     _haltedAtLedge = true;
                 }
                 else

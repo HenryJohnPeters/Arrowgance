@@ -152,14 +152,15 @@ namespace ArrowDynamics.Content
             // The pass: a wind funnel.
             m.Wind(236, 12, 266, 44, -10, 0);
 
-            // The party. The coach leads; everyone walks behind it at its pace until they have a reason to run.
-            var coach = m.Prop("wagon", 80, 12).Path(1.6f, LoopMode.Once, 131, 12.8f);
-            m.Prop("tnt_barrel", 79.4f, 13.6f).Hp(5).On(coach);
-            m.Prop("tnt_barrel", 80.6f, 13.6f).Hp(5).On(coach);
-            m.Target("west_gunslinger", 74, 12).March(274, 4).Bark("Arrow! That's an arrow! Run, you fools!");
-            m.Target("west_heavy", 72, 12).March(274, 4).Bark("The coat stays on.");
-            m.Guard("west_bomber", 70, 12).March(274, 4);
-            m.Target("west_gunslinger", 68, 12).March(274, 4);
+            // The party walks ahead of the powder coach at its pace until they have a reason to run.
+            // (Behind it, they walked into its cargo when it parked at the bridge.)
+            var coach = m.Prop("wagon", 72, 12).Path(1.6f, LoopMode.Once, 131, 12.8f);
+            m.Prop("tnt_barrel", 71.4f, 13.6f).Hp(5).On(coach);
+            m.Prop("tnt_barrel", 72.6f, 13.6f).Hp(5).On(coach);
+            m.Target("west_gunslinger", 83, 12).March(274, 0, 1.6f).Bark("Arrow! That's an arrow! Run, you fools!");
+            m.Target("west_heavy", 80.5f, 12).March(274, 0, 1.6f).Bark("The coat stays on.");
+            m.Guard("west_bomber", 78, 12).March(274, 0, 1.6f);
+            m.Target("west_gunslinger", 75.5f, 12).March(274, 0, 1.6f);
 
             m.Coins(30, 36, 58, 22, 6);
             m.Boost(64, 30).Focus(104, 20).Boost(126, 22).Focus(166, 22).Boost(178, 20).Focus(224, 22);

@@ -74,7 +74,7 @@ namespace ArrowDynamics.Content
 
             m.Prop("hay_bale", 41, 8);
             m.Prop("barrel", 43, 8);
-            m.Prop("crate", 84, 8);
+            m.Prop("crate", 39.4f, 8);                          // in the courtyard corner, off the road
 
             m.Focus(28, 20).Boost(42, 25);
             m.Coins(50, 26, 66, 22.5f, 4);                       // over the curtain towards the lever

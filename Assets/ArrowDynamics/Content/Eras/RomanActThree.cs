@@ -26,8 +26,9 @@ namespace ArrowDynamics.Content
                 else first = p;
                 prev = p;
             }
-            m.Block(Mat.Wood, x0 - 1.2f, y, x0 - 0.6f, postTop);
-            m.Block(Mat.Wood, x1 + 0.6f, y, x1 + 1.2f, postTop);
+            // Posts beside the road, not across it: solid, they stopped walkers at the bridgehead.
+            m.Backdrop(Mat.Wood, x0 - 1.2f, y, x0 - 0.6f, y, x0 - 0.6f, postTop, x0 - 1.2f, postTop);
+            m.Backdrop(Mat.Wood, x1 + 0.6f, y, x1 + 1.2f, y, x1 + 1.2f, postTop, x1 + 0.6f, postTop);
             var a = m.Rope(null, x0 - 0.9f, postTop, first, first.Left + 0.1f, y - 0.05f);
             var b = m.Rope(null, x1 + 0.9f, postTop, prev, prev.Right - 0.1f, y - 0.05f);
             return new[] { a, b };
@@ -480,9 +481,10 @@ namespace ArrowDynamics.Content
                 m.Backdrop(Mat.Stone, x - 0.6f, 9, x - 0.6f, 17, x + 0.6f, 17, x + 0.6f, 9);
             m.Target("rom_senator", 171, 9).March(232, 45, 1.1f).Bark("Seven thousand and... who's that?");
             m.Hang("oil_amphora", 171, 17, 3.5f);
-            m.Prop("crate", 174.5f, 9);
-            m.Prop("crate", 175.6f, 9);
-            m.Prop("crate", 175.05f, 10);
+            // His takings, stacked behind him (in front, he walked into them when he left).
+            m.Prop("crate", 166.5f, 9);
+            m.Prop("crate", 167.6f, 9);
+            m.Prop("crate", 167.05f, 10);
             m.Civilian("rom_citizen", 160, 9).Sit().Bark("I keep the temple. I don't keep count.");
             m.Guard("rom_legionary", 150.5f, 9).Sentry().Shield();
             m.Guard("rom_auxiliary", 180, 18.5f).Patrol(160, 188);

@@ -89,8 +89,13 @@ namespace ArrowDynamics.Content
 
             // Forty metres of glass in eight panes.
             for (int i = 0; i < 8; i++) m.Box(Mat.Glass, 90.5f + 5 * i, 29.6f, 4.96f, 0.4f).Static();
-            m.Prop("power_cell", 98, 30);
-            m.Prop("power_cell", 118, 30);
+            // Charging points on brackets over the walkway: above head height, so the auditors pass under.
+            foreach (float x in new[] { 98f, 118f })
+            {
+                m.Backdrop(Mat.Metal, x - 0.1f, 30, x + 0.1f, 30, x + 0.1f, 32.2f, x - 0.1f, 32.2f);
+                m.Block(Mat.Metal, x - 0.7f, 32.2f, x + 0.7f, 32.7f);
+                m.Prop("power_cell", x, 32.7f);
+            }
 
             // Stairwell hut they start in: closed towards the archer, open towards the bridge.
             m.Block(Mat.Metal, 58, 30, 59, 35.5f);
@@ -109,7 +114,8 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Metal, 130, 30, 130, 34.5f, 182, 34.5f, 182, 30);
             var door = m.Laser(130.4f, 30, 130.8f, 34.5f).Off();
             m.Lever(138, 35.5f).Does(door, Verb.Enable);
-            m.Prop("plasma_barrel", 152, 30);
+            m.Block(Mat.Metal, 151.2f, 32.2f, 152.8f, 32.7f);   // a shelf under the canopy, over their heads
+            m.Prop("plasma_barrel", 152, 32.7f);
             m.Guard("fut_drone", 108, 28).Patrol(90, 126);
             m.Guard("fut_bot", 170, 30).Sentry();
 
