@@ -365,7 +365,12 @@ namespace ArrowDynamics.Game
             _rb.simulated = true;
             _rb.position = p;
             _cage = null;
-            SetFree();
+            if (def.role == ActorRole.Hostage) { SetFree(); return; }
+            // Anything else let out of a cage (a lion, say) is loose, angry and still fair game.
+            _state = _homeState == State.Caged ? State.Alarmed : _homeState;
+            _alarmed = true;
+            _stateTime = 0f;
+            Game.Audio.PlayAt(Info.rig == Rig.Quadruped ? Sfx.BeastRoar : Sfx.Alarm, Position, 0.9f);
         }
 
         public void SetFree()
