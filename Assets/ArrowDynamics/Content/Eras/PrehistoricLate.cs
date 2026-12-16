@@ -100,11 +100,12 @@ namespace ArrowDynamics.Content
             m.Guard("pre_caveman", 68, 22).Sit().Bark("Cage go up. Cage go down. Cage never go away.");
 
             // Second cave: a timber between two rock posts, a cage on a vine from it, and a fire-pit beside.
-            m.Block(Mat.Stone, 102.5f, 18, 103.5f, 31);
-            m.Block(Mat.Stone, 112.5f, 18, 113.5f, 31);
-            var beam = m.Box(Mat.Wood, 108, 31, 11, 0.6f).Static().Flammable().Hp(30);
-            var c2 = m.Prop("bone_cage", 108, 31 - 3 - 2.4f).Dynamic();
-            m.Rope(beam, 108, 31, c2, 108, c2.Top);
+            // The timber sits low enough that the long arrow to the altar clears it without a hairpin climb.
+            m.Block(Mat.Stone, 102.5f, 18, 103.5f, 29);
+            m.Block(Mat.Stone, 112.5f, 18, 113.5f, 29);
+            var beam = m.Box(Mat.Wood, 108, 29, 11, 0.6f).Static().Flammable().Hp(30);
+            var c2 = m.Prop("bone_cage", 108, 29 - 3 - 2.4f).Dynamic();
+            m.Rope(beam, 108, 29, c2, 108, c2.Top);
             m.Captive("pre_gatherer", c2);
             m.Prop("campfire", 97, 18);
             m.Fire(95.6f, 18, 98.4f, 23);
@@ -117,10 +118,12 @@ namespace ArrowDynamics.Content
             m.Hostage("pre_gatherer", 191.5f, 8).Sit().Bark("I am very stringy. Everybody says so.");
             m.Prop("stalactite", 186, 30 - 2.2f);
             m.Prop("stalactite", 197, 30 - 2.2f);
-            m.Prop("gas_pod", 200.6f, 30 - 1.2f);
+            // A gas pod in the roof between them: pop it and both stalactites come down, so one arrow does it.
+            m.Prop("gas_pod", 191.5f, 30 - 1.2f);
             m.Prop("campfire", 203.5f, 8);
 
-            m.Focus(40, 32).Focus(84, 20).Focus(118, 28).Focus(150, 16).Focus(170, 16);
+            // Focus at (95, 25.5): at the foot of the climb out of the lava passage, for the steer up over the timber.
+            m.Focus(40, 32).Focus(84, 20).Focus(95, 25.5f).Focus(118, 28).Focus(150, 16).Focus(170, 16);
             m.Boost(70, 28).Boost(146, 18);
             m.Coins(30, 34, 46, 30, 3);
             m.Coins(152, 15, 164, 12.5f, 3);

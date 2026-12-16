@@ -4,63 +4,65 @@
   "arrows": 2,
   "by": "hand",
   "kit": "base",
-  "note": "Shatter the clear-ice window and steer up onto the stalactite over the fire (clubman); then through the window again and along under the ceiling: one arrow cuts the cage's vine onto the patrolling spearman and the ice block's vine onto the sleeping brute.",
+  "note": "Shatter the clear-ice window and steer up onto the stalactite over the fire (clubman); then wait for the spearman to turn under the cage and go through the window again, along under the ceiling: one arrow cuts the cage's vine onto him and the ice block's vine onto the sleeping brute.",
   "shots": [
     {
-      "wait": 1.5,
-      "angle": 25.0,
-      "draw": 1.0,
-      "steerStart": 1.9,
+      "wait": 1.5421059,
+      "angle": 24.646147,
+      "draw": 0.97087026,
+      "steerGoal": null,
+      "steerStart": 1.8984132,
       "route": [
         {
-          "X": 66.0,
-          "Y": 13.8
+          "X": 65.91156,
+          "Y": 13.249667
         },
         {
-          "X": 70.0,
-          "Y": 14.0
+          "X": 70.12641,
+          "Y": 14.79584
         },
         {
-          "X": 80.0,
-          "Y": 18.0
+          "X": 83.810715,
+          "Y": 20.547253
         },
         {
-          "X": 86.0,
-          "Y": 21.0
+          "X": 87.27899,
+          "Y": 20.808525
         }
       ],
-      "steerGoal": null,
-      "why": "through the window, up onto the stalactite over the clubman"
+      "why": "through the window, up onto the stalactite over the clubman",
+      "lever": false
     },
     {
-      "wait": 0.3,
-      "angle": 25.0,
-      "draw": 1.0,
+      "wait": 4.2,
+      "angle": 25,
+      "draw": 1,
+      "steerGoal": null,
       "steerStart": 1.9,
       "route": [
         {
-          "X": 66.0,
+          "X": 66,
           "Y": 13.8
         },
         {
-          "X": 70.0,
+          "X": 70,
           "Y": 14.5
         },
         {
-          "X": 80.0,
+          "X": 80,
           "Y": 19.5
         },
         {
-          "X": 88.0,
+          "X": 88,
           "Y": 20.8
         },
         {
-          "X": 112.0,
+          "X": 112,
           "Y": 20.8
         }
       ],
-      "steerGoal": null,
-      "why": "through the window, along the ceiling across both vines (cage, then ice block)"
+      "why": "through the window, along the ceiling across both vines (cage, then ice block)",
+      "lever": false
     }
   ]
 }

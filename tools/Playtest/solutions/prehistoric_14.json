@@ -3,7 +3,7 @@
   "stars": 3,
   "arrows": 3,
   "by": "hand",
-  "note": "Steered vine-cut for the first cage; then thread the lava passage through the fire-pit and nick the end of the timber with the lit arrow so it burns and drops the second cage; then one long routed arrow down the caves (Boost at x146) through both altar stalactites, priest then brute.",
+  "note": "Steered vine-cut for the first cage; lob the lit arrow from the fire-pit onto the timber so it burns and drops the second cage; then one long routed arrow down the caves (Boost at x146) onto the gas pod in the altar roof: both stalactites fall, priest and brute.",
   "kit": "base",
   "shots": [
     {
@@ -20,129 +20,129 @@
       "lever": false
     },
     {
-      "wait": 0,
-      "angle": 11.381476,
-      "draw": 0.933052,
+      "wait": 0.0,
+      "angle": 11.38,
+      "draw": 0.933,
       "steerGoal": null,
-      "steerStart": 0,
+      "steerStart": 0.0,
       "route": [
         {
-          "X": 29.585705,
-          "Y": 32.751575
+          "X": 29.6,
+          "Y": 32.75
         },
         {
-          "X": 60.99867,
-          "Y": 26.326624
+          "X": 61.0,
+          "Y": 26.3
         },
         {
-          "X": 69.39886,
-          "Y": 24.39561
+          "X": 69.4,
+          "Y": 24.4
         },
         {
-          "X": 81.494705,
-          "Y": 21.111498
+          "X": 81.5,
+          "Y": 21.1
         },
         {
-          "X": 87.51681,
-          "Y": 21.129013
+          "X": 87.5,
+          "Y": 21.1
         },
         {
-          "X": 96.605736,
-          "Y": 18.996723
+          "X": 96.6,
+          "Y": 19.0
         },
         {
-          "X": 98.091385,
-          "Y": 24.453096
+          "X": 98.5,
+          "Y": 23.5
         },
         {
-          "X": 101.76053,
-          "Y": 29.954819
+          "X": 101.5,
+          "Y": 29.8
         },
         {
-          "X": 103.94931,
-          "Y": 32.92347
+          "X": 104.0,
+          "Y": 31.0
+        },
+        {
+          "X": 107.0,
+          "Y": 29.3
         }
       ],
-      "why": "through the fire-pit (lit), up onto the end of the timber: it burns, the second cage drops",
+      "why": "through the fire-pit (lit), up over the end of the timber and down onto it: it burns, the second cage drops",
       "lever": false
     },
     {
       "wait": 0,
-      "angle": 10.150434,
-      "draw": 0.87981296,
+      "angle": 9.837148,
+      "draw": 0.8614198,
       "steerGoal": null,
-      "steerStart": 0.117623046,
+      "steerStart": 0.23542729,
       "route": [
         {
-          "X": 29.813055,
-          "Y": 33.515827
+          "X": 29.8,
+          "Y": 33.5
         },
         {
-          "X": 59.155678,
-          "Y": 32.262333
+          "X": 56.218945,
+          "Y": 30.490776
         },
         {
-          "X": 72.77921,
-          "Y": 24.714235
+          "X": 70.14421,
+          "Y": 24.747503
         },
         {
-          "X": 77,
-          "Y": 22.5
+          "X": 76.28579,
+          "Y": 23.391777
         },
         {
-          "X": 84,
-          "Y": 20
+          "X": 84.9849,
+          "Y": 19.545748
         },
         {
-          "X": 90.84627,
-          "Y": 23.882376
+          "X": 90.48052,
+          "Y": 23.507448
         },
         {
-          "X": 97.448616,
-          "Y": 26.34574
+          "X": 95.76105,
+          "Y": 26.44269
         },
         {
-          "X": 100.95777,
-          "Y": 32.08435
+          "X": 102.364655,
+          "Y": 29.687912
         },
         {
-          "X": 110,
-          "Y": 35
+          "X": 111.875656,
+          "Y": 33.39129
         },
         {
-          "X": 128.7331,
-          "Y": 31.842447
+          "X": 126.84829,
+          "Y": 34.309654
         },
         {
-          "X": 137.41795,
-          "Y": 26.553785
+          "X": 136.80914,
+          "Y": 26.772314
         },
         {
-          "X": 145.99834,
-          "Y": 17.459652
+          "X": 145.62563,
+          "Y": 18.412983
         },
         {
-          "X": 159.45116,
-          "Y": 10.351336
+          "X": 162.67772,
+          "Y": 9.918377
         },
         {
-          "X": 172.32765,
-          "Y": 16.646454
+          "X": 170.77858,
+          "Y": 15.966705
         },
         {
-          "X": 174.05646,
-          "Y": 17.956787
+          "X": 178.27763,
+          "Y": 22.38771
         },
         {
-          "X": 187.30943,
-          "Y": 29.526632
-        },
-        {
-          "X": 202.68466,
-          "Y": 28.725796
+          "X": 191.51392,
+          "Y": 29.401814
         }
       ],
-      "why": "down the caves via the Boost at x146, through both stalactites over the priest and the brute",
+      "why": "down the caves via the Boost at x146, up into the altar cave under the priest's stalactite onto the gas pod between both stalactites",
       "lever": false
     }
   ]
