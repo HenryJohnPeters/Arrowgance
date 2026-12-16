@@ -224,7 +224,12 @@ namespace ArrowDynamics.Playtest
             else
             {
                 _airTime += dt;
-                if (_airTime > 0.12f) { KnockDown(_ground != null ? _ground.LinearVelocity : Vector2.Zero); return; }
+                if (_airTime > 0.12f)
+                {
+                    // Thrown from whatever it stood on: that is how it fell, and whoever upset it gets the credit.
+                    if (_ground?.UserData is SimPiece gp3) NoteCause(gp3.CurrentCause(sim));
+                    KnockDown(_ground != null ? _ground.LinearVelocity : Vector2.Zero); return;
+                }
             }
             body.SetLinearVelocity((target - pos) / dt);
         }
@@ -272,9 +277,9 @@ namespace ArrowDynamics.Playtest
                 {
                     case ZoneKind.Water:
                         _burning = 0f;
-                        if (z.def.size.y >= 1.5f && p.Y + 0.9f < z.y1) Damage(new Hit { amount = 999f, kind = DamageKind.Drown, cause = LastCause, point = p, dir = Vector2.UnitY });
+                        if (z.def.size.y >= 1.5f && p.Y + 0.9f < z.y1) Damage(new Hit { amount = 999f, kind = DamageKind.Drown, cause = LastCause.IsPlayer ? LastCause : sim.ZoneCause(z), point = p, dir = Vector2.UnitY });
                         break;
-                    case ZoneKind.Lava: Damage(new Hit { amount = 999f, kind = DamageKind.Fire, cause = LastCause, point = p, dir = Vector2.UnitY }); break;
+                    case ZoneKind.Lava: Damage(new Hit { amount = 999f, kind = DamageKind.Fire, cause = LastCause.IsPlayer ? LastCause : sim.ZoneCause(z), point = p, dir = Vector2.UnitY }); break;
                     case ZoneKind.Laser: case ZoneKind.Electric:
                         Damage(new Hit { amount = 60f * dt * 10f, kind = DamageKind.Shock, cause = LastCause.IsPlayer ? LastCause : sim.ZoneCause(z), point = p + Vector2.UnitY, dir = Vector2.UnitY }); break;
                     case ZoneKind.Fire:
@@ -323,6 +328,8 @@ namespace ArrowDynamics.Playtest
 
         // ------------------------------------------------------------------ damage
         private void NoteCause(Cause c) { if (!c.IsPlayer) return; _lastCause = c; _lastCauseTime = sim.time; }
+        public void Credit(Cause c) => NoteCause(c);
+        public Body Ground => _ground;
 
         public void Damage(Hit hit)
         {
@@ -330,6 +337,7 @@ namespace ArrowDynamics.Playtest
             if (_state == State.Caged && hit.kind != DamageKind.Fire && hit.kind != DamageKind.Drown) return;
             NoteCause(hit.cause);
             if (!hit.cause.IsPlayer) hit.cause = LastCause;
+            if (!hit.cause.IsPlayer) hit.cause = sim.aftershocks.Near(Sim.C(Position), sim.time);
             float amount = hit.amount;
             switch (hit.kind)
             {
@@ -391,7 +399,9 @@ namespace ArrowDynamics.Playtest
         // ------------------------------------------------------------------ ragdoll (single rigid body standing in for the jointed rig)
         public void KnockDown(Vector2 velocity)
         {
+            if (!LastCause.IsPlayer) NoteCause(sim.aftershocks.Near(Sim.C(Position), sim.time));
             if (!Alive || rag != null || info.flying || _state == State.Caged) return;
+            if (Bot.Verbose && Sim.TraceCollisions) sim.log.Add($"{sim.time:0.00}s {def.kind} knocked down v=({velocity.X:0.0},{velocity.Y:0.0}) lastCause {LastCause.shot} ground {(_ground?.UserData as SimPiece)?.def.skin ?? (_ground?.UserData as SimPiece)?.def.mat.ToString() ?? "-"} {(_ground?.UserData as SimPiece)?.CurrentCause(sim).shot}\n{Environment.StackTrace.Split('\n')[2]}");
             _state = State.Down; _downSince = sim.time; _restTime = 0f;
             Ragdoll(velocity);
         }

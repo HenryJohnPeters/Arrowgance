@@ -22,7 +22,7 @@ namespace ArrowDynamics.Playtest
         public readonly List<Touch> touches = new List<Touch>();
         public readonly List<Vector2> path = new List<Vector2>();
         private readonly HashSet<Fixture> _ignored = new HashSet<Fixture>();
-        private readonly Sim _s;
+        private readonly Sim _s; public Sim World => _s;
         public bool Flying => end == ArrowEnd.Flying;
         public Vector2 Position => Sim.V(flight.pos);
         /// <summary>Planning mode: nothing in the world is changed; the arrow stops at its first contact.</summary>

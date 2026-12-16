@@ -43,6 +43,8 @@ namespace ArrowDynamics.Game
         public readonly List<Rope> ropes = new List<Rope>();
         public readonly List<Zone> zones = new List<Zone>();
         public readonly List<Actor> actors = new List<Actor>();
+        /// <summary>Recent breaks, blasts and cuts by the player, for crediting the deaths they lead to.</summary>
+        public readonly Aftershocks aftershocks = new Aftershocks();
         public readonly List<SwitchObj> switches = new List<SwitchObj>();
         public readonly List<Pickup> pickups = new List<Pickup>();
         public readonly List<Critter> critters = new List<Critter>();
@@ -190,6 +192,9 @@ namespace ArrowDynamics.Game
 
         public void OnPieceDestroyed(Piece p, Cause cause)
         {
+            aftershocks.Note(p.Position.C(), p.Extent, cause, Time.time);
+            // Whoever stood on it lost their footing to the shot that broke it.
+            if (cause.IsPlayer && p.rb != null) foreach (var a in actors) if (a != null && a.Ground == p.rb) a.Credit(cause.Next());
             score.OnPieceDestroyed(cause, p.Position.C(), p.Has(PieceFlags.Objective));
             if (p.Has(PieceFlags.Objective)) { objectivesLeft = Mathf.Max(0, objectivesLeft - 1); ObjectivesChanged?.Invoke(); }
             if (p.Has(PieceFlags.Protected)) Fail("Something that had to survive did not.");
@@ -200,7 +205,7 @@ namespace ArrowDynamics.Game
         }
 
         public void OnRopeCut(Rope r, Cause cause, Vector2 point) => score.OnRopeCut(cause, point.C());
-        public void OnExplosion(Vector2 pos, float radius, Cause cause) { score.OnExplosion(cause, pos.C()); WakeAround(pos, radius * 1.6f); }
+        public void OnExplosion(Vector2 pos, float radius, Cause cause) { score.OnExplosion(cause, pos.C()); aftershocks.Note(pos.C(), radius, cause, Time.time); WakeAround(pos, radius * 1.6f); }
 
         public void OnSwitchTriggered(SwitchObj s, Cause cause)
         {
@@ -258,6 +263,9 @@ namespace ArrowDynamics.Game
         /// Credits a released piece and the loose pieces stacked on it, up the load path. Found by
         /// bounds, not contacts: a stack that has slept since the level loaded reports none.
         /// </summary>
+        /// <summary>Credits a released piece, what rests on it and what is hinged to it.</summary>
+        public void CreditLoad(Piece p, Cause c) { if (c.IsPlayer && p != null && p.rb != null && p.rb.bodyType == RigidbodyType2D.Dynamic) CreditLoad(p.rb, c); }
+
         private void CreditLoad(Rigidbody2D root, Cause c)
         {
             _loadSeen.Clear(); _loadQueue.Clear();
@@ -267,7 +275,17 @@ namespace ArrowDynamics.Game
             {
                 var rb = _loadQueue.Dequeue();
                 var piece = rb.GetComponent<Piece>();
-                if (piece != null && !piece.destroyed) piece.NoteCause(c);
+                if (piece != null && !piece.destroyed)
+                {
+                    piece.NoteCause(c);
+                    // A bridge or a trapdoor falls as one: follow the hinges.
+                    foreach (var h in def.hinges)
+                    {
+                        string other = h.pieceA == piece.def.id ? h.pieceB : h.pieceB == piece.def.id ? h.pieceA : null;
+                        var op = FindPiece(other);
+                        if (op != null && !op.destroyed && op.rb != null && op.rb.bodyType == RigidbodyType2D.Dynamic && _loadSeen.Add(op.rb)) _loadQueue.Enqueue(op.rb);
+                    }
+                }
                 var bb = BodyBounds(rb);
                 Vector2 pad = new Vector2(0.12f, 0.12f);
                 int n = Physics2D.OverlapArea((Vector2)bb.min - pad, (Vector2)bb.max + pad, filter, LoadBuf);

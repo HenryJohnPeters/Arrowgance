@@ -159,11 +159,12 @@ namespace ArrowDynamics.Game
             _stub = MakeLine(stubGo, def.chain);
 
             Cause next = cause.IsPlayer ? cause.Next() : cause;
-            if (a != null) { a.NoteCause(next); a.Wake(); }
-            if (b != null) { b.NoteCause(next); b.Wake(); }
+            if (a != null) { a.NoteCause(next); a.Wake(); level.CreditLoad(a, next); }
+            if (b != null) { b.NoteCause(next); b.Wake(); level.CreditLoad(b, next); }
 
             Game.Audio.PlayAt(def.chain ? Sfx.ChainSnap : Sfx.RopeSnap, point, 0.9f);
             Game.Fx.Play(def.chain ? FxType.Sparks : FxType.RopeFray, point, 1f, Vector2.up, new Color(1f, 0.9f, 0.6f));
+            level.aftershocks.Note(point.C(), 3f, cause, Time.time);
             if (scored) level.OnRopeCut(this, cause, point);
             level.NoteActivity(2.5f);
         }

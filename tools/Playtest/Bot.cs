@@ -61,6 +61,9 @@ namespace ArrowDynamics.Playtest
                 }
                 to = aim - pos;
                 tight = 0.6f;
+                // Focus is scarce: a player lets the arrow fly while its own arc keeps to the way,
+                // and holds only to make a turn.
+                if (!holding && Stays(a, p)) return input;
             }
             else to = p.steerGoal.Value - a.Position;
             if (to.LengthSquared() < 0.25f) { holding = false; return input; }
@@ -71,6 +74,36 @@ namespace ArrowDynamics.Playtest
             input.hold = true;
             input.steer = Sim.C(Vector2.Normalize(to));
             return input;
+        }
+
+        private static float DistToRoute(Vector2 q, ShotPlan p)
+        {
+            float best = float.MaxValue;
+            for (int i = p.leg; i < p.route.Count - 1 && i < p.leg + 3; i++)
+                best = MathF.Min(best, Geometry.DistToSegment(Sim.C(q), Sim.C(p.route[i]), Sim.C(p.route[i + 1])));
+            return best;
+        }
+
+        /// <summary>
+        /// Does the unsteered arc keep to the route for the next half second: clear of walls and
+        /// within a couple of metres of the way? A player only holds to make a turn.
+        /// </summary>
+        private static bool Stays(SimArrow a, ShotPlan p)
+        {
+            var pos = a.Position; var v = Sim.V(a.flight.vel);
+            var acc = new Vector2(0f, -Balance.Gravity * a.flight.gravityScale) + Sim.V(a.flight.windAccel);
+            bool last = p.leg + 2 >= p.route.Count;
+            float corridor = last ? 0.8f : 2.5f;
+            if (DistToRoute(pos, p) > corridor) return false;
+            for (int k = 1; k <= 10; k++)
+            {
+                float t = k * 0.05f;
+                var q = pos + v * t + 0.5f * acc * t * t;
+                if (DistToRoute(q, p) > corridor) return false;
+                var solid = a.World.SolidAt(q);
+                if (solid != null && !(solid is SimActor) && !(solid is ActorPart)) return false;
+            }
+            return true;
         }
 
         /// <summary>Fires and resolves a shot, including the aftermath (MissionSession: aim → flight → aftermath).</summary>
@@ -233,7 +266,7 @@ namespace ArrowDynamics.Playtest
         }
 
         /// <summary>A breakable piece with something loose resting on it: a wedge, a prop, a rotten beam.</summary>
-        private static bool WeakSupport(Sim s, SimPiece p)
+        internal static bool WeakSupport(Sim s, SimPiece p)
         {
             if (p.maxHp <= 0f || p.maxHp > 12f || p.def.shape == Shape.Circle) return false;
             var pc = p.Position; float top = pc.Y + p.def.size.y * 0.5f;
@@ -362,25 +395,29 @@ namespace ArrowDynamics.Playtest
             }
             dense.Add((legs[^1], acc, legs.Count - 1));
             // Which plain arcs join the route furthest along it?
-            var joins = new List<(ShotPlan plan, int at, float t)>();
+            var joins = new List<(ShotPlan plan, int at, float t, SimArrow arc)>();
             foreach (var f in fan)
             {
                 float clean = FirstContact(f.arrow);
                 for (int i = dense.Count - 1; i >= 1; i--)
-                    if (MinDist(f.arrow, dense[i].p, out float t, clean) < 0.9f) { joins.Add((f.plan, i, t)); break; }
+                    if (MinDist(f.arrow, dense[i].p, out float t, clean) < 0.9f) { joins.Add((f.plan, i, t, f.arrow)); break; }
             }
             var tries = joins.OrderByDescending(j => j.at).ThenBy(j => MathF.Abs(j.plan.draw - 0.9f)).Take(4).ToList();
             // Fallback: loose straight down the first leg at full draw and steer from the bow.
             Vector2 first = legs[1] - legs[0];
-            tries.Add((new ShotPlan { angle = MathF.Atan2(first.Y, first.X) * 180f / MathF.PI + 4f, draw = 1f }, 0, 0f));
-            foreach (var (plan, at, t) in tries)
+            tries.Add((new ShotPlan { angle = MathF.Atan2(first.Y, first.X) * 180f / MathF.PI + 4f, draw = 1f }, 0, 0f, null));
+            foreach (var (plan, at, t, arc) in tries)
             {
-                var rest = new List<Vector2> { dense[at].p };
-                for (int i = dense[at].leg; i < legs.Count; i++) if (Vector2.Distance(legs[i], rest[^1]) > 0.3f) rest.Add(legs[i]);
-                if (rest.Count < 2) continue;
                 foreach (float early in new[] { 0.85f, 0.6f })
                 {
-                    var p = new ShotPlan { angle = plan.angle, draw = plan.draw, wait = wait, route = rest, steerStart = MathF.Max(0.05f, t * early), why = g.label + " (routed)" };
+                    float steerAt = MathF.Max(0.05f, t * early);
+                    // From where the arrow is when the hold begins, to the join, then the rest of the way.
+                    var rest = new List<Vector2>();
+                    if (arc != null) rest.Add(arc.path[Math.Min(arc.path.Count - 1, (int)(steerAt / Sim.Dt))]);
+                    if (rest.Count == 0 || Vector2.Distance(rest[^1], dense[at].p) > 0.3f) rest.Add(dense[at].p);
+                    for (int i = dense[at].leg; i < legs.Count; i++) if (Vector2.Distance(legs[i], rest[^1]) > 0.3f) rest.Add(legs[i]);
+                    if (rest.Count < 2) continue;
+                    var p = new ShotPlan { angle = plan.angle, draw = plan.draw, wait = wait, route = rest, steerStart = steerAt, why = g.label + " (routed)" };
                     var a = Play.Probe(s, p);
                     if (Verbose)
                     {

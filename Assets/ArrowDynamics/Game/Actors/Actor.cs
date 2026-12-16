@@ -313,7 +313,13 @@ namespace ArrowDynamics.Game
             else
             {
                 _airTime += dt;
-                if (_airTime > 0.12f) { KnockDown(_ground != null ? _ground.linearVelocity : Vector2.zero); return; }
+                if (_airTime > 0.12f)
+                {
+                    // Thrown from whatever it stood on: that is how it fell, and whoever upset it gets the credit.
+                    var gp = _ground != null ? _ground.GetComponent<Piece>() : null;
+                    if (gp != null) NoteCause(gp.CurrentCause);
+                    KnockDown(_ground != null ? _ground.linearVelocity : Vector2.zero); return;
+                }
             }
             _rb.MovePosition(pos);
         }
@@ -407,6 +413,12 @@ namespace ArrowDynamics.Game
             level.OnCaptiveFreed(this);
         }
 
+        /// <summary>What the actor is standing on, if it is a body.</summary>
+        public Rigidbody2D Ground => _ground;
+
+        /// <summary>Something the player did will be how this actor dies, if it dies soon.</summary>
+        public void Credit(Cause c) => NoteCause(c);
+
         // ------------------------------------------------------------------ damage
         private void NoteCause(Cause c)
         {
@@ -427,6 +439,7 @@ namespace ArrowDynamics.Game
             if (_state == State.Caged && hit.kind != DamageKind.Fire && hit.kind != DamageKind.Drown) return; // the cage takes it
             NoteCause(hit.cause);
             if (!hit.cause.IsPlayer) hit.cause = LastCause;
+            if (!hit.cause.IsPlayer && level != null) hit.cause = level.aftershocks.Near(Position.C(), Time.time);
             float amount = hit.amount;
 
             switch (hit.kind)
@@ -531,6 +544,8 @@ namespace ArrowDynamics.Game
         /// <summary>Off their feet but not necessarily dead: falls, heavy shoves, collapsing floors.</summary>
         public void KnockDown(Vector2 velocity)
         {
+            // Knocked off its feet just after, and right beside, something the player did: that is why.
+            if (!LastCause.IsPlayer && level != null) NoteCause(level.aftershocks.Near(Position.C(), Time.time));
             if (!Alive || _ragdolled || Info.flying || _state == State.Caged) return;
             _state = State.Down;
             _downSince = Time.time;

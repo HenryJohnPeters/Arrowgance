@@ -99,6 +99,7 @@ namespace ArrowDynamics.Playtest
 
         public readonly List<SimPiece> pieces = new List<SimPiece>();
         public readonly List<SimRope> ropes = new List<SimRope>();
+        public readonly Aftershocks aftershocks = new Aftershocks();
         public readonly List<SimHinge> hinges = new List<SimHinge>();
         public readonly List<SimMover> movers = new List<SimMover>();
         public readonly List<SimZone> zones = new List<SimZone>();

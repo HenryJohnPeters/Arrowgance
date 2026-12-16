@@ -297,7 +297,7 @@ namespace ArrowDynamics.Game
                     {
                         actor.Extinguish();
                         if (actor.Alive && def.size.y >= 1.5f && actor.Position.y + 0.9f < _rect.yMax)
-                            actor.Damage(new Hit { amount = 999f, kind = DamageKind.Drown, cause = actor.LastCause, point = actor.Position, dir = Vector2.up });
+                            actor.Damage(new Hit { amount = 999f, kind = DamageKind.Drown, cause = actor.LastCause.IsPlayer ? actor.LastCause : level.ZoneCause(this), point = actor.Position, dir = Vector2.up });
                     }
                     if (dynamic)
                     {
@@ -318,7 +318,7 @@ namespace ArrowDynamics.Game
                     break;
 
                 case ZoneKind.Lava:
-                    if (actor != null) { if (hurt) actor.Damage(new Hit { amount = 999f, kind = DamageKind.Fire, cause = actor.LastCause, point = actor.Position, dir = Vector2.up }); }
+                    if (actor != null) { if (hurt) actor.Damage(new Hit { amount = 999f, kind = DamageKind.Fire, cause = actor.LastCause.IsPlayer ? actor.LastCause : level.ZoneCause(this), point = actor.Position, dir = Vector2.up }); }
                     else if (piece != null)
                     {
                         if (piece.Has(PieceFlags.Flammable)) piece.Ignite(piece.CurrentCause);
