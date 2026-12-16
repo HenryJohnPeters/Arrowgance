@@ -125,25 +125,40 @@ function bigArrow(len, { shaftW = 9, sw = 4, fletch = T.wax, head = T.steelLight
 }
 
 // ---------------------------------------------------------------- logo, 1024×512
+/** Glyph's left edge (px) in a word set at x with scale sc. */
+const glyphX = (s, i, x, sc) => x + [...s].slice(0, i).reduce((a, c) => a + GLYPH[c].w + TRACK, 0) * sc;
 function logo() {
   const out = [], defs = [];
-  // Layout: ARROW flush left, DYNAMICS flush right, and the arrow's flight path snakes over, between
-  // and under them before the arrow itself comes to rest pointing right above the subtitle.
+  // ARROW flush left, DYNAMICS flush right. The arrow's flight path threads the lettering: it dives
+  // through the O of ARROW (behind its crown, in front of its foot), through the A of DYNAMICS the same
+  // way, skims along under the line, turns up through the C, and the arrow itself bursts out top-right.
   const s1 = 1.32, s2 = 1.0, x1 = 46, y1 = 62, w2 = textWidth('DYNAMICS') * s2, x2 = 992 - w2, y2 = 250;
-  const yTop = 30, yMid = 221, yBot = 392, cxR = 846, cxL = 112, rR = (yMid - yTop) / 2, rL = (yBot - yMid) / 2;
-  const nockX = 716, tipX = 996;
+  const oX = glyphX('ARROW', 3, x1, s1) + 53 * s1, aX = glyphX('DYNAMICS', 3, x2, s2) + 53 * s2, cX = glyphX('DYNAMICS', 6, x2, s2) + 54 * s2;
+  const dX = (oX + aX) / 2;
+  const ang = -64 * Math.PI / 180, dir = [Math.cos(ang), Math.sin(ang)], alen = 236, nock = [cX + 20, 240], tip = [nock[0] + dir[0] * alen, nock[1] + dir[1] * alen];
+  const o0 = [dX - 34, 38];
   const pts = dedupe([].concat(
-    [[96, yTop + 10]], bez([96, yTop + 10], [130, yTop - 2], [170, yTop], [230, yTop], 12), [[cxR, yTop]],
-    arcPts(cxR, yTop + rR, rR, -90, 90, 40), [[cxL, yMid]],
-    arcPts(cxL, yMid + rL, rL, -90, -270, 40), [[nockX + 8, yBot]]));
-  const trail = ribbon(pts, t => 1.2 + 7.3 * Math.pow(t, 0.8));
-  out.push(pathD(trail, { fill: OUTLINE, stroke: OUTLINE, strokeWidth: 8, strokeLinejoin: 'round' }), pathD(trail, { fill: T.waxLight }));
-  // a few speed nicks where the path turns hardest
-  out.push(tf(bigArrow(tipX - nockX, { shaftW: 9, sw: 4, scale: 1.0 }), `translate(${tipX} ${yBot})`));
+    bez([26, 112], [80, 14], [dX - 120, -6], o0, 40),                                         // a long arc over A-R-R
+    bez(o0, [dX + 14, 66], [dX + 6, 240], [dX, 330], 40),                                     // diving through the O and the A
+    bez([dX, 330], [dX - 5, 418], [cX - 12, 420], [cX, 336], 40),                              // the swoop under the line
+    bez([cX, 336], [cX + 4, 300], [nock[0] - dir[0] * 34, nock[1] - dir[1] * 34], nock, 20)));  // up through the C to the nock
+  const trail = ribbon(pts, t => 1.8 + 11.5 * Math.pow(t, 0.7));
+  const core = ribbon(pts, t => Math.max(0, 4 * Math.pow(t, 1.2) - 0.4));
+  const trailPaint = () => pathD(trail, { fill: OUTLINE, stroke: OUTLINE, strokeWidth: 8, strokeLinejoin: 'round' }) + pathD(trail, { fill: T.waxLight }) + pathD(core, { fill: '#ffd7c0', opacity: 0.85 });
+  const nicks = [];
+  out.push(trailPaint(), ...nicks);                                         // the whole trail, behind the type
   out.push(lettering('ARROW', x1, y1, s1, 'la'));
   out.push(lettering('DYNAMICS', x2, y2, s2, 'lb', { ow: 8, drop: 8, bev: 3.5 }));
+  // ... and again, in front, only where it crosses the foot of the O, the bar of the A and the foot of the C
+  // (each zone starts and ends in open space or inside a counter, so the two passes meet invisibly)
+  const zones = [[dX - 44, 150, 88, 78], [dX - 44, 293, 88, 60], [cX - 44, 306, 88, 70]];
+  defs.push(`<clipPath id="front">${zones.map(([x, y, w, h]) => rect(x, y, w, h)).join('')}</clipPath>`);
+  out.push(g(trailPaint(), { 'clip-path': 'url(#front)' }));
+  out.push(tf(bigArrow(alen, { shaftW: 10, sw: 4, scale: 1.12 }), `translate(${n(tip[0])} ${n(tip[1])}) rotate(${n(ang * 180 / Math.PI)})`));
+  // a few sparks where it punched out of the C
+  for (const [x, y, r] of [[nock[0] - 26, nock[1] + 4, 9], [nock[0] + 28, nock[1] + 22, 7], [nock[0] - 6, nock[1] - 26, 6]]) out.push(pathD(pts2d(starPts(x, y, r, r * 0.38, 4)), P(T.goldLight, 2.5)));
   const hs = 0.62, hw = handWidth('Hood Behaviour', 3) * hs;
-  out.push(hand('Hood Behaviour', 512 - hw / 2 + 4, 424, hs, { ow: 5, track: 3 }));
+  out.push(hand('Hood Behaviour', 560 - hw / 2, 428, hs, { ow: 5, track: 3 }));
   return svg(1024, 512, out, defs.join(''));
 }
 
@@ -167,11 +182,11 @@ function appIcon() {
   out.push(rect(0, 0, 1024, 1024, { fill: 'url(#vig)' }));
 
   // the arrow's orbit: a tilted ellipse, far half behind the hood, near half in front
-  const C = [512, 585], RX = 405, RY = 150, TILT = -16 * Math.PI / 180;
+  const C = [512, 590], RX = 352, RY = 140, TILT = -16 * Math.PI / 180;
   const orb = a => { const x = Math.cos(a) * RX, y = Math.sin(a) * RY; return [C[0] + x * Math.cos(TILT) - y * Math.sin(TILT), C[1] + x * Math.sin(TILT) + y * Math.cos(TILT)]; };
   const seg = (a0, a1, k = 60) => Array.from({ length: k + 1 }, (_, i) => orb((a0 + (a1 - a0) * i / k) * Math.PI / 180));
   // parameter runs clockwise on screen: starts top-right behind the hood (-25°), goes over the back to the left (-180°), round the front (-360° = right).
-  const A0 = -40, A1 = -372, wAt = a => 4 + 40 * Math.pow((a - A0) / (A1 - A0), 1.15);
+  const A0 = -62, A1 = -368, wAt = a => 4 + 40 * Math.pow((a - A0) / (A1 - A0), 1.15);
   const part = (a0, a1) => ribbon(seg(a0, a1), t => wAt(a0 + (a1 - a0) * t));
   const back = part(A0, -180), front = part(-180, A1);
   const trailPaint = d => pathD(d, { fill: OUTLINE, stroke: OUTLINE, strokeWidth: OW * 1.5, strokeLinejoin: 'round' }) + pathD(d, { fill: '#ffe9a8' });
@@ -215,8 +230,18 @@ function appIcon() {
   // near half of the orbit, then the arrowhead leading it
   out.push(trailPaint(front));
   const tipA = A1 * Math.PI / 180, [hx, hy] = orb(tipA), [h2x, h2y] = orb(tipA + 0.02), ang = Math.atan2(hy - h2y, hx - h2x) * 180 / Math.PI;
-  const head = 'M96,0 L-34,-76 L-6,0 L-34,76 Z';
-  out.push(tf(pathD(head, P(T.steelLight, OW)) + flat('M80,0 L-22,60 L-2,0 Z', T.steelDark, 0.7) + pathD('M-14,-50 L50,-12', { stroke: '#fff', strokeWidth: 12, strokeLinecap: 'round', fill: 'none', opacity: 0.9 }), `translate(${n(hx)} ${n(hy)}) rotate(${n(ang)})`));
+  // a proper broadhead on a short length of shaft, riding the front of the trail (not a cursor)
+  const sc = 2.1, hl = 54 * sc, hw = 21 * sc, shaft = 24;
+  const ah = [];
+  ah.push(pathD(`M${-shaft - hl * 0.6},0 H${-hl * 0.7}`, { stroke: OUTLINE, strokeWidth: 30, strokeLinecap: 'round', fill: 'none' }));
+  ah.push(pathD(`M${-shaft - hl * 0.6},0 H${-hl * 0.7}`, { stroke: T.wood, strokeWidth: 16, strokeLinecap: 'round', fill: 'none' }));
+  ah.push(pathD(`M${-shaft - hl * 0.6},-3 H${-hl * 0.8}`, { stroke: '#fff', strokeWidth: 4, strokeLinecap: 'round', opacity: 0.35, fill: 'none' }));
+  ah.push(rect(-hl * 0.98, -14, 28, 28, P(T.gold, OW * 0.6), 5));
+  ah.push(pathD(`M0,0 L${-hl},${-hw} L${-hl * 0.74},0 L${-hl},${hw} Z`, P(T.steelLight, OW * 0.8)));
+  ah.push(flat(`M${-12},0 L${-hl + 8},${hw - 8} L${-hl * 0.74 + 4},0 Z`, T.steelDark, 0.65));
+  ah.push(pathD(`M${-hl + 20},${-hw + 16} L${-34},${-7}`, { stroke: '#fff', strokeWidth: 10, strokeLinecap: 'round', opacity: 0.9, fill: 'none' }));
+  const ar = ang * Math.PI / 180, lead = hl * 0.55;
+  out.push(tf(ah.join(''), `translate(${n(hx + Math.cos(ar) * lead)} ${n(hy + Math.sin(ar) * lead)}) rotate(${n(ang)})`));
   return svg(1024, 1024, out, defs);
 }
 

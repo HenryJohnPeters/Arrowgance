@@ -18,7 +18,7 @@ namespace ArrowDynamics.Content
             SixtiesStreets.ASafePairOfHands(),
             SixtiesStreets.GoodsInwards(),
             SixtiesStreets.BewareOfThePrincess(),
-            SixtiesStreets.MindTheGap(),
+            SixtiesStreets.CurrentAffairs(),
             SixtiesFirm.RunningHot(),
             SixtiesFirm.ToppingOut(),
             SixtiesFirm.LastOrders(),
@@ -28,7 +28,7 @@ namespace ArrowDynamics.Content
             SixtiesFirm.TunnelVision(),
             SixtiesHeights.UpOnTheTiles(),
             SixtiesHeights.DifficultSecondAlbum(),
-            SixtiesHeights.HouseRules(),
+            SixtiesHeights.BreakingEven(),
             SixtiesHeights.StreetsInTheSky(),
         };
     }

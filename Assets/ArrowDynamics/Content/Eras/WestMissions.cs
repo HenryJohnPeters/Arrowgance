@@ -12,7 +12,7 @@ namespace ArrowDynamics.Content
         public static MissionDef[] All() => new[]
         {
             WestEarly.AStickToAGunfight(),
-            WestEarly.LiquidAssets(),
+            WestEarly.ProofPositive(),
             WestEarly.TallDrinkOfWater(),
             WestEarly.GrinAndBearIt(),
             WestEarly.TheFuseIsMightier(),
@@ -23,6 +23,14 @@ namespace ArrowDynamics.Content
             WestMid.DeepPockets(),
             WestMid.BeefWithTheManagement(),
             WestMid.CrossPurposes(),
+            WestLate.DeadQuiet(),
+            WestLate.ClaimJumper(),
+            WestLate.StageFright(),
+            WestLate.TiedUpAtPresent(),
+            WestLate.DamAndBlast(),
+            WestLate.WireFraud(),
+            WestLate.EverythingMustGo(),
+            WestBoss.EndOfTheLine(),
         };
     }
 }

@@ -59,3 +59,39 @@ function frondO(ax, ay, cx, cy, bx, by, wd, fill, dark, sw = 3) {
 const pts2d = pts => 'M' + pts.map(p => n(p[0]) + ',' + n(p[1])).join(' L') + 'Z';
 
 module.exports = { L, PAL, ERA, OUTLINE, shade, mix, rng, blob, n, O, PO, RO, CO, EO, F, FR, FC, FE, D, HI, BAR, BARS, G, glow, glowE, grad, clipped, wheel, leaf, frondO, pts2d, resetDefs, takeDefs };
+
+// ---------------------------------------------------------------- additions for gen_decor.cjs
+/**
+ * Union of circles drawn as one outlined mass (foliage, smoke-like masses, rock piles): outline
+ * ring under everything, base fill, lower-right shade crescent on every lobe, soft top-left
+ * highlights on the lobes listed in `hi` (indices; default: the highest third).
+ */
+function clump(cs, fill, sw = 3, o = {}) {
+  const dark = o.dark || shade(fill, -0.26), light = o.light || shade(fill, 0.2);
+  let s = cs.map(([x, y, r]) => circle(x, y, r + sw / 2, { fill: OUTLINE })).join('');
+  const union = cs.map(([x, y, r]) => circle(x, y, Math.max(1, r - sw / 2), {})).join('');
+  const id = 'dk' + DEFS.length; DEFS.push(`<clipPath id="${id}">${union}</clipPath>`);
+  let inner = cs.map(([x, y, r]) => circle(x, y, r, { fill: dark })).join('');
+  inner += cs.map(([x, y, r]) => circle(x - r * 0.16, y - r * 0.2, r * 0.9, { fill })).join('');
+  const order = cs.map((c, i) => [c[1] - c[2], i]).sort((a, b) => a[0] - b[0]);
+  const his = o.hi || order.slice(0, Math.max(1, Math.round(cs.length / 3))).map(q => q[1]);
+  inner += his.map(i => { const [x, y, r] = cs[i]; return circle(x - r * 0.32, y - r * 0.38, r * 0.38, { fill: light, opacity: 0.55 }); }).join('');
+  if (o.extra) inner += o.extra;
+  return s + `<g clip-path="url(#${id})">${inner}</g>`;
+}
+/** Outlined rectangle with the exemplar's shade block (low/right) and highlight stroke. */
+function slab(x, y, w, h, fill, sw = 3, r = 2, o = {}) {
+  const dark = shade(fill, -0.24);
+  let s = rect(x, y, w, h, paint(fill, { strokeWidth: sw }), r);
+  s += rect(x + w * (o.sx ?? 0.62), y + sw / 2 + 1, w * (1 - (o.sx ?? 0.62)) - sw / 2 - 1, h - sw - 2, { fill: dark, opacity: o.op ?? 0.35 }, Math.max(0, r - 1));
+  if (o.hi !== false) s += HI(`M${n(x + sw + 2)},${n(y + sw + 2)} L${n(x + sw + 2)},${n(y + Math.min(h - sw - 3, h * 0.55))}`, 2.5, 0.35);
+  return s;
+}
+/** Text in the house serif, unlined. */
+function label(x, y, s, size, fill, o = {}) {
+  return L.text(x, y, s, { fontFamily: o.font || 'Georgia, "DejaVu Serif", serif', fontSize: size, fontWeight: o.weight || 'bold', fill, textAnchor: o.anchor || 'middle', letterSpacing: o.ls, opacity: o.op, stroke: o.stroke, strokeWidth: o.strokeWidth, paintOrder: o.stroke ? 'stroke' : undefined, transform: o.transform });
+}
+/** Soft blurred copy of some markup (neon tubes, hologram edges). */
+function bloom(inner, std = 4, op = 0.8) { const id = 'db' + DEFS.length; DEFS.push(`<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${std}"/></filter>`); return `<g filter="url(#${id})" opacity="${op}">${inner}</g>`; }
+const MD = pts => 'M' + pts.map(p => n(p[0]) + ',' + n(p[1])).join(' L');
+Object.assign(module.exports, { clump, slab, label, bloom, MD });

@@ -110,6 +110,9 @@ async function sheetBrand(has) {
   }
   if (has('icon')) {
     const sq = (s, r) => img('icon', s, s, `border-radius:${r}px`), ci = s => img('icon', s, s, 'border-radius:50%');
+    // safe-zone check: the central 80% (dashed square) and the 80% circle a round mask leaves
+    const guide = s => `<div style="position:relative;width:${s}px;height:${s}px">${img('icon', s, s)}<div style="position:absolute;left:${s * 0.1}px;top:${s * 0.1}px;width:${s * 0.8}px;height:${s * 0.8}px;box-sizing:border-box;border:2px dashed #0f0"></div><div style="position:absolute;left:${s * 0.1}px;top:${s * 0.1}px;width:${s * 0.8}px;height:${s * 0.8}px;box-sizing:border-box;border:2px dashed #f0f;border-radius:50%"></div></div>`;
+    await K.htmlShot(`<div style="background:#20242c;width:1000px;height:520px;display:flex;gap:20px;padding:10px;align-items:center">${guide(480)}${img('icon', 480, 480, 'border-radius:50%;clip-path:circle(40%)')}</div>`, 1000, 520, path.join(K.SHEETS, 'appicon_safe.png'));
     await K.htmlShot(`<div style="background:#20242c;width:1200px;height:560px;display:flex;align-items:center;gap:22px;padding:20px;box-sizing:border-box">${sq(512, 114)}<div style="display:flex;flex-direction:column;gap:18px">${sq(180, 40)}${sq(120, 27)}${sq(60, 13)}</div><div style="display:flex;flex-direction:column;gap:18px">${ci(180)}${ci(120)}${ci(60)}</div><div style="background:#f2f2f2;padding:20px;display:flex;flex-direction:column;gap:18px">${sq(120, 27)}${sq(60, 13)}${ci(60)}${sq(40, 9)}</div></div>`, 1200, 560, path.join(K.SHEETS, 'appicon.png'));
   }
   const bits = [];

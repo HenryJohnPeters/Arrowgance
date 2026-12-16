@@ -141,7 +141,9 @@ function arrowIcon(id) {
 const I = {};
 I.coin = () => coin(48, 48, 39);
 I.star = () => shaded(roundPoly(starPts(48, 51, 43, 18.5), 3), T.gold, { dx: 6, dy: 5 }) + hi('M30,41 L41,39 L46,27', 3.5, 0.65);
-I.star_empty = () => pathD(roundPoly(starPts(48, 51, 43, 18.5), 3), Pi('#7b6c58')) + pathD(roundPoly(starPts(48, 52, 27, 11.5), 2), { fill: '#54483c' });
+// Unearned star: a pale, sunken slot (not a dark blot) so it reads on parchment AND on ink.
+I.star_empty = () => pathD(roundPoly(starPts(48, 51, 43, 18.5), 3), Pi('#b3a27c')) + pathD(roundPoly(starPts(48, 52, 29, 12.5), 2), { fill: '#8a7754' }) +
+  pathD(roundPoly(starPts(48, 52, 29, 12.5), 2), { fill: 'none', stroke: '#6a5a3e', strokeWidth: 2, strokeLinejoin: 'round' }) + hi('M30,41 L41,39 L46,27', 3, 0.4);
 I.lock = () => oline('M30,46 V32 a18,18 0 0 1 36,0 V46', T.steel, 9, O, { strokeLinecap: 'butt' }) + hi('M32,30 a16,16 0 0 1 11,-13.500', 2.5, 0.8) +
   shaded(rrect(16, 42, 64, 46, 9), T.gold, { dx: 6, dy: 5 }) + hi('M24,49 H50', 3, 0.6) +
   circle(48, 60, 7, { fill: OUTLINE }) + pathD('M44.500,62 H51.500 L54,77 H42 Z', { fill: OUTLINE, stroke: OUTLINE, strokeWidth: 2, strokeLinejoin: 'round' });
@@ -238,12 +240,18 @@ I.up_penetration = () => {
   return out.join('');
 };
 I.up_steering = () => {
-  // a fletching feather, and the arrow's bent path above it
-  const vane = 'M12,88 C8,62 20,34 46,22 C52,36 48,62 22,84 Z';
-  return curvedArrow(32, 68, 41, -100, -8, 9, T.gold, 15) +
-    oline('M8,92 L44,30', T.parchDark, 3.5, 3) + shaded(vane, T.parchLight, { lo: GLYPH_LO, dx: 6, dy: 2 }) +
-    pathD('M14,84 L43,27 M20,62 l9,3 M24,50 l10,3 M29,40 l9,2 M17,72 l8,4', { fill: 'none', stroke: T.parchDeep, strokeWidth: 2.5, strokeLinecap: 'round' }) +
-    pathD('M12,60 l8,5 M33,74 l-6,-7', { fill: 'none', stroke: OUTLINE, strokeWidth: 2.5, strokeLinecap: 'round' });
+  // an arrow that has plainly changed its mind mid-flight: fletching low-left, an S-bend, head up-right
+  const d = 'M16,82 C40,82 34,46 54,40 C70,35 70,28 78,16';
+  const out = [oline(d, T.gold, 9, O)];
+  out.push(pathD('M18,79.5 C38,79 34,48 52,40.5', { fill: 'none', stroke: T.goldLight, strokeWidth: 2.5, strokeLinecap: 'round', opacity: 0.8 }));
+  // fletching on the straight tail end
+  for (const s of [-1, 1]) out.push(pathD(`M14,82 L6,${82 + s * 11} L22,${82 + s * 11} L30,82 Z`, Pi(s < 0 ? T.wax : T.waxDark, { strokeWidth: 3.5 })));
+  // broadhead, along the path's final tangent (from (70,28) to (78,16))
+  const ang = Math.atan2(16 - 28, 78 - 70) * 180 / Math.PI;
+  out.push(tf(pathD('M14,0 L-12,-13 L-6,0 L-12,13 Z', Pi(T.steelLight)) + flat('M11,0 L-9,10 L-5,0 Z', T.steelDark, 0.6), `translate(80 13) rotate(${n(ang)})`));
+  // the dotted line it was SUPPOSED to take
+  out.push(pathD('M30,82 L84,82', { fill: 'none', stroke: T.inkLine, strokeWidth: 4.5, strokeLinecap: 'round', strokeDasharray: '0.1 9', opacity: 0.7 }));
+  return out.join('');
 };
 I.up_focus = () => hourglass(48, 48, 56, 82, { sw: O, sand: T.blue, frame: T.gold });
 I.up_regen = () => curvedArrow(48, 48, 37, -60, 235, 8, T.blueLight, 14) + hourglass(48, 48, 34, 50, { sw: 3.5, sand: T.blue, frame: T.gold });
@@ -276,11 +284,21 @@ I.type_rescue = () => {
   return out.join('');
 };
 I.type_ambush = () => {
-  const bush = L.blob([[10, 70], [8, 50], [20, 36], [30, 22], [48, 14], [64, 20], [76, 32], [88, 48], [88, 70], [74, 86], [48, 88], [22, 86]]);
-  return shaded(bush, T.green, { dx: 6, dy: 6 }) + pathD('M24,34 q6,-8 14,-8 M56,24 q8,0 12,8 M18,56 q-2,8 2,14', { fill: 'none', stroke: T.greenLight, strokeWidth: 3.5, strokeLinecap: 'round' }) +
-    pathD('M18,58 Q48,40 78,58 Q48,72 18,58 Z', { fill: '#16210f', stroke: OUTLINE, strokeWidth: 3 }) +
-    [36, 60].map(x => ellipse(x, 57, 8, 7, { fill: T.white }) + circle(x + 3, 58, 3.6, { fill: OUTLINE })).join('') +
-    pathD('M26,49 L44,53 M70,49 L52,53', { fill: 'none', stroke: '#16210f', strokeWidth: 4, strokeLinecap: 'round' });
+  // a leafy bush (scalloped clump, not a blob) with a pair of eyes and an arrowhead poking out
+  const lobes = [[22, 66, 17], [30, 44, 17], [48, 32, 19], [66, 42, 18], [76, 64, 16], [48, 64, 26], [36, 76, 13], [62, 78, 13]];
+  const out = [];
+  out.push(union(lobes.map(([x, y, r]) => circ(x, y, r)), T.green));
+  for (const [x, y, r] of [[66, 42, 18], [76, 64, 16], [62, 78, 13], [48, 64, 26]]) out.push(flat(`M${n(x + r * 0.95)},${n(y)} A${r},${r} 0 0 1 ${n(x - r * 0.3)},${n(y + r * 0.95)} A${n(r * 1.1)},${n(r * 1.1)} 0 0 0 ${n(x + r * 0.95)},${n(y)} Z`, T.greenDark, 0.7));
+  out.push(pathD('M18,52 q3,-9 11,-12 M40,24 q6,-5 14,-3 M17,70 q-1,-6 2,-10', { fill: 'none', stroke: T.greenLight, strokeWidth: 3.5, strokeLinecap: 'round' }));
+  out.push(pathD('M26,60 l-5,-4 M70,30 l5,-3 M60,86 l4,4', { fill: 'none', stroke: T.greenDark, strokeWidth: 3, strokeLinecap: 'round' }));
+  // an arrow nocked somewhere inside, pointing out of the leaves
+  out.push(oline('M68,40 L80,28', T.wood, 3.5, 3));
+  out.push(tf(pathD('M4,0 L-16,-10 L-10,0 L-16,10 Z', Pi(T.steelLight, { strokeWidth: 3.5 })) + flat('M1,0 L-14,8 L-10,0 Z', T.steelDark, 0.6), 'translate(88 20) rotate(-45)'));
+  // the gap in the leaves, and who is in it
+  out.push(pathD('M27,56 Q46,44 66,55 Q46,66 27,56 Z', { fill: '#16210f', stroke: OUTLINE, strokeWidth: 3 }));
+  for (const x of [38, 55]) out.push(ellipse(x, 55.5, 6.5, 5.4, { fill: T.white }), circle(x + 2.6, 56.5, 3, { fill: OUTLINE }));
+  out.push(pathD('M29,48 L44,52 M64,47 L50,52', { fill: 'none', stroke: '#16210f', strokeWidth: 4, strokeLinecap: 'round' }));
+  return out.join('');
 };
 I.type_siege = () => {
   const tower = 'M28,36 H68 L72,88 H24 Z', top = 'M18,34 V12 H30 V20 H42 V12 H54 V20 H66 V12 H78 V34 Q78,38 74,38 H22 Q18,38 18,34 Z';
@@ -311,6 +329,7 @@ I.type_boss = () => skull(48, 58, 1.05) +
 I.up_penetration = fit(I.up_penetration, 0.92);
 I.up_steering = fit(I.up_steering, 0.9, -1, -3);
 I.up_slots = fit(I.up_slots, 0.9, 0, 1);
+I.type_ambush = fit(I.type_ambush, 0.9, 0, -1);
 
 const ICONS = {};
 for (const [k, fn] of Object.entries(I)) ICONS['icon_' + k] = { svg: () => { _id = 0; return svg(96, 96, fn()); }, size: [96, 96] };

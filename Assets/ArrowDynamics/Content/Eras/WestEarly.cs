@@ -59,9 +59,9 @@ namespace ArrowDynamics.Content
         }
 
         /// <summary>Mission 2 — fire. A bonded whiskey store, three lots of stock and two oil lamps.</summary>
-        public static MissionDef LiquidAssets()
+        public static MissionDef ProofPositive()
         {
-            var m = new MissionBuilder("Liquid Assets", MissionType.Sabotage)
+            var m = new MissionBuilder("Proof Positive", MissionType.Sabotage)
                 .Summary("The Pruitts keep their whiskey in a barn with two oil lamps. Write off all three lots.")
                 .Size(120, 44).Archer(8, 6).Quiver(4).Time(TimeOfDay.Dusk)
                 .Brief("client", "The Pruitts undercut me on whiskey. Three lots, bonded, in that barn. I'd like their stock to depreciate.")

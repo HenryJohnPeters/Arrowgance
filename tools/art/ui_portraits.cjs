@@ -66,7 +66,8 @@ function narrator() {
   const r = rng('narrator'), extra = [], over = [];
   for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180, r0 = i % 3 ? 96 : 90; extra.push(line(128 + Math.cos(a) * r0, 128 + Math.sin(a) * r0, 128 + Math.cos(a) * 104, 128 + Math.sin(a) * 104, { stroke: T.gold, strokeWidth: i % 3 ? 3 : 5, opacity: 0.8 })); }
   for (let i = 0; i < 9; i++) { const a = r.range(0, 6.28), rr = r.range(40, 84); extra.push(pathD(pts2d(starPts(128 + Math.cos(a) * rr, 128 + Math.sin(a) * rr, r.range(4, 8), 1.4, 4)), { fill: T.goldLight, opacity: 0.8 })); }
-  over.push(tf(B.bigArrow(214, { shaftW: 7, sw: 3.5, scale: 0.72 }), 'translate(214 50) rotate(138)'));
+  // the arrow crosses behind the glass, nock low-left, tip high-right, both ends well inside the rim
+  over.push(tf(B.bigArrow(176, { shaftW: 7, sw: 3.5, scale: 0.66 }), 'translate(190 66) rotate(-45)'));
   over.push(hourglass(128, 130, 88, 136, { sw: 4, sand: T.blueLight, frame: T.gold, glass: '#fbf4dc' }));
   // arrowhead passes in front of the lower bulb's edge so the two read as crossed
   return portrait(T.ink, '', over.join(''), { fieldCol: '#2b3654', extra: extra.join('') });

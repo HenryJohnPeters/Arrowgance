@@ -21,7 +21,7 @@ namespace ArrowDynamics.Content
                 .Brief("client", "Exhaust thermal. Also: I may have left a service portal open under the low band. It comes out high. I am becoming CARELESS. It is wonderful.")
                 .Outro("client", "FORECAST AMENDED: whatever happens, happens. A citizen ate lunch outdoors. It took an hour. He has been promoted by nobody.")
                 .Outro("hero", "Shot three arrows in a storm and the storm did most of it.")
-                .Hint("A tailwind makes an arrow fast; fast arrows turn wide. The low breaker shuts off the headwind band. The portal comes out above the middle one.");
+                .Hint("Fast arrows turn wide. The low breaker switches off the headwind band. The service portal comes out in the top band.");
 
             m.Ground(Mat.Metal, -10, 20, 30, 20, 36, 6, 290, 6);
 
@@ -94,7 +94,7 @@ namespace ArrowDynamics.Content
 
             // Valet cars: one over the near roof, two over the far roof.
             float[] cx = { 60, 178, 290 };
-            float[] cy = { 21.4f, 27.4f, 27.4f };
+            float[] cy = { 22.6f, 28.6f, 28.6f };     // clear of the heads of anyone on the roofs
             float[] ex = { 140, 236, 246 };
             float[] sp = { 8f, 10f, 12f };
             string[] bark = { "It was four centimetres. FOUR.", "I can see my flat from here. Every ninety seconds.", "Is this covered? This can't be covered." };
@@ -172,7 +172,7 @@ namespace ArrowDynamics.Content
             m.Prop("power_cell", 92, 27);
             m.Target("fut_mech", 92, 6).Patrol(90, 94).Bark("COMPLIANCE IS MANDATORY. SO IS THIS.");
             m.Block(Mat.Metal, 104, 15.5f, 114, 16);
-            m.Block(Mat.Metal, 113, 16, 114, 52);
+            m.Block(Mat.Metal, 113, 16, 114, 20.5f);          // back wall of the control booth
             m.Prop("glass_pane", 104.4f, 16);
             m.Lever(110, 16).Does(chainA, Verb.Break).Does(chainB, Verb.Break);
             m.Guard("fut_bot", 82, 6).Patrol(74, 86);
@@ -241,7 +241,9 @@ namespace ArrowDynamics.Content
             m.Ceiling(Mat.Metal, -10, 78, 360, 78);
 
             // Lobby: turnstile lasers, low ceiling, mainframe A at the back.
-            m.Block(Mat.Metal, 58, 18, 102, 20);
+            m.Block(Mat.Metal, 58, 18, 89.5f, 20);
+            m.Block(Mat.Metal, 93.5f, 18, 102, 20);
+            m.Box(Mat.Glass, 91.5f, 18.5f, 4, 1).Static().Fragile();   // lobby skylight over mainframe A
             m.Block(Mat.Metal, 100, 6, 102, 18);
             m.Backdrop(Mat.Metal, 58, 6, 58, 18, 100, 18, 100, 6);
             m.LaserGate(60, 6, 18, 1.2f, 1.6f, 0f);
@@ -280,7 +282,7 @@ namespace ArrowDynamics.Content
             m.Button(250, 6).Does(door, Verb.Disable);
             m.Block(Mat.Metal, 262, 40, 300, 42);
             m.Block(Mat.Metal, 306, 40, 360, 42);
-            m.Box(Mat.Glass, 303, 40.4f, 6, 1).Static();
+            m.Box(Mat.Glass, 303, 40.4f, 6, 1).Static().Fragile();
             m.Backdrop(Mat.Metal, 262, 6, 262, 40, 350, 40, 350, 6);
             m.Portal(176, 68, 270, 30);
             m.Lever(334, 6).Objective();

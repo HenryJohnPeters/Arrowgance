@@ -245,9 +245,9 @@ namespace ArrowDynamics.Content
         }
 
         /// <summary>Mission 5 — the live rail. Couriers on a plank slung over the tracks of a station that was never switched off.</summary>
-        public static MissionDef MindTheGap()
+        public static MissionDef CurrentAffairs()
         {
-            var m = new MissionBuilder("Mind the Gap", MissionType.Assassination)
+            var m = new MissionBuilder("Current Affairs", MissionType.Assassination)
                 .Summary("Marsh's couriers cross a disused tube station on a plank slung over rails that are still live.")
                 .Size(124, 34).Archer(8, 8).Quiver(3).Time(TimeOfDay.Interior)
                 .Brief("client", "Fenner Street. Closed since the war, officially. Marsh's couriers use it nightly. Nobody ever switched the current off.")

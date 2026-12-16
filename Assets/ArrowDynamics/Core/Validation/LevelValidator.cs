@@ -421,12 +421,15 @@ namespace ArrowDynamics.Core
             return false;
         }
 
+        private static float Mathf(float a, float b, float t) => a + (b - a) * t;
+
         private static bool Supported(MissionDef m, PieceDef p, List<V2[]> solids)
         {
             Geometry.Bounds(Geometry.Outline(p), out var min, out var max);
-            float[] xs = { min.x + 0.1f, (min.x + max.x) * 0.5f, max.x - 0.1f };
-            foreach (float x in xs)
+            // Sample across the whole underside: wide decks often rest on legs set in from their ends.
+            for (int k = 0; k <= 8; k++)
             {
+                float x = Mathf(min.x + 0.1f, max.x - 0.1f, k / 8f);
                 var probe = new V2(x, min.y - 0.35f);
                 for (int i = 0; i < solids.Count; i++) if (Geometry.PointInPoly(probe, solids[i])) return true;
                 foreach (var o in m.pieces)

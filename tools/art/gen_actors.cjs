@@ -60,6 +60,8 @@ async function main() {
   await cs(by(['bow', 'arrow']), 'sheets_gear.png', 200, 7);
   await cs(by(['wildlife']), 'sheets_wildlife.png', 200, 6);
   if (hum.length || by(['quadruped']).length) sheets.push(...await PREVIEW.build(written, outDir));
+  const heroFile = path.join(L.ROOT, 'Actors/hero_leathers.png');
+  sheets.push(...await PREVIEW.wildlife(written, outDir, fs.existsSync(heroFile) ? heroFile : null));
 
   await L.close();
   const count = dir => written.filter(w => w.rel.startsWith(dir + '/')).length;

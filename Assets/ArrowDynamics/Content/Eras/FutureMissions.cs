@@ -11,7 +11,7 @@ namespace ArrowDynamics.Content
     {
         public static MissionDef[] All() => new[]
         {
-            FutureArrivals.MindTheGap(),              //  1 Assassination  lasers
+            FutureArrivals.PenaltyFare(),             //  1 Assassination  lasers
             FutureArrivals.PleaseHold(),              //  2 Rescue         portals
             FutureArrivals.ReflectivePractice(),      //  3 Assassination  deflector panels
             FutureArrivals.SomeAssemblyRequired(),    //  4 Siege          movers carrying explosives
@@ -26,6 +26,11 @@ namespace ArrowDynamics.Content
             FutureNetwork.WeightlessExpectations(),   // 13 Sabotage       zero-gravity atrium
             FutureNetwork.RailReplacementService(),   // 14 Ambush         express tube overtakes the targets
             FutureNetwork.HiveMentality(),            // 15 Siege          drone hive galleries
+            FutureManagement.ScatteredShowers(),      // 16 Sabotage       weather tower, jet-stream bands
+            FutureManagement.ValetParking(),          // 17 Rescue         pods on moving aircars
+            FutureManagement.CrushingIt(),            // 18 Assassination  three mechs, three machines
+            FutureManagement.EscalationProcedure(),   // 19 Sabotage       head office, lobby to boardroom
+            FutureManagement.PerformanceReview(),     // 20 Boss           OSWALD
         };
     }
 }

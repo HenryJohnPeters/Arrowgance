@@ -9,9 +9,9 @@ namespace ArrowDynamics.Content
     public static class FutureArrivals
     {
         /// <summary>Mission 1 — blinking laser gate. Thread it on the off-beat or dive through the skylight.</summary>
-        public static MissionDef MindTheGap()
+        public static MissionDef PenaltyFare()
         {
-            var m = new MissionBuilder("Mind the Gap", MissionType.Assassination)
+            var m = new MissionBuilder("Penalty Fare", MissionType.Assassination)
                 .Summary("Two ticket inspection units have fined the same commuter nine hundred times. They stand behind a laser.")
                 .Size(130, 44).Archer(8, 6).Quiver(4).Time(TimeOfDay.Night).Weather(Weather.Rain)
                 .Brief("client", "HELLO. Item one. Platform Nine. Two inspection units are stuck in a loop. They have fined one man nine hundred times.")

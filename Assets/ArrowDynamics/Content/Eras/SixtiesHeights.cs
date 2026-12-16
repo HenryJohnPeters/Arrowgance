@@ -189,9 +189,9 @@ namespace ArrowDynamics.Content
         }
 
         /// <summary>Mission 15 — the casino. A croupier used as cover, a cashier locked in her own cage, a safe halfway through the ceiling.</summary>
-        public static MissionDef HouseRules()
+        public static MissionDef BreakingEven()
         {
-            var m = new MissionBuilder("House Rules", MissionType.Rescue)
+            var m = new MissionBuilder("Breaking Even", MissionType.Rescue)
                 .Summary("Marsh's men are emptying the Golden Guinea. The cashier is locked in her own cage; a croupier is their cover.")
                 .Size(230, 46).Archer(8, 5).Quiver(5).Time(TimeOfDay.Interior)
                 .Brief("client", "The Golden Guinea, Mayfair. Marsh has decided to buy it. With the owner's own money, tonight, at gunpoint.")

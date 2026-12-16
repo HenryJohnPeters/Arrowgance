@@ -88,11 +88,12 @@ namespace ArrowDynamics.Content
             WestKit.LooseRock(m, 132, 57, true);
             m.Hang("oil_lamp", 106, 60, 30);
 
-            // The boar, on the far bench: a propped slab, a loose rock, and the cart on the incline.
-            m.Target("west_bear", 175, 24).Patrol(152, 196);
-            WestKit.TallProp(m, 172.25f, 24);
-            WestKit.TallProp(m, 177.75f, 24);
-            m.Box(Mat.Stone, 175, 29.5f, 6, 1.2f).Heavy();
+            // The boar, on the far bench, pacing under a long propped slab (inside the props, so he
+            // never shoulders them over himself); a loose rock past the slab; the cart on the incline.
+            m.Target("west_bear", 175, 24).Patrol(168, 182);
+            WestKit.TallProp(m, 164.75f, 24);
+            WestKit.TallProp(m, 185.25f, 24);
+            m.Box(Mat.Stone, 175, 29.5f, 21, 1.2f).Heavy();
             WestKit.LooseRock(m, 190, 40.2f);
             WestKit.CartOnSlope(m, 226, 34.4f, 21.8f, 231.5f, 48.4f);
 
@@ -332,7 +333,8 @@ namespace ArrowDynamics.Content
             // The low road: a knife switch at the foot of each relay pole.
             m.Lever(76.4f, 8).Does(heads[1], Verb.Break);
             m.Lever(152.6f, 26).Does(heads[3], Verb.Break);
-            m.Lever(219.6f, 6).Does(heads[5], Verb.Break);
+            m.Platform(Mat.Stone, 218.4f, 221, 7.8f, 0.8f);      // a dry footing for the knife switch, above the creek
+            m.Lever(219.6f, 7.8f).Does(heads[5], Verb.Break);
             m.Lever(272.6f, 34).Does(heads[7], Verb.Break);
 
             // Canyon weather.

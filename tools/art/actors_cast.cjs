@@ -75,7 +75,7 @@ const HEROES = {
   }),
   hero_plague: () => hero({
     hood: '#2e2a30', hoodOpts: { noEyes: true, noChin: true, lining: '#141014' },
-    hoodOver: S('M12,-21Q44,-24 66,-4Q42,-1 15,-3Z', '#d9c9a0', { sw: 2.5 }) + D('M30,-12h20', '#9a8a68', 2) + S(P.ell(11, -27, 7.5), '#7ad8c8', { sw: 3, stroke: '#3a2a1a', op: 0, hi: HL('M7,-30q2,-2 5,-2', 2, 0.8) }) + S(P.ell(24.5, -27, 5.5), '#7ad8c8', { sw: 3, stroke: '#3a2a1a', op: 0 })
+    hoodOver: S('M12,-21Q44,-24 66,-4Q42,-1 15,-3Z', '#d9c9a0', { sw: 2.5 }) + D('M30,-12h20', '#9a8a68', 2) + S(P.ell(11, -27, 7.5), '#24363a', { sw: 3, stroke: '#8a6a3a', op: 0, hi: HL('M6.5,-30.5q2,-2.5 5,-2.5', 2, 0.55) }) + S(P.ell(24.5, -27, 5.5), '#24363a', { sw: 3, stroke: '#8a6a3a', op: 0 }) + dot(11.5, -26, 3, '#fff3d0') + dot(24.5, -26, 2.6, '#fff3d0')
       + rot(S(P.rr(-15, -70, 34, 24, 4), '#2a2630') + F(P.rr(-15, -54, 34, 5), '#6a5a48') + S(P.ell(2, -46, 38, 6.5), '#2a2630', { hi: HL('M-26,-48q14,-3 28,-3', 2, 0.25) }), 4, 2, -44),
     body: '#34303a', over: [T.open('#221e26', { btn: '#8d99a8' }), T.belt('#5a4630', 43, 6)], top: g => S(P.rr(g.xr - 9, 42, 9, 13, 2.5), '#6a4a30', { sw: 2.5, op: 0.1 }),
     skirt: { len: 80, col: '#34303a', split: true },

@@ -15,6 +15,9 @@ const HUM = {
   shield: { c: [448, 0, 64, 128], a: [32, 64] }, held: { c: [192, 128, 256, 64], a: [40, 32] },
   // joints in torso space (origin = torso neck) and limb lengths
   shoulder: [0, 8], hip: [0, 52], armLen: 30, legLen: 38, shinLen: 30, sole: 40,
+  // ActorRig.BuildHumanoid: far limbs sit 3-4 px forward, near limbs 3-4 px back; the held item hangs off the
+  // near hand rotated 80 degrees counter-clockwise (U.Rot(80)), so a weapon at rest points almost straight up.
+  armFar: [3, 8], armNear: [-3, 8], legFar: [4, 52], legNear: [-4, 52], itemRot: -80,
 };
 const QUAD = {
   body: { c: [0, 0, 288, 160], a: [0, 0] }, head: { c: [288, 0, 160, 128], a: [36, 70] },
@@ -34,18 +37,19 @@ function humanoid(file, pose = {}, marks = false) {
   const [id, def] = defImg(file, 512, 256), p = { head: 0, aU: 0, aL: 0, faU: 0, faL: 0, lU: 0, lL: 0, flU: 0, flL: 0, held: true, shield: false, ...pose };
   const limb = (j, up, lo, a1, a2, len, dark, extra = '') => at(j[0], j[1], a1, part(id, up) + at(0, len, a2, extra + part(id, lo)), dark);
   const o = [];
-  o.push(limb(HUM.shoulder, HUM.armU, HUM.armL, p.faU, p.faL, HUM.armLen, true));
-  o.push(limb(HUM.hip, HUM.legU, HUM.legL, p.flU, p.flL, HUM.legLen, true));
-  o.push(limb(HUM.hip, HUM.legU, HUM.legL, p.lU, p.lL, HUM.legLen, false));
+  o.push(limb(HUM.armFar, HUM.armU, HUM.armL, p.faU, p.faL, HUM.armLen, true));
+  o.push(limb(HUM.legFar, HUM.legU, HUM.legL, p.flU, p.flL, HUM.legLen, true));
+  o.push(limb(HUM.legNear, HUM.legU, HUM.legL, p.lU, p.lL, HUM.legLen, false));
   o.push(part(id, HUM.torso));
   o.push(at(0, 0, p.head, part(id, HUM.head)));
   if (p.shield) {
     const r = d => d * Math.PI / 180, a1 = r(p.faU), a2 = r(p.faU + p.faL);
-    const hx = HUM.shoulder[0] - Math.sin(a1) * 30 - Math.sin(a2) * 30, hy = HUM.shoulder[1] + Math.cos(a1) * 30 + Math.cos(a2) * 30;
-    o.push(at(hx, hy, 0, part(id, HUM.shield)));
+    // ActorRig: shield on the far forearm at (0.1, -0.2) m from the elbow, i.e. 10 px forward, 20 px down
+    const ex = HUM.armFar[0] - Math.sin(a1) * 30, ey = HUM.armFar[1] + Math.cos(a1) * 30;
+    o.push(at(ex + Math.cos(a2) * 10 - Math.sin(a2) * 20, ey + Math.sin(a2) * 10 + Math.cos(a2) * 20, p.faU + p.faL, part(id, HUM.shield)));
   }
-  o.push(limb(HUM.shoulder, HUM.armU, HUM.armL, p.aU, p.aL, HUM.armLen, false, p.held ? at(0, 30, 0, part(id, HUM.held)) : ''));
-  if (marks) for (const j of [[0, 0], HUM.shoulder, HUM.hip]) o.push(`<circle cx="${j[0]}" cy="${j[1]}" r="2" fill="#f0f"/>`);
+  o.push(limb(HUM.armNear, HUM.armU, HUM.armL, p.aU, p.aL, HUM.armLen, false, p.held ? at(0, 30, HUM.itemRot, part(id, HUM.held)) : ''));
+  if (marks) for (const j of [[0, 0], HUM.armNear, HUM.legNear]) o.push(`<circle cx="${j[0]}" cy="${j[1]}" r="2" fill="#f0f"/>`);
   // feet: hip + thigh + shin + sole below the torso neck
   const feet = HUM.hip[1] + HUM.legLen + HUM.sole;
   return { def, body: `<g transform="translate(0 ${-feet})">${o.join('')}</g>` };
@@ -112,7 +116,42 @@ async function build(written, outDir) {
   return names;
 }
 
-module.exports = { build, humanoid, quadruped, HUM, QUAD };
+// Wildlife (Scenery.cs Critter): frames cut at (i*64, 0, 64, 64); pivot (32,32) for flyers, (32,60) for ground kinds.
+const FLYERS = new Set(['crow', 'pterosaur', 'dragonfly', 'dove', 'seagull', 'vulture', 'pigeon', 'mini_drone', 'robo_pigeon']);
+/** Both frames of every critter at 3x with the runtime pivot marked, plus a game-size strip beside a hero. */
+async function wildlife(written, outDir, heroFile) {
+  const wl = written.filter(w => w.group === 'wildlife');
+  if (!wl.length) return [];
+  const Z = 3, cw = 64 * Z * 2 + 30, ch = 64 * Z + 30, cols = 3, rows = Math.ceil(wl.length / cols), o = [`<rect width="${cols * cw}" height="${rows * ch}" fill="${BG}"/>`];
+  let defs = '';
+  wl.forEach((w, i) => {
+    const x = (i % cols) * cw + 10, y = Math.floor(i / cols) * ch + 6, [id, def] = defImg(w.file, 128, 64), fly = FLYERS.has(w.label);
+    defs += def;
+    for (let f = 0; f < 2; f++) {
+      const fx = x + f * (64 * Z + 10);
+      o.push(`<rect x="${fx}" y="${y}" width="${64 * Z}" height="${64 * Z}" fill="none" stroke="#5c6872"/>`);
+      if (!fly) o.push(`<rect x="${fx}" y="${y + 60 * Z}" width="${64 * Z}" height="${4 * Z}" fill="#5c6872"/>`);
+      o.push(`<svg x="${fx}" y="${y}" width="${64 * Z}" height="${64 * Z}" viewBox="${f * 64} 0 64 64"><use href="#${id}"/></svg>`);
+      const py = fly ? 32 : 60;
+      o.push(`<path d="M${fx + 32 * Z - 6},${y + py * Z}h12M${fx + 32 * Z},${y + py * Z - 6}v12" stroke="#f0f" stroke-width="2"/>`);
+    }
+    o.push(`<text x="${x}" y="${y + ch - 12}" font-family="sans-serif" font-size="13" fill="#fff">${w.label} (${fly ? 'flyer, pivot centre' : 'ground, pivot 32,60'})</text>`);
+  });
+  await L.render(L.svg(cols * cw, rows * ch, o, defs), path.join(outDir, 'rig_wildlife.png'));
+  // game size: 1 m = 44 px (a 1.8 m hero is 80 px), critters at PPU 100 like everything else
+  const s = 80 / 182, W2 = 1100, H2 = 120, g = [`<rect width="${W2}" height="${H2}" fill="${BG}"/><rect y="96" width="${W2}" height="24" fill="#5c6872"/>`];
+  let d2 = FAR;
+  if (heroFile) { const h = humanoid(heroFile, STAND); d2 += h.def; g.push(`<g transform="translate(30 96) scale(${s})">${h.body}</g>`); }
+  wl.forEach((w, i) => {
+    const [id, def] = defImg(w.file, 128, 64), fly = FLYERS.has(w.label), x = 70 + i * 57;
+    d2 += def;
+    g.push(`<g transform="translate(${x} ${fly ? 50 : 96}) scale(${s})"><svg x="-32" y="${fly ? -32 : -60}" width="64" height="64" viewBox="0 0 64 64"><use href="#${id}"/></svg></g>`);
+  });
+  await L.render(L.svg(W2, H2, g, d2), path.join(outDir, 'rig_wildlife_gamesize.png'));
+  return ['rig_wildlife.png', 'rig_wildlife_gamesize.png'];
+}
+
+module.exports = { build, wildlife, humanoid, quadruped, HUM, QUAD };
 
 if (require.main === module) (async () => {
   const outDir = process.argv[2] || '/tmp/claude-0/s/546216622752/scratchpad/art_actors';
