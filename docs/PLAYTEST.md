@@ -29,8 +29,11 @@ thread-safe. `--serial` runs everything in one process, which is easier to debug
 | Command | What it does |
 |---|---|
 | `idle` | **Stability.** (1) The level as built, untouched for 8 s: nothing may break, fall, explode or die by itself. (2) Every body woken at once for 3 s: what settles more than 0.6 m is reported as *disturbed*. (3) Every march left alone for up to 3 minutes: no wall or drop across the route, no hazard in it, no prop shoved along it, nobody dying on the way, and everyone either arrives or fails the mission. Runs in CI with `--strict`. |
-| `play` | **The bot plays every mission.** It sees what a player sees. It plans arcs, steered routes through gaps, lit shots through fire, and shots at ropes, loose rocks, weak supports and explosives. It fires until the mission ends or the quiver is empty. Reports solved or not, arrows used and stars. The bot plays at base stats with standard arrows, so it is a lower bound: an unsolved mission is not necessarily unsolvable. |
+| `play` | **The bot plays every mission.** It sees what a player sees. It plans arcs, steered routes through gaps, lit shots through fire, and shots at ropes, loose rocks, weak supports and explosives. It waits for the moment: it plans each shot at several waits, and re-fires the best lever shots (ropes, kegs, rocks, switches) at every moment of the next 45 s, so a drop can be timed onto a walker. It fires until the mission ends or the quiver is empty. Reports solved or not, arrows used and stars. It uses standard arrows only, so it is a lower bound: an unsolved mission is not necessarily unsolvable. |
 | `mech` | **Mechanism audit.** One at a time, every rope is cut, every loose rock dropped, every explosive set off, every weak support broken, every flammable lit and every switch thrown. Each is tried every 1.5 s over the first minute and compared with doing nothing. The report says what each one achieves: targets, objectives, captives freed, guards, boss wounds, civilians hurt, mission completed or failed. It also says whether the kills were credited to the shot. A mechanism that never does anything is either a red herring or broken. |
+| `verify` | **Replays every recorded solution** (`tools/Playtest/solutions/<mission>.json`) from a fresh level, with the kit it was recorded with. A level change that breaks the known way through shows up here. With `--strict` it exits 1 if any mission does not win. |
+| `try <m> <file.json>` | Replays one candidate solution file: the way to check a hand-written one before saving it in `solutions/`. |
+| `settle <m>` | Wakes every loose piece, lets it come to rest and prints where it ends up and how it is turned, so the level can place it there. |
 | `reach` | Plain-arrow reach against the distance to the farthest objective. |
 | `fan` | Where plain shots land, angle by angle. |
 | `shot <m> <ang> <draw>... [--wait s]` | Fire plain shots and print hits, moved pieces and the log. |
@@ -48,6 +51,9 @@ thread-safe. `--serial` runs everything in one process, which is easier to debug
 | `--trace` | With `--verbose`: every hit, credit, damage, knockdown (with the line that caused it) and every turn a walker makes, with the reason (wall, prop, ledge). |
 | `--strict` | Exit 1 if any mission misbehaves untouched or crashes (CI). |
 | `--serial` | No child processes. |
+| `--record` | With `play`: save each win to `solutions/`. It keeps whichever has more stars, then fewer arrows. A win at base stats is never replaced by one that needed the fair kit. |
+| `--deep` | With `play`: plan from 12 candidates a shot instead of 6, at 11 waits, and sweep levers to 70 s in 1 s steps. About five times slower. |
+| `--kit fair` | With `play`: play with what a player who cleared every earlier mission could have bought (about 300 coins a mission plus boss bonuses, spent cheapest level first) and the previous era's bow. The default is `base`: no upgrades, the Old Yew. See `Kit.cs`. |
 
 Watching a piece frame by frame is a debugging aid. Set `PT_WATCH=p18,p16` before `pull` to print
 those pieces' positions, angles and velocities every 0.1 s. Add `PT_FINE=1` to print every
@@ -64,6 +70,8 @@ physics step instead.
 - *N kill(s) NOT credited to the shot* (mech): the player did it, but the score will not say so.
   See `Core/Sim/Aftershocks.cs` and `Level.CreditLoad` for how credit travels.
 - A mission the bot fails needs checking by hand with `fly`/`shot`/`pull`. Decide whether it is a
-  level bug or a shot only a person would find.
+  level bug or a shot only a person would find. Write the shots as a solution file (the format
+  `play --record` writes; set `"by": "hand"`), check it with `try`, and save it in `solutions/` so
+  `verify` keeps it working.
 
 The latest results and what was fixed because of them are in `PLAYTEST_REPORT.md`.

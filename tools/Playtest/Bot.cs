@@ -201,6 +201,7 @@ namespace ArrowDynamics.Playtest
 
         /// <summary>A shot at something that acts on the world when struck, rather than at a target.</summary>
         private static bool IsLever(ShotPlan p) => p.lever;
+        private static string GoalKey(string why) => why.Replace(" (steered)", "").Replace(" (routed)", "").Replace(" (lit)", "").Replace(" (portal)", "").Replace(" (timed)", "");
 
         private Sim Replay(List<ShotPlan> shots)
         {
@@ -325,6 +326,8 @@ namespace ArrowDynamics.Playtest
             {
                 // Flammable goals: through the fire first, then onto the goal.
                 if (g.what is SimPiece gp && gp.Has(PieceFlags.Flammable) && !gp.burning) Lit(s, g, fan, wait, ref router, picks);
+                // Through a portal first, then steered from the far side.
+                if (!picks.Any(x => x.plan.why.StartsWith(g.label))) Portalled(s, g, fan, wait, ref router, picks);
                 // Direct, unsteered hits on this goal.
                 var direct = fan.Where(f => TouchMatches(f.arrow, g)).ToList();
                 if (direct.Count > 0 && !picks.Any(x => x.plan.why == g.label))
@@ -357,12 +360,12 @@ namespace ArrowDynamics.Playtest
             // Levers: whatever acts on the world when struck (ropes, switches, rocks, kegs), not a target.
             foreach (var (plan, _) in picks)
             {
-                string key = plan.why.Replace(" (steered)", "").Replace(" (routed)", "").Replace(" (lit)", "");
+                string key = GoalKey(plan.why);
                 var g = goals.FirstOrDefault(x => x.label == key);
                 plan.lever = g != null && !(g.what is SimActor) && !(g.what is SimPiece op && op.Has(PieceFlags.Objective));
             }
             // One candidate per goal object, best first.
-            return picks.OrderByDescending(x => x.value).GroupBy(x => x.plan.why.Replace(" (steered)", "").Replace(" (routed)", "")).Select(g => g.First().plan).Take(candidatesPerShot).ToList();
+            return picks.OrderByDescending(x => x.value).GroupBy(x => GoalKey(x.plan.why)).Select(g => g.First().plan).Take(candidatesPerShot).ToList();
         }
 
         /// <summary>Arcs that pass through a flame, steered (or routed) from there onto a flammable goal.</summary>
@@ -393,6 +396,29 @@ namespace ArrowDynamics.Playtest
                 var p = new ShotPlan { angle = f.plan.angle, draw = f.plan.draw, wait = wait, route = legs, steerStart = t.t + 0.05f, why = why };
                 var a = Play.Probe(s, p);
                 if (TouchMatches(a, g) && a.touches.First(x => x.what == g.what).burning) { picks.Add((p, g.weight + 6)); return; }
+            }
+        }
+
+        /// <summary>Arcs that go through a portal, steered (or routed) from the far side onto the goal.</summary>
+        private void Portalled(Sim s, Goal g, List<(ShotPlan plan, SimArrow arrow)> fan, float wait, ref Router router, List<(ShotPlan plan, float value)> picks)
+        {
+            string why = g.label + " (portal)";
+            var through = fan.Select(f => (f, t: f.arrow.touches.FirstOrDefault(t => t.kind == "portal")))
+                             .Where(x => x.t.kind != null && x.t.t < FirstContact(x.f.arrow) + Sim.Dt)
+                             .GroupBy(x => x.t.what).SelectMany(gr => gr.OrderBy(x => MathF.Abs(x.f.plan.draw - 0.9f)).Take(3)).ToList();
+            foreach (var (f, t) in through)
+            {
+                var exit = ((SimZone)t.what).partner.Centre;
+                foreach (float k in new[] { 0.02f, 0.15f })
+                {
+                    var p = new ShotPlan { angle = f.plan.angle, draw = f.plan.draw, wait = wait, steerGoal = g.at, steerStart = t.t + k, why = why };
+                    if (TouchMatches(Play.Probe(s, p), g)) { picks.Add((p, g.weight)); return; }
+                }
+                router ??= new Router(s);
+                var legs = router.Route(exit, g.at, g.what);
+                if (legs == null || legs.Count < 2) continue;
+                var q = new ShotPlan { angle = f.plan.angle, draw = f.plan.draw, wait = wait, route = legs, steerStart = t.t + 0.02f, why = why };
+                if (TouchMatches(Play.Probe(s, q), g)) { picks.Add((q, g.weight - 2)); return; }
             }
         }
 
@@ -540,7 +566,7 @@ namespace ArrowDynamics.Playtest
                 _committed.Add(bestPlan);
                 if (bestValue <= 0f)
                 {
-                    string key = bestPlan.why.Replace(" (steered)", "").Replace(" (routed)", "");
+                    string key = GoalKey(bestPlan.why);
                     _fails[key] = _fails.TryGetValue(key, out int f) ? f + 1 : 1;
                 }
                 current = bestSim;

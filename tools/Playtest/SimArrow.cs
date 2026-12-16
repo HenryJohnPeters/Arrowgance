@@ -14,6 +14,7 @@ namespace ArrowDynamics.Playtest
     /// <summary>Transcribed from Game/Arrow/ArrowController.cs.</summary>
     public sealed class SimArrow
     {
+        private float _probePortalUntil = -1f;
         public readonly ArrowFlight flight = new ArrowFlight();
         public ArrowType type;
         public ArrowEnd end = ArrowEnd.Flying;
@@ -98,7 +99,7 @@ namespace ArrowDynamics.Playtest
                     if (!z.active) continue;
                     var k = z.def.kind;
                     if (k != ZoneKind.Laser && k != ZoneKind.Barrier && k != ZoneKind.Portal) continue;
-                    if (k == ZoneKind.Portal && (z.partner == null || z.portalCooldown > 0f)) continue;
+                    if (k == ZoneKind.Portal && (z.partner == null || (dryRun ? flight.flightTime < _probePortalUntil : z.portalCooldown > 0f))) continue;
                     if (EntryT(z.x0, z.y0, z.x1, z.y1, from, to, out float zt) && zt < beamT) { beamT = zt; beam = z; }
                 }
 
@@ -124,7 +125,9 @@ namespace ArrowDynamics.Playtest
                     if (beam.def.kind == ZoneKind.Portal)
                     {
                         Vector2 offset = at - beam.Centre;
-                        beam.portalCooldown = 0.4f; beam.partner.portalCooldown = 0.4f;
+                        // A planning probe must not leave the real portal cooling down for the next probe.
+                        if (dryRun) _probePortalUntil = flight.flightTime + 0.4f;
+                        else { beam.portalCooldown = 0.4f; beam.partner.portalCooldown = 0.4f; }
                         flight.pos = Sim.C(beam.partner.Centre + new Vector2(0f, Math.Clamp(offset.Y, -1.2f, 1.2f)) + dir * 1.1f);
                         touches.Add(new Touch { kind = "portal", what = beam, at = at, t = flight.flightTime });
                         return;
