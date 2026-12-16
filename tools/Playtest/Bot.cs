@@ -13,8 +13,12 @@ namespace ArrowDynamics.Playtest
         public float angle, draw;
         public Vector2? steerGoal;     // homing target while focusing
         public float steerStart;       // flight time at which to start holding
+        public List<Vector2> route;    // or: waypoints to thread, from steerStart on
+        internal int leg;              // flight state: next waypoint
         public string why = "";
-        public override string ToString() => $"{angle:0.0}° draw {draw:0.00}" + (steerGoal != null ? $" steer→({steerGoal.Value.X:0.0},{steerGoal.Value.Y:0.0})@{steerStart:0.00}s" : "") + (wait > 1.6f ? $" after {wait:0.0}s" : "") + (why.Length > 0 ? " [" + why + "]" : "");
+        public override string ToString() => $"{angle:0.0}° draw {draw:0.00}"
+            + (route != null ? $" route {route.Count} legs@{steerStart:0.00}s via " + string.Join(" ", route.Select(w => $"({w.X:0},{w.Y:0})")) : steerGoal != null ? $" steer→({steerGoal.Value.X:0.0},{steerGoal.Value.Y:0.0})@{steerStart:0.00}s" : "")
+            + (wait > 1.6f ? $" after {wait:0.0}s" : "") + (why.Length > 0 ? " [" + why + "]" : "");
     }
 
     public static class Play
@@ -30,12 +34,39 @@ namespace ArrowDynamics.Playtest
         public static FlightInput Steer(SimArrow a, ShotPlan p, ref bool holding)
         {
             var input = new FlightInput();
-            if (p.steerGoal == null || a.flight.flightTime < p.steerStart || a.flight.focusLocked) { holding = false; return input; }
-            var to = p.steerGoal.Value - a.Position;
+            if ((p.steerGoal == null && p.route == null) || a.flight.flightTime < p.steerStart || a.flight.focusLocked) { holding = false; return input; }
+            Vector2 to;
+            float tight = 1f;
+            if (p.route != null)
+            {
+                // Pure pursuit: aim at a point a little ahead of us along the route.
+                var pos = a.Position;
+                int bestSeg = p.leg; float bestD = float.MaxValue, bestT = 0f;
+                for (int i = p.leg; i < p.route.Count - 1 && i < p.leg + 3; i++)
+                {
+                    var s0 = p.route[i]; var seg = p.route[i + 1] - s0; float len2 = MathF.Max(seg.LengthSquared(), 1e-4f);
+                    float t = Math.Clamp(Vector2.Dot(pos - s0, seg) / len2, 0f, 1f);
+                    float d = Vector2.Distance(pos, s0 + seg * t);
+                    if (d < bestD) { bestD = d; bestSeg = i; bestT = t; }
+                }
+                p.leg = bestSeg;
+                float look = Math.Clamp(a.flight.Speed * 0.15f, 2.5f, 6f);
+                int k = bestSeg; float tt = bestT; Vector2 aim = pos;
+                while (true)
+                {
+                    var s0 = p.route[k]; var s1 = p.route[k + 1]; float len = Vector2.Distance(s0, s1);
+                    float remain = len * (1f - tt);
+                    if (look <= remain || k + 2 >= p.route.Count) { aim = Vector2.Lerp(s0, s1, Math.Min(1f, tt + look / MathF.Max(len, 1e-3f))); break; }
+                    look -= remain; k++; tt = 0f;
+                }
+                to = aim - pos;
+                tight = 0.6f;
+            }
+            else to = p.steerGoal.Value - a.Position;
             if (to.LengthSquared() < 0.25f) { holding = false; return input; }
             float want = MathF.Atan2(to.Y, to.X) * 180f / MathF.PI;
             float delta = MathX.DeltaAngle(a.flight.HeadingDeg, want);
-            if (MathF.Abs(delta) > 6f) holding = true; else if (MathF.Abs(delta) < 1.5f) holding = false;
+            if (MathF.Abs(delta) > 6f * tight) holding = true; else if (MathF.Abs(delta) < 1.5f * tight) holding = false;
             if (!holding) return input;
             input.hold = true;
             input.steer = Sim.C(Vector2.Normalize(to));
@@ -52,6 +83,7 @@ namespace ArrowDynamics.Playtest
             var a = new SimArrow(s, type, Muzzle(s, p.angle), Dir(p.angle), ArrowFlight.LaunchSpeed(p.draw, stats.maxLaunchSpeed), stats, cause);
             s.NoteActivity(0.5f);
             bool holding = false;
+            p.leg = 0;
             int guard = 0;
             while (a.Flying && guard++ < 4000)
             {
@@ -84,6 +116,7 @@ namespace ArrowDynamics.Playtest
         {
             var a = new SimArrow(s, ArrowType.Standard, Muzzle(s, p.angle), Dir(p.angle), ArrowFlight.LaunchSpeed(p.draw, BaseStats.maxLaunchSpeed), BaseStats, new Cause { shot = 99 }) { dryRun = true };
             bool holding = false;
+            p.leg = 0;
             for (int i = 0; i < 900 && a.Flying; i++)
             {
                 var input = Steer(a, p, ref holding);
@@ -117,6 +150,7 @@ namespace ArrowDynamics.Playtest
         private readonly MissionDef _def;
         private readonly EraDef _era;
         private readonly List<ShotPlan> _committed = new List<ShotPlan>();
+        private readonly Dictionary<string, int> _fails = new Dictionary<string, int>();
         public int candidatesPerShot = 6;
         public static bool Verbose;
 
@@ -133,6 +167,9 @@ namespace ArrowDynamics.Playtest
         {
             float v = (s.targetsTotal - s.targetsLeft) * 100f + (s.objectivesTotal - s.objectivesLeft) * 100f + (s.captivesTotal - s.captivesLeft) * 100f;
             if (s.boss != null && s.boss.Alive) v += (1f - s.boss.Health01) * 90f;
+            // Wear on what still stands: an objective half burnt, a target half dead.
+            foreach (var p in s.pieces) if (!p.destroyed && p.Has(PieceFlags.Objective) && p.maxHp > 0f) v += (1f - Math.Clamp(p.hp / p.maxHp, 0f, 1f)) * 50f;
+            foreach (var a in s.actors) if (a.Alive && a.def.role == ActorRole.Target) v += (1f - a.Health01) * 50f;
             v -= s.score.stats.civiliansHarmed * 150f;
             if (s.failed) v -= 1000f;
             if (s.Complete) v += 500f;
@@ -216,13 +253,18 @@ namespace ArrowDynamics.Playtest
                     fan.Add((p, Play.Probe(s, p)));
                 }
             var picks = new List<(ShotPlan plan, float value)>();
+            Router router = null;
+            // Goals already shot at for nothing drop down the list, so the next arrow tries something else.
+            foreach (var g in goals) if (_fails.TryGetValue(g.label, out int n)) g.weight -= 35f * n;
+            goals = goals.OrderByDescending(g => g.weight).ToList();
             foreach (var g in goals)
             {
                 // Direct, unsteered hits on this goal.
                 var direct = fan.Where(f => TouchMatches(f.arrow, g)).ToList();
                 if (direct.Count > 0 && !picks.Any(x => x.plan.why == g.label))
                 {
-                    var best = direct.OrderBy(f => MathF.Abs(f.plan.angle - 30f) * 0.01f + Vector2.Distance(f.arrow.touches[0].at, g.at)).First();
+                    // Closest to the aim point, and hard: a feeble lob barely scratches anything.
+                    var best = direct.OrderBy(f => MathF.Abs(f.plan.angle - 30f) * 0.01f + Vector2.Distance(f.arrow.touches[0].at, g.at) + (1f - f.plan.draw) * 4f).First();
                     picks.Add((new ShotPlan { angle = best.plan.angle, draw = best.plan.draw, wait = wait, why = g.label }, g.weight + 10));
                     continue;
                 }
@@ -241,11 +283,61 @@ namespace ArrowDynamics.Playtest
                         if (TouchMatches(a, g)) { picks.Add((p, g.weight)); goto nextGoal; }
                     }
                 }
+                // Routed: plan a way round the obstacles and thread it in slow motion.
+                if (Routed(s, g, fan, wait, ref router, picks)) goto nextGoal;
                 if (Verbose) Console.WriteLine($"      goal {g.label} at ({g.at.X:0.0},{g.at.Y:0.0}): no hit; closest arc {(near.Any() ? near.First().d : -1):0.00} m");
                 nextGoal:;
             }
             // One candidate per goal object, best first.
-            return picks.OrderByDescending(x => x.value).GroupBy(x => x.plan.why.Replace(" (steered)", "")).Select(g => g.First().plan).Take(candidatesPerShot).ToList();
+            return picks.OrderByDescending(x => x.value).GroupBy(x => x.plan.why.Replace(" (steered)", "").Replace(" (routed)", "")).Select(g => g.First().plan).Take(candidatesPerShot).ToList();
+        }
+
+        private bool Routed(Sim s, Goal g, List<(ShotPlan plan, SimArrow arrow)> fan, float wait, ref Router router, List<(ShotPlan plan, float value)> picks)
+        {
+            if (picks.Any(x => x.plan.why.StartsWith(g.label))) return true;
+            router ??= new Router(s);
+            var start = Sim.V(s.def.archer) + new Vector2(0.15f, 1.3f);
+            var legs = router.Route(start, g.at, g.what);
+            if (legs == null || legs.Count < 2) { if (Verbose) Console.WriteLine($"      goal {g.label}: no route"); return false; }
+            // The route, a point every metre, with the distance along it.
+            var dense = new List<(Vector2 p, float s, int leg)>();
+            float acc = 0f;
+            for (int i = 1; i < legs.Count; i++)
+            {
+                float len = Vector2.Distance(legs[i - 1], legs[i]);
+                int n = Math.Max(1, (int)len);
+                for (int k = 0; k < n; k++) dense.Add((Vector2.Lerp(legs[i - 1], legs[i], k / (float)n), acc + len * k / n, i));
+                acc += len;
+            }
+            dense.Add((legs[^1], acc, legs.Count - 1));
+            // Which plain arcs join the route furthest along it?
+            var joins = new List<(ShotPlan plan, int at, float t)>();
+            foreach (var f in fan)
+                for (int i = dense.Count - 1; i >= 1; i--)
+                    if (MinDist(f.arrow, dense[i].p, out float t) < 0.9f) { joins.Add((f.plan, i, t)); break; }
+            var tries = joins.OrderByDescending(j => j.at).ThenBy(j => MathF.Abs(j.plan.draw - 0.9f)).Take(4).ToList();
+            // Fallback: loose straight down the first leg at full draw and steer from the bow.
+            Vector2 first = legs[1] - legs[0];
+            tries.Add((new ShotPlan { angle = MathF.Atan2(first.Y, first.X) * 180f / MathF.PI + 4f, draw = 1f }, 0, 0f));
+            foreach (var (plan, at, t) in tries)
+            {
+                var rest = new List<Vector2> { dense[at].p };
+                for (int i = dense[at].leg; i < legs.Count; i++) if (Vector2.Distance(legs[i], rest[^1]) > 0.3f) rest.Add(legs[i]);
+                if (rest.Count < 2) continue;
+                foreach (float early in new[] { 0.85f, 0.6f })
+                {
+                    var p = new ShotPlan { angle = plan.angle, draw = plan.draw, wait = wait, route = rest, steerStart = MathF.Max(0.05f, t * early), why = g.label + " (routed)" };
+                    var a = Play.Probe(s, p);
+                    if (Verbose)
+                    {
+                        var hit = a.touches.FirstOrDefault(t => t.kind != "pickup" && t.kind != "lit" && t.kind != "portal");
+                        string what = hit.kind == null ? "nothing" : hit.kind + (hit.what is SimPiece hp ? " " + (hp.def.skin ?? hp.def.mat.ToString()) : hit.what is SimActor ha ? " " + ha.def.kind : "") + $" at ({hit.at.X:0.0},{hit.at.Y:0.0})";
+                        Console.WriteLine($"      route try {p} → {what}");
+                    }
+                    if (TouchMatches(a, g)) { picks.Add((p, g.weight - 3)); return true; }
+                }
+            }
+            return false;
         }
 
         private static float MinDist(SimArrow a, Vector2 p, out float atTime)
@@ -295,6 +387,11 @@ namespace ArrowDynamics.Playtest
                     bestValue = Progress(bestSim) - baseValue;
                 }
                 _committed.Add(bestPlan);
+                if (bestValue <= 0f)
+                {
+                    string key = bestPlan.why.Replace(" (steered)", "").Replace(" (routed)", "");
+                    _fails[key] = _fails.TryGetValue(key, out int f) ? f + 1 : 1;
+                }
                 current = bestSim;
                 res.plans.Add($"shot {shot + 1}: {bestPlan}  → Δ{bestValue:0}");
                 if (current.Complete || current.failed) break;

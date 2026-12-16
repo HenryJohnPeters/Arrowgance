@@ -421,7 +421,6 @@ namespace ArrowDynamics.Playtest
             if (_state != State.Dead) _state = State.Down;
         }
 
-        private float _lastThud;
 
         public void RagdollHit(Fixture other, float speed, Vector2 rel, Vector2 point)
         {
