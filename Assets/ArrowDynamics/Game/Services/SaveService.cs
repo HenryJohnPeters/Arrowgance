@@ -133,8 +133,14 @@ namespace ArrowDynamics.Game
                     if (File.Exists(PathOf(n))) File.Delete(PathOf(n));
             }
             catch (Exception e) { Debug.LogWarning("[Save] Wipe failed: " + e.Message); }
-            if (Profile != null) Profile.Changed -= MarkDirty;
+            var old = Profile;
+            if (old != null) old.Changed -= MarkDirty;
             Profile = new Profile(null);
+            // Erasing progress never erases what was paid for. The warrant is carried over as already
+            // granted, so wiping cannot be used to collect the welcome purse twice.
+            if (old != null && (old.data.premium || Profile.PremiumEdition)) { Profile.data.premium = true; Profile.GrantProduct(Balance.ProductPremium); }
+            if (old != null && old.data.removeAds) Profile.data.removeAds = true;
+            if (old != null && old.OwnsProduct(Balance.ProductWardrobe)) Profile.GrantProduct(Balance.ProductWardrobe);
             Profile.Changed += MarkDirty;
             Flush();
         }

@@ -98,6 +98,8 @@ namespace ArrowDynamics.Game
         bool Available { get; }
         /// <summary>Localised price string, or null to use the fallback in Balance.Products.</summary>
         string Price(string productId);
+        /// <summary>The store's numeric price and ISO currency, when it knows them (for "save x%" maths).</summary>
+        bool TryGetPrice(string productId, out decimal amount, out string isoCurrency);
         void Purchase(string productId, Action<bool> done);
         /// <summary>Re-delivers owned non-consumables; the callback receives each restored product id.</summary>
         void Restore(Action<string> restored, Action<bool> finished);
@@ -105,13 +107,25 @@ namespace ArrowDynamics.Game
 
     public sealed class AdsService
     {
-        public IAdsProvider Provider = new SimulatedAds();
+        /// <summary>The paid edition never starts an advert SDK; see Profile.PremiumEdition.</summary>
+        public IAdsProvider Provider = Profile.PremiumEdition ? null : new SimulatedAds();
         private bool _showing;
 
-        public bool CanOfferRewarded => Provider != null && Provider.RewardedReady && !_showing;
+        /// <summary>
+        /// True when a "watch to earn" offer can be shown. Royal Warrant holders get every such reward
+        /// without an advert, so for them the offer is always there (callers relabel it).
+        /// </summary>
+        public bool CanOfferRewarded => Game.Profile.IsPremium || (Provider != null && Provider.RewardedReady && !_showing);
+
+        /// <summary>True when the reward would arrive without an advert.</summary>
+        public bool RewardIsFree => Game.Profile.IsPremium;
+
+        /// <summary>Raised after an interstitial closes, so the UI can mention the ad-free option once.</summary>
+        public event Action InterstitialClosed;
 
         public void ShowRewarded(string placement, Action<bool> done)
         {
+            if (Game.Profile.IsPremium) { done?.Invoke(true); return; }
             if (!CanOfferRewarded) { done?.Invoke(false); return; }
             _showing = true;
             Game.Audio.SetPaused(true);
@@ -135,6 +149,7 @@ namespace ArrowDynamics.Game
                 _showing = false;
                 Game.Audio.SetPaused(false);
                 p.InterstitialShown();
+                InterstitialClosed?.Invoke();
                 then?.Invoke();
             });
         }
@@ -146,21 +161,62 @@ namespace ArrowDynamics.Game
 
         public bool Available => Provider != null && Provider.Available;
 
+        /// <summary>Raised when the store connects or drops, or when a purchase is delivered or restored.</summary>
+        public event Action Changed;
+
+        /// <summary>For store adapters: availability or prices changed.</summary>
+        public void NotifyChanged() => Changed?.Invoke();
+
+        /// <summary>
+        /// For store adapters: a purchase completed outside a Purchase() call (Google Play re-delivering an
+        /// owned item at start-up, Ask to Buy approved later, a pending payment that cleared). Grants and saves.
+        /// </summary>
+        public void Deliver(string productId)
+        {
+            if (Balance.Product(productId) == null) return;
+            bool wasPremium = Game.Profile.IsPremium;
+            Game.Profile.GrantProduct(productId);
+            Game.Save.Flush();
+            Changed?.Invoke();
+            if (!wasPremium && Game.Profile.IsPremium) UiKit.Toast("The Royal Warrant is yours. All of history awaits.", "icon_crown", 3.5f);
+        }
+
         public string Price(string productId)
         {
             string p = Available ? Provider.Price(productId) : null;
             return !string.IsNullOrEmpty(p) ? p : (Balance.Product(productId)?.price ?? "");
         }
 
+        /// <summary>
+        /// Whole-percent saving of the Royal Warrant over buying what it includes one by one, from the
+        /// store's real local prices. 0 when the store cannot say (never guessed from fallback prices).
+        /// </summary>
+        public int PremiumSavingPercent()
+        {
+            if (!Available || !Provider.TryGetPrice(Balance.ProductPremium, out decimal warrant, out string currency) || warrant <= 0m) return 0;
+            decimal separately = 0m;
+            foreach (var id in Balance.PremiumIncludes)
+            {
+                if (!Provider.TryGetPrice(id, out decimal each, out string c) || c != currency || each <= 0m) return 0;
+                separately += each;
+            }
+            if (separately <= warrant) return 0;
+            return (int)Math.Floor((separately - warrant) / separately * 100m);
+        }
+
         public void Purchase(string productId, Action<bool> done)
         {
-            if (!Available) { done?.Invoke(false); return; }
+            var info = Balance.Product(productId);
+            if (!Available || info == null) { done?.Invoke(false); return; }
+            // Never take money twice for something the player already owns.
+            if (!info.consumable && Game.Profile.OwnsProduct(productId)) { done?.Invoke(true); return; }
             Provider.Purchase(productId, ok =>
             {
                 if (ok)
                 {
                     Game.Profile.GrantProduct(productId);
                     Game.Save.Flush();
+                    Changed?.Invoke();
                 }
                 done?.Invoke(ok);
             });
@@ -169,7 +225,7 @@ namespace ArrowDynamics.Game
         public void Restore(Action<bool> finished)
         {
             if (!Available) { finished?.Invoke(false); return; }
-            Provider.Restore(id => Game.Profile.GrantProduct(id), ok => { Game.Save.Flush(); finished?.Invoke(ok); });
+            Provider.Restore(id => Game.Profile.GrantProduct(id), ok => { Game.Save.Flush(); Changed?.Invoke(); finished?.Invoke(ok); });
         }
     }
 
@@ -207,6 +263,14 @@ namespace ArrowDynamics.Game
     {
         public bool Available => Application.isEditor || Debug.isDebugBuild;
         public string Price(string productId) => null;
+
+        /// <summary>Reads the fallback price ("£4.99") so the offer's maths can be exercised in the editor.</summary>
+        public bool TryGetPrice(string productId, out decimal amount, out string isoCurrency)
+        {
+            amount = 0m; isoCurrency = "GBP";
+            string p = Balance.Product(productId)?.price;
+            return !string.IsNullOrEmpty(p) && decimal.TryParse(p.TrimStart('£', '$', '€'), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out amount);
+        }
         public void Purchase(string productId, Action<bool> done) => Runner.After(0.4f, () => done?.Invoke(true));
         public void Restore(Action<string> restored, Action<bool> finished) => Runner.After(0.4f, () => finished?.Invoke(true));
     }

@@ -40,6 +40,7 @@ namespace ArrowDynamics.Game
                 b.targetGraphic = img;
                 var rt = b.RT().At(0.5f, 0.5f, x, 0f, 140f, 140f);
                 if (!open) UiKit.Icon(rt, "icon_lock", 60f).RT().At(0.5f, 0.5f, 0f, 0f, 60f, 60f);
+                if (!Game.Profile.IsPremium && Profile.IsWarrantEra(era)) WarrantUi.Badge(rt, 56f, 4f);
                 _seals[era.id] = rt;
             }
         }
@@ -77,6 +78,11 @@ namespace ArrowDynamics.Game
                 UiKit.Txt(info, "Defeat the boss to claim\n<b>" + Balance.Bow(era.rewardBow).name + "</b>", 26, UiKit.Ink.WithA(0.8f), Font3.Body).RT().At(0.5f, 0f, 0f, 36f, 520f, 76f);
             if (profile.HasFlag("arrived:" + era.id))
                 UiKit.Btn(info, "", BtnStyle.Dark, () => Game.Flow.StartCoroutine(Game.Flow.Talk(era, era.arrival)), "icon_replay").RT().At(1f, 1f, -14f, -14f, 80f, 80f);
+            if (!profile.IsPremium && Profile.IsWarrantEra(era))
+            {
+                string label = "Contracts " + (Balance.TasterContracts + 1) + "–" + era.Missions.Length + ": Royal Warrant";
+                UiKit.Btn(_page, label, BtnStyle.Gold, () => Game.Flow.Warrant(() => Game.Flow.Timeline(era.id)), "icon_crown", 28).RT().At(0f, 0f, 60f, 8f, 560f, 84f);
+            }
 
             if (!open)
             {
@@ -110,16 +116,26 @@ namespace ArrowDynamics.Game
         {
             var profile = Game.Profile;
             bool unlocked = profile.IsMissionUnlocked(m);
+            bool sealedByWarrant = profile.RequiresPremium(m);
             var rec = profile.Record(m.id);
             bool boss = m.type == MissionType.Boss;
-            var b = UiKit.Btn(parent, null, rec != null && rec.completed ? BtnStyle.Gold : unlocked ? BtnStyle.Wood : BtnStyle.Dark, () =>
+            var b = UiKit.Btn(parent, null, rec != null && rec.completed ? BtnStyle.Gold : unlocked && !sealedByWarrant ? BtnStyle.Wood : BtnStyle.Dark, () =>
             {
-                if (unlocked) MissionCard.Open(m, null);
+                if (sealedByWarrant) Game.Flow.Warrant(() => Game.Flow.Timeline(m.eraId), m);
+                else if (unlocked) MissionCard.Open(m, null);
                 else UiKit.Toast("Finish the previous contract first.", "icon_lock");
             });
             float size = boss ? 170f : 140f;
             var rt = b.RT().At(0.5f, 0.5f, pos.x, pos.y, size, size);
             UiKit.Txt(rt, m.index.ToString(), boss ? 56 : 46, rec != null && rec.completed ? UiKit.Ink : UiKit.Cream, Font3.Title).RT().At(0.5f, 0.5f, 0f, 14f, 120f, 70f);
+            if (sealedByWarrant)
+            {
+                // Beyond the taster: the crown says what opens it, whether or not progression has reached it yet.
+                UiKit.Icon(rt, unlocked ? "icon_crown" : "icon_lock", 50f).RT().At(0.5f, 0.5f, 0f, -30f, 50f, 50f);
+                if (!unlocked) WarrantUi.Badge(rt, 40f, 4f);
+                if (unlocked) rt.gameObject.AddComponent<Pulse>().amount = 0.06f;
+                return;
+            }
             if (!unlocked) { UiKit.Icon(rt, "icon_lock", 50f).RT().At(0.5f, 0.5f, 0f, -30f, 50f, 50f); return; }
             UiKit.Icon(rt, "icon_type_" + m.type.ToString().ToLowerInvariant(), 44f).RT().At(0f, 1f, -6f, 6f, 54f, 54f);
             int stars = rec != null ? rec.Stars : 0;
@@ -146,6 +162,7 @@ namespace ArrowDynamics.Game
         public static void Open(MissionDef m, DailyChallenge daily)
         {
             var profile = Game.Profile;
+            if (daily == null && profile.RequiresPremium(m)) { Game.Flow.Warrant(() => Game.Flow.Timeline(m.eraId), m); return; }
             var era = EraCatalog.Get(m.eraId);
             var rec = profile.Record(m.id);
             var root = UiKit.Rect(UiKit.Top, "card:" + m.id);

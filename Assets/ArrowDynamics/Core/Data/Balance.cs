@@ -45,6 +45,8 @@ namespace ArrowDynamics.Core
         public float penetration = 1f;
         /// <summary>Extra arrows in the quiver.</summary>
         public int quiver;
+        /// <summary>Granted by the Royal Warrant rather than by an era boss.</summary>
+        public bool premium;
     }
 
     public sealed class OutfitInfo
@@ -78,6 +80,18 @@ namespace ArrowDynamics.Core
         public string price;
         public bool consumable;
         public int coins;
+        /// <summary>One-line selling points shown on the product card, best first.</summary>
+        public string[] perks;
+    }
+
+    /// <summary>One line of the Royal Warrant's pitch: what you get, and what the free game does instead.</summary>
+    public sealed class PremiumPerk
+    {
+        public string icon;
+        public string title;
+        public string detail;
+        /// <summary>What the free game offers in the same spot, for the side-by-side comparison.</summary>
+        public string free;
     }
 
     /// <summary>All tunable numbers live here so balancing never means hunting through gameplay code.</summary>
@@ -138,6 +152,18 @@ namespace ArrowDynamics.Core
         /// <summary>Missions between interstitial opportunities for players who have not removed ads.</summary>
         public const int InterstitialEvery = 4;
 
+        // ------------------------------------------------------------------ the Royal Warrant (full game)
+        /// <summary>Eras open to every player. Later eras need the Royal Warrant beyond their opening contracts.</summary>
+        public const int FreeEras = 2;
+        /// <summary>Opening contracts of each warrant era that anyone may play, so the era can be tasted first.</summary>
+        public const int TasterContracts = 3;
+        /// <summary>Contract coin payouts are multiplied by this for warrant holders (free players double by advert).</summary>
+        public const float PremiumCoinMultiplier = 2f;
+        /// <summary>Paid once, the first time the warrant is granted to a save.</summary>
+        public const int PremiumWelcomeCoins = 5000;
+        /// <summary>Coins a warrant holder may collect once per UTC day from the Armoury, in place of the advert offer.</summary>
+        public const int PremiumDailyStipend = 300;
+
         public static readonly ArrowTypeInfo[] Arrows =
         {
             new ArrowTypeInfo { type = ArrowType.Standard, id = "standard", name = "Bodkin", colour = "E8E2D0", desc = "Honest ash and iron. Does exactly what it is told, which is the problem." },
@@ -175,6 +201,7 @@ namespace ArrowDynamics.Core
             new BowInfo { id = "legion", era = "roman", name = "Legion Composite", desc = "Standard issue, built to regulation, signed for in triplicate.", perk = "+18% steering, +10% penetration", steering = 1.18f, penetration = 1.10f },
             new BowInfo { id = "repeater", era = "west", name = "Calloway Repeater", desc = "A lever-action bow. Nobody is sure why it works. Nobody has asked twice.", perk = "+2 arrows, -6% power", quiver = 2, power = 0.94f },
             new BowInfo { id = "carnaby", era = "sixties", name = "The Carnaby", desc = "Fibreglass, paisley, and frankly loud. Swings like a pendulum do.", perk = "+30% composure, +10% steering", regen = 1.3f, steering = 1.10f },
+            new BowInfo { id = "sovereign", era = "", premium = true, name = "The Sovereign", desc = "Commissioned for a monarch who never drew it, gilded by a jeweller who never stopped. It came with the Royal Warrant and a strongly worded receipt.", perk = "+12% power, steering and focus, +1 arrow", power = 1.12f, steering = 1.12f, focus = 1.12f, quiver = 1 },
             new BowInfo { id = "magrail", era = "future", name = "Mag-Rail Longbow", desc = "Technically a particle accelerator. It has been told it is a bow and is being very brave about it.", perk = "+16% power, +20% focus, +20% penetration", power = 1.16f, focus = 1.2f, penetration = 1.2f },
         };
 
@@ -201,17 +228,40 @@ namespace ArrowDynamics.Core
             new TrailInfo { id = "spectral", name = "Spectral", colour = "F0F0FF", colour2 = "40FFC0", premium = true },
         };
 
+        public const string ProductPremium = "arrowdynamics.royalwarrant";
         public const string ProductRemoveAds = "arrowdynamics.removeads";
         public const string ProductWardrobe = "arrowdynamics.wardrobe";
 
+        /// <summary>Everything the Royal Warrant grants, in the order the offer lists it.</summary>
+        public static readonly PremiumPerk[] PremiumPerks =
+        {
+            new PremiumPerk { icon = "icon_trophy", title = "The whole of history", detail = "All 6 eras and all 120 contracts, bosses and endings included.", free = FreeEras + " eras, plus a taste of the rest" },
+            new PremiumPerk { icon = "icon_ad", title = "No adverts. Ever.", detail = "Never another interstitial between contracts.", free = "Adverts between contracts" },
+            new PremiumPerk { icon = "icon_coin", title = "Double coins, every contract", detail = "Every payout doubled automatically. No advert to watch.", free = "Watch an advert each time" },
+            new PremiumPerk { icon = "icon_bow", title = "The Sovereign", detail = "An exclusive gilded bow: +12% power, steering and focus, and an extra arrow.", free = "Not available" },
+            new PremiumPerk { icon = "icon_outfit", title = "The Patron's Wardrobe", detail = "Plague Doctor and Tourney Champion outfits, Gilded and Spectral trails.", free = "Sold separately" },
+            new PremiumPerk { icon = "icon_coin", title = PremiumWelcomeCoins.ToString("N0") + " coin welcome purse", detail = "Spend it in the Armoury the moment the seal is dry.", free = "—" },
+            new PremiumPerk { icon = "icon_daily", title = "A royal stipend", detail = PremiumDailyStipend.ToString("N0") + " free coins to collect every day.", free = "Watch adverts for coins" },
+            new PremiumPerk { icon = "icon_quiver", title = "Two more arrows, on the house", detail = "Run dry mid-contract and the Crown restocks you. No advert.", free = "Watch an advert" },
+        };
+
         public static readonly ProductInfo[] Products =
         {
+            new ProductInfo { id = ProductPremium, name = "The Royal Warrant", price = "£4.99",
+                desc = "The full game. Every era, no adverts, double coins and a royal bow. One payment, yours for good.",
+                perks = new[] { "All 6 eras · 120 contracts", "No adverts, ever", "Double coins on every contract", "Exclusive bow: The Sovereign", "The Patron's Wardrobe included", PremiumWelcomeCoins.ToString("N0") + " coins + a daily stipend" } },
             new ProductInfo { id = ProductRemoveAds, name = "Uninterrupted Service", price = "£2.99", desc = "Removes interstitial adverts for good. Optional rewarded adverts stay optional." },
             new ProductInfo { id = ProductWardrobe, name = "The Patron's Wardrobe", price = "£3.99", desc = "Plague Doctor and Tourney Champion outfits, plus the Gilded and Spectral arrow trails." },
             new ProductInfo { id = "arrowdynamics.coins.purse", name = "A Modest Purse", price = "£0.99", consumable = true, coins = 2500, desc = "2,500 coins. Ask no questions." },
             new ProductInfo { id = "arrowdynamics.coins.chest", name = "A Strongbox", price = "£3.99", consumable = true, coins = 12000, desc = "12,000 coins. Slightly warm." },
             new ProductInfo { id = "arrowdynamics.coins.hoard", name = "A Baron's Ransom", price = "£8.99", consumable = true, coins = 32000, desc = "32,000 coins. The Baron will not be needing it." },
         };
+
+        /// <summary>
+        /// The products the Royal Warrant makes redundant, so the offer can show (with real store prices)
+        /// what the same things would cost bought one by one.
+        /// </summary>
+        public static readonly string[] PremiumIncludes = { ProductRemoveAds, ProductWardrobe };
 
         private static readonly Dictionary<string, object> Index = BuildIndex();
 

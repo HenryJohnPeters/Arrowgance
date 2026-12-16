@@ -195,6 +195,12 @@ I.trophy = () => oline('M26,22 C6,20 8,46 30,46 M70,22 C90,20 88,46 66,46', T.go
   rect(42, 54, 12, 20, Pi(T.goldDark)) + rect(28, 72, 40, 15, Pi(T.gold), 4) + flat('M30,81 H66 V83 Q66,85 64,85 H32 Q30,85 30,83 Z', T.goldDark, 0.7) +
   shaded('M22,10 H74 V30 C74,50 62,60 48,60 C34,60 22,50 22,30 Z', T.gold, { dx: 7, dy: 4 }) + hi('M30,17 V31 C30,38 33,44 37,48', 3.5, 0.6) +
   pathD(roundPoly(starPts(50, 33, 11, 4.5), 1), { fill: T.goldDeep, opacity: 0.75 });
+// The Royal Warrant: a gold crown with a jewelled band. Marks the full game wherever it appears.
+I.crown = () => shaded('M12,34 L31,54 L48,24 L65,54 L84,34 L76,72 H20 Z', T.gold, { dx: 6, dy: 4 }) +
+  rect(18, 68, 60, 16, Pi(T.goldDark), 3) + flat('M21,79 H75 V81 Q75,82 74,82 H22 Q21,82 21,81 Z', T.goldDeep, 0.6) +
+  [[12, 30], [48, 19], [84, 30]].map(([x, y]) => circle(x, y, 6.5, Pi(T.goldLight, { strokeWidth: 3 }))).join('') +
+  circle(48, 76, 5, P(T.wax, 2.5)) + circle(31, 76, 3.8, P(T.blue, 2.5)) + circle(65, 76, 3.8, P(T.blue, 2.5)) +
+  pathD(roundPoly(starPts(48, 50, 8, 3.4, 4), 0.8), { fill: T.goldDeep, opacity: 0.7 }) + hi('M20,42 L27,62', 3.5, 0.55);
 I.music = () => union([ell(28, 72, 13, 10.5), ell(66, 64, 13, 10.5), 'M34,24 H41 V72 H34 Z', 'M72,16 H79 V64 H72 Z', 'M34,22 L79,11 V26 L34,37 Z'], T.gold) +
   flat(ell(30, 74.5, 9, 6.5), T.goldDark, 0.55) + flat(ell(68, 66.5, 9, 6.5), T.goldDark, 0.55) + hi('M38,24.500 L74,15.500', 2.5, 0.6);
 I.sound = () => shaded(roundPoly([[10, 36], [28, 36], [52, 14], [52, 82], [28, 60], [10, 60]], 4), GLYPH, { lo: GLYPH_LO, dx: 3, dy: 6 }) + line(28, 37, 28, 59, { strokeWidth: 2.5, opacity: 0.5 }) +

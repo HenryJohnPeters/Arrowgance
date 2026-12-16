@@ -59,6 +59,20 @@ const BOWS = {
     }),
     wrap(84, 108, '#f4efe4', 36, 14), nock('#ffe060', 4),
   ]),
+  // The Sovereign (Royal Warrant): gilded recurve, royal-blue lacquer, a ruby at the grip and crowned tips.
+  sovereign: () => L.svg(64, 192, [
+    glow(36, 96, 22, '#ffe08a', 0.35),
+    S(tube(RECURVE, [6, 8, 10, 12, 13, 12, 10, 8, 6]), '#24357a', {
+      dx: 3, dy: 0, inner: D(P.curve(RECURVE.map(q => [q[0] - 2.5, q[1]])), PAL.gold, 2.5),
+      hi: HL(P.curve(RECURVE.slice(1, 8).map(q => [q[0] - 3.5, q[1]])), 1.5, 0.35),
+    }),
+    band(15, 24, 40, PAL.gold, 12), band(24, 50, 25, PAL.gold, 14), band(33, 74, 10, PAL.gold, 15),
+    band(33, 118, -10, PAL.gold, 15), band(24, 142, -25, PAL.gold, 14), band(15, 168, -40, PAL.gold, 12),
+    wrap(84, 108, '#7a1426', 36, 15),
+    S(P.ell(44, 96, 5, 6.5), '#d0203c', { sw: 2.5, hi: HL('M42,93l2,-2', 1.5, 0.7) }),
+    S('M10,10L13,2L16,7L19,2L22,10Z', PAL.gold, { sw: 2, op: 0 }), S('M10,182L13,190L16,185L19,190L22,182Z', PAL.gold, { sw: 2, op: 0 }),
+    dot(16, 8, 2.2, '#d0203c'), dot(16, 184, 2.2, '#d0203c'),
+  ]),
   // Mag-Rail Longbow: technically a particle accelerator.
   magrail: () => L.svg(64, 192, [
     glow(36, 96, 26, '#38e8d0', 0.4),

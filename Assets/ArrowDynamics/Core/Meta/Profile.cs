@@ -69,6 +69,10 @@ namespace ArrowDynamics.Core
         public int dailyStreak;
         public int dailyBestScore;
         public bool removeAds;
+        /// <summary>The Royal Warrant: the full game. Cached here so it works offline; restored from the store.</summary>
+        public bool premium;
+        /// <summary>UTC day number on which the warrant holder last collected the daily stipend.</summary>
+        public int stipendDay;
         public int missionsSinceAd;
         public long lastSavedTicks;
         public double playSeconds;
@@ -81,6 +85,8 @@ namespace ArrowDynamics.Core
         public int coinsFromScore;
         public int coinsFromStars;
         public int coinsFromBonus;
+        /// <summary>Extra coins paid because the player holds the Royal Warrant (included in TotalCoins).</summary>
+        public int coinsFromWarrant;
         public bool firstClear;
         public bool newBest;
         public bool newRelic;
@@ -90,11 +96,17 @@ namespace ArrowDynamics.Core
         public bool opt2;
         public readonly List<string> unlocks = new List<string>();
         public readonly List<AchievementInfo> achievements = new List<AchievementInfo>();
-        public int TotalCoins => coinsFromScore + coinsFromStars + coinsFromBonus;
+        public int TotalCoins => coinsFromScore + coinsFromStars + coinsFromBonus + coinsFromWarrant;
     }
 
     public sealed class Profile
     {
+        /// <summary>
+        /// Set at boot by a paid "Premium Edition" build (scripting define ARROW_PREMIUM_EDITION): every
+        /// save is treated as holding the Royal Warrant and no advert SDK is ever started.
+        /// </summary>
+        public static bool PremiumEdition;
+
         public SaveData data;
         private readonly Dictionary<string, MissionRecord> _records = new Dictionary<string, MissionRecord>();
         private readonly Dictionary<string, StatEntry> _stats = new Dictionary<string, StatEntry>();
@@ -225,6 +237,89 @@ namespace ArrowDynamics.Core
             return IsCompleted(era.Missions[m.index - 2].id);
         }
 
+        // ------------------------------------------------------------------ the Royal Warrant
+        /// <summary>True when this player has the full game, by purchase or because this is the paid edition.</summary>
+        public bool IsPremium => data.premium || PremiumEdition;
+
+        /// <summary>No interstitials: the Royal Warrant or the older ad-free purchase.</summary>
+        public bool AdsRemoved => IsPremium || data.removeAds;
+
+        /// <summary>True for eras beyond the free ones, whose later contracts need the Royal Warrant.</summary>
+        public static bool IsWarrantEra(EraDef era) => era != null && EraCatalog.IndexOf(era.id) >= Balance.FreeEras;
+
+        /// <summary>
+        /// True when this contract is part of the full game and the player does not hold the warrant. The
+        /// opening contracts of every era stay free as a taster, and a contract already completed is never
+        /// taken away (daily contracts only ever use completed ones, so they are never gated).
+        /// </summary>
+        public bool RequiresPremium(MissionDef m)
+        {
+            if (m == null || IsPremium) return false;
+            if (!IsWarrantEra(EraCatalog.Get(m.eraId))) return false;
+            if (m.index <= Balance.TasterContracts) return false;
+            return !IsCompleted(m.id);
+        }
+
+        /// <summary>Progression allows it and the player's edition includes it.</summary>
+        public bool CanPlay(MissionDef m) => IsMissionUnlocked(m) && !RequiresPremium(m);
+
+        /// <summary>Contracts the warrant would open right now for this player (for the offer's headline).</summary>
+        public int ContractsBehindWarrant()
+        {
+            int n = 0;
+            foreach (var era in EraCatalog.All)
+                foreach (var m in era.Missions)
+                    if (RequiresPremium(m)) n++;
+            return n;
+        }
+
+        public bool CanClaimStipend(int utcDay) => IsPremium && data.stipendDay != utcDay;
+
+        /// <summary>Pays the warrant holder's daily stipend once per UTC day. Returns the coins paid (0 if not due).</summary>
+        public int ClaimStipend(int utcDay)
+        {
+            if (!CanClaimStipend(utcDay)) return 0;
+            data.stipendDay = utcDay;
+            AddCoins(Balance.PremiumDailyStipend);
+            return Balance.PremiumDailyStipend;
+        }
+
+        /// <summary>
+        /// Grants everything the Royal Warrant includes. Safe to call any number of times (stores re-deliver
+        /// non-consumables on restore and at start-up); the welcome purse is paid only the first time.
+        /// </summary>
+        private void GrantPremium()
+        {
+            if (!data.premium)
+            {
+                data.premium = true;
+                data.coins += Balance.PremiumWelcomeCoins;
+                AddStat(Stat.CoinsEarned, Balance.PremiumWelcomeCoins);
+            }
+            GrantWardrobe();
+            foreach (var b in Balance.Bows) if (b.premium) Unlock("bow:" + b.id);
+        }
+
+        private void GrantWardrobe()
+        {
+            foreach (var o in Balance.Outfits) if (o.premium) Unlock("outfit:" + o.id);
+            foreach (var t in Balance.Trails) if (t.premium) Unlock("trail:" + t.id);
+        }
+
+        /// <summary>True if the player already owns what a product grants (non-consumables only).</summary>
+        public bool OwnsProduct(string productId)
+        {
+            if (productId == Balance.ProductPremium) return IsPremium;
+            if (productId == Balance.ProductRemoveAds) return AdsRemoved;
+            if (productId == Balance.ProductWardrobe)
+            {
+                foreach (var o in Balance.Outfits) if (o.premium && !IsUnlocked("outfit:" + o.id)) return false;
+                foreach (var t in Balance.Trails) if (t.premium && !IsUnlocked("trail:" + t.id)) return false;
+                return true;
+            }
+            return false;
+        }
+
         /// <summary>The furthest mission the player can currently start: where "Continue" goes.</summary>
         public MissionDef Frontier()
         {
@@ -307,11 +402,9 @@ namespace ArrowDynamics.Core
 
         public void GrantProduct(string productId)
         {
-            if (productId == Balance.ProductRemoveAds) data.removeAds = true;
-            else if (productId == Balance.ProductWardrobe)
-            {
-                Unlock("outfit:plague"); Unlock("outfit:champion"); Unlock("trail:aurum"); Unlock("trail:spectral");
-            }
+            if (productId == Balance.ProductPremium) GrantPremium();
+            else if (productId == Balance.ProductRemoveAds) data.removeAds = true;
+            else if (productId == Balance.ProductWardrobe) GrantWardrobe();
             else
             {
                 var p = Balance.Product(productId);
@@ -456,6 +549,9 @@ namespace ArrowDynamics.Core
                 AddStat(Stat.DailiesCompleted, 1);
                 if (s.score > data.dailyBestScore) data.dailyBestScore = s.score;
             }
+            // The warrant doubles the same payout a free player can double by watching an advert.
+            if (IsPremium)
+                sum.coinsFromWarrant = (int)((sum.coinsFromScore + sum.coinsFromStars + sum.coinsFromBonus) * (Balance.PremiumCoinMultiplier - 1f));
 
             data.coins += sum.TotalCoins;
             AddStat(Stat.CoinsEarned, sum.TotalCoins);
@@ -504,7 +600,7 @@ namespace ArrowDynamics.Core
 
         public bool ShouldShowInterstitial()
         {
-            return !data.removeAds && data.missionsSinceAd >= Balance.InterstitialEvery;
+            return !AdsRemoved && data.missionsSinceAd >= Balance.InterstitialEvery;
         }
 
         public void InterstitialShown() { data.missionsSinceAd = 0; Touch(); }

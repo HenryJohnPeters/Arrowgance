@@ -26,12 +26,37 @@ namespace ArrowDynamics.Game
                 _tabs[i] = UiKit.Btn(Root, TabNames[i], BtnStyle.Wood, () => ShowTab(t), TabIcons[i], 32);
                 _tabs[i].RT().At(0f, 1f, 40f, -170f - i * 130f, 330f, 116f);
             }
+            CoinOffer();
+            _body = UiKit.Frame(Root, "panel", 32).RT().At(1f, 0f, -40f, 40f, 1460f, 860f);
+            ShowTab(0);
+        }
+
+        /// <summary>
+        /// Bottom-left coin offer: an advert for free players; for warrant holders, the daily royal stipend
+        /// instead (a reward that needs no advert must not be repeatable at will).
+        /// </summary>
+        private void CoinOffer()
+        {
+            var p = Game.Profile;
+            if (p.IsPremium)
+            {
+                int today = DailyChallenge.DayNumber(DateTime.UtcNow);
+                bool due = p.CanClaimStipend(today);
+                Button b = null;
+                b = UiKit.Btn(Root, due ? "Stipend +" + Balance.PremiumDailyStipend : "Stipend collected", due ? BtnStyle.Gold : BtnStyle.Dark, () =>
+                {
+                    if (Game.Profile.ClaimStipend(today) <= 0) return;
+                    Game.Audio.Play(Sfx.PickupCoin); Haptics.Play(Haptic.Success); Game.Save.Flush();
+                    if (b != null) { b.SetLabel("Stipend collected"); b.SetEnabled(false); }
+                }, "icon_crown", 30);
+                b.RT().At(0f, 0f, 40f, 40f, 330f, 100f);
+                if (!due) b.SetEnabled(false);
+                return;
+            }
             if (Game.Ads.CanOfferRewarded)
                 UiKit.Btn(Root, "+" + Balance.RewardedAdCoins + " coins", BtnStyle.Dark, () =>
                     Game.Ads.ShowRewarded("armoury_coins", ok => { if (ok) { Game.Profile.AddCoins(Balance.RewardedAdCoins); Game.Audio.Play(Sfx.PickupCoin); Game.Save.Flush(); } }), "icon_ad", 30)
                     .RT().At(0f, 0f, 40f, 40f, 330f, 100f);
-            _body = UiKit.Frame(Root, "panel", 32).RT().At(1f, 0f, -40f, 40f, 1460f, 860f);
-            ShowTab(0);
         }
 
         private void ShowTab(int t)
@@ -111,12 +136,19 @@ namespace ArrowDynamics.Game
             {
                 var b = Balance.Bows[i];
                 bool owned = p.IsUnlocked("bow:" + b.id), equipped = p.data.bow == b.id;
-                var card = UiKit.Frame(_body, owned ? "panel_dark" : "panel_dark", 32, owned ? Color.white : new Color(0.6f, 0.6f, 0.6f)).RT().At(0f, 1f, 30f + (i % 4) * 352f, -30f - (i / 4) * 400f, 335f, 385f);
-                var art = UiKit.Img(card, SpriteBank.Get("Gear/bow_" + b.id, 0.5f, 0.5f, 100f, 64, 192), owned ? Color.white : new Color(0.1f, 0.1f, 0.12f), "bow");
+                bool teaser = b.premium && !owned; // shown in full colour: it is for sale, not a secret
+                var card = UiKit.Frame(_body, "panel_dark", 32, owned || teaser ? Color.white : new Color(0.6f, 0.6f, 0.6f)).RT().At(0f, 1f, 30f + (i % 4) * 352f, -30f - (i / 4) * 400f, 335f, 385f);
+                var art = UiKit.Img(card, SpriteBank.Get("Gear/bow_" + b.id, 0.5f, 0.5f, 100f, 64, 192), owned || teaser ? Color.white : new Color(0.1f, 0.1f, 0.12f), "bow");
                 art.RT().At(0.5f, 1f, 0f, -20f, 64f, 192f);
                 art.RT().localRotation = Quaternion.Euler(0f, 0f, -20f);
+                if (b.premium) WarrantUi.Badge(card, 64f, -10f);
                 UiKit.Txt(card, b.name, 28, UiKit.Gold, Font3.Title).RT().At(0.5f, 1f, 0f, -220f, 320f, 44f);
-                UiKit.Txt(card, owned ? b.perk : (b.era == "" ? "" : "Defeat the boss of " + EraCatalog.Get(b.era)?.name), 22, UiKit.Cream.WithA(0.85f), Font3.Body).RT().At(0.5f, 1f, 0f, -262f, 310f, 56f);
+                UiKit.Txt(card, owned || teaser ? b.perk : (b.era == "" ? "" : "Defeat the boss of " + EraCatalog.Get(b.era)?.name), 22, UiKit.Cream.WithA(0.85f), Font3.Body).RT().At(0.5f, 1f, 0f, -262f, 310f, 56f);
+                if (teaser)
+                {
+                    UiKit.Btn(card, "Royal Warrant", BtnStyle.Gold, () => Game.Flow.Warrant(() => Game.Flow.Armoury(back)), "icon_crown", 26).RT().At(0.5f, 0f, 0f, 16f, 280f, 70f);
+                    continue;
+                }
                 if (owned)
                 {
                     var id = b.id;
@@ -212,13 +244,18 @@ namespace ArrowDynamics.Game
         }
     }
 
-    /// <summary>Real-money items: the advert-free upgrade, the cosmetic wardrobe and coin purses.</summary>
+    /// <summary>
+    /// Real-money items. The Royal Warrant (the full game) leads as a hero card; the ad-free upgrade and the
+    /// wardrobe it includes sit below with their own prices, so the comparison is honest; coin purses last.
+    /// </summary>
     public sealed class ShopScreen : UiScreen
     {
         public Action back;
+        private bool _subscribed;
 
         protected override void Build()
         {
+            if (!_subscribed) { Game.Store.Changed += Rebuild; _subscribed = true; }
             Backdrop.Create(Root, EraCatalog.All[Mathf.Min(4, EraCatalog.All.Count - 1)], 0.55f);
             Header("Tailor & Trader", () => (back ?? Game.Flow.MainMenu)());
             var store = Game.Store;
@@ -228,38 +265,106 @@ namespace ArrowDynamics.Game
                 UiKit.Txt(Root, "The trader is not taking orders at the moment.\nPlease check your connection and try again later.", 40, UiKit.Ink).RT().At(0.5f, 0.45f, 0f, 0f, 1000f, 300f);
                 return;
             }
+            var profile = Game.Profile;
+            Hero(store, profile);
+
             var products = Balance.Products;
+            int mid = 0, low = 0;
             for (int i = 0; i < products.Length; i++)
             {
                 var pr = products[i];
-                bool owned = (pr.id == Balance.ProductRemoveAds && Game.Profile.data.removeAds) || (pr.id == Balance.ProductWardrobe && Game.Profile.IsUnlocked("outfit:plague"));
-                bool big = i < 2;
+                if (pr.id == Balance.ProductPremium) continue;
+                bool owned = !pr.consumable && profile.OwnsProduct(pr.id);
+                bool big = !pr.consumable;
                 var card = UiKit.Frame(Root, big ? "panel" : "panel_dark", 32).RT();
-                if (big) card.At(0.5f, 1f, (i == 0 ? -1 : 1) * 445f, -160f, 870f, 380f);
-                else card.At(0.5f, 0f, (i - 3) * 590f, 60f, 560f, 330f);
+                if (big) card.At(0.5f, 1f, (mid++ == 0 ? -1 : 1) * 445f, -480f, 870f, 240f);
+                else card.At(0.5f, 0f, (low++ - 1) * 590f, 40f, 560f, 290f);
                 Color ink = big ? UiKit.Ink : UiKit.Cream;
-                UiKit.Icon(card, pr.id == Balance.ProductRemoveAds ? "icon_ad" : pr.id == Balance.ProductWardrobe ? "icon_outfit" : "icon_coin", 110f).RT().At(0f, 1f, 30f, -30f, 110f, 110f);
-                UiKit.Txt(card, pr.name, big ? 46 : 38, big ? UiKit.Red : UiKit.Gold, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 160f, -40f, big ? 680f : 380f, 70f);
-                UiKit.Txt(card, pr.desc, 28, ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 160f, -120f, big ? 680f : 370f, 140f);
+                UiKit.Icon(card, pr.id == Balance.ProductRemoveAds ? "icon_ad" : pr.id == Balance.ProductWardrobe ? "icon_outfit" : "icon_coin", 100f).RT().At(0f, 1f, 26f, -24f, 100f, 100f);
+                UiKit.Txt(card, pr.name, big ? 42 : 36, big ? UiKit.Red : UiKit.Gold, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 150f, -26f, big ? 690f : 380f, 64f);
+                UiKit.Txt(card, pr.desc, 26, ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 150f, -96f, big ? 420f : 380f, 120f);
                 string id = pr.id;
-                var b = UiKit.Btn(card, owned ? "Owned" : store.Price(id), owned ? BtnStyle.Dark : BtnStyle.Gold, () =>
-                {
-                    var veil = UiKit.Veil("Contacting the trader…");
-                    store.Purchase(id, ok =>
-                    {
-                        if (veil != null) Destroy(veil);
-                        if (ok) { Game.Audio.Play(Sfx.UiBuy); Haptics.Play(Haptic.Success); UiKit.Toast("Thank you kindly.", "icon_check"); Game.Flow.Shop(back); }
-                        else UiKit.Toast("The purchase did not go through.", "icon_cross");
-                    });
-                }, null, 36);
-                b.RT().At(1f, 0f, -30f, 26f, 280f, 96f);
-                if (owned || !Balance.Product(id).consumable && owned) b.interactable = false;
+                string label = owned ? (profile.IsPremium ? "In your warrant" : "Owned") : store.Price(id);
+                var b = UiKit.Btn(card, label, owned ? BtnStyle.Dark : BtnStyle.Gold, () => Buy(id), owned && profile.IsPremium ? "icon_crown" : null, 34);
+                b.RT().At(1f, 0f, -26f, 22f, 280f, 92f);
+                if (owned) b.interactable = false;
             }
             UiKit.Btn(Root, "Restore purchases", BtnStyle.Dark, () =>
             {
                 var veil = UiKit.Veil("Restoring…");
                 store.Restore(ok => { if (veil != null) Destroy(veil); UiKit.Toast(ok ? "Purchases restored." : "Nothing to restore.", ok ? "icon_check" : "icon_info"); });
             }, "icon_replay", 28).RT().At(1f, 1f, -380f, -30f, 380f, 90f);
+        }
+
+        /// <summary>The Royal Warrant, across the top: what it is, six reasons, one price.</summary>
+        private void Hero(StoreService store, Profile profile)
+        {
+            var w = Balance.Product(Balance.ProductPremium);
+            bool owned = profile.IsPremium;
+            var card = UiKit.Frame(Root, "panel", 32, new Color(1f, 0.93f, 0.72f)).RT().At(0.5f, 1f, 0f, -150f, 1760f, 310f);
+            var crown = UiKit.Icon(card, "icon_crown", 150f);
+            crown.RT().At(0f, 0.5f, 30f, 10f, 150f, 150f);
+            if (!owned) crown.gameObject.AddComponent<Pulse>().amount = 0.04f;
+            UiKit.Txt(card, w.name, 50, UiKit.Red, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 210f, -22f, 640f, 70f);
+            UiKit.Txt(card, w.desc, 26, UiKit.Ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 212f, -96f, 560f, 120f);
+            if (!owned)
+            {
+                var ribbon = UiKit.Frame(card, "button_red", 32).RT().At(0f, 1f, -14f, 20f, 230f, 64f);
+                UiKit.Txt(ribbon, "Best value", 28, UiKit.Cream, Font3.Bold).RT().Fill();
+                ribbon.localRotation = Quaternion.Euler(0f, 0f, 8f);
+            }
+            for (int i = 0; i < w.perks.Length; i++)
+            {
+                float x = 800f + (i / 3) * 330f, y = -34f - (i % 3) * 62f;
+                UiKit.Icon(card, "icon_check", 40f).RT().At(0f, 1f, x, y - 4f, 40f, 40f);
+                UiKit.Txt(card, w.perks[i], 24, UiKit.Ink, Font3.Bold, TextAnchor.MiddleLeft).RT().At(0f, 1f, x + 48f, y, 280f, 52f);
+            }
+            if (owned)
+            {
+                var done = UiKit.Btn(card, "Sealed", BtnStyle.Dark, null, "icon_crown", 36);
+                done.RT().At(1f, 0f, -30f, 30f, 300f, 96f);
+                done.interactable = false;
+                return;
+            }
+            var buy = UiKit.Btn(card, store.Price(Balance.ProductPremium), BtnStyle.Gold, () => Buy(Balance.ProductPremium), "icon_crown", 40);
+            buy.RT().At(1f, 0f, -30f, 70f, 300f, 104f);
+            buy.gameObject.AddComponent<Pulse>().amount = 0.025f;
+            UiKit.Btn(card, "What's included", BtnStyle.Wood, () => Game.Flow.Warrant(() => Game.Flow.Shop(back)), "icon_info", 24).RT().At(1f, 0f, -30f, 10f, 300f, 60f);
+            int saving = store.PremiumSavingPercent();
+            if (saving > 0)
+                UiKit.Txt(card, "Save " + saving + "% on what it includes, plus " + (EraCatalog.All.Count - Balance.FreeEras) + " more eras", 24, UiKit.Red, Font3.Bold, TextAnchor.MiddleLeft).RT().At(0f, 0f, 212f, 16f, 560f, 44f);
+        }
+
+        private void Buy(string id)
+        {
+            var store = Game.Store;
+            var veil = UiKit.Veil("Contacting the trader…");
+            store.Purchase(id, ok =>
+            {
+                if (veil != null) Destroy(veil);
+                if (ok)
+                {
+                    Game.Audio.Play(Sfx.UiBuy); Haptics.Play(Haptic.Success);
+                    if (id == Balance.ProductPremium)
+                        UiKit.Modal("Sealed!", "Every era is open, adverts are gone and every payout is doubled.\n\n" + Balance.PremiumWelcomeCoins.ToString("N0") + " coins are in your purse and the Sovereign awaits in the Armoury.",
+                            ("Armoury", BtnStyle.Wood, () => Game.Flow.Armoury(() => Game.Flow.Shop(back))), ("Splendid", BtnStyle.Gold, null));
+                    else UiKit.Toast("Thank you kindly.", "icon_check");
+                }
+                else UiKit.Toast("The purchase did not go through. You have not been charged.", "icon_cross", 3f);
+                Rebuild();
+            });
+        }
+
+        private void Rebuild()
+        {
+            if (this == null || Root == null) return;
+            foreach (Transform c in Root) Destroy(c.gameObject);
+            Build();
+        }
+
+        private void OnDestroy()
+        {
+            if (_subscribed && Game.Store != null) Game.Store.Changed -= Rebuild;
         }
     }
 
@@ -302,7 +407,7 @@ namespace ArrowDynamics.Game
             UiKit.Btn(panel, "Credits", BtnStyle.Wood, () => Game.Flow.Show<CreditsScreen>(), "icon_trophy", 30).RT().At(0f, 0f, 480f, 40f, 300f, 100f);
             UiKit.Btn(panel, "Restore purchases", BtnStyle.Wood, () => Game.Store.Restore(ok => UiKit.Toast(ok ? "Purchases restored." : "Nothing to restore.")), "icon_shop", 28).RT().At(0f, 0f, 800f, 40f, 400f, 100f);
             UiKit.Btn(panel, "Erase progress", BtnStyle.Red, () =>
-                UiKit.Confirm("Erase everything?", "Every contract, coin, upgrade and relic will be forgotten. Purchases can be restored afterwards. This cannot be undone.", "Erase", () =>
+                UiKit.Confirm("Erase everything?", "Every contract, coin, upgrade and relic will be forgotten. Anything you bought, including the Royal Warrant, is kept. This cannot be undone.", "Erase", () =>
                 {
                     Game.Save.Wipe();
                     Game.ApplySettings();

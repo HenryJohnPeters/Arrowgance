@@ -54,6 +54,14 @@ namespace ArrowDynamics.Game
         public void Shop(Action back = null) { var s = Show<ShopScreen>(); s.back = back ?? MainMenu; }
         public void Daily() => Show<DailyScreen>();
 
+        /// <summary>The Royal Warrant offer. Pass the contract that led here so the pitch can name it.</summary>
+        public void Warrant(Action back = null, MissionDef mission = null)
+        {
+            WarrantScreen.PendingMission = mission;
+            var w = Show<WarrantScreen>();
+            w.back = back ?? MainMenu;
+        }
+
         /// <summary>"Continue": the furthest mission the player can play, via its card.</summary>
         public void Continue()
         {
@@ -68,6 +76,7 @@ namespace ArrowDynamics.Game
         public void Begin(MissionDef m, DailyChallenge daily)
         {
             if (_busy) return;
+            if (daily == null && Game.Profile.RequiresPremium(m)) { Warrant(() => Timeline(m.eraId), m); return; }
             _busy = true;
             StartCoroutine(BeginRoutine(m, daily));
         }

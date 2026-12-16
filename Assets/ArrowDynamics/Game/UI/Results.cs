@@ -37,13 +37,14 @@ namespace ArrowDynamics.Game
             bool canContinue = _s.FailReason == "Out of arrows." && !_s.ContinueUsed && Game.Ads.CanOfferRewarded;
             if (canContinue)
             {
+                // Warrant holders are restocked by the Crown; everyone else watches an advert.
                 UiKit.Btn(panel, "Two more arrows", BtnStyle.Gold, () =>
                     Game.Ads.ShowRewarded("continue", ok =>
                     {
                         if (!ok) return;
                         Close(0.15f);
                         _s.GrantArrows(2);
-                    }), "icon_ad", 36).RT().At(0.5f, 0f, 0f, 200f, 560f, 120f);
+                    }), Game.Ads.RewardIsFree ? "icon_crown" : "icon_ad", 36).RT().At(0.5f, 0f, 0f, 200f, 560f, 120f);
             }
             UiKit.Btn(panel, "Try again", BtnStyle.Gold, () => { Close(0.1f); Game.Flow.Retry(); }, "icon_retry", 40).RT().At(0.5f, 0f, -300f, 50f, 380f, 130f);
             UiKit.Btn(panel, "Armoury", BtnStyle.Wood, () => { Game.Flow.Quit(() => Game.Flow.Armoury(() => Game.Flow.Timeline(_s.Mission.eraId))); Close(0.1f); }, "icon_bow", 36).RT().At(0.5f, 0f, 100f, 50f, 340f, 130f);
@@ -104,6 +105,9 @@ namespace ArrowDynamics.Game
                 var era = _s.Era;
                 nextBtn = UiKit.Btn(buttons, _r.nextEraId != null ? "Through the portal" : "The end?", BtnStyle.Gold, () => { Close(0.1f); Game.Flow.EraComplete(era, _r.nextEraId); }, "icon_next", 32);
             }
+            else if (next != null && _s.Daily == null && Game.Profile.RequiresPremium(next))
+                // The free game ends here for this era: the next step is the warrant, named after the contract it opens.
+                nextBtn = UiKit.Btn(buttons, "Next contract", BtnStyle.Gold, () => { Close(0.1f); Game.Flow.Quit(() => Game.Flow.Warrant(() => Game.Flow.Timeline(next.eraId), next)); }, "icon_crown", 32);
             else if (next != null && _s.Daily == null)
                 nextBtn = UiKit.Btn(buttons, "Next contract", BtnStyle.Gold, () => { Close(0.1f); Game.Flow.Quit(() => { Game.Flow.Timeline(next.eraId); MissionCard.Open(next, null); }); }, "icon_next", 32);
             if (nextBtn != null) nextBtn.RT().At(1f, 0.5f, 0f, 0f, 380f, 120f);
@@ -125,7 +129,14 @@ namespace ArrowDynamics.Game
             yield return UiKit.CountUp(score, 0, st.score, 1.1f);
             yield return UiKit.CountUp(coins, 0, _r.TotalCoins, 0.6f, "+");
 
-            if (_r.TotalCoins > 0 && Game.Ads.CanOfferRewarded && _s.Daily == null)
+            if (_r.coinsFromWarrant > 0)
+            {
+                var chip = UiKit.Frame(coinRow, "chip", 28, new Color(0.1f, 0.08f, 0.06f, 0.85f)).RT().At(1f, 0.5f, 0f, 0f, 300f, 70f);
+                UiKit.Icon(chip, "icon_crown", 52f).RT().At(0f, 0.5f, 10f, 0f, 52f, 52f);
+                UiKit.Txt(chip, "×2 Royal Warrant", 26, UiKit.Gold, Font3.Bold, TextAnchor.MiddleLeft).RT().Fill(70f, 0f, 10f, 0f);
+                UiKit.Pop(chip);
+            }
+            else if (_r.TotalCoins > 0 && Game.Ads.CanOfferRewarded && !Game.Ads.RewardIsFree && _s.Daily == null)
             {
                 Button dbl = null;
                 dbl = UiKit.Btn(coinRow, "Double it", BtnStyle.Dark, () =>

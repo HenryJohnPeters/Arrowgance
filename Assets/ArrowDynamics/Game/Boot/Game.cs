@@ -45,6 +45,10 @@ namespace ArrowDynamics.Game
         private void Awake()
         {
             I = this;
+#if ARROW_PREMIUM_EDITION
+            // The paid listing: the full game from the first launch, and no advert SDK at all.
+            Profile.PremiumEdition = true;
+#endif
             Application.targetFrameRate = 60;
             QualitySettings.vSyncCount = 0;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
@@ -60,8 +64,11 @@ namespace ArrowDynamics.Game
 
             Save = new SaveService();
             Save.Load();
+            if (Profile.PremiumEdition && !Profile.data.premium) { Profile.GrantProduct(Balance.ProductPremium); Save.Flush(); }
             Ads = new AdsService();
             Store = new StoreService();
+            // One quiet line after each interstitial: the way out exists.
+            Ads.InterstitialClosed += () => UiKit.Toast("The Royal Warrant ends adverts for good.", "icon_crown", 3f);
 
             Clock = gameObject.AddComponent<TimeControl>();
             Audio = transform.Child("Audio").AddComponent<AudioService>();

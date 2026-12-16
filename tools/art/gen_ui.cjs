@@ -26,7 +26,7 @@ const SPEC = {
   logo: [1024, 512], icon: [1024, 1024], splash_arrow: [512, 128], portal: [512, 512],
   portrait_hero: [256, 256], portrait_narrator: [256, 256],
 };
-const ICON_NAMES = ['coin', 'star', 'star_empty', 'lock', 'pause', 'play', 'settings', 'replay', 'share', 'home', 'shop', 'relic', 'focus', 'quiver', 'check', 'cross', 'ad', 'daily', 'trophy', 'music', 'sound', 'vibrate', 'next', 'back', 'retry', 'info', 'bow', 'outfit', 'trail',
+const ICON_NAMES = ['coin', 'star', 'star_empty', 'lock', 'pause', 'play', 'settings', 'replay', 'share', 'home', 'shop', 'relic', 'focus', 'quiver', 'check', 'cross', 'ad', 'daily', 'trophy', 'music', 'sound', 'vibrate', 'next', 'back', 'retry', 'info', 'bow', 'outfit', 'trail', 'crown',
   ...ARROWS.map(a => 'arrow_' + a),
   'up_quiver', 'up_power', 'up_penetration', 'up_steering', 'up_focus', 'up_regen', 'up_slots',
   'type_assassination', 'type_rescue', 'type_ambush', 'type_siege', 'type_hunt', 'type_sabotage', 'type_boss'];

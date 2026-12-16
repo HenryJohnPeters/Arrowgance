@@ -150,7 +150,9 @@ namespace ArrowDynamics.Game
             c.RT().At(0.5f, 1f, 0f, 0f, 620f, 150f);
             if (frontier != null)
             {
-                var sub = UiKit.Txt(c.transform, era.name + " · " + frontier.index + ". " + frontier.title, 26, UiKit.Ink.WithA(0.75f), Font3.Body);
+                string where = era.name + " · " + frontier.index + ". " + frontier.title;
+                if (profile.RequiresPremium(frontier)) where = "Next: " + frontier.title + " · Royal Warrant";
+                var sub = UiKit.Txt(c.transform, where, 26, UiKit.Ink.WithA(0.75f), Font3.Body);
                 sub.RT().At(0.5f, 0f, 20f, 8f, 520f, 36f);
                 c.transform.Find("text").RT().Fill(70f, 30f, 16f, 6f);
             }
@@ -163,6 +165,8 @@ namespace ArrowDynamics.Game
             else if (!DailyChallenge.IsDoneToday(profile, DailyChallenge.DayNumber(System.DateTime.UtcNow))) Badge(daily.transform);
             UiKit.Btn(col, "Records", BtnStyle.Wood, () => Game.Flow.Achievements(), "icon_star").RT().At(1f, 1f, 0f, -310f, 300f, 120f);
             UiKit.Btn(col, "Tailor & Trader", BtnStyle.Dark, () => Game.Flow.Shop(), "icon_shop", 34).RT().At(0.5f, 1f, 0f, -450f, 620f, 110f);
+
+            WarrantUi.MenuCard(Root);
 
             int stars = profile.TotalStars, max = EraCatalog.TotalMissions * 3;
             var progress = UiKit.Txt(Root, stars + " / " + max + " ★     " + profile.RelicCount + " relics", 34, UiKit.Cream, Font3.Bold, TextAnchor.MiddleRight, true);
