@@ -1,0 +1,14 @@
+{
+  "mission": "medieval_18", "stars": 3, "arrows": 3, "by": "hand", "kit": "base",
+  "note": "Lob onto the barbican oil; lit at the camp torch, low along the bailey tailwind through the boost, cutting the drawbridge chain into the gatehouse gate and its powder; then the low road again through the bailey focus, out of the gatehouse, up through the motte focus and boost, lit at the inner torch into the inner gate.",
+  "shots": [
+    {"wait": 1.5, "angle": 66, "draw": 1, "steerStart": 0, "route": null, "steerGoal": null,
+     "why": "onto the cauldron over the barbican gate"},
+    {"wait": 1.5, "angle": 2, "draw": 1, "steerStart": 0.1,
+     "route": [{"X":22,"Y":15.9},{"X":30,"Y":15.5},{"X":40,"Y":13},{"X":58,"Y":10.6},{"X":70,"Y":10.5},{"X":80,"Y":10.5},{"X":96,"Y":12.4},{"X":118,"Y":12.6},{"X":128,"Y":11},{"X":138,"Y":11.3},{"X":141,"Y":11}],
+     "steerGoal": null, "why": "camp torch, through the barbican, boost, over the bailey focus, into the gatehouse gate"},
+    {"wait": 1.5, "angle": 1.5, "draw": 1, "steerStart": 1.0,
+     "route": [{"X":30,"Y":16},{"X":50,"Y":12},{"X":64,"Y":10.6},{"X":110,"Y":11},{"X":138,"Y":10.8},{"X":146.5,"Y":10.8},{"X":148.5,"Y":13},{"X":156,"Y":21.9},{"X":164,"Y":28.2},{"X":172,"Y":30.6},{"X":180,"Y":30.5},{"X":186,"Y":29},{"X":196,"Y":27.5},{"X":203.4,"Y":26},{"X":205,"Y":25.3}],
+     "steerGoal": null, "why": "bailey focus, through the gatehouse, up the motte via focus and boost, lit at the inner torch into the gate"}
+  ]
+}

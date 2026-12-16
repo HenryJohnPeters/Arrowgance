@@ -1,0 +1,14 @@
+{
+  "mission": "medieval_12", "stars": 3, "arrows": 3, "by": "hand", "kit": "base",
+  "note": "Through the boost and up over the headwind, dive onto the keep's keg; steer onto the gatehouse keg; lit at the camp torch, over the gatehouse, refill focus in the bailey and come back into the gate.",
+  "shots": [
+    {"wait": 1.5, "angle": 42, "draw": 1, "steerStart": 1.3,
+     "route": [{"X":47.6,"Y":29},{"X":65,"Y":44},{"X":108,"Y":36},{"X":115.6,"Y":27.4}],
+     "steerGoal": null, "why": "boost at (46,28), climb above the wind, drop onto the keep keg"},
+    {"wait": 1.5, "angle": 48, "draw": 1, "steerStart": 1.0, "route": null,
+     "steerGoal": {"X":82.6,"Y":25.4}, "why": "home onto the gatehouse keg"},
+    {"wait": 1.5, "angle": 18, "draw": 1, "steerStart": 0.22,
+     "route": [{"X":20,"Y":13},{"X":40,"Y":18},{"X":60,"Y":25},{"X":80,"Y":25},{"X":88,"Y":22},{"X":94,"Y":18},{"X":92,"Y":15},{"X":86,"Y":9},{"X":81.5,"Y":8}],
+     "steerGoal": null, "why": "lit at the camp torch, over the gatehouse, focus pickup in the bailey, back into the gate"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "mission": "medieval_16", "stars": 3, "arrows": 1, "by": "hand", "kit": "base",
+  "note": "Lob through the boost over the curtain wall, along the cliff top, in under the well-house roof and straight down the air shaft onto the jailer's lever: both hanging cages drop and the trapdoor drops the third.",
+  "shots": [
+    {"wait": 1.5, "angle": 53.5, "draw": 1, "steerStart": 1.2,
+     "route": [{"X":36,"Y":38},{"X":44,"Y":40.5},{"X":60,"Y":44.5},{"X":80,"Y":44},{"X":110,"Y":40},{"X":124,"Y":36},{"X":130,"Y":33},{"X":131.3,"Y":30},{"X":131.3,"Y":17}],
+     "steerGoal": null, "why": "boost at (44,40), over the wall, down the air shaft onto the lever"}
+  ]
+}

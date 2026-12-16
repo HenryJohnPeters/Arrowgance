@@ -1,0 +1,12 @@
+{
+  "mission": "roman_17", "stars": 3, "arrows": 2, "by": "hand", "kit": "base",
+  "note": "High through the boost, a long arc over the arch and the column, and down through the cloth roof of the shed into the statue; then onto the lamp oil on the far pier to burn the centring.",
+  "shots": [
+    {"wait": 1.5, "angle": 46.5, "draw": 1, "steerStart": 1.9,
+     "route": [{"X":50,"Y":47.5},{"X":60,"Y":52.4},{"X":80,"Y":56.8},{"X":100,"Y":53.2},{"X":120,"Y":40.6},{"X":135,"Y":24.2},{"X":150,"Y":8.6}],
+     "steerGoal": null, "why": "boost at (51,47.5), lift into a long arc, through the shed's cloth roof onto the statue"},
+    {"wait": 1.5, "angle": 39.5, "draw": 1, "steerStart": 2.73,
+     "route": [{"X":73,"Y":33},{"X":84,"Y":25},{"X":106.5,"Y":17},{"X":107,"Y":14.5}],
+     "steerGoal": null, "why": "over the arch onto the oil amphorae by the brazier: the fire takes the centring"}
+  ]
+}

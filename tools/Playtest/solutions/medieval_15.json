@@ -1,0 +1,12 @@
+{
+  "mission": "medieval_15", "stars": 3, "arrows": 2, "by": "hand", "kit": "base",
+  "note": "Through the focus and in at the rose window, down the nave, boost past the crossing and over the crates onto the steward; then up along the roof through the boost and in at the belfry louvre to cut the bell rope onto Sir Piers.",
+  "shots": [
+    {"wait": 1.5, "angle": 27, "draw": 1, "steerStart": 0.1,
+     "route": [{"X":36,"Y":22},{"X":58,"Y":25.5},{"X":80,"Y":21.5},{"X":84,"Y":21},{"X":100,"Y":19.5},{"X":112,"Y":17.5},{"X":146,"Y":25},{"X":156,"Y":21.3}],
+     "steerGoal": null, "why": "focus at (36,22), rose window, nave boost, over the crates onto the steward"},
+    {"wait": 1.5, "angle": 32, "draw": 1, "steerStart": 0.2,
+     "route": [{"X":36,"Y":22},{"X":56,"Y":30},{"X":92,"Y":40},{"X":110,"Y":45},{"X":119.5,"Y":45.7},{"X":124.5,"Y":45.7}],
+     "steerGoal": null, "why": "boost at (56,30), up along the roof, in at the louvre, cut the bell rope"}
+  ]
+}
