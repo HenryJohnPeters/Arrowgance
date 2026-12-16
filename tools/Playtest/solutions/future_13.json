@@ -4,7 +4,7 @@
   "arrows": 3,
   "by": "hand",
   "kit": "base",
-  "note": "Regulator two: boost at (60,24), climb into the upside-down top half and let it fall up through the alcove mouth while the beam is off. Regulator one: over the parapet and down onto the rack. Regulator three: ride the zero-g line to x~160, turn up over the block, upward gravity carries it into the service portal; out by the end chamber, turn straight down onto the rack (its charge sets off the power cell).",
+  "note": "Regulator two: boost at (60,24), climb into the upside-down top half and let it fall up through the alcove mouth while the beam is off (focus at (124,49.5)). Regulator one: the zero-g line just clears the parapet; swipe down onto the rack behind it. Regulator three: the same line on to x~160, turn up through the focus at (173,49.5) into the service portal; out by the end chamber, take the focus there and turn straight down onto the rack (its charge sets off the power cell).",
   "shots": [
     {
       "wait": 0.6,
@@ -45,39 +45,39 @@
     },
     {
       "wait": 0.5,
-      "angle": 41.5,
+      "angle": 49,
       "draw": 1,
-      "steerStart": 1.3,
+      "steerStart": 3.5,
       "route": [
         {
-          "X": 50,
-          "Y": 24
-        },
-        {
-          "X": 62,
-          "Y": 24
-        },
-        {
-          "X": 80,
+          "X": 84,
           "Y": 31
         },
         {
-          "X": 86,
-          "Y": 31.5
+          "X": 87,
+          "Y": 30.5
         },
         {
           "X": 93,
           "Y": 27.2
+        },
+        {
+          "X": 95.5,
+          "Y": 25.5
         }
       ],
-      "why": "over the garden parapet and dive onto regulator one behind it"
+      "why": "ride the zero-g line just over the garden parapet, then dip onto regulator one behind it"
     },
     {
       "wait": 0.5,
       "angle": 48.5,
       "draw": 1,
-      "steerStart": 8.35,
+      "steerStart": 7.0,
       "route": [
+        {
+          "X": 140,
+          "Y": 34.2
+        },
         {
           "X": 159.5,
           "Y": 34.9
@@ -103,7 +103,7 @@
           "Y": 6.5
         }
       ],
-      "why": "straight through zero-g to x~160, turn up past the block into the service portal (182,58); out at (208,28), turn down onto the end-chamber rack: the shock sets off its power cell"
+      "why": "straight through zero-g to x~160, turn up past the block through the focus into the service portal (182,58); out at (208,28), take the focus and turn down onto the end-chamber rack: the shock sets off its power cell"
     }
   ]
 }

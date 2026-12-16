@@ -158,17 +158,17 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Metal, 84, 22, 96, 26);
             m.Block(Mat.Metal, 84, 26, 85, 30);
             m.Prop("server_rack", 93, 26).Hp(12).Static().Fragile();
-            m.Block(Mat.Metal, 103.5f, 27.5f, 104.5f, 29);
-            m.Prop("mirror_panel", 104, 29).Rot(8);
+            m.Block(Mat.Metal, 103.5f, 26.9f, 104.5f, 28.4f);
+            m.Prop("mirror_panel", 104, 28.4f).Rot(8);
 
             // Regulator two: bolted to the ceiling in an alcove, with a blinking beam across the mouth.
             m.Block(Mat.Metal, 124, 60, 125, 72);
             m.Block(Mat.Metal, 135, 60, 136, 72);
             m.Prop("server_rack", 130, 69.8f).Hp(12).Static().Fragile().Rot(180);
-            m.Laser(125, 59, 135, 59.5f).Blink(1.5f, 1.5f);
+            m.Laser(125, 59, 135, 59.5f).Blink(1.5f, 2.5f, 0.6f);
 
             // Regulator three: end chamber behind a barrier. Switch under the second garden; portal by the roof.
-            m.Block(Mat.Metal, 150, 30, 166, 34);
+            m.Block(Mat.Metal, 150, 30, 166, 33);
             m.Block(Mat.Metal, 199, 30, 202, 66);
             var door = m.Barrier(199.5f, 6, 201.5f, 30);
             m.Button(158, 28.9f).Does(door, Verb.Disable);
@@ -183,14 +183,14 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Metal, 172, 40, 184, 43);
             m.LaserGate(138, 6, 30, 1.4f, 1.4f);
             m.Guard("fut_drone", 78, 18).Patrol(58, 108);
-            m.Guard("fut_drone", 142, 41).Patrol(112, 168);
+            m.Guard("fut_drone", 142, 41).Patrol(116, 156);
             m.Guard("fut_drone", 176, 16).Patrol(146, 194);
             m.Civilian("fut_clerk", 64, 37).Sit().Bark("Don't mind me. I've been up here since the upgrade.");
             m.Civilian("fut_clerk", 116, 15).Sit();
             m.Prop("mirror_panel", 190, 20).Static().Rot(-30);
             m.Prop("mirror_panel", 146, 52).Static().Rot(60);
 
-            m.Focus(40, 16).Focus(74, 28).Focus(110, 32).Focus(118, 52).Focus(150, 24).Focus(170, 52).Focus(190, 12).Focus(206, 20);
+            m.Focus(40, 16).Focus(74, 28).Focus(110, 32).Focus(124, 49.5f).Focus(150, 24).Focus(173, 49.5f).Focus(190, 12).Focus(206, 20).Focus(210, 29);
             m.Boost(60, 24).Boost(128, 40).Boost(170, 28);
             m.Coins(50, 16, 80, 31, 5);
             m.Coins(100, 34, 126, 52, 5);
@@ -198,7 +198,7 @@ namespace ArrowDynamics.Content
             m.Relic(102, 75);
 
             m.Decor("bonsai_dome", 88, 26).Decor("bonsai_dome", 62, 37).Decor("bonsai_dome", 68, 37).Decor("bonsai_dome", 113, 15).Decor("bonsai_dome", 120, 15)
-             .Decor("bonsai_dome", 154, 34).Decor("bonsai_dome", 162, 34).Decor("bonsai_dome", 178, 43).Decor("holo_sign", 30, 30, 1.4f, -2)
+             .Decor("bonsai_dome", 154, 33).Decor("bonsai_dome", 162, 33).Decor("bonsai_dome", 178, 43).Decor("holo_sign", 30, 30, 1.4f, -2)
              .Decor("light_strip", 130, 60.5f).Decor("warning_holo", 198, 8).Decor("monitor_wall", 226, 12, 1f, -2).Decor("vending_bot", 28, 6)
              .Decor("pipe_cluster", 236, 6, 1.2f, -2).Decor("recycler", 20, 6);
             m.Wildlife("mini_drone", 100, 44, 4).Wildlife("robo_pigeon", 140, 70, 3).Wildlife("cleaner_bot", 36, 6, 1).Wildlife("mini_drone", 180, 30, 2);
