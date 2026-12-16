@@ -1,0 +1,22 @@
+{
+  "mission": "medieval_11",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 27.5,
+      "draw": 0.8,
+      "steerGoal": {
+        "X": 82,
+        "Y": 14.45
+      },
+      "steerStart": 2.0799987,
+      "route": null,
+      "why": "flammable  (lit)",
+      "lever": true
+    }
+  ]
+}

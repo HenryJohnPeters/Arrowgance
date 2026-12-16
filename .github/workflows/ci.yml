@@ -22,6 +22,12 @@ jobs:
         run: dotnet test tools/Tests
       - name: Validate all 120 missions
         run: tools/level.sh all validate --quiet
+      - name: Playtest - idle stability and march routes (headless Box2D)
+        run: |
+          dotnet build tools/Playtest -c Release
+          dotnet tools/Playtest/bin/Release/net8.0/Playtest.dll idle all --strict --out "$RUNNER_TEMP/playtest"
+      - name: Playtest - every mission's recorded solution still wins
+        run: dotnet tools/Playtest/bin/Release/net8.0/Playtest.dll verify all --strict --out "$RUNNER_TEMP/verify"
       - name: Render and measure all audio
         run: |
           dotnet build tools/AudioTool -c Release

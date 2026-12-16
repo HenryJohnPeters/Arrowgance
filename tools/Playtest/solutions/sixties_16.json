@@ -1,0 +1,80 @@
+{
+  "mission": "sixties_16",
+  "stars": 2,
+  "arrows": 4,
+  "by": "bot",
+  "note": "Calloway Repeater; Fletching 5, Focus 5, Draw Weight 5, Quiver 3, Composure 4, Arrowheads 4",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 77,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r3",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 47,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.0033336,
+      "route": [
+        {
+          "X": 86.54348,
+          "Y": 52.716747
+        },
+        {
+          "X": 98.245285,
+          "Y": 44.915096
+        },
+        {
+          "X": 150,
+          "Y": 53.5
+        }
+      ],
+      "why": "rope r23 (over target) (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 20,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "no viable shot found",
+      "lever": false
+    },
+    {
+      "wait": 26,
+      "angle": 38,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.3200002,
+      "route": [
+        {
+          "X": 80.08134,
+          "Y": 48.39294
+        },
+        {
+          "X": 118.27128,
+          "Y": 22.122341
+        },
+        {
+          "X": 163.75,
+          "Y": 19.25
+        },
+        {
+          "X": 165,
+          "Y": 16.7
+        }
+      ],
+      "why": "explosive (routed)",
+      "lever": false
+    }
+  ]
+}

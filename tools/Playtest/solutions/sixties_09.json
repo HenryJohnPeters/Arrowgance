@@ -1,0 +1,40 @@
+{
+  "mission": "sixties_09",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 5,
+      "angle": 45.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 2.9041667,
+      "route": [
+        {
+          "X": 74.30285,
+          "Y": 31.132553
+        },
+        {
+          "X": 84.542725,
+          "Y": 21.921818
+        },
+        {
+          "X": 122.75,
+          "Y": 22.25
+        },
+        {
+          "X": 135.25,
+          "Y": 18.25
+        },
+        {
+          "X": 140,
+          "Y": 19
+        }
+      ],
+      "why": "rope r7 (routed)",
+      "lever": true
+    }
+  ]
+}

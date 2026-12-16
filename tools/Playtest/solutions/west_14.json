@@ -1,0 +1,86 @@
+{
+  "mission": "west_14",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.445,
+      "route": [
+        {
+          "X": 51.1583,
+          "Y": 44.807777
+        },
+        {
+          "X": 58.588142,
+          "Y": 43.207214
+        },
+        {
+          "X": 106,
+          "Y": 45
+        }
+      ],
+      "why": "rope r17 (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.5583334,
+      "route": [
+        {
+          "X": 53.612198,
+          "Y": 43.5503
+        },
+        {
+          "X": 61.206383,
+          "Y": 41.27181
+        },
+        {
+          "X": 102.25,
+          "Y": 41.25
+        },
+        {
+          "X": 139.81,
+          "Y": 23.975
+        }
+      ],
+      "why": "rope r12 (routed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 21.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.1200001,
+      "route": [
+        {
+          "X": 42.481667,
+          "Y": 46.57369
+        },
+        {
+          "X": 63.194,
+          "Y": 41.278
+        },
+        {
+          "X": 133.25,
+          "Y": 41.25
+        },
+        {
+          "X": 164.75,
+          "Y": 26.75
+        }
+      ],
+      "why": "weak support mine_support (routed)",
+      "lever": true
+    }
+  ]
+}

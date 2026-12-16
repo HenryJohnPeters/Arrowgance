@@ -1,0 +1,67 @@
+{
+  "mission": "sixties_19",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 5,
+      "angle": 44,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.6066668,
+      "route": [
+        {
+          "X": 71.03888,
+          "Y": 47.202293
+        },
+        {
+          "X": 82.675,
+          "Y": 40.81875
+        },
+        {
+          "X": 92.75,
+          "Y": 41.75
+        },
+        {
+          "X": 191.75,
+          "Y": 40.25
+        },
+        {
+          "X": 197.4,
+          "Y": 37.7
+        }
+      ],
+      "why": "car (routed)",
+      "lever": false
+    },
+    {
+      "wait": 17,
+      "angle": 3.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.5583334,
+      "route": [
+        {
+          "X": 61.5016,
+          "Y": 21.744328
+        },
+        {
+          "X": 69.76587,
+          "Y": 16.734127
+        },
+        {
+          "X": 192.25,
+          "Y": 16.25
+        },
+        {
+          "X": 197.4,
+          "Y": 13.7
+        }
+      ],
+      "why": "car (routed)",
+      "lever": false
+    }
+  ]
+}

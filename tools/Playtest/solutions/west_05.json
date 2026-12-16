@@ -1,0 +1,40 @@
+{
+  "mission": "west_05",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 23,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.7425002,
+      "route": [
+        {
+          "X": 57.99434,
+          "Y": 15.986612
+        },
+        {
+          "X": 66.24831,
+          "Y": 12.776272
+        },
+        {
+          "X": 67.25,
+          "Y": 12.75
+        },
+        {
+          "X": 68.75,
+          "Y": 21.75
+        },
+        {
+          "X": 70.5,
+          "Y": 21.75
+        }
+      ],
+      "why": "rope r2 (cage) (routed)",
+      "lever": true
+    }
+  ]
+}

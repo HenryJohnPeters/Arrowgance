@@ -1,0 +1,51 @@
+{
+  "mission": "roman_19",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": "Mammoth-Rib Recurve; Fletching 4, Focus 4, Draw Weight 4, Quiver 2, Composure 4, Arrowheads 3",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 32,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rom_senator head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.3200002,
+      "route": [
+        {
+          "X": 75.621826,
+          "Y": 46.946457
+        },
+        {
+          "X": 113.64219,
+          "Y": 21.977734
+        },
+        {
+          "X": 136.75,
+          "Y": 21.25
+        },
+        {
+          "X": 151.25,
+          "Y": 13.75
+        },
+        {
+          "X": 171,
+          "Y": 10.55
+        }
+      ],
+      "why": "rom_senator head (routed)",
+      "lever": false
+    }
+  ]
+}

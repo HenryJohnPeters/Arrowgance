@@ -1,0 +1,39 @@
+{
+  "mission": "roman_09",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 8,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r2 (over target)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": -5.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "precarious boulder (uphill)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 50,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "weak support beam",
+      "lever": true
+    }
+  ]
+}

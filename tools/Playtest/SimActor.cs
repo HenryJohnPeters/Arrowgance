@@ -22,6 +22,7 @@ namespace ArrowDynamics.Playtest
         public Body body;       // kinematic, standing
         public Body rag;        // dynamic, knocked down / dead
         public float hp, maxHp;
+        private bool _haltedAtLedge;
         private State _state, _home;
         private float _speed, _dir = -1f, _stateTime, _turnTimer, _marchDelay, _airTime;
         private Body _ground; private Vector2 _groundLast;
@@ -153,6 +154,7 @@ namespace ArrowDynamics.Playtest
                     break;
                 case State.Alarmed:
                     if (def.role == ActorRole.Civilian) break;
+                    if (Riding) break; // mirror of Actor: holds on to its vehicle
                     move = _speed * 1.7f;
                     _turnTimer -= dt;
                     if (_turnTimer <= 0f) { _turnTimer = sim.rng.Range(0.5f, 1.6f); _dir = -_dir; }
@@ -181,39 +183,57 @@ namespace ArrowDynamics.Playtest
                 var probe = target + new Vector2(0f, 0.5f * info.scale);
                 var wall = sim.RayFirst(probe, probe + new Vector2(_dir * (0.6f * info.scale + 0.2f), 0f), Cat.World);
                 var ledgeFrom = target + new Vector2(_dir * 0.7f, 0.6f);
-                bool ledge = sim.RayFirst(ledgeFrom, ledgeFrom - new Vector2(0f, 2.2f), Cat.World | Cat.Piece) == null;
+                var ledgeNear = target + new Vector2(_dir * 0.3f, 0.6f);
+                bool ledge = sim.RayFirst(ledgeFrom, ledgeFrom - new Vector2(0f, 2.2f), Cat.World | Cat.Piece) == null
+                          && sim.RayFirst(ledgeNear, ledgeNear - new Vector2(0f, 2.2f), Cat.World | Cat.Piece) == null;
                 bool roaming = _state != State.March && _state != State.Freed;
-                bool prop = false;
-                if (roaming)
+                bool prop = false, harm = false;
+                float reach = (info.rig == Rig.Quadruped ? 1.3f : 0.6f) * info.scale + 0.2f;
+                foreach (float ph in new[] { 0.3f, 0.8f })
                 {
-                    float reach = (info.rig == Rig.Quadruped ? 1.3f : 0.6f) * info.scale + 0.2f;
-                    foreach (float ph in new[] { 0.3f, 0.8f })
+                    var eye = target + new Vector2(0f, ph * info.scale);
+                    foreach (var h in sim.RayAll(eye, eye + new Vector2(_dir * reach, 0f), Cat.Piece))
                     {
-                        var eye = target + new Vector2(0f, ph * info.scale);
-                        foreach (var h in sim.RayAll(eye, eye + new Vector2(_dir * reach, 0f), Cat.Piece))
-                            if (!h.f.IsSensor && h.f.Body != _ground) { prop = true; break; }
+                        if (h.f.IsSensor || h.f.Body == _ground) continue;
+                        prop = true;
+                        if (h.f.UserData is SimPiece hp && (hp.Has(PieceFlags.Hazard) || hp.Has(PieceFlags.Electrified))) harm = true;
                     }
                 }
-                if (wall != null || prop || (ledge && roaming))
+                if (!roaming) prop = false;
+                // Mirror of Actor: fire and lava ahead are a wall (already in them, keep going).
+                var feet = sim.SampleZones(target + new Vector2(0f, 0.5f));
+                var ahead = sim.SampleZones(target + new Vector2(_dir * (0.6f * info.scale + 0.3f), 0.5f));
+                bool burns = (ahead.fire || ahead.lava) && !(feet.fire || feet.lava);
+                if (wall != null || prop || ((ledge || burns) && roaming))
                 {
+                    if (Bot.Verbose && Sim.TraceCollisions) sim.log.Add($"{sim.time:0.00}s {def.kind} turns at ({target.X:0.0},{target.Y:0.0}): {(wall != null ? "wall " + (wall.Value.f.UserData?.GetType().Name ?? "?") : "")}{(prop ? "prop " : "")}{(ledge ? "ledge" : "")}{(burns ? "fire" : "")}");
                     _dir = -_dir;
                     if (_state == State.Patrol) { if (_dir > 0f) patrolMin = target.X; else patrolMax = target.X; }
                 }
+                else if (ledge || harm || burns)
+                {
+                    // Mirror of Actor: marchers and the freed wait at a drop or spikes rather than walk on.
+                    if (!_haltedAtLedge) sim.log.Add($"{sim.time:0.00}s {def.kind} halts at a {(ledge ? "drop" : burns ? "fire" : "hazard")} ({target.X:0.0},{target.Y:0.0})");
+                    _haltedAtLedge = true;
+                }
                 else
                 {
+                    _haltedAtLedge = false;
                     float tar = sim.SampleZones(target + new Vector2(0f, 0.3f)).tar ? 0.1f : 1f;
                     target.X += _dir * move * dt * tar;
                 }
             }
             // Stay on the ground; if it has gone, fall.
-            var from = target + new Vector2(0f, 0.9f);
-            var hit = FirstGround(from, from - new Vector2(0f, 2.4f));
-            if (hit != null && hit.Value.point.Y > target.Y - 1.1f)
+            var hit = Footing(target);
+            if (hit != null)
             {
                 target.Y = MoveTowards(target.Y, hit.Value.point.Y, 6f * dt);
                 _airTime = 0f;
                 var gb = hit.Value.body;
                 if (gb != _ground) { _ground = gb; _groundLast = gb.GetPosition(); }
+                // Mirror of Actor: ground the player set moving carries the shot to whoever stands on it.
+                if (gb.BodyType == BodyType.DynamicBody && gb.LinearVelocity.LengthSquared() > 0.25f && gb.UserData is SimPiece gpc && gpc.CurrentCause(sim).IsPlayer)
+                    NoteCause(gpc.CurrentCause(sim).Next());
                 if (gb.BodyType == BodyType.DynamicBody && (gb.LinearVelocity.LengthSquared() > 9f || MathF.Abs(gb.AngularVelocity) > 120f * MathF.PI / 180f) && Impact.Upends(gb.Mass, info.scale))
                 {
                     if (gb.UserData is SimPiece gp2) NoteCause(gp2.CurrentCause(sim));
@@ -234,11 +254,31 @@ namespace ArrowDynamics.Playtest
             body.SetLinearVelocity((target - pos) / dt);
         }
 
+        /// <summary>Mirror of Actor.Footing: the middle, unless both feet span a seam over higher ground.</summary>
+        private (Vector2 point, Body body)? Footing(Vector2 pos)
+        {
+            var from = pos + new Vector2(0f, 0.9f);
+            var h = FirstGround(from, from - new Vector2(0f, 2.4f));
+            bool mid = h != null && h.Value.point.Y > pos.Y - 1.1f;
+            float foot = 0.25f * info.scale;
+            var lf = pos + new Vector2(-foot, 0.9f); var rf = pos + new Vector2(foot, 0.9f);
+            var l = FirstGround(lf, lf - new Vector2(0f, 2.4f));
+            var r = FirstGround(rf, rf - new Vector2(0f, 2.4f));
+            float floor = mid ? h.Value.point.Y + 0.3f : pos.Y - 1.1f;
+            if (l != null && r != null && l.Value.point.Y > floor && r.Value.point.Y > floor)
+                return l.Value.point.Y >= r.Value.point.Y ? l : r;
+            return mid ? h : null;
+        }
+
         private (Vector2 point, Body body)? FirstGround(Vector2 a, Vector2 b)
         {
+            // Mirror of Actor.Down: a rider stays on its own vehicle, not one passing in its lane.
+            var vehicle = def.on != null ? sim.FindPiece(def.on) : null;
+            if (vehicle != null && (vehicle.destroyed || vehicle.mover == null)) vehicle = null;
             foreach (var h in sim.RayAll(a, b, Cat.World | Cat.Piece))
             {
                 if (h.f.IsSensor) continue;
+                if (vehicle != null && h.f.UserData is SimPiece hp && hp != vehicle && hp.mover != null) continue;
                 return (h.point, h.f.Body);
             }
             return null;
@@ -330,6 +370,7 @@ namespace ArrowDynamics.Playtest
         private void NoteCause(Cause c) { if (!c.IsPlayer) return; _lastCause = c; _lastCauseTime = sim.time; }
         public void Credit(Cause c) => NoteCause(c);
         public Body Ground => _ground;
+        private bool Riding => def.on != null && _ground?.UserData is SimPiece gp && gp.def.id == def.on;
 
         public void Damage(Hit hit)
         {

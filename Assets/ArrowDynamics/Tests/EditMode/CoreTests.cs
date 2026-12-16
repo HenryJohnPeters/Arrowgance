@@ -270,6 +270,24 @@ namespace ArrowDynamics.Tests
         }
 
         [Test]
+        public void BallsTouchingOnASlopeDoNotCountAsOverlapping()
+        {
+            MissionDef Pile(float gap)
+            {
+                var b = new MissionBuilder("Pile", MissionType.Sabotage).Size(40, 30).Archer(2, 4);
+                b.Ground(-10, 4, 50, 4);
+                b.Ball(Mat.Wood, 20f, 4f, 0.6f);
+                // Up and to the left, like a log pile on a slope: boxes overlap, circles may not.
+                float d = 1.2f + gap;
+                b.Ball(Mat.Wood, 20f - d * 0.89f, 4f + d * 0.45f, 0.6f);
+                return b.Build();
+            }
+            var era = EraCatalog.All[0];
+            Assert.IsFalse(LevelValidator.Validate(Pile(0.01f), era).errors.Exists(e => e.Contains("overlap")), "touching balls flagged");
+            Assert.IsTrue(LevelValidator.Validate(Pile(-0.3f), era).errors.Exists(e => e.Contains("overlap")), "overlapping balls missed");
+        }
+
+        [Test]
         public void EraRewardsAndBowsAreRealUnlocks()
         {
             foreach (var era in EraCatalog.All)

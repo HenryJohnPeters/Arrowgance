@@ -1,0 +1,20 @@
+{
+  "mission": "future_02",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 32,
+      "draw": 0.5,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "switch Lever",
+      "lever": true
+    }
+  ]
+}

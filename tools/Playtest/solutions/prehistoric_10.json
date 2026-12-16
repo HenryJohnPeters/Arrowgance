@@ -1,0 +1,146 @@
+{
+  "mission": "prehistoric_10",
+  "stars": 2,
+  "arrows": 5,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 5,
+      "draw": 0.8,
+      "steerGoal": {
+        "X": 92.5,
+        "Y": 10.25
+      },
+      "steerStart": 1.6133325,
+      "route": null,
+      "why": "objective Wood (lit)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.6916668,
+      "route": [
+        {
+          "X": 72.02766,
+          "Y": 30.210682
+        },
+        {
+          "X": 82.60773,
+          "Y": 22.117525
+        },
+        {
+          "X": 105.75,
+          "Y": 21.75
+        },
+        {
+          "X": 122.75,
+          "Y": 12.75
+        },
+        {
+          "X": 136,
+          "Y": 9.8
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.6916668,
+      "route": [
+        {
+          "X": 72.02766,
+          "Y": 30.210682
+        },
+        {
+          "X": 82.60773,
+          "Y": 22.117525
+        },
+        {
+          "X": 105.75,
+          "Y": 21.75
+        },
+        {
+          "X": 122.75,
+          "Y": 12.75
+        },
+        {
+          "X": 136,
+          "Y": 9.8
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.6916668,
+      "route": [
+        {
+          "X": 72.02766,
+          "Y": 30.210682
+        },
+        {
+          "X": 82.60773,
+          "Y": 22.117525
+        },
+        {
+          "X": 105.75,
+          "Y": 21.75
+        },
+        {
+          "X": 122.75,
+          "Y": 12.75
+        },
+        {
+          "X": 136,
+          "Y": 9.8
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.6916668,
+      "route": [
+        {
+          "X": 72.02766,
+          "Y": 30.210682
+        },
+        {
+          "X": 82.60773,
+          "Y": 22.117525
+        },
+        {
+          "X": 105.75,
+          "Y": 21.75
+        },
+        {
+          "X": 122.75,
+          "Y": 12.75
+        },
+        {
+          "X": 136,
+          "Y": 9.8
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    }
+  ]
+}

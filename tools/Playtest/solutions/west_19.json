@@ -1,0 +1,19 @@
+{
+  "mission": "west_19",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 53,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "tnt_barrel",
+      "lever": true
+    }
+  ]
+}

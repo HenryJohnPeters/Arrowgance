@@ -157,7 +157,7 @@ namespace ArrowDynamics.Core
         {
             float l = Math.Min(x0, x1), r = Math.Max(x0, x1);
             var door = Box(mat, (l + r) * 0.5f, y - 0.3f, r - l - 0.1f, 0.3f).Unbreakable();
-            return Hinge(door, l + 0.1f, y - 0.15f).Limits(-95f, 0f).Latched();
+            return Hinge(door, l + 0.1f, y - 0.15f).Limits(-95f, 95f).Latched();
         }
 
         /// <summary>A plank balanced on a pivot. Drop something on one end to launch the other.</summary>

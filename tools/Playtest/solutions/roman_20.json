@@ -1,0 +1,112 @@
+{
+  "mission": "roman_20",
+  "stars": 2,
+  "arrows": 9,
+  "by": "bot",
+  "note": "Mammoth-Rib Recurve; Fletching 4, Focus 4, Draw Weight 4, Quiver 2, Composure 4, Arrowheads 3",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rom_champion head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 15.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rom_champion body",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 11,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rom_champion head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 84.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "cage",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 68,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rom_champion body",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 84.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "cage",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 72.5,
+      "draw": 0.35,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rom_champion head",
+      "lever": false
+    },
+    {
+      "wait": 42.5,
+      "angle": 44,
+      "draw": 1,
+      "steerGoal": {
+        "X": 115,
+        "Y": 37.3
+      },
+      "steerStart": 1.3941667,
+      "route": null,
+      "why": "rope r2 (steered) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 84.5,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 5.716686,
+      "route": [
+        {
+          "X": 26.113457,
+          "Y": 18.99
+        },
+        {
+          "X": 184.2,
+          "Y": 6.45
+        }
+      ],
+      "why": "oil_amphora (lit)",
+      "lever": true
+    }
+  ]
+}

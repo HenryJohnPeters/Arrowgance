@@ -1,0 +1,19 @@
+{
+  "mission": "medieval_07",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 68,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "cauldron",
+      "lever": true
+    }
+  ]
+}

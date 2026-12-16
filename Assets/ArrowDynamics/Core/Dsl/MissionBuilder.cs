@@ -453,6 +453,12 @@ namespace ArrowDynamics.Core
         internal HingeRef(HingeDef d) { def = d; }
         public static implicit operator string(HingeRef r) => r.def.id;
         public HingeRef Id(string id) { def.id = id; return this; }
+        /// <remarks>
+        /// The engine measures a hinge's angle from the piece to what it hangs on, which runs
+        /// opposite to the piece's own rotation. A one-sided range is easy to get backwards and
+        /// then silently pins the piece: keep ranges symmetric unless the piece must be stopped
+        /// on one side, and check one-sided ranges with tools/Playtest (mech or pull).
+        /// </remarks>
         public HingeRef Limits(float minDeg, float maxDeg) { def.useLimits = true; def.minAngle = minDeg; def.maxAngle = maxDeg; return this; }
         public HingeRef Motor(float degPerSecond) { def.motorSpeed = degPerSecond; return this; }
         /// <summary>Held rigid until something sends it a Release.</summary>

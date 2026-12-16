@@ -1,0 +1,29 @@
+{
+  "mission": "west_01",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 20,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "west_outlaw head",
+      "lever": false
+    },
+    {
+      "wait": 26,
+      "angle": 29,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "west_gunslinger head",
+      "lever": false
+    }
+  ]
+}

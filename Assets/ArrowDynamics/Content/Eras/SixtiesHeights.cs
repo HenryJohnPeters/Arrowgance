@@ -36,9 +36,10 @@ namespace ArrowDynamics.Content
             m.Wind(160, 2, 176, 48, 0, 10);
             m.Wind(30, 48, 250, 72, 9, 0);                    // the high road
 
-            // Roof two: pigeon loft, look-out in its lee, a chimney.
+            // Roof two: pigeon loft, look-out in its lee, a chimney. He stands four metres clear of
+            // the loft: hidden from a flat shot, but a lob over the loft can be steered down onto him.
             m.Block(Mat.Wood, 62, 24, 68, 28);
-            m.Target("six_goon", 69.4f, 24).Bark("Nobody comes up here but the birds.");
+            m.Target("six_goon", 72f, 24).Bark("Nobody comes up here but the birds.");
             m.Block(Mat.Stone, 84, 24, 86, 29);
             m.Prop("crate", 76, 24);
             m.Prop("barrel", 78, 24);

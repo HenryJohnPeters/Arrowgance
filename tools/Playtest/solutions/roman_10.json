@@ -1,0 +1,29 @@
+{
+  "mission": "roman_10",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 69.5,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "oil_amphora",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 59,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "oil_amphora",
+      "lever": true
+    }
+  ]
+}

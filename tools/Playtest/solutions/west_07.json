@@ -1,0 +1,46 @@
+{
+  "mission": "west_07",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 17,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "dynamite",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 41,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.7625003,
+      "route": [
+        {
+          "X": 72.08209,
+          "Y": 38.85572
+        },
+        {
+          "X": 82.54292,
+          "Y": 30.284954
+        },
+        {
+          "X": 121.75,
+          "Y": 29.75
+        },
+        {
+          "X": 123,
+          "Y": 17.7
+        }
+      ],
+      "why": "objective Wood (routed)",
+      "lever": false
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "mission": "prehistoric_14",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Steered vine-cut for the first cage; lob the lit arrow from the fire-pit onto the timber so it burns and drops the second cage; then one long routed arrow down the caves (Boost at x146) onto the gas pod in the altar roof: both stalactites fall, priest and brute.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 0.8,
+      "steerGoal": {
+        "X": 60,
+        "Y": 36
+      },
+      "steerStart": 0.63,
+      "route": null,
+      "why": "steered onto the first cage's vine",
+      "lever": false
+    },
+    {
+      "wait": 0.0,
+      "angle": 11.38,
+      "draw": 0.933,
+      "steerGoal": null,
+      "steerStart": 0.0,
+      "route": [
+        {
+          "X": 29.6,
+          "Y": 32.75
+        },
+        {
+          "X": 61.0,
+          "Y": 26.3
+        },
+        {
+          "X": 69.4,
+          "Y": 24.4
+        },
+        {
+          "X": 81.5,
+          "Y": 21.1
+        },
+        {
+          "X": 87.5,
+          "Y": 21.1
+        },
+        {
+          "X": 96.6,
+          "Y": 19.0
+        },
+        {
+          "X": 98.5,
+          "Y": 23.5
+        },
+        {
+          "X": 101.5,
+          "Y": 29.8
+        },
+        {
+          "X": 104.0,
+          "Y": 31.0
+        },
+        {
+          "X": 107.0,
+          "Y": 29.3
+        }
+      ],
+      "why": "through the fire-pit (lit), up over the end of the timber and down onto it: it burns, the second cage drops",
+      "lever": false
+    },
+    {
+      "wait": 0,
+      "angle": 9.837148,
+      "draw": 0.8614198,
+      "steerGoal": null,
+      "steerStart": 0.23542729,
+      "route": [
+        {
+          "X": 29.8,
+          "Y": 33.5
+        },
+        {
+          "X": 56.218945,
+          "Y": 30.490776
+        },
+        {
+          "X": 70.14421,
+          "Y": 24.747503
+        },
+        {
+          "X": 76.28579,
+          "Y": 23.391777
+        },
+        {
+          "X": 84.9849,
+          "Y": 19.545748
+        },
+        {
+          "X": 90.48052,
+          "Y": 23.507448
+        },
+        {
+          "X": 95.76105,
+          "Y": 26.44269
+        },
+        {
+          "X": 102.364655,
+          "Y": 29.687912
+        },
+        {
+          "X": 111.875656,
+          "Y": 33.39129
+        },
+        {
+          "X": 126.84829,
+          "Y": 34.309654
+        },
+        {
+          "X": 136.80914,
+          "Y": 26.772314
+        },
+        {
+          "X": 145.62563,
+          "Y": 18.412983
+        },
+        {
+          "X": 162.67772,
+          "Y": 9.918377
+        },
+        {
+          "X": 170.77858,
+          "Y": 15.966705
+        },
+        {
+          "X": 178.27763,
+          "Y": 22.38771
+        },
+        {
+          "X": 191.51392,
+          "Y": 29.401814
+        }
+      ],
+      "why": "down the caves via the Boost at x146, up into the altar cave under the priest's stalactite onto the gas pod between both stalactites",
+      "lever": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "mission": "roman_04",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rom_lion",
+      "lever": false
+    }
+  ]
+}

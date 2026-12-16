@@ -1,0 +1,125 @@
+{
+  "mission": "medieval_09",
+  "stars": 2,
+  "arrows": 4,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.3700001,
+      "route": [
+        {
+          "X": 50.431583,
+          "Y": 17.407589
+        },
+        {
+          "X": 74.73183,
+          "Y": 7.857576
+        },
+        {
+          "X": 76.75,
+          "Y": 7.75
+        },
+        {
+          "X": 80.25,
+          "Y": 8.25
+        },
+        {
+          "X": 88.5,
+          "Y": 6.55
+        }
+      ],
+      "why": "powder_keg (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 8.72114,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 11.3
+        },
+        {
+          "X": 88.25,
+          "Y": 17.75
+        },
+        {
+          "X": 94.25,
+          "Y": 13.75
+        },
+        {
+          "X": 94,
+          "Y": 8
+        }
+      ],
+      "why": "objective Wood (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 8.81316,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 11.3
+        },
+        {
+          "X": 86.75,
+          "Y": 17.75
+        },
+        {
+          "X": 94.25,
+          "Y": 14.25
+        },
+        {
+          "X": 94,
+          "Y": 8
+        }
+      ],
+      "why": "objective Wood (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 44,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.6208336,
+      "route": [
+        {
+          "X": 68.54736,
+          "Y": 23.984459
+        },
+        {
+          "X": 78.24316,
+          "Y": 17.308218
+        },
+        {
+          "X": 83.25,
+          "Y": 17.75
+        },
+        {
+          "X": 94.25,
+          "Y": 14.25
+        },
+        {
+          "X": 94,
+          "Y": 8
+        }
+      ],
+      "why": "objective Wood (routed)",
+      "lever": false
+    }
+  ]
+}

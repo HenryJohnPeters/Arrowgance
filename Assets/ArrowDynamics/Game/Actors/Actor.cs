@@ -188,7 +188,7 @@ namespace ArrowDynamics.Game
                 case State.Sit: return Pose.Sit;
                 case State.Sentry: return Pose.Sentry;
                 case State.Busy: return Pose.Busy;
-                case State.Alarmed: return def.role == ActorRole.Civilian ? Pose.Cower : (_burning > 0f ? Pose.Panic : Pose.Run);
+                case State.Alarmed: return def.role == ActorRole.Civilian || Riding ? Pose.Cower : (_burning > 0f ? Pose.Panic : Pose.Run);
                 case State.Freed: return _stateTime < 0.9f ? Pose.Cheer : Pose.Run;
                 default: return Pose.Idle;
             }
@@ -238,6 +238,7 @@ namespace ArrowDynamics.Game
                     break;
                 case State.Alarmed:
                     if (def.role == ActorRole.Civilian) break; // cowers on the spot
+                    if (Riding) break;                         // holds on: pacing a moving roof walks off the front of it
                     move = _speed * 1.7f;
                     _turnTimer -= dt;
                     if (_turnTimer <= 0f) { _turnTimer = Random.Range(0.5f, 1.6f); _dir = -_dir; }
@@ -269,38 +270,54 @@ namespace ArrowDynamics.Game
                 // Walls and ledges turn us round rather than walking into them or off them.
                 Vector2 probe = pos + new Vector2(0f, 0.5f * Info.scale);
                 var wall = Physics2D.Raycast(probe, new Vector2(_dir, 0f), 0.6f * Info.scale + 0.2f, Layers.WorldMask);
-                bool ledge = !Physics2D.Raycast(pos + new Vector2(_dir * 0.7f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask);
+                // Two probes 0.4 m apart, so a seam (a trapdoor's gap, a rope bridge's end) isn't a cliff.
+                bool ledge = !Physics2D.Raycast(pos + new Vector2(_dir * 0.7f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask)
+                          && !Physics2D.Raycast(pos + new Vector2(_dir * 0.3f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask);
                 // Patrols turn at props too, rather than bulldozing barrels and walking into live
                 // power cells. Marchers and the freed keep going: their route is the objective.
                 bool roaming = _state != State.March && _state != State.Freed;
-                bool prop = false;
-                if (roaming)
+                bool prop = false, harm = false;
+                // Look as far ahead as the body reaches (a hound's head is well forward) at knee and chest height.
+                float reach = (Info.rig == Rig.Quadruped ? 1.3f : 0.6f) * Info.scale + 0.2f;
+                foreach (float h in PropProbeHeights)
                 {
-                    // Look as far ahead as the body reaches (a hound's head is well forward) at knee and chest height.
-                    float reach = (Info.rig == Rig.Quadruped ? 1.3f : 0.6f) * Info.scale + 0.2f;
-                    foreach (float h in PropProbeHeights)
+                    int n = Physics2D.Raycast(pos + new Vector2(0f, h * Info.scale), new Vector2(_dir, 0f), PropFilter, PropHits, reach);
+                    for (int i = 0; i < n; i++)
                     {
-                        int n = Physics2D.Raycast(pos + new Vector2(0f, h * Info.scale), new Vector2(_dir, 0f), PropFilter, PropHits, reach);
-                        for (int i = 0; i < n && !prop; i++) prop = PropHits[i].rigidbody != _ground || PropHits[i].rigidbody == null;
+                        if (PropHits[i].rigidbody == _ground && PropHits[i].rigidbody != null) continue;
+                        prop = true;
+                        var hp = PropHits[i].collider.GetComponentInParent<Piece>();
+                        if (hp != null && (hp.Has(PieceFlags.Hazard) || hp.Has(PieceFlags.Electrified))) harm = true;
                     }
                 }
-                if (wall.collider != null || prop || (ledge && roaming))
+                if (!roaming) prop = false;
+                // Fire and lava ahead are a wall to anyone with sense (already in them, keep going to get out).
+                var feet = level.SampleZones(pos + new Vector2(0f, 0.5f));
+                var ahead = level.SampleZones(pos + new Vector2(_dir * (0.6f * Info.scale + 0.3f), 0.5f));
+                bool burns = (ahead.fire || ahead.lava) && !(feet.fire || feet.lava);
+                if (wall.collider != null || prop || ((ledge || burns) && roaming))
                 {
                     _dir = -_dir;
                     if (_state == State.Patrol) { if (_dir > 0f) def.patrolMin = pos.x; else def.patrolMax = pos.x; }
                 }
+                // Marchers and the freed keep to their route, but nobody walks off a cliff or onto spikes
+                // on purpose: with the bridge gone, or the portcullis down, they wait.
+                else if (ledge || harm || burns) { }
                 else pos.x += _dir * move * dt * TerrainSpeed(pos);
                 rig.Face(_dir < 0f);
             }
 
             // Stay on the ground; if it has gone, fall.
-            var hit = Physics2D.Raycast(pos + new Vector2(0f, 0.9f), Vector2.down, 2.4f, Layers.GroundMask);
-            if (hit.collider != null && hit.point.y > pos.y - 1.1f)
+            if (Footing(pos, out var hit))
             {
                 pos.y = Mathf.MoveTowards(pos.y, hit.point.y, 6f * dt);
                 _airTime = 0f;
                 var grb = hit.rigidbody;
                 if (grb != _ground) { _ground = grb; if (grb != null) _groundLast = grb.position; }
+                // Ground the player set moving (a tipped plank, a dropped bridge) carries the shot to
+                // whoever is still standing on it, wherever they end up.
+                if (grb != null && grb.bodyType == RigidbodyType2D.Dynamic && grb.linearVelocity.sqrMagnitude > 0.25f && grb.TryGetComponent<Piece>(out var gpc) && gpc.CurrentCause.IsPlayer)
+                    NoteCause(gpc.CurrentCause.Next());
                 // Standing on something that is itself tumbling is as good as falling.
                 if (grb != null && grb.bodyType == RigidbodyType2D.Dynamic && (grb.linearVelocity.sqrMagnitude > 9f || Mathf.Abs(grb.angularVelocity) > 120f) && Impact.Upends(grb.mass, Info.scale))
                 {
@@ -415,6 +432,8 @@ namespace ArrowDynamics.Game
 
         /// <summary>What the actor is standing on, if it is a body.</summary>
         public Rigidbody2D Ground => _ground;
+        /// <summary>Standing on the vehicle it was placed on (a car, a cart, a lift).</summary>
+        private bool Riding => def.on != null && _ground != null && _ground.TryGetComponent<Piece>(out var gp) && gp.def.id == def.on;
 
         /// <summary>Something the player did will be how this actor dies, if it dies soon.</summary>
         public void Credit(Cause c) => NoteCause(c);
@@ -543,6 +562,45 @@ namespace ArrowDynamics.Game
 
         // ------------------------------------------------------------------ ragdoll
         /// <summary>Off their feet but not necessarily dead: falls, heavy shoves, collapsing floors.</summary>
+        /// <summary>
+        /// Ground under the body. Normally straight down from the middle; but where both feet find
+        /// ground well above that (a bridge's end gap, a trapdoor's edge) the body spans the seam
+        /// and stands on the feet. One foot on something higher is a step, not a seam.
+        /// </summary>
+        private bool Footing(Vector2 pos, out RaycastHit2D hit)
+        {
+            hit = Down(pos + new Vector2(0f, 0.9f));
+            bool mid = hit.collider != null && hit.point.y > pos.y - 1.1f;
+            float foot = 0.25f * Info.scale;
+            var l = Down(pos + new Vector2(-foot, 0.9f));
+            var r = Down(pos + new Vector2(foot, 0.9f));
+            float floor = mid ? hit.point.y + 0.3f : pos.y - 1.1f;
+            if (l.collider != null && r.collider != null && l.point.y > floor && r.point.y > floor)
+            {
+                hit = l.point.y >= r.point.y ? l : r;
+                return true;
+            }
+            return mid;
+        }
+
+        /// <summary>
+        /// First ground straight down. A rider stays on its own vehicle: another one passing in the
+        /// same lane is not somewhere to stand, or it would carry the rider off with it.
+        /// </summary>
+        private RaycastHit2D Down(Vector2 from)
+        {
+            var vehicle = def.on != null && level != null ? level.FindPiece(def.on) : null;
+            if (vehicle == null || vehicle.destroyed || vehicle.mover == null)
+                return Physics2D.Raycast(from, Vector2.down, 2.4f, Layers.GroundMask);
+            foreach (var h in Physics2D.RaycastAll(from, Vector2.down, 2.4f, Layers.GroundMask))
+            {
+                var p = h.collider.GetComponentInParent<Piece>();
+                if (p != null && p != vehicle && p.mover != null) continue;
+                return h;
+            }
+            return default;
+        }
+
         public void KnockDown(Vector2 velocity)
         {
             // Knocked off its feet just after, and right beside, something the player did: that is why.

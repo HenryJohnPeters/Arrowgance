@@ -1,0 +1,70 @@
+{
+  "mission": "west_09",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 77.5,
+        "Y": 8.86
+      },
+      "steerStart": 0.8166667,
+      "route": null,
+      "why": "west_heavy head (steered)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 91.21252,
+        "Y": 8.581
+      },
+      "steerStart": 2.1466668,
+      "route": null,
+      "why": "west_gunslinger head (steered)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 1.7394979,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 11.3
+        },
+        {
+          "X": 72.75,
+          "Y": 8.75
+        },
+        {
+          "X": 95.25,
+          "Y": 14.25
+        },
+        {
+          "X": 103.75,
+          "Y": 18.25
+        },
+        {
+          "X": 108.25,
+          "Y": 15.25
+        },
+        {
+          "X": 112,
+          "Y": 15.550001
+        }
+      ],
+      "why": "west_outlaw head (routed)",
+      "lever": false
+    }
+  ]
+}

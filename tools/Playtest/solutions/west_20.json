@@ -1,0 +1,49 @@
+{
+  "mission": "west_20",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 33.5,
+      "angle": 65,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 69.42803,
+        "Y": 9.594355
+      },
+      "steerStart": 4.492667,
+      "route": null,
+      "why": "tnt_barrel (steered) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 30.5,
+      "angle": 6.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.2183334,
+      "route": [
+        {
+          "X": 49.533543,
+          "Y": 22.05452
+        },
+        {
+          "X": 56,
+          "Y": 20
+        },
+        {
+          "X": 57.75,
+          "Y": 21.25
+        },
+        {
+          "X": 59,
+          "Y": 21.5
+        }
+      ],
+      "why": "rope r2 (routed) (timed)",
+      "lever": true
+    }
+  ]
+}

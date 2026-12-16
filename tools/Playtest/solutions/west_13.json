@@ -1,0 +1,59 @@
+{
+  "mission": "west_13",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 47,
+      "draw": 1,
+      "steerGoal": {
+        "X": 122,
+        "Y": 14.139999
+      },
+      "steerStart": 1.2833333,
+      "route": null,
+      "why": "west_outlaw head (steered)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 72.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "west_gunslinger head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 42.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.8758335,
+      "route": [
+        {
+          "X": 80.273605,
+          "Y": 22.628681
+        },
+        {
+          "X": 93.21159,
+          "Y": 13.421377
+        },
+        {
+          "X": 146.25,
+          "Y": 12.25
+        },
+        {
+          "X": 156.3,
+          "Y": 7.5
+        }
+      ],
+      "why": "weak support beam (routed)",
+      "lever": true
+    }
+  ]
+}

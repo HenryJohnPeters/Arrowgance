@@ -1,0 +1,51 @@
+{
+  "mission": "roman_14",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": "Mammoth-Rib Recurve; Fletching 4, Focus 4, Draw Weight 4, Quiver 2, Composure 3, Arrowheads 3",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 63.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r3 (over target)",
+      "lever": true
+    },
+    {
+      "wait": 11,
+      "angle": 44,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.1166668,
+      "route": [
+        {
+          "X": 90.1498,
+          "Y": 60.057816
+        },
+        {
+          "X": 102.75,
+          "Y": 50.775734
+        },
+        {
+          "X": 185.75,
+          "Y": 49.25
+        },
+        {
+          "X": 186.75,
+          "Y": 16.25
+        },
+        {
+          "X": 196,
+          "Y": 17.7
+        }
+      ],
+      "why": "rope r14 (over target) (routed) (timed)",
+      "lever": true
+    }
+  ]
+}

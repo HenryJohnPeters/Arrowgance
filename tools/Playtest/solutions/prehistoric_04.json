@@ -1,0 +1,36 @@
+{
+  "mission": "prehistoric_04",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 27.5,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.7141669,
+      "route": [
+        {
+          "X": 55.40114,
+          "Y": 13.121576
+        },
+        {
+          "X": 63.512638,
+          "Y": 10.593956
+        },
+        {
+          "X": 99.75,
+          "Y": 12.75
+        },
+        {
+          "X": 100,
+          "Y": 7.6
+        }
+      ],
+      "why": "switch Lever (routed)",
+      "lever": true
+    }
+  ]
+}

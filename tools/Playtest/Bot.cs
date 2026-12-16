@@ -16,6 +16,7 @@ namespace ArrowDynamics.Playtest
         public List<Vector2> route;    // or: waypoints to thread, from steerStart on
         internal int leg;              // flight state: next waypoint
         public string why = "";
+        public bool lever;             // aimed at a mechanism, not a target: worth timing
         public override string ToString() => $"{angle:0.0}° draw {draw:0.00}"
             + (route != null ? $" route {route.Count} legs@{steerStart:0.00}s via " + string.Join(" ", route.Select(w => $"({w.X:0},{w.Y:0})")) : steerGoal != null ? $" steer→({steerGoal.Value.X:0.0},{steerGoal.Value.Y:0.0})@{steerStart:0.00}s" : "")
             + (wait > 1.6f ? $" after {wait:0.0}s" : "") + (why.Length > 0 ? " [" + why + "]" : "");
@@ -23,7 +24,10 @@ namespace ArrowDynamics.Playtest
 
     public static class Play
     {
-        public static ArrowStats BaseStats => ArrowStats.Default;
+        /// <summary>What the archer brings: set per mission (see Kit).</summary>
+        public static Kit Kit = Kit.Base;
+        public static ArrowStats BaseStats => Kit.stats;
+        public static int Quiver(MissionDef def) => def.quiver + Kit.extraArrows;
 
         public static void StepFor(Sim s, float seconds) { int n = (int)(seconds / Sim.Dt); for (int i = 0; i < n && !s.failed; i++) s.Step(); }
 
@@ -175,6 +179,7 @@ namespace ArrowDynamics.Playtest
         public int targetsLeft, objectivesLeft, captivesLeft;
         public double seconds;
         public string error;
+        public List<ShotPlan> solution;
     }
 
     /// <summary>The automated player.</summary>
@@ -188,6 +193,15 @@ namespace ArrowDynamics.Playtest
         public static bool Verbose;
 
         public Bot(MissionDef def, EraDef era) { _def = def; _era = era; }
+
+        private static readonly float[] Waits = { 1.5f, 5f, 10f, 17f, 26f };
+        private static readonly float[] DeepWaits = { 1.5f, 3f, 5f, 7.5f, 10f, 13f, 17f, 21f, 26f, 32f, 40f };
+        /// <summary>--deep: more candidates, more moments, longer lever sweeps. Slow; for one mission at a time.</summary>
+        public static bool Deep;
+
+        /// <summary>A shot at something that acts on the world when struck, rather than at a target.</summary>
+        private static bool IsLever(ShotPlan p) => p.lever;
+        private static string GoalKey(string why) => why.Replace(" (steered)", "").Replace(" (routed)", "").Replace(" (lit)", "").Replace(" (portal)", "").Replace(" (timed)", "");
 
         private Sim Replay(List<ShotPlan> shots)
         {
@@ -312,6 +326,8 @@ namespace ArrowDynamics.Playtest
             {
                 // Flammable goals: through the fire first, then onto the goal.
                 if (g.what is SimPiece gp && gp.Has(PieceFlags.Flammable) && !gp.burning) Lit(s, g, fan, wait, ref router, picks);
+                // Through a portal first, then steered from the far side.
+                if (!picks.Any(x => x.plan.why.StartsWith(g.label))) Portalled(s, g, fan, wait, ref router, picks);
                 // Direct, unsteered hits on this goal.
                 var direct = fan.Where(f => TouchMatches(f.arrow, g)).ToList();
                 if (direct.Count > 0 && !picks.Any(x => x.plan.why == g.label))
@@ -341,8 +357,15 @@ namespace ArrowDynamics.Playtest
                 if (Verbose) Console.WriteLine($"      goal {g.label} at ({g.at.X:0.0},{g.at.Y:0.0}): no hit; closest arc {(near.Any() ? near.First().d : -1):0.00} m");
                 nextGoal:;
             }
+            // Levers: whatever acts on the world when struck (ropes, switches, rocks, kegs), not a target.
+            foreach (var (plan, _) in picks)
+            {
+                string key = GoalKey(plan.why);
+                var g = goals.FirstOrDefault(x => x.label == key);
+                plan.lever = g != null && !(g.what is SimActor) && !(g.what is SimPiece op && op.Has(PieceFlags.Objective));
+            }
             // One candidate per goal object, best first.
-            return picks.OrderByDescending(x => x.value).GroupBy(x => x.plan.why.Replace(" (steered)", "").Replace(" (routed)", "")).Select(g => g.First().plan).Take(candidatesPerShot).ToList();
+            return picks.OrderByDescending(x => x.value).GroupBy(x => GoalKey(x.plan.why)).Select(g => g.First().plan).Take(candidatesPerShot).ToList();
         }
 
         /// <summary>Arcs that pass through a flame, steered (or routed) from there onto a flammable goal.</summary>
@@ -373,6 +396,29 @@ namespace ArrowDynamics.Playtest
                 var p = new ShotPlan { angle = f.plan.angle, draw = f.plan.draw, wait = wait, route = legs, steerStart = t.t + 0.05f, why = why };
                 var a = Play.Probe(s, p);
                 if (TouchMatches(a, g) && a.touches.First(x => x.what == g.what).burning) { picks.Add((p, g.weight + 6)); return; }
+            }
+        }
+
+        /// <summary>Arcs that go through a portal, steered (or routed) from the far side onto the goal.</summary>
+        private void Portalled(Sim s, Goal g, List<(ShotPlan plan, SimArrow arrow)> fan, float wait, ref Router router, List<(ShotPlan plan, float value)> picks)
+        {
+            string why = g.label + " (portal)";
+            var through = fan.Select(f => (f, t: f.arrow.touches.FirstOrDefault(t => t.kind == "portal")))
+                             .Where(x => x.t.kind != null && x.t.t < FirstContact(x.f.arrow) + Sim.Dt)
+                             .GroupBy(x => x.t.what).SelectMany(gr => gr.OrderBy(x => MathF.Abs(x.f.plan.draw - 0.9f)).Take(3)).ToList();
+            foreach (var (f, t) in through)
+            {
+                var exit = ((SimZone)t.what).partner.Centre;
+                foreach (float k in new[] { 0.02f, 0.15f })
+                {
+                    var p = new ShotPlan { angle = f.plan.angle, draw = f.plan.draw, wait = wait, steerGoal = g.at, steerStart = t.t + k, why = why };
+                    if (TouchMatches(Play.Probe(s, p), g)) { picks.Add((p, g.weight)); return; }
+                }
+                router ??= new Router(s);
+                var legs = router.Route(exit, g.at, g.what);
+                if (legs == null || legs.Count < 2) continue;
+                var q = new ShotPlan { angle = f.plan.angle, draw = f.plan.draw, wait = wait, route = legs, steerStart = t.t + 0.02f, why = why };
+                if (TouchMatches(Play.Probe(s, q), g)) { picks.Add((q, g.weight - 2)); return; }
             }
         }
 
@@ -449,34 +495,67 @@ namespace ArrowDynamics.Playtest
             return best;
         }
 
+        /// <summary>The end-of-mission screen: solved, stars, what is left.</summary>
+        public static void Grade(Sim current, MissionDef def, MissionResult res, int arrowsUsed)
+        {
+            if (current.Complete) current.score.Finish(Play.Quiver(def) - arrowsUsed, current.time);
+            res.solved = current.Complete;
+            res.failed = current.failed;
+            res.failReason = current.failed ? current.failReason : current.Complete ? null : "out of arrows";
+            res.shots = arrowsUsed;
+            res.time = current.time;
+            res.score = current.score.stats.score;
+            res.targetsLeft = current.targetsLeft; res.objectivesLeft = current.objectivesLeft; res.captivesLeft = current.captivesLeft;
+            if (res.solved)
+            {
+                res.opt1 = def.optionals.Count > 0 && Objectives.Met(def.optionals[0], current.score.stats, def);
+                res.opt2 = def.optionals.Count > 1 && Objectives.Met(def.optionals[1], current.score.stats, def);
+                res.stars = 1 + (res.opt1 ? 1 : 0) + (res.opt2 ? 1 : 0);
+            }
+        }
+
         public MissionResult Run()
         {
-            var res = new MissionResult { def = _def, quiver = _def.quiver };
+            var res = new MissionResult { def = _def, quiver = Play.Quiver(_def) };
             var sw = System.Diagnostics.Stopwatch.StartNew();
             Sim current = new Sim(_def, _era);
             int stalls = 0;
-            for (int shot = 0; shot < _def.quiver; shot++)
+            for (int shot = 0; shot < Play.Quiver(_def); shot++)
             {
                 float baseValue = Progress(current);
                 ShotPlan bestPlan = null; float bestValue = float.MinValue; Sim bestSim = null;
-                foreach (float wait in new[] { 1.5f, 5f })
+                var levers = new List<ShotPlan>();
+                void Try(ShotPlan c)
                 {
+                    var trial = Replay(_committed);
+                    Play.Fire(trial, c);
+                    float v = Progress(trial) - baseValue - (c.steerGoal != null || c.route != null ? 2f : 0f) - (c.wait > 2f ? 3f + c.wait * 0.05f : 0f);
+                    if (Verbose) Console.WriteLine($"    cand {c} → {v:0}");
+                    if (v > bestValue) { bestValue = v; bestPlan = c; bestSim = trial; }
+                }
+                // A player waits for the moment: first now, then later and later while nothing good offers.
+                if (Deep) candidatesPerShot = 12;
+                foreach (float wait in Deep ? DeepWaits : Waits)
+                {
+                    if (bestValue >= 100f) break; // a real result: no need to wait longer
                     // Plan against the world as it will be when the shot is loosed.
                     var planning = Replay(_committed);
                     Play.StepFor(planning, wait);
-                    if (planning.failed) continue;
+                    if (planning.failed || planning.Complete) break;
                     var cands = Candidates(planning, wait);
                     if (Verbose) Console.WriteLine($"  shot {shot + 1} wait {wait}: goals [{string.Join(", ", Goals(planning).Select(g => g.label + ":" + g.weight))}]");
                     foreach (var c in cands)
                     {
-                        var trial = Replay(_committed);
-                        Play.Fire(trial, c);
-                        float v = Progress(trial) - baseValue - (c.steerGoal != null ? 2f : 0f) - (wait > 2f ? 3f : 0f);
-                        if (Verbose) Console.WriteLine($"    cand {c} → {v:0}");
-                        if (v > bestValue) { bestValue = v; bestPlan = c; bestSim = trial; }
+                        Try(c);
+                        if (IsLever(c) && !levers.Any(l => l.why == c.why)) levers.Add(c);
                     }
-                    if (bestValue >= 100f) break; // a real result: no need to try waiting
                 }
+                // Levers, ropes and loose rocks do their work when something is under them: the
+                // same aim, loosed at each moment of the next forty-odd seconds.
+                if (bestValue < 100f)
+                    foreach (var l in levers.Take(Deep ? 10 : 5))
+                        for (float wait = 2f; wait <= (Deep ? 70f : 46f) && bestValue < 100f; wait += Deep ? 1f : 1.5f)
+                            Try(new ShotPlan { angle = l.angle, draw = l.draw, steerGoal = l.steerGoal, steerStart = l.steerStart, route = l.route, wait = wait, why = l.why + " (timed)", lever = true });
                 if (bestPlan == null)
                 {
                     // Nothing hits anything useful: loose the flattest long shot and see what the world does.
@@ -487,7 +566,7 @@ namespace ArrowDynamics.Playtest
                 _committed.Add(bestPlan);
                 if (bestValue <= 0f)
                 {
-                    string key = bestPlan.why.Replace(" (steered)", "").Replace(" (routed)", "");
+                    string key = GoalKey(bestPlan.why);
                     _fails[key] = _fails.TryGetValue(key, out int f) ? f + 1 : 1;
                 }
                 current = bestSim;
@@ -495,20 +574,8 @@ namespace ArrowDynamics.Playtest
                 if (current.Complete || current.failed) break;
                 stalls = bestValue <= 0f ? stalls + 1 : 0;
             }
-            if (current.Complete) current.score.Finish(_def.quiver - _committed.Count, current.time);
-            res.solved = current.Complete;
-            res.failed = current.failed;
-            res.failReason = current.failed ? current.failReason : current.Complete ? null : "out of arrows";
-            res.shots = _committed.Count;
-            res.time = current.time;
-            res.score = current.score.stats.score;
-            res.targetsLeft = current.targetsLeft; res.objectivesLeft = current.objectivesLeft; res.captivesLeft = current.captivesLeft;
-            if (res.solved)
-            {
-                res.opt1 = _def.optionals.Count > 0 && Objectives.Met(_def.optionals[0], current.score.stats, _def);
-                res.opt2 = _def.optionals.Count > 1 && Objectives.Met(_def.optionals[1], current.score.stats, _def);
-                res.stars = 1 + (res.opt1 ? 1 : 0) + (res.opt2 ? 1 : 0);
-            }
+            Grade(current, _def, res, _committed.Count);
+            if (res.solved) res.solution = new List<ShotPlan>(_committed);
             res.log.AddRange(current.log);
             res.seconds = sw.Elapsed.TotalSeconds;
             return res;
@@ -568,6 +635,31 @@ namespace ArrowDynamics.Playtest
                 if (moved > (hanging ? 1.5f : 0.6f)) res.unstable.Add($"{p.def.skin ?? p.def.mat.ToString()} at ({p.def.pos.x:0.0},{p.def.pos.y:0.0}) {(p.destroyed ? "broke" : "moved " + moved.ToString("0.0") + " m")} once disturbed");
             }
             foreach (var a in w.actors) if (a.def.behaviour != Behaviour.March && !a.Alive) res.unstable.Add($"{a.def.kind} ({a.def.role}) died once the scene was disturbed");
+
+            // 3. Marches, left alone for up to three minutes: every route should be walkable, with no
+            //    wall across it and no drop in it, and nobody should die on the way.
+            if (s.actors.Any(a => a.def.behaviour == Behaviour.March))
+            {
+                var mr = new Sim(def, era);
+                var props0 = mr.pieces.Where(p => p.Dynamic && p.def.skin != null).ToDictionary(p => p, p => p.body.GetPosition());
+                for (float t = 0f; t < 180f && !mr.failed && !mr.Complete; t += 1f) Play.StepFor(mr, 1f);
+                foreach (var kv in props0)
+                {
+                    if (kv.Key.mover != null || kv.Key.carrier != null || kv.Key.def.on != null || w.hinges.Any(h => h.def.pieceA == kv.Key.def.id) || w.ropes.Any(r => r.def.pieceA == kv.Key.def.id || r.def.pieceB == kv.Key.def.id)) continue;
+                    float moved = kv.Key.destroyed ? 99f : Vector2.Distance(kv.Key.body.GetPosition(), kv.Value);
+                    if (moved > 1f && !res.idleIssues.Any(l => l.Contains($"({kv.Key.def.pos.x:0},{kv.Key.def.pos.y:0})")))
+                        res.idleIssues.Add($"{kv.Key.def.skin} at ({kv.Key.def.pos.x:0.0},{kv.Key.def.pos.y:0.0}) {(kv.Key.destroyed ? "broken" : "shoved " + moved.ToString("0.0") + " m")} by the march: it is in the way");
+                }
+                if (Bot.Verbose) foreach (var line in mr.log) Console.WriteLine("    march log: " + line);
+                foreach (var line in mr.log.Where(l => l.Contains("halts at a ")).Take(3)) res.idleIssues.Add("march route is blocked: " + line);
+                foreach (var a in mr.actors.Where(a => a.def.behaviour == Behaviour.March))
+                {
+                    if (a.Escaped) continue;
+                    if (!a.Alive) res.idleIssues.Add($"marching {a.def.kind} ({a.def.role}) died on the way, untouched");
+                    else if (!mr.failed && !mr.Complete && Math.Abs(a.Position.X - a.def.exitX) > 2f)
+                        res.idleIssues.Add($"marching {a.def.kind} ({a.def.role}) stuck at ({a.Position.X:0.0},{a.Position.Y:0.0}) after {mr.time:0} s, short of {a.def.exitX:0}");
+                }
+            }
         }
     }
 }

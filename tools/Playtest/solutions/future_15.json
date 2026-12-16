@@ -1,0 +1,130 @@
+{
+  "mission": "future_15",
+  "stars": 2,
+  "arrows": 4,
+  "by": "bot",
+  "note": "The Carnaby; Fletching 6, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 3.5,
+      "angle": -1,
+      "draw": 0.5,
+      "steerGoal": null,
+      "steerStart": 1.6575,
+      "route": [
+        {
+          "X": 64.191216,
+          "Y": 18.82563
+        },
+        {
+          "X": 73.75849,
+          "Y": 12.709434
+        },
+        {
+          "X": 178.2,
+          "Y": 10.6
+        }
+      ],
+      "why": "power_cell (routed) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": -1,
+      "draw": 0.5,
+      "steerGoal": null,
+      "steerStart": 1.6433334,
+      "route": [
+        {
+          "X": 63.681896,
+          "Y": 19.174274
+        },
+        {
+          "X": 72.75,
+          "Y": 13.35
+        },
+        {
+          "X": 100.75,
+          "Y": 14.75
+        },
+        {
+          "X": 120.75,
+          "Y": 14.75
+        },
+        {
+          "X": 118.75,
+          "Y": 26.75
+        },
+        {
+          "X": 81.8,
+          "Y": 24.6
+        }
+      ],
+      "why": "power_cell (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 47,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.1450002,
+      "route": [
+        {
+          "X": 89.618675,
+          "Y": 63.663208
+        },
+        {
+          "X": 102.39557,
+          "Y": 55.022152
+        },
+        {
+          "X": 158.75,
+          "Y": 53.25
+        },
+        {
+          "X": 161.25,
+          "Y": 41.25
+        },
+        {
+          "X": 178.2,
+          "Y": 38.6
+        }
+      ],
+      "why": "power_cell (routed)",
+      "lever": true
+    },
+    {
+      "wait": 17,
+      "angle": 47,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.1450002,
+      "route": [
+        {
+          "X": 89.618675,
+          "Y": 63.663208
+        },
+        {
+          "X": 102.39557,
+          "Y": 55.022152
+        },
+        {
+          "X": 158.75,
+          "Y": 53.25
+        },
+        {
+          "X": 160.75,
+          "Y": 27.25
+        },
+        {
+          "X": 174.2,
+          "Y": 24.6
+        }
+      ],
+      "why": "power_cell (routed)",
+      "lever": true
+    }
+  ]
+}

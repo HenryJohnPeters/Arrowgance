@@ -1,0 +1,59 @@
+{
+  "mission": "sixties_20",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 18.5,
+      "angle": 19.823269,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 12.15,
+          "Y": 41.3
+        },
+        {
+          "X": 77.25,
+          "Y": 59.75
+        },
+        {
+          "X": 120,
+          "Y": 61
+        }
+      ],
+      "why": "rope r30 (routed) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 9.741215,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 12.15,
+          "Y": 41.3
+        },
+        {
+          "X": 86.25,
+          "Y": 48.75
+        },
+        {
+          "X": 119.75,
+          "Y": 45.75
+        },
+        {
+          "X": 124.933,
+          "Y": 31.3125
+        }
+      ],
+      "why": "six_boss body (routed)",
+      "lever": false
+    }
+  ]
+}

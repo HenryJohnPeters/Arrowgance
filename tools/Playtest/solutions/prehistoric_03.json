@@ -1,0 +1,22 @@
+{
+  "mission": "prehistoric_03",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 42.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 93.2,
+        "Y": 21.29705
+      },
+      "steerStart": 1.2016667,
+      "route": null,
+      "why": "precarious boulder_large (uphill) (steered)",
+      "lever": true
+    }
+  ]
+}

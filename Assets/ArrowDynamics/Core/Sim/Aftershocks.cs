@@ -8,6 +8,19 @@ namespace ArrowDynamics.Core
     /// nothing else claims, was that shot's doing: the guard who walked into the gap where the
     /// bridge was, the rider thrown when the car beside him went up.
     /// </summary>
+    public static class CauseWindow
+    {
+        /// <summary>How long a piece stays the player's doing after they last touched it.</summary>
+        public const float Fixed = 8f;
+        /// <summary>
+        /// Loose pieces the player set moving stay theirs for longer: the log cut down that rolls
+        /// into a clubman a quarter of a minute later is still the shot that cut it.
+        /// </summary>
+        public const float Loose = 30f;
+
+        public static float For(bool loose) => loose ? Loose : Fixed;
+    }
+
     public sealed class Aftershocks
     {
         public const float Window = 6f;

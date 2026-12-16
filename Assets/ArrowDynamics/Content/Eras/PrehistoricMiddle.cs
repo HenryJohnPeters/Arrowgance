@@ -179,19 +179,20 @@ namespace ArrowDynamics.Content
             m.Ground(-10, 12, 30, 12, 40, 8, 160, 8);
             // The glacier front, with a window of clear ice, the larder behind it and a crevasse from the top.
             m.Block(Mat.Ice, 66, 6, 69, 12);
-            m.Box(Mat.Ice, 67.5f, 12, 3, 3.5f).Static().Fragile().Hp(8);
-            m.Solid(Mat.Ice, 66, 15.5f, 69, 15.5f, 69, 22, 100, 22, 99.5f, 28, 96, 28, 96, 31.5f, 99, 31.5f, 98, 41, 84, 40, 70, 36, 64, 30);
+            m.Box(Mat.Ice, 67.5f, 12, 3, 4.5f).Static().Fragile().Hp(8);
+            m.Solid(Mat.Ice, 66, 16.5f, 69, 16.5f, 69, 22, 100, 22, 99.5f, 28, 96, 28, 96, 31.5f, 99, 31.5f, 98, 41, 84, 40, 70, 36, 64, 30);
             m.Solid(Mat.Ice, 103, 22, 114, 22, 117, 18, 118, 6, 160, 6, 160, 34, 130, 38, 101.5f, 41);
             m.Backdrop(Mat.Ice, 69, 8, 69, 22, 117, 22, 117, 8);
 
             m.Prop("campfire", 83, 8);
             m.Target("pre_caveman", 86, 8).Sit().Bark("Fat one first. Fat one has most... potential.");
             m.Prop("stalactite", 86, 22 - 2.2f);
-            m.Target("pre_spearman", 94, 8).Patrol(89, 99);
+            // He turns under the cage (x 91), so a dropped cage has a fair chance of meeting him.
+            m.Target("pre_spearman", 94, 8).Patrol(91, 97);
             var cage = m.Hang("bone_cage", 92, 22, 3);
             m.Captive("pre_gatherer", cage);
             m.Target("pre_brute", 108, 8).Sleep();
-            m.Hang("ice_block", 108, 22, 2.5f);
+            m.Hang("ice_block", 108, 22, 3.5f);
             m.Hostage("pre_gatherer", 112.2f, 8).Sit().Bark("I am not fat. I am well stocked.");
             m.Hostage("pre_gatherer", 114.2f, 8).Sit();
             m.Prop("ice_block", 75, 8);
@@ -346,7 +347,7 @@ namespace ArrowDynamics.Content
 
             // The slab, pinned to the far rim and held level by one rope to the vault.
             var slab = m.Box(Mat.Stone, 110, 11, 14, 0.6f).Unbreakable().Density(2f);
-            m.Hinge(slab, 116.7f, 11.3f).Limits(-2, 95);
+            m.Hinge(slab, 116.7f, 11.3f).Limits(-95, 95);
             m.Rope(null, 103.8f, 24.9f, slab, 103.6f, 11.6f);
             m.Target("pre_brute", 109.5f, 11.6f).Sit().Bark("Bring meat. Bring more meat. Bring... rope looks fine.");
             m.Prop("stalactite", 109.5f, 25.4f - 2.2f);

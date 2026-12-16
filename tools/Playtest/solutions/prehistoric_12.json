@@ -1,0 +1,101 @@
+{
+  "mission": "prehistoric_12",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": "Blackthorne\u0027s Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 2",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 3.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 80,
+        "Y": 15.5
+      },
+      "steerStart": 0.53083336,
+      "route": null,
+      "why": "objective beam (steered)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 3.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.19,
+      "route": [
+        {
+          "X": 57.266544,
+          "Y": 21.183838
+        },
+        {
+          "X": 65.5119,
+          "Y": 18.916668
+        },
+        {
+          "X": 75.75,
+          "Y": 17.25
+        },
+        {
+          "X": 79.75,
+          "Y": 15.75
+        },
+        {
+          "X": 103.75,
+          "Y": 15.25
+        },
+        {
+          "X": 112,
+          "Y": 12
+        }
+      ],
+      "why": "objective beam (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 3.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.19,
+      "route": [
+        {
+          "X": 57.266544,
+          "Y": 21.183838
+        },
+        {
+          "X": 65.5119,
+          "Y": 18.916668
+        },
+        {
+          "X": 75.75,
+          "Y": 17.25
+        },
+        {
+          "X": 79.75,
+          "Y": 15.75
+        },
+        {
+          "X": 103.75,
+          "Y": 15.25
+        },
+        {
+          "X": 112.25,
+          "Y": 12.25
+        },
+        {
+          "X": 140.25,
+          "Y": 10.75
+        },
+        {
+          "X": 146,
+          "Y": 8.710526
+        }
+      ],
+      "why": "objective beam (routed)",
+      "lever": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "mission": "prehistoric_09",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 15.5,
+      "draw": 0.8,
+      "steerGoal": {
+        "X": 80.4,
+        "Y": 7.6
+      },
+      "steerStart": 1.8553336,
+      "route": null,
+      "why": "switch Lever (steered)",
+      "lever": true
+    }
+  ]
+}

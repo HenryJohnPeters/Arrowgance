@@ -1,0 +1,74 @@
+{
+  "mission": "sixties_08",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "kit": "base",
+  "note": "One arrow through the bar shelf (glass) and over the patrolling goon into the balcony shelf; one long low route under the mirror ball and stage door gap into the fuel drum, whose blast takes the backstage shelf.",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 11.0,
+      "draw": 1.0,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 8.0
+        },
+        {
+          "X": 43.0,
+          "Y": 9.8
+        },
+        {
+          "X": 52.0,
+          "Y": 15.5
+        },
+        {
+          "X": 82.0,
+          "Y": 16.3
+        },
+        {
+          "X": 89.0,
+          "Y": 14.0
+        }
+      ],
+      "steerGoal": null,
+      "why": "through the bar shelf, up over the goon, down into the balcony shelf"
+    },
+    {
+      "wait": 1.0,
+      "angle": 8.0,
+      "draw": 1.0,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 8.0
+        },
+        {
+          "X": 96.0,
+          "Y": 8.5
+        },
+        {
+          "X": 110.0,
+          "Y": 10.7
+        },
+        {
+          "X": 132.0,
+          "Y": 10.5
+        },
+        {
+          "X": 137.0,
+          "Y": 10.3
+        },
+        {
+          "X": 141.6,
+          "Y": 8.2
+        }
+      ],
+      "steerGoal": null,
+      "why": "under the balcony and mirror ball, over the band, through the stock-room gap into the oil drum"
+    }
+  ]
+}

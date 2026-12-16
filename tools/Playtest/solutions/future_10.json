@@ -1,0 +1,112 @@
+{
+  "mission": "future_10",
+  "stars": 2,
+  "arrows": 4,
+  "by": "bot",
+  "note": "The Carnaby; Fletching 5, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 32,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 1.8700001,
+      "route": [
+        {
+          "X": 66.87342,
+          "Y": 21.661352
+        },
+        {
+          "X": 76.392685,
+          "Y": 19.879879
+        },
+        {
+          "X": 89.25,
+          "Y": 22.25
+        },
+        {
+          "X": 98.75,
+          "Y": 27.75
+        },
+        {
+          "X": 128,
+          "Y": 24.9
+        }
+      ],
+      "why": "objective coolant_tank (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 32,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 1.8558334,
+      "route": [
+        {
+          "X": 66.39907,
+          "Y": 21.750353
+        },
+        {
+          "X": 75.81419,
+          "Y": 19.850616
+        },
+        {
+          "X": 88.75,
+          "Y": 22.25
+        },
+        {
+          "X": 85.75,
+          "Y": 45.75
+        },
+        {
+          "X": 52,
+          "Y": 42.9
+        }
+      ],
+      "why": "objective coolant_tank (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0.62000006,
+      "route": [
+        {
+          "X": 70,
+          "Y": 99.5
+        },
+        {
+          "X": 89.75,
+          "Y": 95.25
+        },
+        {
+          "X": 94.25,
+          "Y": 73.25
+        },
+        {
+          "X": 128,
+          "Y": 60.9
+        }
+      ],
+      "why": "objective coolant_tank (portal)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 128,
+        "Y": 78.9
+      },
+      "steerStart": 0.7500001,
+      "route": null,
+      "why": "objective coolant_tank (portal)",
+      "lever": false
+    }
+  ]
+}

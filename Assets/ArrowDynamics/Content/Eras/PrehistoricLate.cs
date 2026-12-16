@@ -100,11 +100,12 @@ namespace ArrowDynamics.Content
             m.Guard("pre_caveman", 68, 22).Sit().Bark("Cage go up. Cage go down. Cage never go away.");
 
             // Second cave: a timber between two rock posts, a cage on a vine from it, and a fire-pit beside.
-            m.Block(Mat.Stone, 102.5f, 18, 103.5f, 31);
-            m.Block(Mat.Stone, 112.5f, 18, 113.5f, 31);
-            var beam = m.Box(Mat.Wood, 108, 31, 11, 0.6f).Static().Flammable().Hp(30);
-            var c2 = m.Prop("bone_cage", 108, 31 - 3 - 2.4f).Dynamic();
-            m.Rope(beam, 108, 31, c2, 108, c2.Top);
+            // The timber sits low enough that the long arrow to the altar clears it without a hairpin climb.
+            m.Block(Mat.Stone, 102.5f, 18, 103.5f, 29);
+            m.Block(Mat.Stone, 112.5f, 18, 113.5f, 29);
+            var beam = m.Box(Mat.Wood, 108, 29, 11, 0.6f).Static().Flammable().Hp(30);
+            var c2 = m.Prop("bone_cage", 108, 29 - 3 - 2.4f).Dynamic();
+            m.Rope(beam, 108, 29, c2, 108, c2.Top);
             m.Captive("pre_gatherer", c2);
             m.Prop("campfire", 97, 18);
             m.Fire(95.6f, 18, 98.4f, 23);
@@ -117,10 +118,12 @@ namespace ArrowDynamics.Content
             m.Hostage("pre_gatherer", 191.5f, 8).Sit().Bark("I am very stringy. Everybody says so.");
             m.Prop("stalactite", 186, 30 - 2.2f);
             m.Prop("stalactite", 197, 30 - 2.2f);
-            m.Prop("gas_pod", 200.6f, 30 - 1.2f);
+            // A gas pod in the roof between them: pop it and both stalactites come down, so one arrow does it.
+            m.Prop("gas_pod", 191.5f, 30 - 1.2f);
             m.Prop("campfire", 203.5f, 8);
 
-            m.Focus(40, 32).Focus(84, 20).Focus(118, 28).Focus(150, 16).Focus(170, 16);
+            // Focus at (95, 25.5): at the foot of the climb out of the lava passage, for the steer up over the timber.
+            m.Focus(40, 32).Focus(84, 20).Focus(95, 25.5f).Focus(118, 28).Focus(150, 16).Focus(170, 16);
             m.Boost(70, 28).Boost(146, 18);
             m.Coins(30, 34, 46, 30, 3);
             m.Coins(152, 15, 164, 12.5f, 3);
@@ -162,8 +165,9 @@ namespace ArrowDynamics.Content
             m.Prop("stalactite", 167, 39 - 2.2f);
 
             // The bridge: eight hinged planks, a vine from each end up to a stone post.
-            m.Block(Mat.Stone, 82.6f, 30, 84, 35);
-            m.Block(Mat.Stone, 116, 30, 117.4f, 35);
+            // The vine posts stand beside the path, not across it (solid, they stopped the envoy dead).
+            m.Backdrop(Mat.Stone, 82.6f, 30, 84, 30, 84, 35, 82.6f, 35);
+            m.Backdrop(Mat.Stone, 116, 30, 117.4f, 30, 117.4f, 35, 116, 35);
             const float l = 84, r = 116, y = 30, gap = 0.25f;
             const int planks = 8;
             float w = (r - l - gap * 2f) / planks;
@@ -182,9 +186,9 @@ namespace ArrowDynamics.Content
             m.Prop("torch", 118.4f, 30);
 
             // The envoy and his escort, walking in from Grok's side. At the arch they have arrived.
-            m.Target("pre_shaman", 204, 30).March(64, 0, 1.3f).Bark("Father says: give Grok everything. Father also says: please.");
-            m.Target("pre_brute", 208, 30).March(64, 0.4f, 1.3f);
-            m.Target("pre_spearman", 212, 30).March(64, 0.8f, 1.3f);
+            m.Target("pre_shaman", 181, 30).March(64, 0, 1.6f).Bark("Father says: give Grok everything. Father also says: please.");
+            m.Target("pre_brute", 185, 30).March(64, 0.4f, 1.6f);
+            m.Target("pre_spearman", 189, 30).March(64, 0.8f, 1.6f);
             m.Guard("pre_caveman", 162, 48.5f).Sit();
             m.Prop("hide_tent", 228, 30);
             m.Prop("campfire", 222, 30);
@@ -456,9 +460,10 @@ namespace ArrowDynamics.Content
             m.Prop("gas_pod", 113, 40 - 1.2f);
             // Big hit three: Grok's firewood, tied off on the slope above the right-hand floor.
             var g2 = g;
-            var log1 = m.Prop("log", 172, Roll(g2, 172, 0.6f)).Rot(5);
-            m.Prop("log", 173.3f, Roll(g2, 173.3f, 0.6f)).Rot(5);
-            m.Prop("log", 174.6f, Roll(g2, 174.6f, 0.6f)).Rot(5);
+            // Placed touching, where they settle (tools/Playtest settle).
+            var log1 = m.Prop("log", 171.78f, Roll(g2, 171.78f, 0.6f)).Rot(5);
+            m.Prop("log", 172.85f, Roll(g2, 172.85f, 0.6f)).Rot(5);
+            m.Prop("log", 173.92f, Roll(g2, 173.92f, 0.6f)).Rot(5);
             // Tied off uphill: the logs lean downhill on the lowest one, and the rope holds it back.
             m.Block(Mat.Stone, 177.4f, At(g, 177.4f) - 1, 178.4f, At(g, 178.4f) + 2.6f);
             m.Rope(177.9f, At(g, 177.9f) + 2.2f, log1);

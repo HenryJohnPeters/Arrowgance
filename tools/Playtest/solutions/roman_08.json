@@ -1,0 +1,19 @@
+{
+  "mission": "roman_08",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 12.5,
+      "angle": -10,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "flammable chariot (timed)",
+      "lever": true
+    }
+  ]
+}

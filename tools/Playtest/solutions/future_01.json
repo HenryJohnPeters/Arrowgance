@@ -1,0 +1,36 @@
+{
+  "mission": "future_01",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 3.5,
+      "angle": 24.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.5725001,
+      "route": [
+        {
+          "X": 54.07546,
+          "Y": 12.245623
+        },
+        {
+          "X": 61.61087,
+          "Y": 10.334058
+        },
+        {
+          "X": 77.75,
+          "Y": 11.25
+        },
+        {
+          "X": 78,
+          "Y": 8.6
+        }
+      ],
+      "why": "power_cell (routed) (timed)",
+      "lever": true
+    }
+  ]
+}

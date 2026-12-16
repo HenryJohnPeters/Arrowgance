@@ -172,9 +172,16 @@ namespace ArrowDynamics.Core
                     if (b.Has(PieceFlags.Ghost)) continue;
                     if (a.body != BodyKind.Dynamic && b.body != BodyKind.Dynamic) continue;
                     if (hinged.Contains(a.id + "|" + b.id) || a.on == b.id || b.on == a.id) continue;
+                    const float tol = 0.06f;
+                    // Two balls resting against each other on a slope have overlapping boxes but don't touch: measure the circles.
+                    if (a.shape == Shape.Circle && b.shape == Shape.Circle)
+                    {
+                        if (V2.Distance(a.pos, b.pos) < a.radius + b.radius - tol)
+                            r.Error("Pieces '" + a.id + "' (" + (a.skin ?? a.mat.ToString()) + ") and '" + b.id + "' (" + (b.skin ?? b.mat.ToString()) + ") overlap near " + a.pos + "; they will burst apart when the level starts.");
+                        continue;
+                    }
                     if (Math.Abs(a.rot) > 1f || Math.Abs(b.rot) > 1f) continue;
                     Geometry.Bounds(Geometry.Outline(b), out var bmin, out var bmax);
-                    const float tol = 0.06f;
                     if (amin.x < bmax.x - tol && amax.x > bmin.x + tol && amin.y < bmax.y - tol && amax.y > bmin.y + tol)
                         r.Error("Pieces '" + a.id + "' (" + (a.skin ?? a.mat.ToString()) + ") and '" + b.id + "' (" + (b.skin ?? b.mat.ToString()) + ") overlap near " + a.pos + "; they will burst apart when the level starts.");
                 }

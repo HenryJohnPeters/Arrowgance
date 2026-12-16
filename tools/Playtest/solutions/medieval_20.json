@@ -1,0 +1,78 @@
+{
+  "mission": "medieval_20",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 2.832262,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 15.3
+        },
+        {
+          "X": 135.25,
+          "Y": 12.75
+        },
+        {
+          "X": 138.51703,
+          "Y": 10.014999
+        }
+      ],
+      "why": "med_baron head (routed)",
+      "lever": false
+    },
+    {
+      "wait": 26,
+      "angle": 2.923533,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 15.3
+        },
+        {
+          "X": 119.25,
+          "Y": 13.25
+        },
+        {
+          "X": 124.2688,
+          "Y": 9.365
+        }
+      ],
+      "why": "med_baron body (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 2.9383173,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 15.3
+        },
+        {
+          "X": 147.75,
+          "Y": 12.75
+        },
+        {
+          "X": 153.25806,
+          "Y": 10.014999
+        }
+      ],
+      "why": "med_baron head (routed)",
+      "lever": false
+    }
+  ]
+}

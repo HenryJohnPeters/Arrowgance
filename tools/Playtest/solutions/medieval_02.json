@@ -1,0 +1,19 @@
+{
+  "mission": "medieval_02",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 66.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "med_noble head",
+      "lever": false
+    }
+  ]
+}

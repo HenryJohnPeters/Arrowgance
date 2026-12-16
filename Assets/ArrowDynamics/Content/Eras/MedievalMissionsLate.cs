@@ -109,7 +109,7 @@ namespace ArrowDynamics.Content
                 .Outro("hero", "Three reeves, slightly bent, walked out of Quarrendon's dungeon and asked to be paid for the week. Pemberton docked them for the cages.")
                 .Hint("Dropped cages break open. The river drain climbs into the dungeon; the bailey air shaft falls straight onto the jailer's lever.");
 
-            m.Ground(-10, 14, 18, 14, 20, 6, 56, 6, 58, 10, 74, 13, 88, 16, 170, 16, 170, 30, 230, 30);
+            m.Ground(-10, 14, 18, 14, 20, 6, 56, 6, 58, 10, 74, 13, 88, 16, 142, 16, 142, 13, 148, 13, 148, 16, 170, 16, 170, 30, 230, 30);
             m.Water(20, 6, 57, 9.6f);
 
             // The rock over the drain and the dungeon, split by the air shaft.
@@ -135,11 +135,13 @@ namespace ArrowDynamics.Content
             var cageB = m.Hang("cage", 116, 26, 2);
             m.Captive("med_peasant", cageB);
 
-            // Cage three, on a latched trapdoor over the lower cell.
+            // Cage three, on a latched trapdoor over the lower cell. The cell is sunk below the floor so
+            // the leaf swings clear and the cage falls far enough to burst; it sits a hair into the leaf
+            // so it wakes when the leaf goes.
             m.Block(Mat.Stone, 138, 16, 142, 20);
             m.Block(Mat.Stone, 148, 16, 152, 20);
             var drop = m.Trapdoor(142, 148, 20);
-            var cageC = m.Prop("cage", 145, 20);
+            var cageC = m.Prop("cage", 145, 19.99f);
             m.Captive("med_peasant", cageC).Bark("Is that the drains? Is someone coming up the drains?");
 
             // The jailer's lever, straight under the air shaft.
@@ -159,7 +161,7 @@ namespace ArrowDynamics.Content
             m.Boost(44, 40).Focus(80, 44).Coins(110, 40, 131.5f, 33, 4);   // or over the wall and down the shaft
             m.Relic(168, 24.8f);                                           // the far corner of the dungeon, past the knight
 
-            m.Decor("bones", 98, 16).Decor("bones", 146, 16.2f).Decor("rope_coil", 126, 16).Decor("shield_wall", 158, 19, 1f, -1)
+            m.Decor("bones", 98, 16).Decor("bones", 146, 13.2f).Decor("rope_coil", 126, 16).Decor("shield_wall", 158, 19, 1f, -1)
              .Decor("castle_window", 188, 36, 1f, 1).Decor("banner", 64, 34, 1f, 1).Decor("well", 131.5f, 30, 0.8f, -2).Decor("oak_tree", 12, 14, 1.1f, -2)
              .Decor("bush", 4, 14).Decor("rock_small", 50, 6).Decor("oak_tree", 206, 30, 1.2f, -2).Decor("cart", 150, 30, 1f, -1).Decor("tent", 214, 30, 0.9f, -2);
             m.Wildlife("crow", 120, 36, 3).Wildlife("rabbit", 8, 14, 1).Wildlife("chicken", 150, 30, 3);
@@ -446,7 +448,7 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 170, 8, 206, 10);
             m.Platform(Mat.Stone, 176, 206, 22, 0.6f);
             var powderGallery = m.Box(Mat.Wood, 171, 21.6f, 10, 0.4f).Unbreakable();
-            var latch = m.Hinge(powderGallery, 176, 21.8f).Limits(0, 95).Latched();
+            var latch = m.Hinge(powderGallery, 176, 21.8f).Limits(-95, 95).Latched();
             m.Prop("powder_keg", 168.6f, 22);
             m.Prop("powder_keg", 169.7f, 22);
             m.Guard("med_archer", 192, 22).Bark("For the Baron! Mostly for the wages!");

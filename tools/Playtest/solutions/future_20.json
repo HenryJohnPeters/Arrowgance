@@ -1,0 +1,185 @@
+{
+  "mission": "future_20",
+  "stars": 2,
+  "arrows": 8,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 35,
+      "draw": 1,
+      "steerGoal": {
+        "X": 128.66505,
+        "Y": 11.575
+      },
+      "steerStart": 2.3000002,
+      "route": null,
+      "why": "fut_overseer body (steered)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 35,
+      "draw": 1,
+      "steerGoal": {
+        "X": 125.737305,
+        "Y": 12.325
+      },
+      "steerStart": 2.3000002,
+      "route": null,
+      "why": "fut_overseer head (steered)",
+      "lever": false
+    },
+    {
+      "wait": 2,
+      "angle": 3.1039236,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 31.3
+        },
+        {
+          "X": 109.25,
+          "Y": 29.75
+        },
+        {
+          "X": 150.9,
+          "Y": 10.6
+        }
+      ],
+      "why": "power_cell (routed) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 3.056319,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 31.3
+        },
+        {
+          "X": 104.25,
+          "Y": 29.75
+        },
+        {
+          "X": 144.07489,
+          "Y": 11.575
+        }
+      ],
+      "why": "fut_overseer body (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.6916668,
+      "route": [
+        {
+          "X": 74.027664,
+          "Y": 38.21067
+        },
+        {
+          "X": 84.67857,
+          "Y": 29.934523
+        },
+        {
+          "X": 94.75,
+          "Y": 29.75
+        },
+        {
+          "X": 132.84192,
+          "Y": 12.325
+        }
+      ],
+      "why": "fut_overseer head (routed)",
+      "lever": false
+    },
+    {
+      "wait": 10,
+      "angle": 39.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.6916668,
+      "route": [
+        {
+          "X": 74.027664,
+          "Y": 38.21067
+        },
+        {
+          "X": 84.66034,
+          "Y": 29.98161
+        },
+        {
+          "X": 97.75,
+          "Y": 29.75
+        },
+        {
+          "X": 135.55415,
+          "Y": 12.325
+        }
+      ],
+      "why": "fut_overseer head (routed)",
+      "lever": false
+    },
+    {
+      "wait": 36.5,
+      "angle": 3.1039236,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.15,
+          "Y": 31.3
+        },
+        {
+          "X": 109.25,
+          "Y": 29.75
+        },
+        {
+          "X": 150.9,
+          "Y": 10.6
+        }
+      ],
+      "why": "power_cell (routed) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 17,
+      "angle": 24.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.7908335,
+      "route": [
+        {
+          "X": 86.97678,
+          "Y": 64.35251
+        },
+        {
+          "X": 98.938,
+          "Y": 73.881004
+        },
+        {
+          "X": 100.75,
+          "Y": 74.75
+        },
+        {
+          "X": 138.2,
+          "Y": 71.6
+        }
+      ],
+      "why": "power_cell (routed)",
+      "lever": true
+    }
+  ]
+}

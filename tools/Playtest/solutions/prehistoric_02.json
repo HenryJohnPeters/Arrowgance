@@ -1,0 +1,55 @@
+{
+  "mission": "prehistoric_02",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 33.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.1499996,
+      "route": [
+        {
+          "X": 38.540733,
+          "Y": 19.39121
+        },
+        {
+          "X": 70.75,
+          "Y": 16.25
+        },
+        {
+          "X": 75.4,
+          "Y": 11.9
+        }
+      ],
+      "why": "objective meat_rack (lit)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 33.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.1499996,
+      "route": [
+        {
+          "X": 38.540733,
+          "Y": 19.39121
+        },
+        {
+          "X": 88.75,
+          "Y": 19.25
+        },
+        {
+          "X": 90,
+          "Y": 17.9
+        }
+      ],
+      "why": "objective meat_rack (lit)",
+      "lever": false
+    }
+  ]
+}

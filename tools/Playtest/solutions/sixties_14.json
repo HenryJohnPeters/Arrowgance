@@ -1,0 +1,131 @@
+{
+  "mission": "sixties_14",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": "Calloway Repeater; Fletching 5, Focus 4, Draw Weight 5, Quiver 3, Composure 4, Arrowheads 4",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 15.5,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 0.8641668,
+      "route": [
+        {
+          "X": 38.72963,
+          "Y": 9.959804
+        },
+        {
+          "X": 43.99,
+          "Y": 10.280001
+        },
+        {
+          "X": 97.75,
+          "Y": 16.25
+        },
+        {
+          "X": 99.75,
+          "Y": 20.75
+        },
+        {
+          "X": 148.75,
+          "Y": 24.25
+        },
+        {
+          "X": 153.25,
+          "Y": 15.25
+        },
+        {
+          "X": 130.75,
+          "Y": 8.75
+        },
+        {
+          "X": 126.25,
+          "Y": 10.75
+        },
+        {
+          "X": 111.75,
+          "Y": 9.25
+        },
+        {
+          "X": 111.5,
+          "Y": 7.65
+        }
+      ],
+      "why": "explosive (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 15.5,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 0.90666676,
+      "route": [
+        {
+          "X": 42.166286,
+          "Y": 10.353623
+        },
+        {
+          "X": 47.972225,
+          "Y": 10.722222
+        },
+        {
+          "X": 97.75,
+          "Y": 16.25
+        },
+        {
+          "X": 96.25,
+          "Y": 21.75
+        },
+        {
+          "X": 70,
+          "Y": 18.4
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 15.5,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 0.9208334,
+      "route": [
+        {
+          "X": 42.749924,
+          "Y": 10.319407
+        },
+        {
+          "X": 48.194447,
+          "Y": 10.722222
+        },
+        {
+          "X": 98.25,
+          "Y": 16.25
+        },
+        {
+          "X": 99.75,
+          "Y": 20.75
+        },
+        {
+          "X": 143.75,
+          "Y": 23.75
+        },
+        {
+          "X": 172.75,
+          "Y": 9.25
+        },
+        {
+          "X": 173,
+          "Y": 6.45
+        }
+      ],
+      "why": "objective Cloth (routed)",
+      "lever": false
+    }
+  ]
+}

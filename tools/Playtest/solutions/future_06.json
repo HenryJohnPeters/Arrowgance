@@ -1,0 +1,35 @@
+{
+  "mission": "future_06",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 47,
+      "draw": 1,
+      "steerGoal": {
+        "X": 90.2,
+        "Y": 32
+      },
+      "steerStart": 1.1025,
+      "route": null,
+      "why": "precarious container (steered)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 47,
+      "draw": 1,
+      "steerGoal": {
+        "X": 83.75699,
+        "Y": 23.54
+      },
+      "steerStart": 1.1141666,
+      "route": null,
+      "why": "fut_worker head (steered)",
+      "lever": false
+    }
+  ]
+}

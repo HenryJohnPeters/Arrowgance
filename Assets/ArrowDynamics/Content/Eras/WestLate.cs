@@ -152,14 +152,15 @@ namespace ArrowDynamics.Content
             // The pass: a wind funnel.
             m.Wind(236, 12, 266, 44, -10, 0);
 
-            // The party. The coach leads; everyone walks behind it at its pace until they have a reason to run.
-            var coach = m.Prop("wagon", 80, 12).Path(1.6f, LoopMode.Once, 131, 12.8f);
-            m.Prop("tnt_barrel", 79.4f, 13.6f).Hp(5).On(coach);
-            m.Prop("tnt_barrel", 80.6f, 13.6f).Hp(5).On(coach);
-            m.Target("west_gunslinger", 74, 12).March(274, 4).Bark("Arrow! That's an arrow! Run, you fools!");
-            m.Target("west_heavy", 72, 12).March(274, 4).Bark("The coat stays on.");
-            m.Guard("west_bomber", 70, 12).March(274, 4);
-            m.Target("west_gunslinger", 68, 12).March(274, 4);
+            // The party walks ahead of the powder coach at its pace until they have a reason to run.
+            // (Behind it, they walked into its cargo when it parked at the bridge.)
+            var coach = m.Prop("wagon", 72, 12).Path(1.6f, LoopMode.Once, 131, 12.8f);
+            m.Prop("tnt_barrel", 71.4f, 13.6f).Hp(5).On(coach);
+            m.Prop("tnt_barrel", 72.6f, 13.6f).Hp(5).On(coach);
+            m.Target("west_gunslinger", 83, 12).March(274, 0, 1.6f).Bark("Arrow! That's an arrow! Run, you fools!");
+            m.Target("west_heavy", 80.5f, 12).March(274, 0, 1.6f).Bark("The coat stays on.");
+            m.Guard("west_bomber", 78, 12).March(274, 0, 1.6f);
+            m.Target("west_gunslinger", 75.5f, 12).March(274, 0, 1.6f);
 
             m.Coins(30, 36, 58, 22, 6);
             m.Boost(64, 30).Focus(104, 20).Boost(126, 22).Focus(166, 22).Boost(178, 20).Focus(224, 22);
@@ -315,7 +316,8 @@ namespace ArrowDynamics.Content
 
             m.Ground(-10, 30, 56, 30, 62, 8, 88, 8, 88, 2.5f, 91, 2.5f, 91, 8, 104, 8, 110, 26, 168, 26, 174, 6, 226, 6, 232, 34, 340, 34);
 
-            // Nine poles. Every pole carries the wire; poles 2, 4, 6 and 8 carry a relay.
+            // Nine poles. Every pole carries the wire; poles 2, 4, 6 and 8 carry a tall glass relay
+            // (1.6 m), so an arrow riding the wire a little high or low still takes it.
             float[] px = { 40, 75, 116, 150, 185, 218, 240, 270, 300 };
             float[] pBase = { 30, 8, 26, 26, 6, 6, 34, 34, 34 };
             float[] pTop = { 40, 40, 40, 40, 42, 44, 46, 46, 46 };
@@ -325,7 +327,7 @@ namespace ArrowDynamics.Content
                 m.Block(Mat.Wood, px[i] - 0.3f, pBase[i], px[i] + 0.3f, pTop[i]);
                 bool relay = i % 2 == 1;
                 heads[i] = relay
-                    ? m.Box(Mat.Glass, px[i], pTop[i], 0.9f, 1f).Static().Fragile().Hp(3).Objective()
+                    ? m.Box(Mat.Glass, px[i], pTop[i], 0.9f, 1.6f).Static().Fragile().Hp(3).Objective()
                     : m.Box(Mat.Wood, px[i], pTop[i], 1.4f, 0.3f).Static().Hp(5);
                 if (i > 0) m.Rope(heads[i - 1], heads[i - 1].X, heads[i - 1].Y, heads[i], heads[i].X, heads[i].Y).Slack(0.03f);
             }
@@ -361,7 +363,9 @@ namespace ArrowDynamics.Content
 
             m.Coins(44, 41.5f, 70, 41.5f, 5);
             m.Coins(190, 44.5f, 214, 45.5f, 4);
-            m.Boost(58, 42).Focus(96, 42).Boost(132, 42).Focus(168, 43).Boost(201, 45).Focus(232, 47).Boost(255, 48);
+            // A Boost before each relay; Focus after the first two, right behind relay 3 for the climb
+            // into the mesa headwind, and on the run-in to relay 4.
+            m.Boost(58, 42).Focus(96, 42).Boost(132, 42).Focus(168, 43).Boost(201, 45).Focus(224, 45).Boost(255, 48).Focus(263, 47);
             m.Relic(89.5f, 4);                                    // down a slot in the floor of the first canyon
 
             m.Decor("bush", 22, 30).Decor("barrel_cactus", 30, 30).Decor("rock_small", 70, 8).Decor("bones", 98, 8)

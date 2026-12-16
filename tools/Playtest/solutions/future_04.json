@@ -1,0 +1,42 @@
+{
+  "mission": "future_04",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 26,
+      "angle": 35,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "power_cell (timed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 32,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "power_cell (timed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 32,
+      "draw": 1,
+      "steerGoal": {
+        "X": 125.31256,
+        "Y": 14.796251
+      },
+      "steerStart": 1.4816667,
+      "route": null,
+      "why": "power_cell (steered)",
+      "lever": true
+    }
+  ]
+}

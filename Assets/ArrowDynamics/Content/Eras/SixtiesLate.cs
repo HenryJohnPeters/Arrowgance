@@ -41,9 +41,9 @@ namespace ArrowDynamics.Content
 
             // The lifting bridge over the lock: two steel leaves, latched, hinged at the quay walls.
             var leafL = m.Box(Mat.Metal, 112.5f, 5.7f, 8.9f, 0.3f).Unbreakable();
-            var hingeL = m.Hinge(leafL, 108.1f, 5.85f).Limits(-95f, 0f).Latched();
+            var hingeL = m.Hinge(leafL, 108.1f, 5.85f).Limits(-95f, 95f).Latched();
             var leafR = m.Box(Mat.Metal, 121.5f, 5.7f, 8.9f, 0.3f).Unbreakable();
-            var hingeR = m.Hinge(leafR, 125.9f, 5.85f).Limits(0f, 95f).Latched();
+            var hingeR = m.Hinge(leafR, 125.9f, 5.85f).Limits(-95f, 95f).Latched();
 
             // Keeper's hut on stilts over the far quay wall. One small window towards the archer.
             m.Backdrop(Mat.Wood, 127.5f, 6, 128.2f, 6, 128.2f, 11, 127.5f, 11);
@@ -84,7 +84,7 @@ namespace ArrowDynamics.Content
             m.Prop("crate", 40, 6);
             m.Prop("crate", 41.1f, 6);
             m.Prop("crate", 40.5f, 7);
-            m.Prop("barrel", 104, 6);
+            m.Prop("barrel", 44.6f, 6);                         // with the crates, off the walkers' line
             m.Prop("crate_large", 226, 6);
 
             m.Coins(36, 17, 74, 15, 5);
@@ -190,7 +190,7 @@ namespace ArrowDynamics.Content
             m.Focus(155, 28);
             m.Focus(155, 42);
             m.Coins(159, 47, 166, 46.5f, 3);
-            m.Focus(48, 14);
+            m.Focus(62.5f, 17.5f);                         // just inside the fuel hatch: focus for the turn onto the breaker
             m.Coins(52, 12, 58, 11, 3);
             m.Relic(62.5f, 12.5f);
 

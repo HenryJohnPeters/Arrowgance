@@ -1,0 +1,42 @@
+{
+  "mission": "west_15",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 57.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "west_gunslinger head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 3.284692,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 41.3
+        },
+        {
+          "X": 92.25,
+          "Y": 40.25
+        },
+        {
+          "X": 153.924,
+          "Y": 11.99
+        }
+      ],
+      "why": "rope r13 (routed)",
+      "lever": true
+    }
+  ]
+}

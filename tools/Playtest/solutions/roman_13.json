@@ -1,0 +1,15 @@
+{
+  "mission": "roman_13", "stars": 3, "arrows": 3, "by": "hand", "kit": "base",
+  "note": "High through the boost on the valley wind and in under the castellum parapet onto the lever; down the inspection hatch along the channel into the sluice; through the gap in the deck onto the lamp oil by the header tank.",
+  "shots": [
+    {"wait": 1.5, "angle": 50, "draw": 1, "steerStart": 5.3,
+     "route": [{"X":150,"Y":40.3},{"X":170,"Y":35},{"X":180,"Y":32},{"X":186,"Y":30.8},{"X":203,"Y":29.4}],
+     "steerGoal": null, "why": "high through the boost, carried by the valley wind, skip off the covered run and in under the castellum parapet onto the lever"},
+    {"wait": 1.5, "angle": 36.5, "draw": 0.8, "steerStart": 2.65,
+     "route": [{"X":79,"Y":38},{"X":93,"Y":31},{"X":111,"Y":31},{"X":112,"Y":30}],
+     "steerGoal": null, "why": "down the inspection hatch and along the covered channel into the sluice"},
+    {"wait": 1.5, "angle": 2.6, "draw": 1, "steerStart": 0.05,
+     "route": [{"X":8,"Y":33},{"X":130,"Y":30},{"X":134,"Y":6}],
+     "steerGoal": null, "why": "through the gap in the channel deck onto the lamp oil by the header tank"}
+  ]
+}

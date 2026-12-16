@@ -1,0 +1,45 @@
+{
+  "mission": "roman_02",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 65,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "oil_amphora",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 0.5,
+      "steerGoal": {
+        "X": 77.400024,
+        "Y": 7.6499887
+      },
+      "steerStart": 2.4624984,
+      "route": null,
+      "why": "oil_amphora (lit)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 75.5,
+      "draw": 0.8,
+      "steerGoal": {
+        "X": 44,
+        "Y": 6.45
+      },
+      "steerStart": 3.92,
+      "route": null,
+      "why": "oil_amphora (steered)",
+      "lever": true
+    }
+  ]
+}

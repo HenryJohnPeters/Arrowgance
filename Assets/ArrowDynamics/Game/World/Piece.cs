@@ -72,12 +72,13 @@ namespace ArrowDynamics.Game
         private float Density => def.density > 0f ? def.density : Impact.Density(def.mat);
 
         /// <summary>The player-attributable reason this piece last did anything, if recent enough to matter.</summary>
-        public Cause CurrentCause => Time.time - _causeTime < 8f ? _cause : Cause.None;
+        public Cause CurrentCause => Time.time - _causeTime < CauseWindow.For(Loose) ? _cause : Cause.None;
+        private bool Loose => rb != null && rb.bodyType == RigidbodyType2D.Dynamic;
 
         public void NoteCause(Cause c)
         {
             if (!c.IsPlayer) return;
-            _cause = Time.time - _causeTime < 8f ? Cause.Prefer(_cause, c) : c;
+            _cause = Time.time - _causeTime < CauseWindow.For(Loose) ? Cause.Prefer(_cause, c) : c;
             _causeTime = Time.time;
         }
 
@@ -398,6 +399,8 @@ namespace ArrowDynamics.Game
             if (Has(PieceFlags.Explosive) && !frozen) { Detonate(cause); return; }
             Cause c = Cause.Prefer(cause, CurrentCause);
             Vector2 pos = transform.position;
+            // Broken by nobody in particular, right after the player broke something close by: theirs.
+            if (!c.IsPlayer) c = level.aftershocks.Near(pos.C(), Time.time);
             Vanish(c, true);
 
             if (Has(PieceFlags.Cryo)) Explosion.Frost(level, pos, def.blastRadius > 0f ? def.blastRadius : 4f, c);
@@ -541,6 +544,8 @@ namespace ArrowDynamics.Game
                     break;
             }
             NoteCause(cause);
+            // Whoever sets a vehicle going answers for what it carries off: riders thrown, cargo spilled.
+            if (mover != null && verb != Verb.Stop) level.CreditRiders(this, cause);
         }
     }
 

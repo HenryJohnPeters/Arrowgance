@@ -1,0 +1,66 @@
+{
+  "mission": "future_17",
+  "stars": 1,
+  "arrows": 3,
+  "by": "bot",
+  "note": "The Carnaby; Fletching 6, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4",
+  "kit": "fair",
+  "shots": [
+    {
+      "wait": 2,
+      "angle": 3.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "flying_car (timed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 42.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.499167,
+      "route": [
+        {
+          "X": 104.22755,
+          "Y": 44.948853
+        },
+        {
+          "X": 119.16791,
+          "Y": 31.24693
+        },
+        {
+          "X": 225.185,
+          "Y": 31.19625
+        }
+      ],
+      "why": "cage (routed)",
+      "lever": true
+    },
+    {
+      "wait": 10,
+      "angle": 42.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 3.499167,
+      "route": [
+        {
+          "X": 104.22755,
+          "Y": 44.948853
+        },
+        {
+          "X": 119.20111,
+          "Y": 31.256706
+        },
+        {
+          "X": 274.2725,
+          "Y": 31.19625
+        }
+      ],
+      "why": "cage (routed)",
+      "lever": true
+    }
+  ]
+}

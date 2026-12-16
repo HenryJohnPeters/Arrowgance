@@ -1,0 +1,112 @@
+{
+  "mission": "west_10",
+  "stars": 1,
+  "arrows": 5,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 23,
+      "draw": 0.8,
+      "steerGoal": {
+        "X": 58,
+        "Y": 23.579998
+      },
+      "steerStart": 0.6066667,
+      "route": null,
+      "why": "rope r2 (steered)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 76.57938,
+        "Y": 16.920605
+      },
+      "steerStart": 0.79916674,
+      "route": null,
+      "why": "rope r4 (steered)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.7566669,
+      "route": [
+        {
+          "X": 60.061127,
+          "Y": 21.942982
+        },
+        {
+          "X": 68.519226,
+          "Y": 18.688461
+        },
+        {
+          "X": 104,
+          "Y": 9.55
+        }
+      ],
+      "why": "west_outlaw head (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.6858335,
+      "route": [
+        {
+          "X": 58.25584,
+          "Y": 22.671469
+        },
+        {
+          "X": 66.62038,
+          "Y": 19.768518
+        },
+        {
+          "X": 106.25,
+          "Y": 11.25
+        },
+        {
+          "X": 125.25,
+          "Y": 10.75
+        }
+      ],
+      "why": "weak support mine_support (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 1.6858335,
+      "route": [
+        {
+          "X": 58.25584,
+          "Y": 22.671469
+        },
+        {
+          "X": 66.62038,
+          "Y": 19.768518
+        },
+        {
+          "X": 106.25,
+          "Y": 11.25
+        },
+        {
+          "X": 155.25,
+          "Y": 10.75
+        }
+      ],
+      "why": "weak support mine_support (routed)",
+      "lever": true
+    }
+  ]
+}

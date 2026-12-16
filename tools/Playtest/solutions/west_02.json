@@ -1,0 +1,45 @@
+{
+  "mission": "west_02",
+  "stars": 3,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 64,
+        "Y": 9.6
+      },
+      "steerStart": 1.4000001,
+      "route": null,
+      "why": "whiskey_barrel (steered)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 33.5,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.6716669,
+      "route": [
+        {
+          "X": 51.848072,
+          "Y": 18.125267
+        },
+        {
+          "X": 59.294117,
+          "Y": 16.741177
+        },
+        {
+          "X": 76,
+          "Y": 16.6
+        }
+      ],
+      "why": "whiskey_barrel (routed)",
+      "lever": false
+    }
+  ]
+}

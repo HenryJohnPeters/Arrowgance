@@ -1,0 +1,36 @@
+{
+  "mission": "roman_03",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 11,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.7933334,
+      "route": [
+        {
+          "X": 34.17497,
+          "Y": 8.238104
+        },
+        {
+          "X": 38.75,
+          "Y": 8.365385
+        },
+        {
+          "X": 65.75,
+          "Y": 9.75
+        },
+        {
+          "X": 69.9,
+          "Y": 7.05
+        }
+      ],
+      "why": "rom_senator body (routed)",
+      "lever": false
+    }
+  ]
+}

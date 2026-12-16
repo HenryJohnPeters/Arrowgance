@@ -1,0 +1,42 @@
+{
+  "mission": "roman_11",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 8,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rom_senator head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r13 (over target)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 30.5,
+      "draw": 0.5,
+      "steerGoal": {
+        "X": 71.18968,
+        "Y": 7.55
+      },
+      "steerStart": 2.4686668,
+      "route": null,
+      "why": "rom_senator head (steered)",
+      "lever": false
+    }
+  ]
+}
