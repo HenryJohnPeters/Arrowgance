@@ -330,7 +330,7 @@ namespace ArrowDynamics.Core
 
         public double EchoStepsL = 3, EchoStepsR = 4, EchoFb = 0.32, EchoTone = 2600, EchoHp = 280;
         public double VerbSize = 1.0, VerbFb = 0.8, VerbDamp = 0.35, EchoToVerb = 0.3;
-        public double TargetRms = 0.15, Ceiling = 0.97, Knee = 0.68;
+        public double TargetRms = 0.135, Ceiling = 0.97, Knee = 0.68;
         public double AirDb = -2.5, AirHz = 5500, LowDb = 1.0, LowHz = 160, Lowpass = 11500, Highpass = 32;
 
         private readonly List<Part> _parts = new List<Part>();
@@ -481,12 +481,16 @@ namespace ArrowDynamics.Core
             Master(L, n, warm);
             Master(R, n, warm);
 
-            // ---- loudness and soft limiting
+            // ---- loudness and soft limiting. Loudness is measured through a 100 Hz high-pass (a rough K-weighting), so tracks
+            // heavy in sub-bass are not left quieter in the midrange, where small speakers actually reproduce them.
             double ss = 0;
             float peak = 0;
+            var wl = Biquad.HighPass(Sr, 100, 0.707);
+            var wr = Biquad.HighPass(Sr, 100, 0.707);
             for (int i = 0; i < n; i++)
             {
-                ss += L[i] * L[i] + R[i] * R[i];
+                float hl = wl.Tick(L[i]), hr = wr.Tick(R[i]);
+                ss += hl * hl + hr * hr;
                 float a = Math.Abs(L[i]), b = Math.Abs(R[i]);
                 if (a > peak) peak = a;
                 if (b > peak) peak = b;

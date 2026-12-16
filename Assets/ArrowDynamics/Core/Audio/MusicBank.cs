@@ -141,7 +141,7 @@ namespace ArrowDynamics.Core
 
         private static Synth Drone() => new Synth
         {
-            Saw = 0.5f, Tri = 0.6f, Unison = 2, Detune = 0.05, Cutoff = 300, KeyTrack = 0, Q = 1.8, LfoRate = 0.13, LfoDepth = 0.5,
+            Saw = 0.6f, Tri = 0.5f, Unison = 2, Detune = 0.05, Cutoff = 420, KeyTrack = 0, Q = 1.8, LfoRate = 0.13, LfoDepth = 0.5,
             A = 1.2, D = 1, S = 1, Release = 1.6
         };
 
@@ -223,7 +223,7 @@ namespace ArrowDynamics.Core
 
         private static Song OneShot(int sr, uint seed, double bpm, int spb, int bpb, int bars, double tail)
         {
-            return new Song(sr, seed, bpm, spb, bpb, bars) { Loop = false, TailSec = tail, TargetRms = 0.2, Humanize = 0.003 };
+            return new Song(sr, seed, bpm, spb, bpb, bars) { Loop = false, TailSec = tail, TargetRms = 0.18, Humanize = 0.003 };
         }
 
         // Victory: the hero motif as a bright fanfare in Bb, landing on a held chord with a glockenspiel sparkle (~4 s).

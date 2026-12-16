@@ -152,7 +152,7 @@ namespace ArrowDynamics.Core
                         "G4:2 A4:2 C5:4 E5:6 D5:2 | D5:4 C5:2 D5:2 G4:8 | A4:6 C5:2 D5:8 | E5:12 .:4 |";
             string fb = "A5:6 G5:2 E5:4 D5:4 | E5:2 G5:2 A5:4 G5:2 E5:2 D5:4 | C5:6 D5:2 E5:4 G5:4 | E5:8 D5:2 C5:2 A4:4 |";
             string fc = "A4:4 E5:6 D5:2 C5:4 | D5:2 C5:2 G4:8 .:4 | C5:4 A4:4 G4:4 E4:4 | A4:12 .:4 |";
-            var flute = s.Add(Flute(), -15, 0.1, 0.25, 0.35, 72);
+            var flute = s.Add(Flute(), -14, 0.1, 0.25, 0.35, 72);
             flute.At(3).N(".:14 E4:2 |").N(fa).N(fb).N(fc);
 
             var drone = s.Add(Drone(), -21, 0, 0.05, 0.3, 45);
@@ -160,16 +160,16 @@ namespace ArrowDynamics.Core
             drone.Legato = 1.04;
             drone.At(0).N("x:64 |").N("x:32 | x:16 | x:16 | x:16 | x:16 | x:16 | x:16 |").N("x:32 | x:16 | x:16 |").N("x:16 | x:16 | x:16 | x:16 |");
 
-            var big = s.Add(new Kit(Dk.BigDrum), -17, -0.1, 0.05, 0.3);
+            var big = s.Add(new Kit(Dk.BigDrum), -20, -0.1, 0.05, 0.3);
             string bigA = "X.........x..... | X.......x....x.. |";
             if (intense) big.At(0).D(R(20, "X..x..x.X.x.x..x |"));
             else big.At(0).D("X...........x... | X.......x....... | X...........x... | X.......x...x.x. |")
                      .D(R(4, bigA)).D(R(4, "X..x..x.X..x..x. |")).D(R(2, bigA));
-            var log = s.Add(new Kit(Dk.LogDrum), -24, 0.3, 0.1, 0.3);
+            var log = s.Add(new Kit(Dk.LogDrum), -23, 0.3, 0.1, 0.3);
             string logA = "....x.......x... | ....x.....x.x... |";
             if (intense) log.At(0).D(R(20, "x.x.x.x.x.x.x.xx |"));
             else log.At(0).D(R(2, "....x.......x... | ......x.....x.x. |")).D(R(4, logA)).D(R(4, "..x...x...x.x.x. |")).D(R(2, logA));
-            var bones = s.Add(new Kit(Dk.Bones), -28, -0.4, 0.15, 0.25);
+            var bones = s.Add(new Kit(Dk.Bones), -26, -0.4, 0.15, 0.25);
             bones.At(2).D(R(2, "..x...x...x...x. |")).D(R(8, ".x..x..x..x...x. |")).D(R(4, "x.xx.x.xx.xx.x.x |"));
             var shaker = s.Add(new Kit(Dk.Shaker, 0.8), -31, 0.45, 0, 0.2);
             if (intense) shaker.At(0).D(R(20, "xoxoxoxoxoxoxoxo |"));
@@ -214,9 +214,9 @@ namespace ArrowDynamics.Core
             var str = s.Add(Strings(1400), -25, 0.35, 0.05, 0.4, 62);
             str.At(12).N(R(8, "x:16 |"));
 
-            var tbn = s.Add(Brass(320), -20, -0.05, 0, 0.2, 43);
+            var tbn = s.Add(Brass(320), -22, -0.05, 0, 0.2, 43);
             tbn.At(0).N(R(28, "1:6 1:2 5_:4 1:4 |"));
-            var ost = s.Add(LowStrings(), -23, 0.2, 0, 0.15, 48);
+            var ost = s.Add(LowStrings(), -24, 0.2, 0, 0.15, 48);
             ost.Legato = 0.7;
             ost.At(0).N(R(28, intense ? "1 1 1 1 5 5 5 5 8 8 8 8 5 5 5 5 |" : "1:2 1:2 5:2 1:2 8:2 1:2 5:2 1:2 |"));
 
@@ -227,7 +227,7 @@ namespace ArrowDynamics.Core
 
             var sn = s.Add(new Kit(Dk.SnareMil), -25, -0.15, 0, 0.22);
             sn.At(0).D(R(27, intense ? "fooxXoxoxooxXoxr |" : "f..ox.x.x..ox.xr |") + "RRRRRRRRRRRRRRRR |");
-            var bd = s.Add(new Kit(Dk.BassDrum), -22, 0, 0, 0.25);
+            var bd = s.Add(new Kit(Dk.BassDrum), -23, 0, 0, 0.25);
             bd.At(0).D(R(28, intense ? "X...x...X...x... |" : "X.......x....... |"));
             var cym = s.Add(new Kit(Dk.Crash), -29, -0.3, 0, 0.3);
             foreach (int bar in new[] { 4, 12, 20 }) cym.At(bar).D("X............... |");
@@ -271,7 +271,7 @@ namespace ArrowDynamics.Core
             rhy.Legato = 0.6;
             rhy.At(0).N(R(28, "1:2 x:2' 5_:2 x:2' |"));
 
-            var bass = s.Add(Upright(), -19, 0, 0, 0.12, 40);
+            var bass = s.Add(Upright(), -18, 0, 0, 0.12, 40);
             string walk = "1:2 3:2 5:2 6:2 |", two = "1:4 5_:4 |";
             bass.At(0).N(R(4, intense ? walk : two)).N(R(20, walk)).N(R(4, intense ? walk : two));
 
@@ -377,12 +377,12 @@ namespace ArrowDynamics.Core
             pad.WidthMs = 9;
             pad.At(0).N(R(30, "x:16 |") + "x:8 x:8 | x:16 |");
 
-            var sub = s.Add(SubBass(), -18, 0, 0, 0, 42);
+            var sub = s.Add(SubBass(), -19.5, 0, 0, 0, 42);
             string sa = "1:3 1:3 1:2 1:3 1:3 8:2 |", sbb = "1:2 1:2 8:2 1:2 1:2 1:2 8:2 1:2 |";
             sub.At(0).N(R(4, "1:16 |")).N(R(8, intense ? sbb : sa)).N(R(8, sbb)).N(R(4, intense ? sbb : "1:16 |"))
                .N(R(6, sbb) + "1:2 1:2 8:2 1:2 1:2 1:2 8:2 1:2 |" + sbb);
 
-            var kick = s.Add(new Kit(Dk.EKick), -19, 0, 0, 0.05);
+            var kick = s.Add(new Kit(Dk.EKick), -20, 0, 0, 0.05);
             string four = "x...x...x...x... |";
             kick.At(4).D(R(8, intense ? four : "x.........x..... |")).D(R(8, four)).At(24).D(R(8, four));
             var snare = s.Add(new Kit(Dk.ESnare), -23, 0.05, 0.05, 0.2);
