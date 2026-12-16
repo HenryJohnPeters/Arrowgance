@@ -1,0 +1,52 @@
+{
+  "mission": "prehistoric_06",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "kit": "base",
+  "note": "Steer the first arrow down the hill and into the tunnel mouth to drop the trailing Spear-Thrower; then a steep steered shot through the high Boost cuts both vines and the log and boulder flatten the two clubmen.",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 0.0,
+      "draw": 0.8,
+      "steerStart": 0.2,
+      "route": [
+        {
+          "X": 16.0,
+          "Y": 26.0
+        },
+        {
+          "X": 34.0,
+          "Y": 13.5
+        },
+        {
+          "X": 40.0,
+          "Y": 13.0
+        },
+        {
+          "X": 48.0,
+          "Y": 13.0
+        },
+        {
+          "X": 56.0,
+          "Y": 14.8
+        }
+      ],
+      "steerGoal": null,
+      "why": "routed into the knoll tunnel: the Spear-Thrower at the back"
+    },
+    {
+      "wait": 0.0,
+      "angle": 41.0,
+      "draw": 1.0,
+      "steerStart": 1.23,
+      "route": null,
+      "steerGoal": {
+        "X": 113.5,
+        "Y": 29.4
+      },
+      "why": "through the Boost onto both vines (log, then boulder)"
+    }
+  ]
+}

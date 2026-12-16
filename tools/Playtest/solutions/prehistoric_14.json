@@ -1,0 +1,149 @@
+{
+  "mission": "prehistoric_14",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Steered vine-cut for the first cage; then thread the lava passage through the fire-pit and nick the end of the timber with the lit arrow so it burns and drops the second cage; then one long routed arrow down the caves (Boost at x146) through both altar stalactites, priest then brute.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 24.5,
+      "draw": 0.8,
+      "steerGoal": {
+        "X": 60,
+        "Y": 36
+      },
+      "steerStart": 0.63,
+      "route": null,
+      "why": "steered onto the first cage's vine",
+      "lever": false
+    },
+    {
+      "wait": 0,
+      "angle": 11.381476,
+      "draw": 0.933052,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": [
+        {
+          "X": 29.585705,
+          "Y": 32.751575
+        },
+        {
+          "X": 60.99867,
+          "Y": 26.326624
+        },
+        {
+          "X": 69.39886,
+          "Y": 24.39561
+        },
+        {
+          "X": 81.494705,
+          "Y": 21.111498
+        },
+        {
+          "X": 87.51681,
+          "Y": 21.129013
+        },
+        {
+          "X": 96.605736,
+          "Y": 18.996723
+        },
+        {
+          "X": 98.091385,
+          "Y": 24.453096
+        },
+        {
+          "X": 101.76053,
+          "Y": 29.954819
+        },
+        {
+          "X": 103.94931,
+          "Y": 32.92347
+        }
+      ],
+      "why": "through the fire-pit (lit), up onto the end of the timber: it burns, the second cage drops",
+      "lever": false
+    },
+    {
+      "wait": 0,
+      "angle": 10.150434,
+      "draw": 0.87981296,
+      "steerGoal": null,
+      "steerStart": 0.117623046,
+      "route": [
+        {
+          "X": 29.813055,
+          "Y": 33.515827
+        },
+        {
+          "X": 59.155678,
+          "Y": 32.262333
+        },
+        {
+          "X": 72.77921,
+          "Y": 24.714235
+        },
+        {
+          "X": 77,
+          "Y": 22.5
+        },
+        {
+          "X": 84,
+          "Y": 20
+        },
+        {
+          "X": 90.84627,
+          "Y": 23.882376
+        },
+        {
+          "X": 97.448616,
+          "Y": 26.34574
+        },
+        {
+          "X": 100.95777,
+          "Y": 32.08435
+        },
+        {
+          "X": 110,
+          "Y": 35
+        },
+        {
+          "X": 128.7331,
+          "Y": 31.842447
+        },
+        {
+          "X": 137.41795,
+          "Y": 26.553785
+        },
+        {
+          "X": 145.99834,
+          "Y": 17.459652
+        },
+        {
+          "X": 159.45116,
+          "Y": 10.351336
+        },
+        {
+          "X": 172.32765,
+          "Y": 16.646454
+        },
+        {
+          "X": 174.05646,
+          "Y": 17.956787
+        },
+        {
+          "X": 187.30943,
+          "Y": 29.526632
+        },
+        {
+          "X": 202.68466,
+          "Y": 28.725796
+        }
+      ],
+      "why": "down the caves via the Boost at x146, through both stalactites over the priest and the brute",
+      "lever": false
+    }
+  ]
+}

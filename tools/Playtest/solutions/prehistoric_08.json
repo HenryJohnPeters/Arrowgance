@@ -1,0 +1,66 @@
+{
+  "mission": "prehistoric_08",
+  "stars": 2,
+  "arrows": 2,
+  "by": "hand",
+  "kit": "base",
+  "note": "Shatter the clear-ice window and steer up onto the stalactite over the fire (clubman); then through the window again and along under the ceiling: one arrow cuts the cage's vine onto the patrolling spearman and the ice block's vine onto the sleeping brute.",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 25.0,
+      "draw": 1.0,
+      "steerStart": 1.9,
+      "route": [
+        {
+          "X": 66.0,
+          "Y": 13.8
+        },
+        {
+          "X": 70.0,
+          "Y": 14.0
+        },
+        {
+          "X": 80.0,
+          "Y": 18.0
+        },
+        {
+          "X": 86.0,
+          "Y": 21.0
+        }
+      ],
+      "steerGoal": null,
+      "why": "through the window, up onto the stalactite over the clubman"
+    },
+    {
+      "wait": 0.3,
+      "angle": 25.0,
+      "draw": 1.0,
+      "steerStart": 1.9,
+      "route": [
+        {
+          "X": 66.0,
+          "Y": 13.8
+        },
+        {
+          "X": 70.0,
+          "Y": 14.5
+        },
+        {
+          "X": 80.0,
+          "Y": 19.5
+        },
+        {
+          "X": 88.0,
+          "Y": 20.8
+        },
+        {
+          "X": 112.0,
+          "Y": 20.8
+        }
+      ],
+      "steerGoal": null,
+      "why": "through the window, along the ceiling across both vines (cage, then ice block)"
+    }
+  ]
+}

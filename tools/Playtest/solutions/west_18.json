@@ -1,0 +1,81 @@
+{
+  "mission": "west_18",
+  "stars": 2,
+  "arrows": 1,
+  "by": "hand",
+  "note": "Fly the wire: one routed arrow along the telegraph line through all four Boosts, shattering the four glass relays in turn.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 24.257244,
+      "draw": 0.99926484,
+      "steerGoal": null,
+      "steerStart": 0.50693095,
+      "route": [
+        {
+          "X": 30.219799,
+          "Y": 40.419117
+        },
+        {
+          "X": 57.98215,
+          "Y": 42.95138
+        },
+        {
+          "X": 75,
+          "Y": 40.2
+        },
+        {
+          "X": 96,
+          "Y": 42
+        },
+        {
+          "X": 115.24863,
+          "Y": 41.821285
+        },
+        {
+          "X": 132,
+          "Y": 42
+        },
+        {
+          "X": 150.42664,
+          "Y": 40.261013
+        },
+        {
+          "X": 168.36441,
+          "Y": 42.784966
+        },
+        {
+          "X": 185,
+          "Y": 44
+        },
+        {
+          "X": 200.88365,
+          "Y": 44.453754
+        },
+        {
+          "X": 218.04309,
+          "Y": 44.51658
+        },
+        {
+          "X": 232,
+          "Y": 47
+        },
+        {
+          "X": 240,
+          "Y": 48
+        },
+        {
+          "X": 255.29395,
+          "Y": 47.24901
+        },
+        {
+          "X": 270,
+          "Y": 46.5
+        }
+      ],
+      "why": "along the wire through every Boost: relays at x75, 150, 218, 270",
+      "lever": false
+    }
+  ]
+}
