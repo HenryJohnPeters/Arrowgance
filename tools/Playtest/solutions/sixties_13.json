@@ -4,16 +4,19 @@
   "arrows": 3,
   "by": "hand",
   "kit": "base",
-  "note": "Look-out by a plain lob; cut the davit rope so the safe lands on the minder; then climb into the tailwind above the roofs, ride it past the boosts and focus pickups, and dip through the glasshouse pane into the oil drum beside the bookkeeper.",
+  "note": "Look-out by a short lob over the pigeon loft, steered down onto him; cut the davit rope so the safe lands on the minder; then climb into the tailwind above the roofs, ride it past the boosts and focus pickups, and dip through the glasshouse pane into the oil drum beside the bookkeeper.",
   "shots": [
     {
       "wait": 1.5,
       "angle": 44.0,
       "draw": 0.5,
-      "steerStart": 0,
+      "steerStart": 2.7,
       "route": null,
-      "steerGoal": null,
-      "why": "look-out head, short lob"
+      "steerGoal": {
+        "X": 72.0,
+        "Y": 25.0
+      },
+      "why": "look-out: short lob over the pigeon loft, steered down onto him"
     },
     {
       "wait": 1.5,

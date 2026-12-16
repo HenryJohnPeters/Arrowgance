@@ -316,7 +316,8 @@ namespace ArrowDynamics.Content
 
             m.Ground(-10, 30, 56, 30, 62, 8, 88, 8, 88, 2.5f, 91, 2.5f, 91, 8, 104, 8, 110, 26, 168, 26, 174, 6, 226, 6, 232, 34, 340, 34);
 
-            // Nine poles. Every pole carries the wire; poles 2, 4, 6 and 8 carry a relay.
+            // Nine poles. Every pole carries the wire; poles 2, 4, 6 and 8 carry a tall glass relay
+            // (1.6 m), so an arrow riding the wire a little high or low still takes it.
             float[] px = { 40, 75, 116, 150, 185, 218, 240, 270, 300 };
             float[] pBase = { 30, 8, 26, 26, 6, 6, 34, 34, 34 };
             float[] pTop = { 40, 40, 40, 40, 42, 44, 46, 46, 46 };
@@ -326,7 +327,7 @@ namespace ArrowDynamics.Content
                 m.Block(Mat.Wood, px[i] - 0.3f, pBase[i], px[i] + 0.3f, pTop[i]);
                 bool relay = i % 2 == 1;
                 heads[i] = relay
-                    ? m.Box(Mat.Glass, px[i], pTop[i], 0.9f, 1f).Static().Fragile().Hp(3).Objective()
+                    ? m.Box(Mat.Glass, px[i], pTop[i], 0.9f, 1.6f).Static().Fragile().Hp(3).Objective()
                     : m.Box(Mat.Wood, px[i], pTop[i], 1.4f, 0.3f).Static().Hp(5);
                 if (i > 0) m.Rope(heads[i - 1], heads[i - 1].X, heads[i - 1].Y, heads[i], heads[i].X, heads[i].Y).Slack(0.03f);
             }
@@ -362,7 +363,9 @@ namespace ArrowDynamics.Content
 
             m.Coins(44, 41.5f, 70, 41.5f, 5);
             m.Coins(190, 44.5f, 214, 45.5f, 4);
-            m.Boost(58, 42).Focus(96, 42).Boost(132, 42).Focus(168, 43).Boost(201, 45).Focus(232, 47).Boost(255, 48);
+            // A Boost before each relay; Focus after the first two, right behind relay 3 for the climb
+            // into the mesa headwind, and on the run-in to relay 4.
+            m.Boost(58, 42).Focus(96, 42).Boost(132, 42).Focus(168, 43).Boost(201, 45).Focus(224, 45).Boost(255, 48).Focus(263, 47);
             m.Relic(89.5f, 4);                                    // down a slot in the floor of the first canyon
 
             m.Decor("bush", 22, 30).Decor("barrel_cactus", 30, 30).Decor("rock_small", 70, 8).Decor("bones", 98, 8)
