@@ -182,7 +182,7 @@ namespace ArrowDynamics.Core
         /// Envelope: linear attack, then exponential decay with time constant dec (dec &lt;= 0 holds), short fade at the end.
         /// </summary>
         private static void Tone(float[] o, double t0, double dur, double f0, double f1, double amp, double att, double dec,
-            int wave = 0, double curve = 1.0, double vibHz = 0, double vibDepth = 0)
+            int wave = 0, double curve = 1.0, double vibHz = 0, double vibDepth = 0, double glide = 0)
         {
             int s = (int)(t0 * SR), n = (int)(dur * SR);
             if (s < 0) s = 0;
@@ -191,15 +191,18 @@ namespace ArrowDynamics.Core
             if (wave != 0 && att < 0.0006) att = 0.0006;
             double ph = wave == 1 ? 0.25 : 0.0;
             double lr = Math.Log(f1 / f0);
-            double fmul = Math.Exp(lr / n), f = f0;
-            int fade = Math.Min(n / 2, (int)(0.004 * SR));
+            // the pitch glide spans the whole note unless a shorter glide time is given (then it holds f1)
+            int gn = glide > 0 ? Math.Max(1, Math.Min(n, (int)(glide * SR))) : n;
+            double fmul = Math.Exp(lr / gn), f = f0;
+            // end fade: at least 4 ms and one and a half periods of the final pitch, so low tones never stop with a click
+            int fade = Math.Min(n / 2, (int)Math.Max(0.004 * SR, 1.5 * SR / Math.Min(f0, f1)));
             int attN = (int)(att * SR);
             double e = 1.0, emul = dec > 0 ? Math.Exp(-1.0 / (dec * SR)) : 1.0;
             for (int i = 0; i < n; i++)
             {
                 double fi;
-                if (curve == 1.0) { fi = f; f *= fmul; }
-                else fi = f0 * Math.Exp(lr * Math.Pow((double)i / n, curve));
+                if (curve == 1.0) { fi = f; if (i < gn) f *= fmul; }
+                else fi = f0 * Math.Exp(lr * Math.Pow(Math.Min(1.0, (double)i / gn), curve));
                 if (vibHz > 0) fi *= 1.0 + vibDepth * AudioDsp.Sin(vibHz * i / SR);
                 double dt = fi / SR;
                 ph += dt;
@@ -473,7 +476,9 @@ namespace ArrowDynamics.Core
                 int keep = Math.Min(o.Length, last + (int)(0.012 * SR));
                 if (keep < o.Length) Array.Resize(ref o, keep);
             }
-            AudioDsp.FadeEdges(o, (int)(0.0004 * SR), (int)(0.008 * SR));
+            // end fade proportional to the clip (8-40 ms): a short clip that is still sounding ends softly instead of chopping
+            int fadeOut = (int)(AudioDsp.Clamp(o.Length * 0.12, 0.008 * SR, 0.04 * SR));
+            AudioDsp.FadeEdges(o, (int)(0.0004 * SR), fadeOut);
             p = AudioDsp.Peak(o);
             if (p > 0) AudioDsp.Scale(o, peak / p);
             return o;

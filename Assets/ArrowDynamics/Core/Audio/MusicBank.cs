@@ -211,11 +211,11 @@ namespace ArrowDynamics.Core
             for (int i = 0; i < n; i++) o[i] = 0.5f * (st[2 * i] + st[2 * i + 1]);
             float p = AudioDsp.Peak(o);
             int last = n - 1;
-            float thr = p * 0.002f;
+            float thr = p * 0.004f;
             while (last > sr / 2 && Math.Abs(o[last]) < thr) last--;
             int keep = Math.Min(n, last + sr / 20);
             if (keep < n) Array.Resize(ref o, keep);
-            AudioDsp.FadeEdges(o, 32, Math.Min(keep / 4, sr / 10));
+            AudioDsp.FadeEdges(o, 32, Math.Min(keep / 4, sr * 3 / 10));
             p = AudioDsp.Peak(o);
             if (p > 0) AudioDsp.Scale(o, 0.85f / p);
             return o;
@@ -226,82 +226,82 @@ namespace ArrowDynamics.Core
             return new Song(sr, seed, bpm, spb, bpb, bars) { Loop = false, TailSec = tail, TargetRms = 0.2, Humanize = 0.003 };
         }
 
-        // Victory: the hero motif as a bright fanfare in Bb, landing on a full chord with a glockenspiel sparkle.
+        // Victory: the hero motif as a bright fanfare in Bb, landing on a held chord with a glockenspiel sparkle (~4 s).
         private static Song StingVictory(int sr)
         {
-            var s = OneShot(sr, 11, 120, 4, 4, 2, 2.0);
-            s.Prog("Bb Eb | F Bb");
+            var s = OneShot(sr, 11, 132, 4, 4, 2, 1.4);
+            s.Prog("Bb Eb | Bb");
             var tpt = s.Add(Brass(900), -15, 0.1, 0.15, 0.3, 70);
-            tpt.N("F4:2 Bb4:3 F5:3 Eb5:1 D5:1 C5:2 D5:2 F5:2 | Bb5:16!");
+            tpt.N("F4:2 Bb4:3 F5:3 Eb5:1 D5:1 C5:2 D5:2 F5:2 | Bb5:10! .:6 |");
             var horn = s.Add(Brass(500), -21, -0.25, 0.1, 0.3, 60);
             horn.Voices = 3;
-            horn.N(".:2 x:6 x:8 | x:4 x:12!");
+            horn.N(".:2 x:6 x:8 | x:10! .:6 |");
             var low = s.Add(LowStrings(), -21, 0, 0, 0.2, 40);
-            low.N(".:2 1:6 1:8 | 1:4 1:12");
+            low.N(".:2 1:6 1:8 | 1:10 .:6 |");
             var timp = s.Add(Timpani(), -19, 0, 0, 0.2, 41);
-            timp.N(".:2 F2:6 Bb1:8 | F2:2 F2:2* Bb1:12!");
+            timp.N(".:2 F2:6 Bb1:4 F2:2 F2:2* | Bb1:10! .:6 |");
             var gl = s.Add(Glock(), -23, 0.4, 0.3, 0.3, 84);
-            gl.At(1).N("Bb5:2 D6:2 F6:2 Bb6:10");
-            var cym = s.Add(new Kit(Dk.Crash), -27, -0.2, 0, 0.3);
-            cym.At(1).D("X...............");
+            gl.At(1).N("Bb5:2 D6:2 F6:2 Bb6:10 |");
+            var cym = s.Add(new Kit(Dk.Crash), -30, -0.2, 0, 0.3);
+            cym.At(1).D("X............... |");
             return s;
         }
 
-        // Defeat: the motif inverted and deflated, a wry bassoon sigh and a final pizzicato plunk.
+        // Defeat: the motif turned upside down and deflated - a wry bassoon sigh, a sagging blue note, a final pizzicato plunk (~4.5 s).
         private static Song StingDefeat(int sr)
         {
-            var s = OneShot(sr, 12, 84, 4, 4, 2, 1.8);
+            var s = OneShot(sr, 12, 112, 4, 4, 2, 1.2);
             s.Prog("Gm Eb | Cm D7");
             var bsn = s.Add(Bassoon(), -16, 0.0, 0.15, 0.3, 52);
-            bsn.N("D4:4 G3:6 A3:2 Bb3:2 A3:2 | Ab3:4~ G3:4 F#3:6 .:2");
+            bsn.N("D4:4 G3:6 A3:2 Bb3:2 A3:2 | Ab3:4~ G3:4 F#3:4 .:4 |");
             var cl = s.Add(Clarinet(), -21, 0.2, 0.15, 0.3, 62);
-            cl.N(".:8 Eb4:4 D4:4 | C4:8' .:8");
+            cl.N(".:8 Eb4:4 D4:4 | C4:6' .:10 |");
             var str = s.Add(Strings(1000), -24, -0.2, 0, 0.35, 58);
-            str.N("x:8 x:8 | x:8 x:6 .:2");
+            str.N("x:8 x:8 | x:8 x:4 .:4 |");
             var pz = s.Add(Pizz(), -19, 0, 0, 0.2, 43);
-            pz.N("G2:4 .:4 Eb2:4 .:4 | C2:4 .:4 D2:2 .:2 G1:4!");
+            pz.N("G2:4 .:4 Eb2:4 .:4 | C2:4 .:4 D2:2 .:2 G1:4! |");
             return s;
         }
 
-        // Era complete: a grand, broader statement of the motif with strings, horns, timpani roll and bells.
+        // Era complete: a broader, grander statement of the motif - strings, horns, timpani roll and bells (~6 s).
         private static Song StingEraComplete(int sr)
         {
-            var s = OneShot(sr, 13, 96, 4, 4, 3, 2.6);
+            var s = OneShot(sr, 13, 108, 4, 4, 3, 1.8);
             s.Prog("Eb F | Bb _ _ F | Bb");
             var tpt = s.Add(Brass(850), -15, 0.1, 0.12, 0.35, 70);
-            tpt.N(".:14 F4:2 | Bb4:4 F5:6 Eb5:2 D5:2 C5:2 | D5:4 F5:4 Bb5:8!");
+            tpt.N(".:14 F4:2 | Bb4:4 F5:6 Eb5:2 D5:2 C5:2 | D5:2 F5:2 Bb5:8! .:4 |");
             var horn = s.Add(Brass(480), -21, -0.3, 0.1, 0.35, 60);
             horn.Voices = 3;
-            horn.N("x:8 x:8 | x:8 x:8 | x:16!");
+            horn.N("x:8 x:8 | x:8 x:8 | x:12! .:4 |");
             var str = s.Add(Strings(1700), -23, 0.3, 0.05, 0.4, 67);
-            str.N("x:8 x:8 | x:8 x:8 | x:16");
+            str.N("x:8 x:8 | x:8 x:8 | x:12 .:4 |");
             var low = s.Add(LowStrings(), -21, 0, 0, 0.25, 40);
-            low.N("1:8 1:8 | 1:8 1:8 | 1:16");
+            low.N("1:8 1:8 | 1:8 1:8 | 1:12 .:4 |");
             var timp = s.Add(Timpani(), -19, 0, 0, 0.25, 41);
-            timp.N("Eb2:8 F2:8 | Bb1:4 .:4 F2:8* | Bb1:16!");
+            timp.N("Eb2:8 F2:8 | Bb1:4 .:4 F2:8* | Bb1:12! .:4 |");
             var bell = s.Add(Bell(), -22, 0.35, 0.25, 0.4, 82);
-            bell.At(2).N("Bb5:4 F6:4 Bb6:8");
-            var cym = s.Add(new Kit(Dk.Crash), -27, -0.2, 0, 0.3);
-            cym.At(2).D("X...............");
+            bell.At(2).N("Bb5:2 F6:2 Bb6:12 |");
+            var cym = s.Add(new Kit(Dk.Crash), -30, -0.2, 0, 0.3);
+            cym.At(2).D("X............... |");
             return s;
         }
 
-        // Boss intro: low brass cluster swelling over a timpani roll, a gong-like hit and the motif snarled in the minor.
+        // Boss intro (3/4): low brass swelling over a timpani roll, then a hit and the motif snarled in C minor (~4.5 s).
         private static Song StingBoss(int sr)
         {
-            var s = OneShot(sr, 14, 90, 4, 4, 3, 2.4);
-            s.Prog("Cm | Ab7 | Cm");
+            var s = OneShot(sr, 14, 100, 4, 3, 2, 1.6);
+            s.Prog("Ab7 | Cm");
             var low = s.Add(Brass(380), -19, -0.15, 0, 0.35, 48);
             low.Voices = 3;
-            low.N("x:16 | x:16 | x:16!");
-            var tbn = s.Add(Brass(500), -15, 0.15, 0.1, 0.35, 55);
-            tbn.N("C3:4 G3:6 F3:2 Eb3:2 D3:2 | Eb3:8 D3:4 Db3:4 | C3:16!");
+            low.N("x:12 | x:10! .:2 |");
+            var tbn = s.Add(Brass(520), -15, 0.15, 0.1, 0.35, 55);
+            tbn.N(".:4 G2:4 Ab2:4 | C3:2 G3:3 F3:1 Eb3:1 D3:1 C3:4! |");
             var timp = s.Add(Timpani(), -17, 0, 0, 0.25, 36);
-            timp.N("C2:16* | Ab1:16* | C2:4! .:12");
+            timp.N("C2:12* | C2:4! .:4 G1:2 C2:2! |");
             var bd = s.Add(new Kit(Dk.BassDrum), -17, 0, 0, 0.3);
-            bd.At(2).D("X...............");
-            var cym = s.Add(new Kit(Dk.Crash, 0.8), -24, 0.2, 0, 0.35);
-            cym.At(2).D("X...............");
+            bd.At(1).D("X.......x.X. |");
+            var cym = s.Add(new Kit(Dk.Crash, 0.8), -28, 0.2, 0, 0.35);
+            cym.At(1).D("X........... |");
             return s;
         }
     }

@@ -15,12 +15,12 @@ namespace ArrowDynamics.Core
     }
 
     /// <summary>
-    /// Subtractive voice: unison saw/pulse/triangle/sine (or additive drawbars), sub octave, drive, state-variable filter with
+    /// Subtractive voice: unison saw/pulse/triangle/sine (or additive drawbars), drive, state-variable low-pass with
     /// envelope, key tracking and LFO, ADSR amp, delayed vibrato, pitch scoop, tremolo and a breath-noise path for winds.
     /// </summary>
     internal sealed class Synth : Inst
     {
-        public float Saw, Pulse, Tri, Sine, Sub;
+        public float Saw, Pulse, Tri, Sine;
         public double Pw = 0.5;
         public double[] Bars;
         public int Unison = 1;
@@ -33,7 +33,6 @@ namespace ArrowDynamics.Core
         public double Breath, BreathTune = 1.0, BreathQ = 2.0, Chiff;
         public double TremRate, TremDepth;
         public double Drive;
-        public bool BandPass;
 
         /// <summary>PolyBLEP residual for a unit step at phase 0.</summary>
         private static float Blep(float t, float dt)
@@ -58,7 +57,6 @@ namespace ArrowDynamics.Core
                 mul[u] = (float)Math.Pow(2, Detune * 0.5 * sp / 12);
             }
             float uni = (float)(1.0 / Math.Sqrt(u1));
-            double subPh = 0;
             var svf = new Svf();
             Svf bsv = null;
             if (Breath > 0 || Chiff > 0)
@@ -78,7 +76,7 @@ namespace ArrowDynamics.Core
             double tremPh = r.Next(), lfoPh = r.Next();
             float trem = 1f;
             int maxBar = Bars == null ? 0 : Math.Min(Bars.Length, (int)(sr * 0.45 / f0));
-            float fsaw = Saw, fpulse = Pulse, ftri = Tri, fsine = Sine, fsub = Sub, drive = (float)Drive;
+            float fsaw = Saw, fpulse = Pulse, ftri = Tri, fsine = Sine, drive = (float)Drive;
             for (int i = 0; i < n; i++)
             {
                 if ((i & 15) == 0)
@@ -124,15 +122,9 @@ namespace ArrowDynamics.Core
                         x += (float)lv * AudioDsp.SinW(q);
                     }
                 }
-                if (fsub != 0)
-                {
-                    subPh += dt * 0.5;
-                    if (subPh >= 1) subPh -= 1;
-                    x += fsub * AudioDsp.SinW(subPh);
-                }
                 if (drive > 0) x = AudioDsp.Sat(x * drive);
                 svf.Tick(x);
-                float y = BandPass ? svf.Band : svf.Low;
+                float y = svf.Low;
                 if (i < len)
                 {
                     if (i < attN) env += (1f - env) / (attN - i);
@@ -224,13 +216,12 @@ namespace ArrowDynamics.Core
     /// <summary>Two-operator FM voice (bells, vibraphone, glockenspiel, e-piano) with decaying index and optional tremolo.</summary>
     internal sealed class Fm : Inst
     {
-        public double Ratio = 1, Index = 1, IndexDecay = 0.4, IndexSustain, Attack = 0.002, Decay = 1.0, Sustain, TremRate, TremDepth;
-        public double Detune;   // Hz offset of a second carrier for gentle beating
+        public double Ratio = 1, Index = 1, IndexDecay = 0.4, Attack = 0.002, Decay = 1.0, TremRate, TremDepth;
         public double MaxSec = 3.0;
 
         public override int Length(int len, double midi, int sr)
         {
-            int nat = Sustain > 0 ? len : (int)(Math.Min(len / (double)sr, Decay * 6) * sr);
+            int nat = (int)(Math.Min(len / (double)sr, Decay * 6) * sr);
             return Math.Min(nat + (int)(Release * sr), (int)(MaxSec * sr)) + 2;
         }
 
@@ -238,8 +229,8 @@ namespace ArrowDynamics.Core
         {
             int n = Length(len, midi, sr) - 2;
             double fc = AudioDsp.MidiHz(midi), fm = fc * Ratio;
-            double pc = r.Next(), pm = r.Next(), p2 = r.Next(), tp = r.Next();
-            double dc = fc / sr, dm = fm / sr, d2 = (fc + Detune) / sr;
+            double pc = r.Next(), pm = r.Next(), tp = r.Next();
+            double dc = fc / sr, dm = fm / sr;
             int att = Math.Max(1, (int)(Attack * sr));
             int hold = Math.Min(len, n);
             double eMul = Math.Exp(-1.0 / (Decay * sr)), iMul = Math.Exp(-1.0 / (IndexDecay * sr));
@@ -255,18 +246,10 @@ namespace ArrowDynamics.Core
                     trem = (float)(1 - TremDepth * (0.5 + 0.5 * Math.Sin(AudioDsp.Tau * (TremRate * i / sr + tp))));
                 pm += dm; if (pm >= 1) pm -= 1;
                 pc += dc; if (pc >= 1) pc -= 1;
-                double ix = idx0 * (IndexSustain + (1 - IndexSustain) * ie);
-                double arg = pc + ix * AudioDsp.SinW(pm);
+                double arg = pc + idx0 * ie * AudioDsp.SinW(pm);
                 arg -= Math.Floor(arg);
                 double y = AudioDsp.SinW(arg);
-                if (Detune != 0)
-                {
-                    p2 += d2; if (p2 >= 1) p2 -= 1;
-                    double a2 = p2 + ix * AudioDsp.SinW(pm);
-                    a2 -= Math.Floor(a2);
-                    y = 0.5 * (y + AudioDsp.SinW(a2));
-                }
-                double env = Sustain + (1 - Sustain) * e;
+                double env = e;
                 if (i < att) env *= (double)i / att;
                 if (i >= hold) { relEnv *= rMul; env *= relEnv; }
                 if (i > n - fade) env *= (double)(n - i) / fade;
@@ -358,28 +341,28 @@ namespace ArrowDynamics.Core
 
         public Dk Kind => _kind;
 
-        private void Ensure(AudioRng r, int sr)
+        private void Ensure(int sr)
         {
             if (_cache != null) return;
             _cache = new float[3][];
             for (int v = 0; v < 3; v++)
             {
-                var rv = new AudioRng(r.NextU() + (uint)v * 977u);
+                var rv = new AudioRng((uint)_kind * 7919u + (uint)(_tune * 1000) + (uint)v * 977u + 13u);
                 _cache[v] = DrumSynth.Make(_kind, rv, sr, _tune * (1 + 0.012 * (v - 1)), v);
             }
         }
 
         public override int Length(int len, double midi, int sr)
         {
+            Ensure(sr);
             int m = 0;
-            if (_cache == null) return sr * 3;
             for (int v = 0; v < 3; v++) m = Math.Max(m, _cache[v].Length);
             return m;
         }
 
         public override int Play(float[] o, int len, double midi, float vel, float bend, AudioRng r, int sr)
         {
-            Ensure(r, sr);
+            Ensure(sr);
             int v = (_next + r.Int(2)) % 3;
             _next = v + 1;
             var s = _cache[v];
@@ -449,15 +432,15 @@ namespace ArrowDynamics.Core
                     Metal(o, r, sr, 1.0 * tune, 0.5, 0.022, 7000, 5500);
                     break;
                 case Dk.Ride:
-                    o = Buf(sr, 1.4);
-                    Metal(o, r, sr, 1.17 * tune, 0.42, 0.55, 5200, 3600);
+                    o = Buf(sr, 2.0);
+                    Metal(o, r, sr, 1.17 * tune, 0.42, 0.45, 5200, 3600);
                     Modal(o, r, sr, 0, 0.18, 0.3, new[] { 2350 * tune, 3410 * tune, 5170 * tune }, new[] { 1.0, 0.7, 0.4 }, new[] { 0.7, 0.5, 0.3 });
                     Noise(o, r, sr, 0, 0.03, 0.2, 0.0003, 0.006, 3, 6000, 1.2);
                     break;
                 case Dk.Crash:
-                    o = Buf(sr, 2.2);
-                    Metal(o, r, sr, 0.93 * tune, 0.6, 0.9, 6000, 3000);
-                    Noise(o, r, sr, 0, 2.0, 0.35, 0.002, 0.7, 3, 6500, 0.5);
+                    o = Buf(sr, 3.2);
+                    Metal(o, r, sr, 0.93 * tune, 0.6, 0.75, 6000, 3000);
+                    Noise(o, r, sr, 0, 3.0, 0.35, 0.002, 0.55, 3, 6500, 0.5);
                     break;
                 case Dk.Clap:
                     o = Buf(sr, 0.3);
@@ -572,7 +555,9 @@ namespace ArrowDynamics.Core
             }
             float p = AudioDsp.Peak(o);
             if (p > 0) AudioDsp.Scale(o, 0.9f / p);
-            AudioDsp.FadeEdges(o, 0, Math.Min(o.Length, sr / 200));
+            // never truncate a ringing tail: raised-cosine fade over the last third of the buffer
+            int fade = o.Length / 3;
+            for (int i = 0; i < fade; i++) o[o.Length - 1 - i] *= (float)(0.5 - 0.5 * Math.Cos(Math.PI * i / fade));
             return o;
         }
 

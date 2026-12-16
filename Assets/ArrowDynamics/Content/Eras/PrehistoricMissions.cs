@@ -5,8 +5,8 @@ namespace ArrowDynamics.Content
 {
     /// <summary>
     /// Era 2: "Prehistoric Problems". Twenty contracts for Oona, the only person for ten thousand
-    /// years in either direction who speaks in full sentences. Missions 1-6 live in
-    /// PrehistoricEarly, 7-12 in PrehistoricMiddle, 13-20 in PrehistoricLate.
+    /// years in either direction who speaks in full sentences. Missions 1-4 live in
+    /// PrehistoricEarly, 5-12 in PrehistoricMiddle, 13-20 in PrehistoricLate.
     /// </summary>
     public static class PrehistoricMissions
     {
@@ -28,6 +28,10 @@ namespace ArrowDynamics.Content
             PrehistoricLate.HotUnderTheCollar(),
             PrehistoricLate.BurningBridges(),
             PrehistoricLate.FireDrill(),
+            PrehistoricLate.EggTimer(),
+            PrehistoricLate.WinterQuarters(),
+            PrehistoricLate.CouncilOfWar(),
+            PrehistoricLate.UnreasonableDemands(),
         };
     }
 

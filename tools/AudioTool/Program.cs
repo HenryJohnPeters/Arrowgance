@@ -24,8 +24,8 @@ namespace ArrowDynamics.Tools
             ["medieval"] = ("D dorian", new[] { 2, 4, 5, 7, 9, 11, 0, 1 }),
             ["prehistoric"] = ("A minor pentatonic", new[] { 9, 0, 2, 4, 7 }),
             ["roman"] = ("C minor", new[] { 0, 2, 3, 5, 7, 8, 10, 11 }),
-            ["west"] = ("A major + blue notes", new[] { 9, 11, 1, 2, 4, 6, 8, 7, 0 }),
-            ["sixties"] = ("E minor", new[] { 4, 6, 7, 9, 11, 0, 2, 3 }),
+            ["west"] = ("A major + blue notes", new[] { 9, 11, 1, 2, 4, 6, 8, 7, 0, 3 }),
+            ["sixties"] = ("E minor", new[] { 4, 6, 7, 9, 11, 0, 2, 3, 10 }),
             ["future"] = ("F# minor", new[] { 6, 8, 9, 11, 1, 2, 4, 5 }),
         };
 
@@ -56,6 +56,7 @@ namespace ArrowDynamics.Tools
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
             if (doSfx) SfxAll(dir, wav, budget);
+            if (!any) Concurrency();
             if (doStings) Stings(dir, wav);
             if (doMusic) Music(dir, wav, budget, only);
 
@@ -104,6 +105,36 @@ namespace ArrowDynamics.Tools
             if (!Same(a1, a2)) Fail("SfxBank.Render is not deterministic");
             Console.WriteLine("   " + clips + " clips, total render " + total.ToString("F0") + " ms (budget " + SfxBudgetMs + "), slowest " + worstName + " " + worst.ToString("F1") + " ms");
             if (budget && total > SfxBudgetMs) Fail("SFX bank render " + total.ToString("F0") + " ms > " + SfxBudgetMs + " ms budget");
+            Console.WriteLine();
+        }
+
+        /// <summary>
+        /// Renders a mix of clips, stings and two tracks concurrently on worker threads and compares each, bit for bit, with a
+        /// sequential render: catches shared mutable state.
+        /// </summary>
+        private static void Concurrency()
+        {
+            var jobs = new List<Func<float[]>>();
+            foreach (Sfx s in Enum.GetValues(typeof(Sfx)))
+            {
+                Sfx sx = s;
+                jobs.Add(() => SfxBank.Render(sx, 1));
+            }
+            jobs.Add(() => MusicBank.RenderSting("victory"));
+            jobs.Add(() => MusicBank.RenderSting("boss_intro"));
+            jobs.Add(() => MusicBank.Render("future", false, 22050).samples);
+            jobs.Add(() => MusicBank.Render("medieval", true, 22050).samples);
+            var seq = new float[jobs.Count][];
+            for (int i = 0; i < jobs.Count; i++) seq[i] = jobs[i]();
+            var par = new float[jobs.Count][];
+            var sw = Stopwatch.StartNew();
+            System.Threading.Tasks.Parallel.For(0, jobs.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = 4 },
+                i => par[i] = jobs[i]());
+            int bad = 0;
+            for (int i = 0; i < jobs.Count; i++) if (!Same(seq[i], par[i])) bad++;
+            Console.WriteLine("== Concurrency: " + jobs.Count + " renders on 4 threads in " + sw.Elapsed.TotalMilliseconds.ToString("F0") +
+                              " ms, " + (bad == 0 ? "all identical to sequential renders" : bad + " DIFFER"));
+            if (bad > 0) Fail(bad + " renders differ when run concurrently (shared state?)");
             Console.WriteLine();
         }
 
@@ -365,7 +396,7 @@ namespace ArrowDynamics.Tools
             return sb.ToString();
         }
 
-        /// <summary>Chromagram (65-2100 Hz, 8192-point frames): share of energy in the expected pitch set and a Krumhansl key estimate.</summary>
+        /// <summary>Chromagram of tonal peaks (65-2100 Hz, 8192-point frames): share of energy in the expected pitch set and a Krumhansl key estimate.</summary>
         private static string Pitch(string name, string id, float[] x, int sr)
         {
             float[] m = Mono(x, 2);
@@ -373,17 +404,28 @@ namespace ArrowDynamics.Tools
             var chroma = new double[12];
             var re = new double[N];
             var im = new double[N];
+            var mag = new double[N / 2];
             for (int s = 0; s + N <= m.Length; s += N / 2)
             {
                 for (int i = 0; i < N; i++) { re[i] = m[s + i] * (0.5 - 0.5 * Math.Cos(2 * Math.PI * i / N)); im[i] = 0; }
                 Fft(re, im);
-                for (int k = 1; k < N / 2; k++)
+                for (int k = 0; k < N / 2; k++) mag[k] = Math.Sqrt(re[k] * re[k] + im[k] * im[k]);
+                // tonal peaks only: a local maximum standing well above the surrounding spectral floor (rejects drum/breath noise)
+                for (int k = 17; k < N / 2 - 17; k++)
                 {
                     double f = k * sr / (double)N;
                     if (f < 65 || f > 2100) continue;
-                    double mag = Math.Sqrt(re[k] * re[k] + im[k] * im[k]);
-                    int pc = (((int)Math.Round(12 * Math.Log(f / 440.0, 2)) + 69) % 12 + 12) % 12;
-                    chroma[pc] += mag;
+                    if (mag[k] <= mag[k - 1] || mag[k] < mag[k + 1]) continue;
+                    double floor = 0;
+                    for (int j = k - 16; j <= k + 16; j++) floor += mag[j];
+                    floor /= 33;
+                    if (mag[k] < 2.5 * floor) continue;
+                    // parabolic interpolation of the peak frequency
+                    double a = mag[k - 1], b = mag[k], c = mag[k + 1];
+                    double d = 0.5 * (a - c) / (a - 2 * b + c + 1e-12);
+                    double fp = (k + d) * sr / (double)N;
+                    int pc = (((int)Math.Round(12 * Math.Log(fp / 440.0, 2)) + 69) % 12 + 12) % 12;
+                    chroma[pc] += b;
                 }
             }
             double tot = 0;

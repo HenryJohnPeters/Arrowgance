@@ -147,8 +147,11 @@ namespace ArrowDynamics.Core
                 if (a.body == BodyKind.Dynamic)
                 {
                     const float inset = 0.12f;
-                    var probes = new[] { new V2(amin.x + inset, amin.y + inset), new V2(amax.x - inset, amin.y + inset), new V2(amin.x + inset, amax.y - inset), new V2(amax.x - inset, amax.y - inset) };
-                    if (Math.Abs(a.rot) < 1f)
+                    // Round pieces are probed on the circle itself: their bounding-box corners poke into a slope they rest on.
+                    var probes = a.shape == Shape.Circle
+                        ? new[] { a.pos + V2.FromAngle(45f, a.radius * 0.75f), a.pos + V2.FromAngle(135f, a.radius * 0.75f), a.pos + V2.FromAngle(225f, a.radius * 0.75f), a.pos + V2.FromAngle(315f, a.radius * 0.75f), a.pos + new V2(0f, -a.radius * 0.75f) }
+                        : new[] { new V2(amin.x + inset, amin.y + inset), new V2(amax.x - inset, amin.y + inset), new V2(amin.x + inset, amax.y - inset), new V2(amax.x - inset, amax.y - inset) };
+                    if (Math.Abs(a.rot) < 1f || a.shape == Shape.Circle)
                         foreach (var q in probes)
                             if (InSolid(q)) { r.Error("Piece '" + a.id + "' (" + (a.skin ?? a.mat.ToString()) + ") at " + a.pos + " overlaps terrain near " + q + "."); break; }
                 }

@@ -197,8 +197,9 @@ namespace ArrowDynamics.Core
             double k = big ? 0.72 : 1.0;
             Noise(o, r, 0, 0.08, 0.9, 0.0003, 0.02, 3, 1700 * k * pv, 900, 0.8);             // crack
             Noise(o, r, 0, len * 0.8, 1.0, 0.004, big ? 0.4 : 0.27, 1, 2600 * k * pv, big ? 70 : 120);   // fireball
-            Tone(o, 0, big ? 1.1 : 0.75, 96 * k * pv, big ? 27 : 33, 1.15, 0.005, big ? 0.42 : 0.28, 0, 0.7); // boom
-            if (big) Tone(o, 0.13, 0.9, 64 * pv, 25, 0.8, 0.01, 0.36, 0, 0.7);                // second thump
+            // boom: the pitch drop keeps its original speed, the body is left to decay fully instead of being cut off
+            Tone(o, 0, len, 96 * k * pv, big ? 27 : 33, 1.15, 0.005, big ? 0.42 : 0.28, 0, 0.7, 0, 0, big ? 1.1 : 0.75);
+            if (big) Tone(o, 0.13, len - 0.13, 64 * pv, 25, 0.8, 0.01, 0.36, 0, 0.7, 0, 0, 0.9);          // second thump
             Noise(o, r, 0.05, len - 0.1, 0.55, 0.16, big ? 0.5 : 0.33, 1, 190, 90);           // rolling rumble
             int grains = big ? 26 : 15;
             for (int i = 0; i < grains; i++)                                                 // debris

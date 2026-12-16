@@ -4,8 +4,8 @@ using static ArrowDynamics.Content.PrehistoricKit;
 namespace ArrowDynamics.Content
 {
     /// <summary>
-    /// Prehistoric missions 1-6. One idea each: stalactites, fire, rolling boulders, vines and
-    /// cages, the first proper tunnel, and a staircase that makes a forked arrow look clever.
+    /// Prehistoric missions 1-4. One idea each: stalactites, fire, rolling boulders, vines and
+    /// cages. The first proper tunnel and the rest follow in PrehistoricMiddle.
     /// </summary>
     public static class PrehistoricEarly
     {
