@@ -22,7 +22,7 @@ namespace ArrowDynamics.Content
             {
                 float cx = x0 + gap + w * (i + 0.5f);
                 var p = m.Box(Mat.Wood, cx, y - 0.25f, w - 0.06f, 0.25f).Flammable().Hp(18);
-                if (prev != null) m.Hinge(prev, p, cx - w * 0.5f, y - 0.125f);
+                if (prev != null) m.Hinge(prev, p, cx - w * 0.5f, y - 0.125f).Latched(); // rigid deck (see SetPieces.RopeBridge)
                 else first = p;
                 prev = p;
             }

@@ -110,7 +110,7 @@ namespace ArrowDynamics.Core
         }
 
         /// <summary>
-        /// Rope bridge of hinged planks between two fixed points at height y. Each end hangs from
+        /// Rope bridge of latched planks between two fixed points at height y. Each end hangs from
         /// a rope; cut either and the deck swings down. Returns the end ropes.
         /// </summary>
         public RopeRef[] RopeBridge(float x0, float x1, float y, int planks = 5)
@@ -123,7 +123,10 @@ namespace ArrowDynamics.Core
             {
                 float cx = l + gap + w * (i + 0.5f);
                 var p = Box(Mat.Wood, cx, y - 0.25f, w - 0.06f, 0.25f).Flammable().Hp(18);
-                if (prev != null) Hinge(prev, p, cx - w * 0.5f, y - 0.125f);
+                // Latched: a straight chain of free hinges cannot carry its own weight and would sag
+                // metres the moment anything woke it. Latched, the deck is rigid until a plank breaks
+                // or burns (its joints go with it) or an end rope is cut and it swings down whole.
+                if (prev != null) Hinge(prev, p, cx - w * 0.5f, y - 0.125f).Latched();
                 else first = p;
                 prev = p;
             }

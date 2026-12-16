@@ -394,7 +394,8 @@ namespace ArrowDynamics.Content
             var p1 = m.Prop("beam", 80, At(g, 80));
             var p2 = m.Prop("beam", 112, At(g, 112));
             var p3 = m.Prop("beam", 146, At(g, 146));
-            p1.Objective(); p2.Objective(); p3.Objective();
+            // Wedged under the roof: fixed in place (on the slope a free 0.4 m post topples at a nudge). They still burn.
+            p1.Objective().Static(); p2.Objective().Static(); p3.Objective().Static();
 
             // Fire-pits on rock steps before each prop, flames tall enough to fly through.
             m.Block(Mat.Stone, 68, At(g, 70) - 1, 72, At(g, 70) + 1.2f);

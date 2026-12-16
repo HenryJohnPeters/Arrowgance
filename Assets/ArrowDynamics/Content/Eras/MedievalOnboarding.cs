@@ -98,7 +98,8 @@ namespace ArrowDynamics.Content
 
             m.Ground(-10, 6, 34, 6, 38, 7, 110, 7);
             // Great hall: open archway on the left, tall roof, dais at the back.
-            m.Block(Mat.Stone, 44, 13, 46, 26);          // front wall above the arch
+            m.Block(Mat.Stone, 44, 13, 46, 19.8f);       // front wall above the arch...
+            m.Block(Mat.Stone, 44, 22.6f, 46, 26);       // ...with a glazed window to shoot through
             m.Block(Mat.Stone, 44, 25, 86, 27);          // roof
             m.Block(Mat.Stone, 84, 7, 86, 26);           // back wall
             m.Platform(Mat.Stone, 70, 84, 8.5f, 1.5f);   // dais

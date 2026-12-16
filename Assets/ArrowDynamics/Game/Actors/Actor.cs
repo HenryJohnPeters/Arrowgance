@@ -133,12 +133,17 @@ namespace ArrowDynamics.Game
             _hitboxes.Add(c);
         }
 
+        /// <summary>Clearance between an actor's feet and its ground (more than two contact skins).</summary>
+        public const float FootGap = 0.04f;
+
         private void BuildHitboxes()
         {
             float s = Info.scale;
+            // Feet stop FootGap short of the ground: a kinematic body that touches the dynamic
+            // platform it stands on shoves it down every step, and the ground-follow keeps it pushing.
             if (Info.rig == Rig.Humanoid)
             {
-                AddHitbox(BodyPart.Limb, new Vector2(0.42f * s, 0.78f * s), new Vector2(0f, 0.39f * s), false);
+                AddHitbox(BodyPart.Limb, new Vector2(0.42f * s, 0.78f * s - FootGap), new Vector2(0f, 0.39f * s + FootGap * 0.5f), false);
                 AddHitbox(BodyPart.Torso, new Vector2(0.5f * s, 0.56f * s), new Vector2(0f, 1.05f * s), false);
                 AddHitbox(BodyPart.Head, new Vector2(0.27f * s, 0f), new Vector2(0f, 1.55f * s), true);
                 if (def.shield) AddHitbox(BodyPart.Torso, new Vector2(0.16f * s, 1.15f * s), new Vector2((def.faceLeft ? -1f : 1f) * 0.46f * s, 1.1f * s), false, true);
@@ -146,7 +151,7 @@ namespace ArrowDynamics.Game
             else if (Info.rig == Rig.Quadruped)
             {
                 float f = def.faceLeft ? -1f : 1f;
-                AddHitbox(BodyPart.Limb, new Vector2(1.2f * s, 0.55f * s), new Vector2(0f, 0.28f * s), false);
+                AddHitbox(BodyPart.Limb, new Vector2(1.2f * s, 0.55f * s - FootGap), new Vector2(0f, 0.28f * s + FootGap * 0.5f), false);
                 AddHitbox(BodyPart.Torso, new Vector2(1.4f * s, 0.6f * s), new Vector2(0f, 0.8f * s), false);
                 AddHitbox(BodyPart.Head, new Vector2(0.3f * s, 0f), new Vector2(f * 0.95f * s, 0.95f * s), true);
             }
@@ -265,7 +270,21 @@ namespace ArrowDynamics.Game
                 Vector2 probe = pos + new Vector2(0f, 0.5f * Info.scale);
                 var wall = Physics2D.Raycast(probe, new Vector2(_dir, 0f), 0.6f * Info.scale + 0.2f, Layers.WorldMask);
                 bool ledge = !Physics2D.Raycast(pos + new Vector2(_dir * 0.7f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask);
-                if (wall.collider != null || (ledge && _state != State.March && _state != State.Freed))
+                // Patrols turn at props too, rather than bulldozing barrels and walking into live
+                // power cells. Marchers and the freed keep going: their route is the objective.
+                bool roaming = _state != State.March && _state != State.Freed;
+                bool prop = false;
+                if (roaming)
+                {
+                    // Look as far ahead as the body reaches (a hound's head is well forward) at knee and chest height.
+                    float reach = (Info.rig == Rig.Quadruped ? 1.3f : 0.6f) * Info.scale + 0.2f;
+                    foreach (float h in PropProbeHeights)
+                    {
+                        int n = Physics2D.Raycast(pos + new Vector2(0f, h * Info.scale), new Vector2(_dir, 0f), PropFilter, PropHits, reach);
+                        for (int i = 0; i < n && !prop; i++) prop = PropHits[i].rigidbody != _ground || PropHits[i].rigidbody == null;
+                    }
+                }
+                if (wall.collider != null || prop || (ledge && roaming))
                 {
                     _dir = -_dir;
                     if (_state == State.Patrol) { if (_dir > 0f) def.patrolMin = pos.x; else def.patrolMax = pos.x; }
@@ -298,6 +317,10 @@ namespace ArrowDynamics.Game
             }
             _rb.MovePosition(pos);
         }
+
+        private static readonly RaycastHit2D[] PropHits = new RaycastHit2D[4];
+        private static readonly float[] PropProbeHeights = { 0.3f, 0.8f };
+        private static readonly ContactFilter2D PropFilter = new ContactFilter2D { useLayerMask = true, layerMask = Layers.PieceMask, useTriggers = false };
 
         private float TerrainSpeed(Vector2 pos)
         {
@@ -671,6 +694,8 @@ namespace ArrowDynamics.Game
             if (piece == null || piece.rb == null) return;
             // Whatever we are standing on or riding is not attacking us.
             if (piece.rb == _ground || (def.on != null && piece.def.id == def.on)) return;
+            // Riding a vehicle on rails: other vehicles pass in their own lane, as they do on screen.
+            if (_ground != null && _ground.bodyType == RigidbodyType2D.Kinematic && piece.rb.bodyType == RigidbodyType2D.Kinematic) return;
             float speed = c.relativeVelocity.magnitude;
             Vector2 point = c.contactCount > 0 ? c.GetContact(0).point : (Vector2)Centre;
             Cause pc = piece.CurrentCause;

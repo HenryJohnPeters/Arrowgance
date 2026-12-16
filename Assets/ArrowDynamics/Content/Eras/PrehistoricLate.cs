@@ -172,7 +172,7 @@ namespace ArrowDynamics.Content
             {
                 float cx = l + gap + w * (i + 0.5f);
                 var p = m.Box(Mat.Wood, cx, y - 0.25f, w - 0.06f, 0.25f).Flammable().Hp(18);
-                if (prev != null) m.Hinge(prev, p, cx - w * 0.5f, y - 0.125f);
+                if (prev != null) m.Hinge(prev, p, cx - w * 0.5f, y - 0.125f).Latched(); // rigid deck (see SetPieces.RopeBridge)
                 else first = p;
                 prev = p;
             }
@@ -325,7 +325,7 @@ namespace ArrowDynamics.Content
 
             var g = new float[] { -10, 22, 30, 22, 36, 16, 60, 14, 112, 14, 116, 18, 270, 18 };
             m.Ground(g);
-            m.Wind(34, 16, 150, 58, 5, 0);
+            m.Wind(34, 23, 150, 58, 5, 0);   // above the ice-block wall: ice has no grip in a gale
             // The ice arch over the gate, and the overhang the hall and store shelter under.
             m.Solid(Mat.Ice, 117, 34, 132, 34, 133, 37, 116, 37);
             m.Solid(Mat.Ice, 176, 30, 240, 30, 252, 18, 270, 18, 270, 56, 210, 52, 186, 44);
@@ -459,8 +459,9 @@ namespace ArrowDynamics.Content
             var log1 = m.Prop("log", 172, Roll(g2, 172, 0.6f)).Rot(5);
             m.Prop("log", 173.3f, Roll(g2, 173.3f, 0.6f)).Rot(5);
             m.Prop("log", 174.6f, Roll(g2, 174.6f, 0.6f)).Rot(5);
-            m.Block(Mat.Stone, 167, At(g, 167) - 1, 168, At(g, 167) + 2.6f);
-            m.Rope(167, At(g, 167) + 2.2f, log1);
+            // Tied off uphill: the logs lean downhill on the lowest one, and the rope holds it back.
+            m.Block(Mat.Stone, 177.4f, At(g, 177.4f) - 1, 178.4f, At(g, 178.4f) + 2.6f);
+            m.Rope(177.9f, At(g, 177.9f) + 2.2f, log1);
 
             // What changes when he loses his temper.
             var lavaLeft = m.Lava(52.5f, 10, 84, 11.2f).Off();

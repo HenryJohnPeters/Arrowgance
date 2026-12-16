@@ -71,6 +71,7 @@ namespace ArrowDynamics.Game
             foreach (var p in pieces)
             {
                 var carrier = FindPiece(p.def.on);
+                if (carrier != null && carrier.mover != null && p.def.body == BodyKind.Dynamic) carrier.mover.cargo = true;
                 if (carrier == null || p.def.body == BodyKind.Dynamic) continue;
                 if (p.rb != null) { Destroy(p.rb); p.rb = null; }
                 p.transform.SetParent(carrier.transform, true);

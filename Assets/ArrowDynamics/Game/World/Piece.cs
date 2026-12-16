@@ -340,12 +340,22 @@ namespace ArrowDynamics.Game
                     SpreadFire();
                 }
             }
-            else if (Has(PieceFlags.Igniter))
+            else if (Has(PieceFlags.Igniter) && (rb == null || rb.bodyType != RigidbodyType2D.Dynamic || Upset()))
             {
-                // Open flames light flammables resting against them.
+                // Open flames light flammables resting against them. A loose flame (brazier, lamp,
+                // cauldron) stands safely where it was put until something knocks it over or moves it.
                 _spreadTimer -= dt;
                 if (_spreadTimer <= 0f) { _spreadTimer = 0.4f; SpreadFire(0.35f); }
             }
+        }
+
+        private bool _upset;
+
+        /// <summary>True once this piece has been tipped past 30 degrees or shifted 0.4 m from where it was placed.</summary>
+        private bool Upset()
+        {
+            if (!_upset && (Vector2.Distance(transform.position, def.pos.V()) > 0.4f || Mathf.Abs(Mathf.DeltaAngle(transform.eulerAngles.z, def.rot)) > 30f)) _upset = true;
+            return _upset;
         }
 
         private void SpreadFire(float reach = 1.2f)
@@ -437,11 +447,16 @@ namespace ArrowDynamics.Game
         private void OnCollisionEnter2D(Collision2D c)
         {
             if (destroyed) return;
-            float speed = c.relativeVelocity.magnitude;
+            // Closing speed along the contact normal: sliding along something (a crate on a moving
+            // flatcar, a barrel on a slope) is not an impact.
+            float speed = c.contactCount > 0 ? Mathf.Abs(Vector2.Dot(c.relativeVelocity, c.GetContact(0).normal)) : c.relativeVelocity.magnitude;
             if (speed < 1.2f) return;
 
             var other = c.collider.GetComponentInParent<Piece>();
             Vector2 point = c.contactCount > 0 ? c.GetContact(0).point : (Vector2)transform.position;
+            // Two kinematic bodies (vehicles on rails, riders, lifts) pass through each other: no impact.
+            var body = rb != null ? rb : GetComponentInParent<Rigidbody2D>();
+            if (body != null && body.bodyType == RigidbodyType2D.Kinematic && c.rigidbody != null && c.rigidbody.bodyType == RigidbodyType2D.Kinematic) return;
 
             // Hand the cause along: whatever was set in motion by the player passes that on to what it hits.
             if (other != null && other != this)

@@ -258,11 +258,13 @@ namespace ArrowDynamics.Game
     {
         public MoverDef def;
         public bool running;
+        /// <summary>Loose (dynamic) pieces ride on this vehicle: start and stop gently.</summary>
+        public bool cargo;
         public Vector2 Velocity { get; private set; }
 
         private Rigidbody2D _rb;
         private int _target = 1, _dir = 1;
-        private float _wait, _pausedUntil;
+        private float _wait, _pausedUntil, _v;
         private bool _done;
 
         public static Mover Create(MoverDef d, Piece piece)
@@ -280,22 +282,46 @@ namespace ArrowDynamics.Game
         private void FixedUpdate()
         {
             Velocity = Vector2.zero;
-            if (!running || _done || _rb == null || def.path == null || def.path.Length < 2 || Time.time < _pausedUntil) return;
+            if (!running || _done || _rb == null || def.path == null || def.path.Length < 2 || Time.time < _pausedUntil) { _v = 0f; return; }
             if (_wait > 0f) { _wait -= Time.fixedDeltaTime; return; }
 
             Vector2 pos = _rb.position, goal = def.path[_target].V();
-            float step = def.speed * Time.fixedDeltaTime;
             Vector2 to = goal - pos;
+            bool stops = MoverMotion.StopsAt(def, _target, _dir);
+            // Wake the cargo as we pull away (and now and then on the move): a sleeping crate is not
+            // carried by friction, the vehicle would slide out from under it.
+            if (_v == 0f || (_wakeTimer -= Time.fixedDeltaTime) <= 0f) { _wakeTimer = 0.5f; WakeCargo(); }
+            _v = MoverMotion.NextSpeed(_v, def.speed, stops ? to.magnitude : float.MaxValue, Time.fixedDeltaTime, cargo);
+            float step = _v * Time.fixedDeltaTime;
             if (to.magnitude <= step)
             {
                 _rb.MovePosition(goal);
                 Velocity = to / Mathf.Max(Time.fixedDeltaTime, 1e-5f);
+                if (stops) _v = 0f;
                 Advance();
             }
             else
             {
-                Velocity = to.normalized * def.speed;
+                Velocity = to.normalized * _v;
                 _rb.MovePosition(pos + to.normalized * step);
+            }
+        }
+
+        private float _wakeTimer;
+        private static readonly Collider2D[] Cargo = new Collider2D[32];
+
+        private void WakeCargo()
+        {
+            Bounds b = default; bool any = false;
+            foreach (var c in GetComponentsInChildren<Collider2D>()) { if (!any) { b = c.bounds; any = true; } else b.Encapsulate(c.bounds); }
+            if (!any) return;
+            Vector2 size = new Vector2(b.size.x + 0.2f, b.size.y + 3f);
+            Vector2 centre = new Vector2(b.center.x, b.center.y + 1.5f);
+            int n = Physics2D.OverlapBox(centre, size, 0f, new ContactFilter2D { useLayerMask = true, layerMask = Layers.PieceMask, useTriggers = false }, Cargo);
+            for (int i = 0; i < n; i++)
+            {
+                var r = Cargo[i] != null ? Cargo[i].attachedRigidbody : null;
+                if (r != null && r.bodyType == RigidbodyType2D.Dynamic && r.IsSleeping()) r.WakeUp();
             }
         }
 
@@ -421,8 +447,12 @@ namespace ArrowDynamics.Game
             var rb = other.attachedRigidbody;
             if (rb == null) return;
             if (def.kind == SwitchKind.PressurePlate && rb.bodyType == RigidbodyType2D.Dynamic && rb.mass < 0.4f) return;
-            if (def.kind == SwitchKind.Button && rb.linearVelocity.magnitude < 1.5f) return;
             var piece = other.GetComponentInParent<Piece>();
+            // A button on a moving vehicle is pressed by things moving relative to the vehicle, not by its cargo.
+            var carrier = GetComponentInParent<Piece>();
+            Vector2 carried = carrier != null && carrier.mover != null ? carrier.mover.Velocity : Vector2.zero;
+            Vector2 v = piece != null && piece.mover != null ? piece.mover.Velocity : rb.linearVelocity;
+            if (def.kind == SwitchKind.Button && (v - carried).magnitude < 1.5f) return;
             var actor = other.GetComponentInParent<Actor>();
             Cause cause = piece != null ? piece.CurrentCause : actor != null ? actor.LastCause : Cause.None;
             Trigger(cause);

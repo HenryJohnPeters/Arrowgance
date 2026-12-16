@@ -62,9 +62,15 @@ namespace ArrowDynamics.Content
         /// <summary>A railway carriage standing on rails at <paramref name="railY"/>.</summary>
         public static PieceRef Car(MissionBuilder m, float x, float railY) => m.Prop("train_car", x, railY);
 
-        /// <summary>A low flat wagon (8 × 1 m) for carrying cargo in the open.</summary>
+        /// <summary>A low flat wagon (8 × 1 m, with end stakes) for carrying cargo in the open.</summary>
         public static PieceRef Flatcar(MissionBuilder m, float x, float railY)
-            => m.Box(Mat.Wood, x, railY, 8f, 1f).Unbreakable().Kinematic();
+        {
+            var deck = m.Box(Mat.Wood, x, railY, 8f, 1f).Unbreakable().Kinematic();
+            // End stakes keep the cargo aboard when the train pulls away or brakes.
+            m.Box(Mat.Wood, x - 3.85f, railY + 1f, 0.3f, 0.6f).Static().Unbreakable().On(deck);
+            m.Box(Mat.Wood, x + 3.85f, railY + 1f, 0.3f, 0.6f).Static().Unbreakable().On(deck);
+            return deck;
+        }
 
         /// <summary>Sends a rake of cars the same distance along the rails so they stay coupled.</summary>
         public static void Roll(float speed, LoopMode mode, float dx, params PieceRef[] cars)

@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 
@@ -157,6 +158,14 @@ namespace ArrowDynamics.Core
                         foreach (var q in probes)
                             if (InSolid(q)) { r.Error("Piece '" + a.id + "' (" + (a.skin ?? a.mat.ToString()) + ") at " + a.pos + " overlaps terrain near " + q + "."); break; }
                 }
+                else
+                {
+                    // A fixed piece sunk wholly inside rock or a wall can never be seen or hit.
+                    var c = (amin + amax) * 0.5f;
+                    var corners = new[] { c, new V2(amin.x + 0.05f, amin.y + 0.05f), new V2(amax.x - 0.05f, amin.y + 0.05f), new V2(amin.x + 0.05f, amax.y - 0.05f), new V2(amax.x - 0.05f, amax.y - 0.05f) };
+                    if (corners.All(InSolid))
+                        r.Error("Piece '" + a.id + "' (" + (a.skin ?? a.mat.ToString()) + ") at " + a.pos + " is buried inside terrain: nothing can reach it.");
+                }
                 for (int j = i + 1; j < m.pieces.Count; j++)
                 {
                     var b = m.pieces[j];
@@ -168,6 +177,23 @@ namespace ArrowDynamics.Core
                     const float tol = 0.06f;
                     if (amin.x < bmax.x - tol && amax.x > bmin.x + tol && amin.y < bmax.y - tol && amax.y > bmin.y + tol)
                         r.Error("Pieces '" + a.id + "' (" + (a.skin ?? a.mat.ToString()) + ") and '" + b.id + "' (" + (b.skin ?? b.mat.ToString()) + ") overlap near " + a.pos + "; they will burst apart when the level starts.");
+                }
+            }
+
+            // Open flames light flammables within reach on their own (Game/World/Piece.cs SpreadFire, reach 0.35).
+            foreach (var f in m.pieces)
+            {
+                // Loose (dynamic) flames only spread once knocked over; fixed ones burn from the start.
+                if (!f.Has(PieceFlags.Igniter) || f.body == BodyKind.Dynamic) continue;
+                float reach = (f.shape == Shape.Circle ? f.radius : Math.Max(f.size.x, f.size.y) * 0.5f) + 0.35f;
+                foreach (var o in m.pieces)
+                {
+                    if (o == f || !o.Has(PieceFlags.Flammable)) continue;
+                    Geometry.Bounds(Geometry.Outline(o), out var omin, out var omax);
+                    float dx = Math.Max(Math.Max(omin.x - f.pos.x, 0f), f.pos.x - omax.x);
+                    float dy = Math.Max(Math.Max(omin.y - f.pos.y, 0f), f.pos.y - omax.y);
+                    if (dx * dx + dy * dy < reach * reach)
+                        r.Error("Flame '" + f.id + "' (" + (f.skin ?? f.mat.ToString()) + ") at " + f.pos + " will set fire to '" + o.id + "' (" + (o.skin ?? o.mat.ToString()) + ") by itself: keep flammables " + reach.ToString("0.00") + " m from its centre.");
                 }
             }
 
@@ -291,6 +317,18 @@ namespace ArrowDynamics.Core
                     if (!InSolid(a.pos + new V2(0f, -0.08f)) && !InSolid(a.pos + new V2(0f, -0.2f)) && !InSolid(a.pos + new V2(0f, -0.45f)) && !PieceBelow(m, a.pos, 0.6f))
                         r.Error(what + " at " + a.pos + " is not standing on anything (nearest surface must be within 0.45 m below the feet).");
                     if (InSolid(a.pos + new V2(0f, 0.3f))) r.Error(what + " has its feet sunk into terrain at " + a.pos + ".");
+                }
+                if (!info.flying)
+                {
+                    // Feet inside a prop: the actor snaps up onto it and kicks it on the first frame.
+                    var shin = a.pos + new V2(0f, 0.3f);
+                    foreach (var p in m.pieces)
+                    {
+                        if (p.Has(PieceFlags.Ghost) || p.Has(PieceFlags.Cage) || p.id == a.on) continue;
+                        Geometry.Bounds(Geometry.Outline(p), out var pmin, out var pmax);
+                        if (shin.x > pmin.x + 0.05f && shin.x < pmax.x - 0.05f && shin.y > pmin.y && shin.y < pmax.y)
+                        { r.Error(what + " at " + a.pos + " stands inside '" + p.id + "' (" + (p.skin ?? p.mat.ToString()) + ")."); break; }
+                    }
                 }
                 if (!string.IsNullOrEmpty(a.on) && pieces.TryGetValue(a.on, out var carrier))
                 {

@@ -47,7 +47,7 @@ namespace ArrowDynamics.Content
             // Banking hall: the card school round a dynamite crate, the counter, the clerk's desk.
             m.Prop("dynamite", 79, 7);
             m.Guard("west_heavy", 77.7f, 7).Sit().Bark("Boss said nobody gets past. Didn't mention arrows.");
-            m.Guard("west_heavy", 79, 7);
+            m.Guard("west_heavy", 81.9f, 7);                   // kibitzing, standing
             m.Guard("west_heavy", 80.3f, 7).Sit();
             m.Block(Mat.Wood, 85, 7, 85.6f, 8.4f);                // counter
             m.Prop("crate", 88.6f, 7);
