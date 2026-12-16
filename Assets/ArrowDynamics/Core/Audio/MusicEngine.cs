@@ -330,12 +330,12 @@ namespace ArrowDynamics.Core
 
         public double EchoStepsL = 3, EchoStepsR = 4, EchoFb = 0.32, EchoTone = 2600, EchoHp = 280;
         public double VerbSize = 1.0, VerbFb = 0.8, VerbDamp = 0.35, EchoToVerb = 0.3;
-        public double TargetRms = 0.135, Ceiling = 0.97, Knee = 0.68;
+        public double TargetRms = 0.125, Ceiling = 0.89, Knee = 0.6;
         public double AirDb = -2.5, AirHz = 5500, LowDb = 1.0, LowHz = 160, Lowpass = 11500, Highpass = 32;
 
         private readonly List<Part> _parts = new List<Part>();
         private int _chordBar;
-        private readonly List<Action<float[], float[], int>> _post = new List<Action<float[], float[], int>>();
+        private readonly List<Action<float[], int>> _post = new List<Action<float[], int>>();
 
         public Song(int sr, uint seed, double bpm, int spb, int bpb, int bars)
         {
@@ -402,8 +402,8 @@ namespace ArrowDynamics.Core
             if (_chordBarSplits != null && _chordBar != Bars) throw new FormatException("Chord progression has " + _chordBar + " bars, song has " + Bars);
         }
 
-        /// <summary>Registers a post-process applied to the dry mix (L, R, length) before effects (e.g. a stutter).</summary>
-        public void Post(Action<float[], float[], int> fx) { _post.Add(fx); }
+        /// <summary>Registers a post-process applied to the dry interleaved stereo mix (samples, frames) before effects (e.g. a stutter).</summary>
+        public void Post(Action<float[], int> fx) { _post.Add(fx); }
 
         /// <summary>Seconds from the song start to a (possibly fractional) step, with swing.</summary>
         public double Time(double step)
@@ -431,10 +431,12 @@ namespace ArrowDynamics.Core
             int sr = Sr;
             int body = LengthSamples;
             int n = Loop ? body : body + (int)(TailSec * sr);
-            var L = new float[n];
-            var R = new float[n];
-            var E = new float[n];
-            var V = new float[n];
+            // Parts mix straight into the interleaved output. The echo and reverb sends run at half rate: they are dark by design,
+            // and it halves both their cost and their memory.
+            int nh = (n + 1) / 2;
+            var o = new float[n * 2];
+            var E = new float[nh];
+            var V = new float[nh];
             // Parts render in small parallel batches (each worker owns a scratch buffer; instruments are per part), then mix
             // in part order, so the result does not depend on thread timing.
             int workers = Math.Max(1, Math.Min(Math.Min(Environment.ProcessorCount - 1, 3), _parts.Count));
@@ -452,34 +454,54 @@ namespace ArrowDynamics.Core
                         RenderDry(p0 + w, bufs[w], n, ref nb);
                         nbs[w] = nb;
                     });
-                for (int w = 0; w < cnt; w++) MixPart(p0 + w, bufs[w], L, R, E, V, n);
+                for (int w = 0; w < cnt; w++) MixPart(p0 + w, bufs[w], o, E, V, n);
             }
+            bufs = null;
+            nbs = null;
             StageMs[0] = sw.Elapsed.TotalMilliseconds;
-            foreach (var fx in _post) fx(L, R, n);
+            foreach (var fx in _post) fx(o, n);
             StageMs[1] = sw.Elapsed.TotalMilliseconds;
 
-            // ---- effects (pre-rolled over the end of the loop so their state at the start matches the end)
-            var echo = new StereoEcho(sr, EchoStepsL * StepSec, EchoStepsR * StepSec, EchoFb, EchoTone, EchoHp);
-            var verb = new Reverb(sr, VerbSize, VerbFb, VerbDamp);
-            int warm = Loop ? Math.Min(n, 8 * sr) : 0;
+            // ---- effects at half rate, pre-rolled over the end of the loop so their state at the start matches the end.
+            // Their stereo output overwrites the (already consumed) send buffers, then is interpolated back up into the mix.
+            int hr = sr / 2;
+            var echo = new StereoEcho(hr, EchoStepsL * StepSec, EchoStepsR * StepSec, EchoFb, EchoTone, EchoHp);
+            var verb = new Reverb(hr, VerbSize, VerbFb, VerbDamp);
+            int warm = Loop ? Math.Min(nh, 8 * hr) : 0;
             float etv = (float)EchoToVerb;
-            for (int i = n - warm; i < n; i++)
+            for (int j = nh - warm; j < nh; j++)
             {
-                echo.Tick(E[i], out float el, out float er);
-                verb.Tick(V[i] + (el + er) * etv, out _, out _);
+                echo.Tick(E[j], out float el, out float er);
+                verb.Tick(V[j] + (el + er) * etv, out _, out _);
+            }
+            for (int j = 0; j < nh; j++)
+            {
+                echo.Tick(E[j], out float el, out float er);
+                verb.Tick(V[j] + (el + er) * etv, out float vl, out float vr);
+                E[j] = el + vl;
+                V[j] = er + vr;
             }
             for (int i = 0; i < n; i++)
             {
-                echo.Tick(E[i], out float el, out float er);
-                verb.Tick(V[i] + (el + er) * etv, out float vl, out float vr);
-                L[i] += el + vl;
-                R[i] += er + vr;
+                int j = i >> 1;
+                float fl = E[j], fr = V[j];
+                if ((i & 1) == 1)
+                {
+                    int j2 = j + 1 < nh ? j + 1 : (Loop ? 0 : j);
+                    fl = 0.5f * (fl + E[j2]);
+                    fr = 0.5f * (fr + V[j2]);
+                }
+                o[2 * i] += fl;
+                o[2 * i + 1] += fr;
             }
-
+            E = null;
+            V = null;
             StageMs[2] = sw.Elapsed.TotalMilliseconds;
+
             // ---- master tone: rumble cut, a touch of warmth, softened air, gentle top
-            Master(L, n, warm);
-            Master(R, n, warm);
+            int warmFull = Loop ? Math.Min(n, 8 * sr) : 0;
+            Master(o, n, warmFull, 0);
+            Master(o, n, warmFull, 1);
 
             // ---- loudness and soft limiting. Loudness is measured through a 100 Hz high-pass (a rough K-weighting), so tracks
             // heavy in sub-bass are not left quieter in the midrange, where small speakers actually reproduce them.
@@ -489,21 +511,17 @@ namespace ArrowDynamics.Core
             var wr = Biquad.HighPass(Sr, 100, 0.707);
             for (int i = 0; i < n; i++)
             {
-                float hl = wl.Tick(L[i]), hr = wr.Tick(R[i]);
-                ss += hl * hl + hr * hr;
-                float a = Math.Abs(L[i]), b = Math.Abs(R[i]);
+                float l = o[2 * i], r = o[2 * i + 1];
+                float hl = wl.Tick(l), hrr = wr.Tick(r);
+                ss += hl * hl + hrr * hrr;
+                float a = Math.Abs(l), b = Math.Abs(r);
                 if (a > peak) peak = a;
                 if (b > peak) peak = b;
             }
             double rms = Math.Sqrt(ss / (2.0 * n));
-            float gain = rms > 1e-9 ? (float)Math.Min(TargetRms / rms, 1.35 / Math.Max(peak, 1e-9)) : 1f;
-            var o = new float[n * 2];
+            float gain = rms > 1e-9 ? (float)Math.Min(TargetRms / rms, 1.3 / Math.Max(peak, 1e-9)) : 1f;
             float knee = (float)Knee, ceil = (float)Ceiling;
-            for (int i = 0; i < n; i++)
-            {
-                o[2 * i] = AudioDsp.SoftLimit(L[i] * gain, knee, ceil);
-                o[2 * i + 1] = AudioDsp.SoftLimit(R[i] * gain, knee, ceil);
-            }
+            for (int i = 0; i < o.Length; i++) o[i] = AudioDsp.SoftLimit(o[i] * gain, knee, ceil);
             StageMs[3] = sw.Elapsed.TotalMilliseconds;
             return o;
         }
@@ -558,7 +576,8 @@ namespace ArrowDynamics.Core
             return Math.Sqrt(sum / Math.Max(1, act));
         }
 
-        private void MixPart(int p, float[] S, float[] L, float[] R, float[] E, float[] V, int n)
+        /// <summary>Gain-stages a rendered part to its level, pans it into the interleaved mix and feeds the half-rate sends.</summary>
+        private void MixPart(int p, float[] S, float[] o, float[] E, float[] V, int n)
         {
             var part = _parts[p];
             double rms = ActiveRms(S, n, out _);
@@ -566,7 +585,7 @@ namespace ArrowDynamics.Core
             float g = (float)(Math.Pow(10, part.Level / 20) / rms);
             double ang = (AudioDsp.Clamp(part.Pan, -1, 1) + 1) * Math.PI / 4;
             float gl = (float)Math.Cos(ang) * g * 1.4142f, gr = (float)Math.Sin(ang) * g * 1.4142f;
-            float ge = (float)part.Echo * g, gv = (float)part.Verb * g;
+            float ge = (float)part.Echo * g * 0.5f, gv = (float)part.Verb * g * 0.5f;
             int wd = (int)(part.WidthMs * 0.001 * Sr);
             for (int i = 0; i < n; i++)
             {
@@ -577,10 +596,10 @@ namespace ArrowDynamics.Core
                     int j = i - wd;
                     xr = j >= 0 ? S[j] : (Loop ? S[j + n] : 0f);
                 }
-                L[i] += x * gl;
-                R[i] += xr * gr;
-                E[i] += x * ge;
-                V[i] += x * gv;
+                o[2 * i] += x * gl;
+                o[2 * i + 1] += xr * gr;
+                E[i >> 1] += x * ge;
+                V[i >> 1] += x * gv;
             }
         }
 
@@ -604,14 +623,14 @@ namespace ArrowDynamics.Core
             return res;
         }
 
-        private void Master(float[] x, int n, int warm)
+        private void Master(float[] x, int n, int warm, int c)
         {
             var hp = Biquad.HighPass(Sr, Highpass, 0.707);
             var lo = Biquad.LowShelf(Sr, LowHz, LowDb);
             var air = Biquad.HighShelf(Sr, AirHz, AirDb);
             var lp = Biquad.LowPass(Sr, Math.Min(Lowpass, Sr * 0.42), 0.6);
-            for (int i = n - warm; i < n; i++) lp.Tick(air.Tick(lo.Tick(hp.Tick(x[i]))));
-            for (int i = 0; i < n; i++) x[i] = lp.Tick(air.Tick(lo.Tick(hp.Tick(x[i]))));
+            for (int i = n - warm; i < n; i++) lp.Tick(air.Tick(lo.Tick(hp.Tick(x[2 * i + c]))));
+            for (int i = 0; i < n; i++) x[2 * i + c] = lp.Tick(air.Tick(lo.Tick(hp.Tick(x[2 * i + c]))));
         }
     }
 

@@ -462,14 +462,14 @@ namespace ArrowDynamics.Core
         /// <summary>Malfunction: the slice at step repeats, each repeat a little slower and lower, like a skipping buffer.</summary>
         private static void Stutter(Song s, double step, double sliceSteps, int repeats)
         {
-            s.Post((L, R, n) =>
+            s.Post((o, n) =>
             {
                 int sr = s.Sr;
                 int a = (int)Math.Round(s.Time(step) * sr);
                 int len = Math.Max(64, (int)Math.Round((s.Time(step + sliceSteps) - s.Time(step)) * sr));
                 var sl = new float[len];
                 var sr2 = new float[len];
-                for (int i = 0; i < len; i++) { sl[i] = L[(a + i) % n]; sr2[i] = R[(a + i) % n]; }
+                for (int i = 0; i < len; i++) { int k = (a + i) % n; sl[i] = o[2 * k]; sr2[i] = o[2 * k + 1]; }
                 int fade = Math.Min(len / 4, sr / 400);
                 int total = len * repeats;
                 for (int k = 0; k < repeats; k++)
@@ -488,8 +488,8 @@ namespace ArrowDynamics.Core
                         // the original fades out under the first few milliseconds and back in over the last
                         float keep = j < fade ? 1f - j / (float)fade : (j >= total - fade ? (j - (total - fade)) / (float)fade : 0f);
                         int idx = (a + len + j) % n;
-                        L[idx] = L[idx] * keep + vl * w;
-                        R[idx] = R[idx] * keep + vr * w;
+                        o[2 * idx] = o[2 * idx] * keep + vl * w;
+                        o[2 * idx + 1] = o[2 * idx + 1] * keep + vr * w;
                     }
                 }
             });
@@ -498,14 +498,14 @@ namespace ArrowDynamics.Core
         /// <summary>Malfunction: a tape-stop - the mix slows to a halt over lenSteps, then the music cuts back in.</summary>
         private static void TapeStop(Song s, double step, double lenSteps)
         {
-            s.Post((L, R, n) =>
+            s.Post((o, n) =>
             {
                 int sr = s.Sr;
                 int a = (int)Math.Round(s.Time(step) * sr);
                 int len = (int)Math.Round((s.Time(step + lenSteps) - s.Time(step)) * sr);
                 var cl = new float[len];
                 var cr = new float[len];
-                for (int i = 0; i < len; i++) { cl[i] = L[(a + i) % n]; cr[i] = R[(a + i) % n]; }
+                for (int i = 0; i < len; i++) { int k = (a + i) % n; cl[i] = o[2 * k]; cr[i] = o[2 * k + 1]; }
                 int fade = sr / 200;
                 for (int i = 0; i < len; i++)
                 {
@@ -519,15 +519,15 @@ namespace ArrowDynamics.Core
                     if (i < fade) g *= i / (float)fade;
                     float keep = i < fade ? 1f - i / (float)fade : 0f;
                     int idx = (a + i) % n;
-                    L[idx] = L[idx] * keep + vl * g;
-                    R[idx] = R[idx] * keep + vr * g;
+                    o[2 * idx] = o[2 * idx] * keep + vl * g;
+                    o[2 * idx + 1] = o[2 * idx + 1] * keep + vr * g;
                 }
                 for (int i = 0; i < fade; i++)
                 {
                     int idx = (a + len + i) % n;
                     float w = i / (float)fade;
-                    L[idx] *= w;
-                    R[idx] *= w;
+                    o[2 * idx] *= w;
+                    o[2 * idx + 1] *= w;
                 }
             });
         }

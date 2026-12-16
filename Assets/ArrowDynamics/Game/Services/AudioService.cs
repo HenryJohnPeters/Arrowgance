@@ -16,7 +16,7 @@ namespace ArrowDynamics.Game
     /// </summary>
     public sealed class AudioService : MonoBehaviour
     {
-        private const string CacheVersion = "v3";
+        private const string CacheVersion = "v4";
         private const int Voices = 18;
 
         public sealed class LoopHandle
