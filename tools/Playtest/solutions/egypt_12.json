@@ -1,0 +1,33 @@
+{
+  "mission": "egypt_12",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 66.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "precarious colossus_head",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 42.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 86.84003,
+        "Y": 14.05
+      },
+      "steerStart": 2.0000002,
+      "route": null,
+      "why": "egy_priest head (steered)",
+      "lever": false
+    }
+  ]
+}

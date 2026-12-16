@@ -1,0 +1,33 @@
+{
+  "mission": "egypt_14",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 11,
+      "angle": 68,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 4.0091667,
+      "route": [
+        {
+          "X": 53.486927,
+          "Y": 33.76798
+        },
+        {
+          "X": 60.897728,
+          "Y": 14.047728
+        },
+        {
+          "X": 70,
+          "Y": 14.6
+        }
+      ],
+      "why": "rope r9 (routed) (timed)",
+      "lever": true
+    }
+  ]
+}

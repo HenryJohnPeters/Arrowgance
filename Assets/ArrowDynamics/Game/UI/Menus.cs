@@ -164,7 +164,7 @@ namespace ArrowDynamics.Game
             UiKit.Btn(col, "Records", BtnStyle.Wood, () => Game.Flow.Achievements(), "icon_star").RT().At(1f, 1f, 0f, -310f, 300f, 120f);
             UiKit.Btn(col, "Tailor & Trader", BtnStyle.Dark, () => Game.Flow.Shop(), "icon_shop", 34).RT().At(0.5f, 1f, 0f, -450f, 620f, 110f);
 
-            int stars = profile.TotalStars, max = EraCatalog.TotalMissions * 3;
+            int stars = profile.TotalStars, max = profile.OwnedMissionCount * 3;
             var progress = UiKit.Txt(Root, stars + " / " + max + " ★     " + profile.RelicCount + " relics", 34, UiKit.Cream, Font3.Bold, TextAnchor.MiddleRight, true);
             progress.RT().At(1f, 0f, -40f, 30f, 800f, 60f);
             var tagline = UiKit.Txt(Root, "Fire recklessly. Steer responsibly.", 34, UiKit.Cream.WithA(0.85f), Font3.Title, TextAnchor.MiddleRight, true);
@@ -351,7 +351,7 @@ namespace ArrowDynamics.Game
 
         protected override void Build()
         {
-            Backdrop.Create(Root, EraCatalog.All[EraCatalog.All.Count - 1], 0.55f);
+            Backdrop.Create(Root, EraCatalog.LastLaunchEra, 0.55f);
             _roll = UiKit.Rect(Root, "roll").At(0.5f, 0f, 0f, -200f, 1400f, 2600f);
             string text =
                 "<size=90>Arrow Dynamics</size>\n<size=56>Hood Behaviour</size>\n\n\n" +

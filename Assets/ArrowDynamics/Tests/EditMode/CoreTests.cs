@@ -243,15 +243,118 @@ namespace ArrowDynamics.Tests
         public void Load() => ContentRegistry.EnsureLoaded();
 
         [Test]
-        public void TheCampaignHasSixErasOfTwentyEndingInBosses()
+        public void TheLaunchCampaignHasSixErasAndEveryEraTwentyEndingInABoss()
         {
-            Assert.AreEqual(6, EraCatalog.All.Count);
+            int launch = 0, premium = 0;
             foreach (var era in EraCatalog.All)
             {
                 Assert.AreEqual(20, era.Missions.Length, era.id);
                 Assert.AreEqual(MissionType.Boss, era.Missions[19].type, era.id);
+                if (era.Premium) premium++; else launch++;
             }
-            Assert.AreEqual(120, EraCatalog.TotalMissions);
+            Assert.AreEqual(6, launch, "the launch campaign");
+            Assert.GreaterOrEqual(premium, 1, "The Extended Warranty");
+            Assert.AreEqual(20 * EraCatalog.All.Count, EraCatalog.TotalMissions);
+            Assert.AreEqual(120, new Profile().OwnedMissionCount, "a new player owns the launch campaign only");
+        }
+
+        [Test]
+        public void PremiumErasFollowTheLaunchCampaignOnTheirOwnTrack()
+        {
+            var all = EraCatalog.All;
+            bool seenPremium = false;
+            foreach (var era in all)
+            {
+                if (era.Premium) { seenPremium = true; Assert.AreEqual(Balance.PackWarranty, era.pack, era.id); }
+                else Assert.IsFalse(seenPremium, era.id + " is a launch era listed after a premium one");
+                var next = EraCatalog.Next(era.id);
+                if (next != null) Assert.AreEqual(era.Premium, next.Premium, era.id + " chains across tracks");
+            }
+            Assert.AreSame(all[0], EraCatalog.FirstLaunchEra);
+            Assert.IsNull(EraCatalog.Next(EraCatalog.LastLaunchEra.id), "the story ends at the launch campaign's last boss");
+            Assert.IsNull(EraCatalog.Previous(EraCatalog.Get("egypt")), "Pyramid Schemes opens the premium track");
+        }
+
+        [Test]
+        public void PremiumErasNeedThePackAndTheFirstBoss()
+        {
+            var egypt = EraCatalog.Get("egypt");
+            var first = EraCatalog.FirstLaunchEra;
+
+            var p = new Profile();
+            Assert.IsFalse(p.Owns(egypt));
+            Assert.IsFalse(p.OwnsProduct(Balance.ProductWarranty));
+            p.GrantProduct(Balance.ProductWarranty);
+            Assert.IsTrue(p.OwnsProduct(Balance.ProductWarranty));
+            Assert.IsTrue(p.Owns(egypt));
+            Assert.AreEqual(140, p.OwnedMissionCount);
+            Assert.IsFalse(p.IsEraUnlocked(egypt), "the pack alone does not open it");
+            Assert.IsFalse(p.IsMissionUnlocked(egypt.Missions[0]));
+            foreach (var m in first.Missions) p.CompleteMission(m, new MissionStats { score = 1000 });
+            Assert.IsTrue(p.IsEraUnlocked(egypt));
+            Assert.IsTrue(p.IsMissionUnlocked(egypt.Missions[0]));
+            Assert.IsFalse(p.IsMissionUnlocked(egypt.Missions[1]));
+
+            // Beating the first boss without the pack opens only the next launch era.
+            var q = new Profile();
+            foreach (var m in first.Missions) q.CompleteMission(m, new MissionStats { score = 1000 });
+            Assert.IsFalse(q.IsEraUnlocked(egypt));
+            Assert.AreEqual(EraCatalog.Next(first.id).Missions[0], q.Frontier());
+        }
+
+        [Test]
+        public void TheFrontierSkipsErasThePlayerCannotPlay()
+        {
+            var egypt = EraCatalog.Get("egypt");
+            var p = new Profile();
+            p.GrantProduct(Balance.ProductWarranty);
+            // Every launch era beaten: the frontier moves on to the premium track rather than stopping.
+            foreach (var era in EraCatalog.All)
+                if (!era.Premium)
+                    foreach (var m in era.Missions) p.CompleteMission(m, new MissionStats { score = 1000 });
+            Assert.AreEqual(egypt.Missions[0], p.Frontier());
+        }
+
+        [Test]
+        public void DailyNeverPicksAnEraThePlayerNoLongerOwns()
+        {
+            var egypt = EraCatalog.Get("egypt");
+            var p = new Profile();
+            p.GrantProduct(Balance.ProductWarranty);
+            foreach (var m in EraCatalog.FirstLaunchEra.Missions) p.CompleteMission(m, new MissionStats());
+            foreach (var m in egypt.Missions) p.CompleteMission(m, new MissionStats());
+            bool sawEgypt = false;
+            for (int day = 0; day < 200; day++) sawEgypt |= DailyChallenge.For(day, p).mission.eraId == "egypt";
+            Assert.IsTrue(sawEgypt, "owned premium contracts are in the daily pool");
+
+            // A refunded pack, or one not yet restored on a new device.
+            p.data.unlocks.Remove(Balance.PackWarranty);
+            var q = new Profile(p.data);
+            Assert.IsFalse(q.Owns(egypt));
+            for (int day = 0; day < 200; day++) Assert.AreNotEqual("egypt", DailyChallenge.For(day, q).mission.eraId);
+        }
+
+        [Test]
+        public void PremiumBowsAreSidegradesAndEarnedTrailsAreNotForSale()
+        {
+            var magrail = Balance.Bow("magrail");
+            foreach (var era in EraCatalog.All)
+            {
+                if (!era.Premium || era.rewardBow == null) continue;
+                var b = Balance.Bow(era.rewardBow);
+                Assert.AreEqual(era.id, b.era);
+                Assert.LessOrEqual(b.power, magrail.power, b.id);
+                Assert.LessOrEqual(b.penetration, magrail.penetration, b.id);
+                Assert.LessOrEqual(b.quiver, 2, b.id);
+                Assert.IsTrue(b.power < 1f || b.steering < 1f || b.focus < 1f || b.regen < 1f || b.penetration < 1f, b.id + " has no drawback");
+            }
+
+            var p = new Profile();
+            p.AddCoins(1000000);
+            Assert.IsNotNull(Balance.Trail("sandstorm").earnedBy);
+            Assert.IsFalse(p.BuyCosmetic("trail:sandstorm"));
+            Assert.IsFalse(p.IsUnlocked("trail:sandstorm"));
+            Assert.IsTrue(EraCatalog.Get("egypt").rewards.ContainsValue("trail:sandstorm"));
         }
 
         [Test]

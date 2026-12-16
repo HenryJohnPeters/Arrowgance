@@ -126,6 +126,17 @@ namespace ArrowDynamics.Core
             H("future", "fut_clerk", "Citizen", 10, 0, false, false, 0.97f, 1.4f, "Is that... wood?", "My insurance doesn't cover archery.");
             Add(new ActorInfo { era = "future", id = "fut_overseer", name = "OSWALD, Regional Efficiency Manager", hp = 90, points = 2000, helmet = true, armour = true, machine = true, scale = 1.5f, speed = 0.9f, deathBlast = 4f, barks = new[] { "YOUR PERFORMANCE REVIEW IS OVERDUE.", "ARCHERY WAS DEPRECATED NINE CENTURIES AGO." } });
             Q("future", "fut_hound", "K-9000", 26, 320, 0.95f, 4.2f, true);
+
+            // ------------------------------------------------------------------ egypt (premium)
+            H("egypt", "egy_labourer", "Labourer", 10, 0, false, false, 0.97f, 1.4f, "I only carry the stones.", "That's not in the quarry rules.");
+            H("egypt", "egy_medjay", "Medjay Guard", 12, 120, false, false, 1f, 1.6f, "Halt, in the name of the Vizier!", "This was meant to be a quiet posting.");
+            H("egypt", "egy_archer", "Temple Archer", 10, 120, false, false, 1f, 1.5f, "A bow? How very southern of you.");
+            H("egypt", "egy_overseer", "Overseer", 12, 150, false, false, 1.03f, 1.4f, "Lift with your backs!", "I'll have you on the next obelisk.");
+            H("egypt", "egy_priest", "Priest", 10, 180, false, false, 1f, 1.2f, "The gods did not foresee this.", "That is sacrilege. Probably.");
+            H("egypt", "egy_scribe", "Scribe", 10, 0, false, false, 0.95f, 1.3f, "Please mind the ink.", "I shall have to write this down.");
+            H("egypt", "egy_bodyguard", "Vizier's Bodyguard", 22, 220, true, true, 1.1f, 1.2f, "The Vizier is not receiving visitors.", "Bronze, friend. All the way down.");
+            H("egypt", "egy_vizier", "Vizier Merenkau", 70, 1500, true, true, 1.3f, 1.0f, "I have built a pyramid. You have built a grudge.", "The Pharaoh need never know.");
+            Q("egypt", "egy_croc", "Nile Crocodile", 45, 550, 1.4f, 2.4f);
         }
     }
 }

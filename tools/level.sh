@@ -5,7 +5,7 @@
 #   tools/level.sh Medieval render out 7   write out/medieval_07.svg (omit the number for all 20)
 #   tools/level.sh all catalog             list props, decor and actors
 #   tools/level.sh all stats               one line per mission
-# Era names: Medieval Prehistoric Roman West Sixties Future
+# Era names: Medieval Prehistoric Roman West Sixties Future Egypt
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 era="${1:-all}"; shift || true

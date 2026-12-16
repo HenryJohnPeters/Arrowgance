@@ -127,8 +127,35 @@ function future() {
   return seal('#0f1e3c', e);
 }
 
+function egypt() {
+  const e = [], E = ERA.egypt, lapis = E.accent, sand = '#e2c58c', stoneLo = '#b48a52';
+  // dusk sky over the river, the sun disc with its rays behind the apex
+  e.push(rect(20, 150, 216, 40, { fill: '#5a7fe0', opacity: 0.55 }));
+  for (let i = 0; i < 11; i++) { const a = (200 + i * 14) * Math.PI / 180; e.push(pathD(`M${n(128 + Math.cos(a - 0.05) * 50)},${n(84 + Math.sin(a - 0.05) * 50)} L${n(128 + Math.cos(a) * 92)},${n(84 + Math.sin(a) * 92)} L${n(128 + Math.cos(a + 0.05) * 50)},${n(84 + Math.sin(a + 0.05) * 50)} Z`, { fill: T.goldLight, opacity: 0.55 })); }
+  e.push(circle(128, 84, 44, Ps(T.gold)), circle(128, 84, 34, { fill: T.goldLight, opacity: 0.55 }), hi('M96,70 A34,34 0 0 1 112,52', 4, 0.6));
+  // the Nile and its far bank
+  e.push(rect(20, 196, 216, 50, { fill: '#3f8f88', stroke: OUTLINE, strokeWidth: 3.5 }), pathD('M40,212 h26 M90,222 h34 M150,210 h30 M190,226 h22', { fill: 'none', stroke: '#9fd6cc', strokeWidth: 3, strokeLinecap: 'round' }));
+  // the pyramid: a lit front face, a shaded flank, a gilded capstone
+  e.push(pathD('M128,62 L34,198 H184 Z', Ps(sand)), pathD('M128,62 L184,198 H222 Z', Ps(stoneLo)));
+  e.push(pathD('M62,158 H158 M48,178 H170 M80,132 H146 M96,108 H138', { fill: 'none', stroke: stoneLo, strokeWidth: 2.5, opacity: 0.7, strokeLinecap: 'round' }));
+  e.push(pathD('M128,62 L113,84 H137 Z', Ps(T.gold, { strokeWidth: 3 })), pathD('M128,62 L137,84 H146 Z', Ps(T.goldDark, { strokeWidth: 3 })), hi('M122,74 L127,67', 2.5, 0.8));
+  // the watching eye on the face (wedjat): brow, lidded eye with lapis iris, cheek mark and spiral
+  const ex = 112, ey = 148;
+  e.push(pathD(`M${ex - 26},${ey - 15} Q${ex},${ey - 24} ${ex + 26},${ey - 15}`, { fill: 'none', stroke: OUTLINE, strokeWidth: 6, strokeLinecap: 'round' }));
+  e.push(pathD(`M${ex - 26},${ey} Q${ex},${ey - 18} ${ex + 26},${ey} Q${ex},${ey + 13} ${ex - 26},${ey} Z`, Ps('#fbf3dc', { strokeWidth: 3.5 })));
+  e.push(circle(ex + 1, ey - 2, 8.5, { fill: lapis, stroke: OUTLINE, strokeWidth: 3 }), circle(ex + 1, ey - 2, 3.5, { fill: OUTLINE }), circle(ex - 2, ey - 5, 2, { fill: '#fff', opacity: 0.9 }));
+  e.push(pathD(`M${ex + 26},${ey} H${ex + 40}`, { fill: 'none', stroke: OUTLINE, strokeWidth: 5, strokeLinecap: 'round' }));
+  e.push(pathD(`M${ex - 6},${ey + 8} L${ex - 8},${ey + 30}`, { fill: 'none', stroke: OUTLINE, strokeWidth: 5, strokeLinecap: 'round' }));
+  e.push(pathD(`M${ex + 8},${ey + 7} C${ex + 10},${ey + 22} ${ex + 24},${ey + 30} ${ex + 30},${ey + 22} C${ex + 34},${ey + 16} ${ex + 26},${ey + 12} ${ex + 22},${ey + 18}`, { fill: 'none', stroke: OUTLINE, strokeWidth: 5, strokeLinecap: 'round' }));
+  // palms on the far bank
+  const fronds = [-160, -120, -80, -40, -5].map(a => tf(pathD('M0,0 C8,-6 18,-5 27,3 C17,2 8,3 0,4 Z', Ps(E.leaf, { strokeWidth: 2.5 })), `rotate(${a})`)).join('');
+  for (const [x, s] of [[208, 1], [48, 0.8]]) e.push(tf(oline('M0,0 C2,-14 2,-26 -2,-38', '#7a5a34', 5, 3) + tf(fronds, 'translate(-2 -38)'), `translate(${x} 198) scale(${s})`));
+  return seal(lapis, e);
+}
+
 const SEALS = {
   era_medieval: { svg: medieval, size: [256, 256] }, era_prehistoric: { svg: prehistoric, size: [256, 256] }, era_roman: { svg: roman, size: [256, 256] },
   era_west: { svg: west, size: [256, 256] }, era_sixties: { svg: sixties, size: [256, 256] }, era_future: { svg: future, size: [256, 256] },
+  era_egypt: { svg: egypt, size: [256, 256] },
 };
 module.exports = { SEALS, seal };

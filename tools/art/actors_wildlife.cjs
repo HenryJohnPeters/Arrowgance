@@ -4,8 +4,8 @@
 //           the frame centre (32,32); frames alternate while flying, frame 1 flashes briefly while perched.
 //           Perching birds: frame 0 = wings folded (perched / tuck), frame 1 = wings raised (flap).
 //           Always-airborne kinds (pterosaur, dragonfly, vulture, mini_drone): frame 0 = up, frame 1 = down.
-//   ground  (rabbit, chicken, lizard, goat, armadillo, rattlesnake, alley_cat, rat, cleaner_bot) pivot at
-//           (32,60): feet on y = 60. Frame 0 = idle, frame 1 = moving (hop / stride / slither).
+//   ground  (rabbit, chicken, lizard, goat, armadillo, rattlesnake, alley_cat, rat, cleaner_bot, ibis, scarab,
+//           desert_cat) pivot at (32,60): feet on y = 60. Frame 0 = idle, frame 1 = moving (hop / stride / slither).
 // Outlines are 2.5 px (small sprites); sizes are a little larger than life so they read at game zoom.
 const L = require('./lib.cjs');
 const A = require('./actors_lib.cjs');
@@ -315,6 +315,64 @@ const W = {
     o.eyeSvg = K => glow(15, -13.5, 5, '#38e8d0', 0.6) + dot(15, -13.5, 2.8, OUTLINE) + dot(15, -13.5, 1.8, '#38e8d0');
     o.extra = (K, pose) => K.limb('M8,-18L4,-25', '#8d99a8', 1.4) + dot(4, -26, 2.6, OUTLINE) + dot(4, -26, 1.6, '#f04a8a');
     return sheet(perchBird(o, 'perch', 0.86, 32, 35), perchBird(o, 'up', 0.86, 32, 35));
+  },
+  // ---------------------------------------------------------------- egypt
+  // Sacred ibis: white body, bare black head and neck, long down-curved bill, black plumes. A wader, so a
+  // ground critter: frame 0 stands, frame 1 strides with the bill down, probing.
+  ibis: () => {
+    const wh = '#f4f0e6', bk = '#2a2228', K = kit(1), { s, ln, limb, eye, hl, at } = K;
+    const bird = (st) => [
+      st ? limb('M-2,-16L-8,-1M4,-16L8,-1', bk, 1.8) : limb('M-1,-16L-2,-1M5,-16L6,-1', bk, 1.8),
+      st ? ln('M-12,0h7M5,0h8', bk, 2) : ln('M-6,0h7M3,0h8', bk, 2),
+      s('M-11,-24Q-21,-20 -23,-10Q-17,-14 -9,-17Z', bk, { op: 0, inner: ln('M-12,-20L-20,-12', '#5a5060', 1.4) }),
+      s(P.blob([[-13, -22], [-6, -31], [6, -32], [13, -25], [9, -17], [-6, -15], [-12, -17]]), wh, { inner: ln('M-6,-24Q0,-21 7,-24M-4,-20Q2,-17 8,-20', '#c8c0b0', 1.5) + F('M-14,-22L-4,-19L-8,-14L-14,-16Z', bk, 0.85), hi: hl('M-6,-29Q0,-31 6,-30') }),
+      st ? limb('M10,-27Q20,-30 24,-22', bk, 3.4) : limb('M10,-28Q16,-36 13,-44', bk, 3.4),
+      st ? s(P.ell(26, -19, 4.2, 3.8), bk, { op: 0 }) : s(P.ell(14, -47, 4.4, 4), bk, { op: 0 }),
+      st ? limb('M29,-18Q34,-12 32,-2', bk, 1.8) : limb('M18,-48Q28,-47 30,-36', bk, 1.8),
+      st ? dot(27, -20.5, 1.2, '#e8dcc0') : dot(15.5, -48.5, 1.2, '#e8dcc0'),
+    ].join('');
+    return sheet(at(bird(0), 30, 60), at(bird(1), 26, 60));
+  },
+  // Scarab rolling its ball of dung: frame 0 resting beside it, frame 1 pushing (the ball's marks turn).
+  scarab: () => {
+    const c = '#26303e', sheen = '#5a9ab8', ball = '#8a6a44', K = kit(1), { s, ln, limb, eye, hl, at } = K;
+    const dung = (x, a) => tr(s(P.ell(0, -8, 8), ball, { inner: rot(ln('M-5,-10l3,2M2,-4l3,-2M-2,-14l2,3', shade(ball, -0.35), 1.4), a, 0, -8), hi: hl('M-4,-12q2,-2 5,-2', 1.6, 0.4) }), x, 0);
+    const beetle = (push) => {
+      const legs = push ? limb('M-4,-6L-8,0M0,-6L-1,0M5,-8L10,-14M6,-6L11,-7', c, 1.4) : limb('M-5,-4L-8,0M0,-4L0,0M5,-4L8,0', c, 1.4);
+      return [legs,
+        s(P.blob([[-10, -5], [-8, -11], [0, -13], [7, -10], [9, -5], [0, -3]]), c, { inner: ln('M-1,-13L-1,-4', '#10141c', 1.4), hi: hl('M-6,-10Q-2,-12 2,-12', 1.6, 0.5) + F(P.ell(-4, -9, 3, 1.6), sheen, 0.55) }),
+        s('M7,-10L12,-11L13,-7L9,-5Z', c, { op: 0, sw: 2 }), s('M12,-11l3,-3l1,2l-2,2ZM13,-8l3,0l-1,2Z', c, { op: 0, sw: 1.6 }),
+      ].join('');
+    };
+    return sheet(at(dung(16, 0) + beetle(0), 26, 60), at(dung(19, 40) + rot(beetle(1), -14, -8, 0), 22, 60));
+  },
+  // Desert cat: a sandy wildcat with big ears, a ringed tail, and the temple's gold earring.
+  desert_cat: () => {
+    const c = '#d8b47a', dk = '#9a7442', lt = '#f4e4c0', K = kit(1), { s, ln, eye, hl, at } = K;
+    const leg = (x, a, far) => tr(rot(s(P.cap(0, 0, 0, 14, 3.4, 3), far ? shade(c, -0.22) : c, { op: 0, inner: F(P.rr(-5, 12, 10, 6), lt) + ln('M-4,5h8', dk, 1.2) }), a, 0, 0), x, 0);
+    const headD = P.blob([[-6, -6], [0, -9], [7, -7], [9, -1], [5, 4], [-4, 4], [-8, -1]]);
+    const catHead = (x, y) => tr([
+      s('M-7,-5L-7,-18L1,-8Z', c, { op: 0, sw: 2, inner: F('M-6,-8L-6,-14L-2,-8Z', '#e8b0a0') }), s('M1,-8L7,-18L8,-5Z', c, { op: 0, sw: 2 }),
+      s(headD, c, { op: 0.15, inner: ln('M-2,-8l1,3M1,-8l0,3M3,-8l-0.5,3', dk, 1.3) }),
+      F(P.ell(5, 1, 4, 3), lt), dot(9, -0.5, 1.3, '#c87060'), ln('M8,2l6,-1M8,3l6,1', '#f4efe4', 0.9),
+      dot(3, -3, 1.9, '#9ac840') + dot(3.3, -3, 0.8, OUTLINE), ln('M0.5,-3.5l-2,1.5', OUTLINE, 1),
+      dot(-5, 2, 1.6, '#e2b648'),
+    ].join(''), x, y);
+    const tail = d => D(d, OUTLINE, 7.5) + D(d, c, 2.5) + D(d, dk, 2.5, 1).replace('stroke-linecap="round"', 'stroke-dasharray="2.5 3.5" stroke-linecap="butt"');
+    const sitting = [
+      tail('M-10,-1Q-23,-1 -22,-9Q-21,-14 -17,-14'), dot(-17, -14, 2, OUTLINE),
+      s(P.blob([[-13, 2], [-12, -10], [-4, -20], [5, -20], [8, -10], [6, 2]]), c, { inner: ln('M-10,-6l5,-2M-11,-1l5,-2M-2,-14l4,-1', dk, 1.6) + F(P.ell(5, -8, 4, 9), lt), hi: hl('M-8,-12Q-4,-18 2,-18') }),
+      s(P.rr(1, -6, 5, 8, 2.5), c, { op: 0 }),
+      catHead(5, -22),
+    ].join('');
+    const walking = [
+      leg(-11, 0, 1), leg(10, 16, 1),
+      tail('M-15,-8Q-26,-10 -26,-22'), dot(-26, -22, 2, OUTLINE),
+      s(P.blob([[-16, -6], [-8, -11], [8, -11], [14, -6], [12, 2], [-14, 2]]), c, { inner: ln('M-8,-10l2,5M-2,-11l2,5M4,-11l2,5', dk, 1.6) + F(P.ell(0, 3, 12, 3), lt), hi: hl('M-8,-9h12') }),
+      leg(-9, 20), leg(12, -8),
+      catHead(16, -12),
+    ].join('');
+    return sheet(at(sitting, 32, 58), at(walking, 30, 44));
   },
 };
 

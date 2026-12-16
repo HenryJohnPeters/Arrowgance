@@ -45,11 +45,12 @@ namespace ArrowDynamics.Core
             A("no_focus_10", "Old-Fashioned", "Complete 10 contracts without slowing time.", Stat.NoFocusClears, 10, 600),
             A("perfect_30", "Attention To Detail", "Earn three stars on 30 contracts.", Stat.PerfectRuns, 30, 1000),
             A("stars_180", "Half The Sky", "Earn 180 stars.", Stat.TotalStars, 180, 1000),
-            A("stars_360", "Completionist. Seek Help.", "Earn every star.", Stat.TotalStars, 360, 5000),
+            A("stars_360", "Completionist. Seek Help.", "Earn 360 stars.", Stat.TotalStars, 360, 5000),
             A("relics_20", "Light Fingers", "Find 20 relics.", Stat.Relics, 20, 600),
-            A("relics_120", "Curator", "Find every relic.", Stat.Relics, 120, 3000),
+            A("relics_120", "Curator", "Find 120 relics.", Stat.Relics, 120, 3000),
             A("bosses_1", "Regime Change", "Defeat your first era boss.", Stat.BossesDefeated, 1, 400),
-            A("bosses_6", "Historically Significant", "Defeat all six era bosses.", Stat.BossesDefeated, 6, 3000),
+            A("bosses_6", "Historically Significant", "Defeat six era bosses.", Stat.BossesDefeated, 6, 3000),
+            A("boss_egypt", "Ahead of Schedule", "Entomb Vizier Merenkau.", Stat.BossOf("egypt"), 1, 1000),
             A("dailies_7", "Regular", "Complete 7 daily contracts.", Stat.DailiesCompleted, 7, 700),
             A("focus_600", "Time Well Spent", "Spend 10 minutes in slow motion.", Stat.FocusSeconds, 600, 400),
             A("distance_42195", "Marathon", "Fly arrows a total of 42,195 metres.", Stat.Distance, 42195, 1000),
@@ -105,8 +106,11 @@ namespace ArrowDynamics.Core
         {
             var pool = new List<MissionDef>();
             foreach (var era in EraCatalog.All)
+            {
+                if (!profile.Owns(era)) continue; // a refunded or unrestored pack never comes back as a daily
                 foreach (var m in era.Missions)
                     if (profile.IsCompleted(m.id) && m.tutorial == null) pool.Add(m);
+            }
             if (pool.Count == 0) return null;
 
             var rng = new Rng(day * 7919 + 17);

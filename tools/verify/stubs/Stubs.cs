@@ -22,7 +22,7 @@ namespace ArrowDynamics.Core
     public sealed class MusicTrack { public float[] samples; public int sampleRate; public int channels; public float bpm; public float seconds; }
     public static class MusicBank
     {
-        public static readonly string[] Tracks = { "menu", "medieval", "prehistoric", "roman", "west", "sixties", "future" };
+        public static readonly string[] Tracks = { "menu", "medieval", "prehistoric", "roman", "west", "sixties", "future", "egypt" };
         public static MusicTrack Render(string id, bool intense = false, int sampleRate = 32000) => new MusicTrack { samples = new float[64], sampleRate = sampleRate, channels = 2, bpm = 100, seconds = 1 };
         public static float[] RenderSting(string id) => new float[64];
     }

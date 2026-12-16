@@ -186,6 +186,12 @@ namespace ArrowDynamics.Game
             if (era.departure.Count > 0) yield return Talk(era, era.departure);
             Game.Audio.Sting("era_complete");
             var next = EraCatalog.Get(nextEraId);
+            if (next == null && era.Premium)
+            {
+                // The last premium era so far: back to the timeline; the credits belong to the launch story.
+                Timeline(era.id);
+                yield break;
+            }
             if (next == null)
             {
                 // The last era: roll the credits.

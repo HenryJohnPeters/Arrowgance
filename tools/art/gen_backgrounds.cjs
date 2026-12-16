@@ -10,8 +10,9 @@ const U = require('./env_util.cjs');
 const K = require('./env_bg_kit.cjs');
 const A = require('./env_bg_a.cjs');
 const B = require('./env_bg_b.cjs');
+const C = require('./env_bg_c.cjs');
 
-const BUILD = { medieval: A.medieval, prehistoric: A.prehistoric, roman: A.roman, west: B.west, sixties: B.sixties, future: B.future };
+const BUILD = { medieval: A.medieval, prehistoric: A.prehistoric, roman: A.roman, west: B.west, sixties: B.sixties, future: B.future, egypt: C.egypt };
 const LAYERS = ['far', 'mid', 'near'];
 const MAX_KB = 400;
 

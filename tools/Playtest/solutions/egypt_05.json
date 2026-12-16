@@ -1,0 +1,20 @@
+{
+  "mission": "egypt_05",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 5,
+      "angle": 48.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "precarious obelisk",
+      "lever": true
+    }
+  ]
+}

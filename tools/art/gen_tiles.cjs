@@ -1,5 +1,6 @@
 // Seamless fills: nine material tiles, and per era a ground body, a structure/rock body and a
-// 256x64 surface strip.   node tools/art/gen_tiles.cjs
+// 256x64 surface strip.   node tools/art/gen_tiles.cjs [era ...]
+// With era names, only those eras' tiles (and previews) are written; the materials are skipped.
 // Tiles are deliberately LOW CONTRAST and unlined: the runtime draws outlines over them.
 // Everything is wrapped at ±256 so shapes crossing an edge reappear on the other side; the
 // surface strips reuse their era's ground body underneath so they sit on it without a join.
@@ -15,9 +16,9 @@ const E = (x, y, rx, ry, fill, o = {}) => L.ellipse(x, y, rx, ry, { fill, ...o }
 const SB = (d, stroke, w, o = {}) => S(d, stroke, w, { strokeLinecap: 'butt', ...o });
 
 const TS = 256;
-const ERAS = ['medieval', 'prehistoric', 'roman', 'west', 'sixties', 'future'];
+const ERAS = ['medieval', 'prehistoric', 'roman', 'west', 'sixties', 'future', 'egypt'];
 // Ground/rock/surface colours as EraDefs.cs has them (lib.ERA carries ground and rock too).
-const TOP = { medieval: '#5F8F3C', prehistoric: '#6E7A2C', roman: '#B89A68', west: '#C88A4C', sixties: '#55555F', future: '#3A566E' };
+const TOP = { medieval: '#5F8F3C', prehistoric: '#6E7A2C', roman: '#B89A68', west: '#C88A4C', sixties: '#55555F', future: '#3A566E', egypt: '#D8B878' };
 
 // ---------------------------------------------------------------- texture kit
 /** Irregular rounded patch. */
@@ -180,6 +181,14 @@ const TERRAIN = {
     }
     return [shade(b, -0.25), s];
   },
+  egypt() {            // Nile-bank sand over silt: wind ripples, a few pebbles and potsherds
+    const b = ERA.egypt.ground, r = rng('tr-egy'); let s = mottle('tr-egy', b, 10, 0.06, 28, 60);
+    [[18, 40, 0.06], [92, 118, -0.05], [160, 182, 0.07], [214, 236, -0.04]].forEach(([y1, y2, t], i) => { s += band(y1, y2, 4, 1 + (i % 2), i * 1.1, shade(b, t), { opacity: 0.6 }); });
+    for (const [y, k] of [[10, 3], [58, 2], [74, 3], [132, 2], [146, 3], [198, 2], [250, 3]]) s += SB(wavy(y, 2.5, k, y * 0.1), shade(b, -0.16), 1.5, { opacity: 0.45 }) + SB(wavy(y + 3, 2.5, k, y * 0.1), shade(b, 0.18), 1.2, { opacity: 0.4 });
+    for (let i = 0; i < 7; i++) s += pebble(r, r.range(0, TS), r.range(0, TS), r.range(3, 7), mix(b, ERA.egypt.rock, 0.5));
+    for (let i = 0; i < 4; i++) { const x = r.range(0, TS), y = r.range(0, TS), w = r.range(7, 11); s += P(`M${n(x)},${n(y)} l${n(w)},${n(-w * 0.25)} l${n(-w * 0.2)},${n(w * 0.7)}Z`, mix(b, '#b8603a', 0.55), { opacity: 0.8 }); }
+    return [b, s + speckle('tr-egy-s', [shade(b, -0.2), shade(b, 0.22)], 50, 1, 2.2, 0.45)];
+  },
 };
 
 // ---------------------------------------------------------------- era structure bodies
@@ -221,6 +230,12 @@ const ROCK = {
       s += (i + j) % 2 ? `<g>${[0, 1, 2, 3].map(k => R(x + 80, y + 26 + k * 9, 24, 4, shade(b, -0.25), {}, 2)).join('')}</g>` : P(`M${x + 22},${y + 104} l12,-12 h10 l-12,12Z M${x + 42},${y + 104} l12,-12 h10 l-12,12Z`, shade(b, 0.16), { opacity: 0.6 });
     }
     return [shade(b, -0.3), s];
+  },
+  egypt() {            // dressed sandstone and limestone ashlar, chisel-dressed, the odd mason's mark
+    const b = ERA.egypt.rock, r = rng('rk-egy'); let s = masonry('rk-egy', b, 4, 2, { tint: 0.04, gap: 3, round: 1.5, hi: 0.12, split: 0.25, cols2: [mix(b, '#ece2c8', 0.45), shade(b, -0.08)] });
+    for (let i = 0; i < 26; i++) { const x = r.range(0, TS), y = r.range(0, TS), a = r.range(-0.3, 0.3); s += S(`M${n(x)},${n(y)} l${n(Math.cos(a + 1.2) * 6)},${n(Math.sin(a + 1.2) * 6)}`, shade(b, -0.18), 1.3, { opacity: 0.45 }); }
+    for (const [x, y] of [[40, 30], [176, 160]]) s += S(`M${x - 5},${y + 6} L${x},${y - 6} L${x + 5},${y + 6} M${x - 7},${y} h14`, mix(b, '#b8442e', 0.5), 1.6, { opacity: 0.55 });
+    return [shade(b, -0.16), s + speckle('rk-egy-s', [shade(b, -0.2), shade(b, 0.16)], 30, 1, 2, 0.4) + cracks('rk-egy-c', shade(b, -0.24), 2, 34, 1.6, 0.4)];
   },
 };
 
@@ -275,6 +290,20 @@ const SURFACE = {
     for (let x = 32; x < TS; x += 128) s += R(x - 14, 25, 28, 3, a, { opacity: 0.35 }, 1.5);
     return s;
   },
+  egypt() {            // drifted sand lip with halfa-grass tufts
+    const c = TOP.egypt, r = rng('tp-egy'), g = '#8a9a52'; let lip = 'M0,-2';
+    for (let x = 0; x <= TS; x += 8) lip += ` L${x},${n(14 + 4 * Math.sin(x * 2 * Math.PI / TS * 2 + 0.6) + 2.5 * Math.sin(x * 2 * Math.PI / TS * 5))}`;
+    lip += ` L${TS},-2Z`;
+    let s = P(lip, '#2a1408', { opacity: 0.22, transform: 'translate(0,5)' }) + P(lip, c);
+    for (const x of [40, 132, 206]) s += P(`M${x - 11},14 Q${x},${n(r.range(26, 34))} ${x + 11},14Z`, c);
+    s += SB(wavy(7, 1.5, 3, 0.2), shade(c, -0.14), 1.5, { opacity: 0.5 }) + R(0, -2, TS, 5, shade(c, 0.22), { opacity: 0.7 });
+    for (const x0 of [18, 88, 170, 236]) {            // dry halfa grass drooping over the lip
+      let t = ''; for (let k = 0; k < 7; k++) { const x = x0 + r.range(-8, 8), h = r.range(12, 22), lean = (k % 2 ? 1 : -1) * r.range(3, 9); t += S(`M${n(x)},${n(r.range(1, 5))} q${n(lean * 0.6)},${n(h * 0.35)} ${n(lean)},${n(h)}`, [g, shade(g, -0.2), '#b8a45c'][k % 3], 2.2); }
+      s += `<g>${P(`M${x0 - 10},6 Q${x0},-2 ${x0 + 10},6Z`, shade(g, -0.25), { opacity: 0.8 })}${t}</g>`;
+    }
+    for (let i = 0; i < 5; i++) s += pebbleFlat(r.range(0, TS), r.range(6, 11), r.range(2.5, 4), r.range(1.6, 2.4), shade(c, -0.2));
+    return s;
+  },
 };
 function pebbleFlat(x, y, rx, ry, col) { return `<g>${E(x + 1, y + 1.5, rx, ry, shade(col, -0.3), { opacity: 0.5 })}${E(x, y, rx, ry, col)}${E(x - rx * 0.2, y - ry * 0.3, rx * 0.5, ry * 0.35, shade(col, 0.22), { opacity: 0.5 })}</g>`; }
 
@@ -283,6 +312,7 @@ const tileSvg = ([base, inner], h = TS) => L.svg(TS, h, R(0, 0, TS, h, base) + w
 const stripSvg = (era) => { const [base, inner] = TERRAIN[era](); return L.svg(TS, 64, R(0, 0, TS, 64, base) + wrapEach(inner, TS, TS) + wrapEach(SURFACE[era](), TS)); };
 
 async function main() {
+  const want = process.argv.slice(2).filter(a => ERAS.includes(a)), eras = want.length ? want : ERAS;
   fs.mkdirSync(U.SCRATCH, { recursive: true });
   const made = []; let bad = 0;
   const emit = async (name, svg, w, h, tileY) => {
@@ -293,8 +323,8 @@ async function main() {
     console.log(`${ok ? 'ok  ' : 'WARN'} ${name}.png ${w}x${h} ${U.kb(f)} KB  seam x ${sx.seam.toFixed(2)}/${sx.worst.toFixed(2)}${sy ? `  y ${sy.seam.toFixed(2)}/${sy.worst.toFixed(2)}` : ''}`);
     made.push({ name, file: f });
   };
-  for (const m of Object.keys(MATERIAL)) await emit(m, tileSvg(MATERIAL[m]()), TS, TS, true);
-  for (const era of ERAS) {
+  if (!want.length) for (const m of Object.keys(MATERIAL)) await emit(m, tileSvg(MATERIAL[m]()), TS, TS, true);
+  for (const era of eras) {
     await emit(`terrain_${era}`, tileSvg(TERRAIN[era]()), TS, TS, true);
     await emit(`rock_${era}`, tileSvg(ROCK[era]()), TS, TS, true);
     await emit(`terrain_${era}_top`, stripSvg(era), TS, 64, false);
@@ -304,9 +334,10 @@ async function main() {
   const img = (name, x, y, w, h) => `<image href="${by[name]}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
   const label = (x, y, t) => `<text x="${x + 6}" y="${y + 16}" font-family="sans-serif" font-size="13" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${t}</text>`;
   let s = '', i = 0; const cell = 396, sc = 0.5, t = TS * sc;
-  for (const m of Object.keys(MATERIAL)) { const ox = (i % 5) * cell + 6, oy = Math.floor(i / 5) * cell + 6; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) s += img(m, ox + a * t, oy + b * t, t, t); s += label(ox, oy, m + ' (3x3)'); i++; }
-  await L.render(L.svg(cell * 5, cell * 2, `<rect width="100%" height="100%" fill="#6d7a86"/>` + s), path.join(U.SCRATCH, 'tiles_materials.png'));
-  for (const half of [ERAS.slice(0, 3), ERAS.slice(3)]) {
+  if (!want.length) for (const m of Object.keys(MATERIAL)) { const ox = (i % 5) * cell + 6, oy = Math.floor(i / 5) * cell + 6; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) s += img(m, ox + a * t, oy + b * t, t, t); s += label(ox, oy, m + ' (3x3)'); i++; }
+  if (!want.length) await L.render(L.svg(cell * 5, cell * 2, `<rect width="100%" height="100%" fill="#6d7a86"/>` + s), path.join(U.SCRATCH, 'tiles_materials.png'));
+  for (let c0 = 0; c0 < eras.length; c0 += 3) {
+    const half = eras.slice(c0, c0 + 3);
     s = ''; const RW = 1480, RH = 420;
     half.forEach((era, k) => {
       const oy = k * RH + 10;

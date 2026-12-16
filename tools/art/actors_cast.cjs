@@ -102,6 +102,42 @@ const ROBO = {
 };
 const roboLimb = (col, joint, r) => ({ col, joint, r, inner: D('M-14,10h28', OUTLINE, 1.5) });
 
+
+// ---------------------------------------------------------------- egypt bits
+const LINEN = '#f2ead6', LINEN_D = '#d6c9a8', WIGC = '#1c1a26', BRONZE = '#c9953a', TURQ = '#3aa8a0';
+/** Egyptian bob wig: covers the ears, square fringe, strands down the back. */
+const wig = (c = WIGC) => ({
+  back: S(P.blob([[-20, -48], [-31, -30], [-31, -6], [-20, 3], [-7, -1], [-3, -24], [-6, -42]]), c, { inner: D('M-27,-30v22M-21,-36v34M-15,-38v34M-9,-38v30', shade(c, 0.35), 1.6, 0.7) }),
+  front: S(H.arcShape(150, 338, [[25, -36], [14, -39], [3, -38], [-2, -30], [-3, -12], [-10, -2]], 28), c, { inner: D('M-14,-46l-6,14M-4,-52l-5,16M8,-54l-3,14M18,-50l-2,10', shade(c, 0.35), 1.6, 0.6) }) + HL('M-12,-48q8,-6 16,-5', 2.5, 0.25),
+});
+/** Linen khat headcloth gathered into a bag at the back of the neck. */
+const khat = (c = LINEN) => ({
+  back: S(P.blob([[-16, -42], [-30, -34], [-36, -16], [-30, -2], [-18, -6], [-12, -24]]), c, { inner: D('M-30,-12q6,-6 14,-4', shade(c, -0.3), 1.6) }),
+  front: S(H.arcShape(158, 340, [[27, -36], [12, -39], [-2, -35], [-7, -24], [-13, -10]], 28.5), c, { inner: D('M-20,-30q10,-14 24,-20M-10,-24q8,-12 18,-18', shade(c, -0.25), 1.6) }) + D('M-3,-36Q12,-40 27,-36', shade(c, -0.35), 2),
+});
+/** Medjay: red headband with a single upright feather. */
+const medjayBand = c => { const hb = GEAR.headband(c); return { back: feather(-12, -44, -18, 34, '#f4efe4', 8) + S(P.ell(-20, -62, 3, 4), '#3a2a22', { sw: 1.5, op: 0 }) + hb.back, front: hb.front }; };
+/** Bronze helmet with a striped headcloth falling behind the neck. */
+const bronzeHelm = () => { const h = GEAR.openHelm({ metal: BRONZE, trim: GOLDP, cheek: true, neck: false, nasal: false }); const cloth = 'M-20,-34L-34,-4L-22,4L-8,-18Z';
+  return { back: S(cloth, LINEN, { inner: D('M-30,-16l14,8M-27,-23l14,8M-24,-30l14,8M-33,-9l14,8', ERA.egypt.accent, 3) }) + h.back, front: h.front + S(P.ell(2, -55, 5, 3.5), GOLDP, { sw: 2.5, op: 0 }) + D('M-16,-44q8,-4 14,-5M-20,-38q12,-4 22,-5', shade(BRONZE, -0.3), 1.6) }; };
+/** The Vizier's tall flat-topped headdress: lapis with gold bands, two plumes, a sun disc. */
+const vizierCrown = () => ({
+  back: feather(-8, -86, -14, 36, '#f4efe4', 9) + feather(4, -87, 6, 38, '#f4efe4', 9),
+  front: S('M-24,-38L-21,-86Q2,-94 25,-86L28,-38Q2,-46 -24,-38Z', ERA.egypt.accent, { inner: F('M-30,-58L40,-58L40,-51L-30,-51Z', GOLDP) + F('M-30,-76L40,-76L40,-70L-30,-70Z', GOLDP) + D('M-30,-58h70M-30,-51h70M-30,-76h70M-30,-70h70', OUTLINE, 1.5) + D('M-12,-88v50M2,-90v50M16,-88v50', shade(ERA.egypt.accent, -0.3), 1.5), hi: HL('M-17,-80L-18,-48', 3, 0.35) })
+    + S('M-26,-36Q2,-46 30,-36L30,-30Q2,-40 -26,-30Z', GOLDP, { sw: 2.5, op: 0 }) + S(P.ell(12, -63, 6.5), '#c8402a', { sw: 2.5, op: 0, hi: HL('M8,-65q2,-3 5,-3', 1.5, 0.6) }),
+});
+/** Kohl wing behind the near eye (a dot-eye face, just made up). */
+const kohl = D('M5.5,-25.5L-0.5,-23', OUTLINE, 2.2);
+/** Broad collar (wesekh) on the shoulders: gold with turquoise and lapis rows and bead drops. */
+const collar = (wide = 1) => g => { const dy = 18 * wide;
+  return S(`M${g.xl - 2},-4Q${g.cx},${dy + 6} ${g.xr + 2},-4L${g.xr - 7},-4Q${g.cx},${dy - 8} ${g.xl + 7},-4Z`, GOLDP, { sw: 2.5, op: 0.15, inner: D(`M${g.xl},-1Q${g.cx},${dy + 2} ${g.xr},-1`, TURQ, 3) + D(`M${g.xl + 3},-3Q${g.cx},${dy - 3} ${g.xr - 3},-3`, ERA.egypt.accent, 3) }) + [0.2, 0.35, 0.5, 0.65, 0.8].map(t => { const x = g.xl - 2 + (g.xr - g.xl + 4) * t, y = -4 + (dy + 10) * 2 * t * (1 - t) * 1.6; return dot(x, y + 1, 2.2, ERA.egypt.accent); }).join(''); };
+/** Shendyt kilt: linen with a pleated front apron. */
+const kilt = (len = 64, o = {}) => ({ len, col: o.col || LINEN, folds: false, flare: o.flare ?? 3, hem: o.hem, over: [g => F(P.poly([[g.cx - 3, 46], [g.cx + 11, 46], [g.cx + 17, len + 4], [g.cx - 9, len + 4]]), o.apron || LINEN_D) + D(`M${g.cx - 3},46L${g.cx - 9},${len + 4}M${g.cx + 11},46L${g.cx + 17},${len + 4}`, OUTLINE, 1.6) + D(`M${g.cx + 1},50l-2,${len - 50}M${g.cx + 4},50l0,${len - 50}M${g.cx + 7},50l2,${len - 50}`, shade(o.apron || LINEN_D, -0.25), 1.4)] });
+/** Bronze scale armour (clipped inside the torso). */
+const scaleMail = (c = BRONZE, y1 = 44) => g => { let s = F(P.rr(-40, -10, 90, y1 + 10), c); for (let y = -6, k = 0; y < y1; y += 6.5, k++) for (let x = -38 + (k % 2) * 4; x < 46; x += 8) s += D(`M${x - 4},${y}Q${x - 4},${y + 6} ${x},${y + 7}Q${x + 4},${y + 6} ${x + 4},${y}`, shade(c, -0.42), 1.5) + dot(x - 1.5, y + 2, 1, '#fff3c0', 0.6); return s + D(`M-40,${y1}h90`, OUTLINE, 2); };
+/** Priest's leopard-skin sash over the left shoulder. */
+const leopard = g => F(P.poly([[g.xl - 6, -8], [g.xl + 13, -8], [g.xr + 8, 38], [g.xr + 8, 60], [g.xl - 6, 12]]), '#d8a848') + [[g.xl + 2, 4], [g.xl + 10, 12], [g.cx - 2, 18], [g.cx + 6, 28], [g.xr - 6, 38], [g.xr, 48], [g.xl + 4, 18], [g.cx + 10, 40]].map(q => dot(q[0], q[1], 2.6, '#6a4220') + dot(q[0] + 0.5, q[1] + 0.3, 1.1, '#e8c070')).join('') + D(`M${g.xl + 13},-8L${g.xr + 8},38M${g.xl - 6},12L${g.xr + 8},60`, OUTLINE, 2);
+
 // ---------------------------------------------------------------- the cast
 const med = ERA.medieval, pre = ERA.prehistoric, rom = ERA.roman, west = ERA.west, six = ERA.sixties, fut = ERA.future;
 const CAST = {
@@ -360,6 +396,73 @@ const CAST = {
     armU: { col: '#c89a5a' }, armL: { col: '#c89a5a', hand: '#2a2228', cuff: '#5a3a28' },
     legU: { col: '#1c1840', inner: D('M-4,0v60M3,0v60', '#5a5890', 1.5) }, legL: { col: '#1c1840', foot: 'shoe', footCol: '#1c1612', spat: '#f4efe4' },
     held: ITEM.ledger(), shield: SHIELD.door(),
+  }),
+
+
+  // ============================ egypt
+  egy_labourer: () => ({
+    build: { w: 17, limb: 1.06, leg: 1.02 },
+    head: { skin: SK[2], gear: khat(), face: { brow: 'worried', mouth: 'line' }, beard: BEARD.stubble('#1e1612') },
+    torso: { col: SK[2], over: [g => D(`M${g.cx - 6},12q7,4 14,0M${g.cx - 2},24v8`, shade(SK[2], -0.28), 2), T.rope(42)], skirt: kilt(62) },
+    armU: { col: SK[2] }, armL: { col: SK[2], hand: SK[2], cuff: '#c8a868' },
+    legU: { col: SK[2] }, legL: { col: SK[2], foot: 'bare', skin: SK[2] },
+    held: ITEM.mallet(), shield: SHIELD.wicker(),
+  }),
+  egy_medjay: () => ({
+    build: { w: 18, limb: 1.1, leg: 1.04 },
+    head: { skin: SK[3], hair: HAIR.short('#141010'), gear: medjayBand('#c8402a'), face: { brow: 'angry' } },
+    torso: { col: SK[3], over: [T.strap('#7a4e2c', 6), T.belt('#c8402a', 43, 6, BRONZE)], top: necklace('#e8d8a8', 5), skirt: kilt(64, { hem: '#c8402a' }) },
+    armU: { col: SK[3], stripe: '#e8d8a8' }, armL: { col: SK[3], hand: SK[3], bracer: '#7a4e2c' },
+    legU: { col: SK[3] }, legL: { col: SK[3], foot: 'sandal', skin: SK[3], footCol: '#7a4e2c' },
+    held: ITEM.spear({ len: 150, tip: '#d8a858', bind: '#c8402a' }), shield: SHIELD.cowhide({ boss: BRONZE }),
+  }),
+  egy_archer: () => ({
+    build: { w: 17 },
+    head: { skin: SK[2], hair: wig(), gear: GEAR.headband(ERA.egypt.accent), face: { brow: 'smug' }, over: kohl },
+    torso: { col: SK[2], over: [T.strap('#7a4e2c', 7), T.belt(ERA.egypt.accent, 43, 5, GOLDP)], top: g => S(P.rr(g.xl - 5, -10, 10, 34, 3), '#7a4e2c', { sw: 2.5, inner: D(`M${g.xl - 6},0h12M${g.xl - 6},14h12`, GOLDP, 2) }) + D(`M${g.xl - 2},-10v-8M${g.xl + 2},-10v-10`, PAL.woodLight, 2) + S(`M${g.xl - 5},-18l3,-5l3,5Z`, '#e8e2d4', { sw: 1.5, op: 0 }) + S(`M${g.xl - 1},-20l3,-5l3,5Z`, '#c8402a', { sw: 1.5, op: 0 }), skirt: kilt(64) },
+    armU: { col: SK[2] }, armL: { col: SK[2], hand: SK[2], bracer: '#7a4e2c' },
+    legU: { col: SK[2] }, legL: { col: SK[2], foot: 'sandal', skin: SK[2], footCol: '#7a4e2c' },
+    held: ITEM.composite(), shield: SHIELD.wicker({ col: '#b89860', r: 22 }),
+  }),
+  egy_overseer: () => ({
+    build: { w: 19, belly: 5, limb: 1.08 },
+    head: { skin: SK[1], hair: wig(), face: { brow: 'angry', mouth: 'frown' }, over: kohl },
+    torso: { col: SK[1], over: [T.belt(GOLDP, 43, 5, null)], top: collar(0.8), skirt: kilt(72, { apron: '#e8dcc0', hem: GOLDP }) },
+    armU: { col: SK[1], stripe: GOLDP }, armL: { col: SK[1], hand: SK[1], cuff: GOLDP },
+    legU: { col: SK[1] }, legL: { col: SK[1], foot: 'sandal', skin: SK[1], footCol: '#8a6424' },
+    held: ITEM.whip(), shield: SHIELD.wicker({ col: '#a8885a', boss: BRONZE }),
+  }),
+  egy_priest: () => ({
+    build: { w: 17, belly: 2 },
+    head: { skin: SK[1], face: { brow: 'worried', mouth: 'o' }, over: kohl },
+    torso: { col: SK[1], over: [leopard], skirt: { len: 86, col: LINEN, flare: 6, hem: LINEN_D } },
+    armU: { col: SK[1] }, armL: { col: SK[1], hand: SK[1], cuff: GOLDP },
+    legU: { col: LINEN, r: 11.5 }, legL: { col: LINEN, r: 9.6, foot: 'sandal', skin: SK[1], footCol: '#c8a868' },
+    held: ITEM.ankhStaff(), shield: SHIELD.tray({ col: BRONZE }),
+  }),
+  egy_scribe: () => ({
+    build: { w: 17, belly: 6, limb: 0.92 },
+    head: { skin: SK[1], hair: wig(), face: { brow: 'worried', eyes: 'wide' }, over: kohl + D('M-20,-46L-4,-18', OUTLINE, 4.5) + D('M-20,-46L-4,-18', '#d8c080', 2) + dot(-4, -18, 1.8, '#1c1612') },
+    torso: { col: SK[1], over: [g => F(P.rr(-40, 30, 90, 40), LINEN) + D('M-40,30h90', OUTLINE, 2) + D(`M${g.cx + 4},30l2,30`, LINEN_D, 1.5)], skirt: kilt(76) },
+    armU: { col: SK[1] }, armL: { col: SK[1], hand: SK[1] },
+    legU: { col: SK[1] }, legL: { col: SK[1], foot: 'sandal', skin: SK[1], footCol: '#c8a868' },
+    held: ITEM.palette(), shield: SHIELD.board(),
+  }),
+  egy_bodyguard: () => ({
+    build: { w: 21, limb: 1.22, leg: 1.12 },
+    head: { skin: SK[2], gear: bronzeHelm(), face: { brow: 'angry', mouth: 'line' }, over: kohl },
+    torso: { col: BRONZE, over: [scaleMail(BRONZE), T.belt('#5a3a24', 43, 6, GOLDP)], top: collar(0.6), skirt: kilt(66, { apron: '#c8b890' }) },
+    armU: { col: BRONZE, pauldron: { col: BRONZE, trim: GOLDP }, inner: scaleMail(BRONZE, 40)({ xl: -10, xr: 10, cx: 0 }) }, armL: { col: SK[2], hand: SK[2], bracer: BRONZE },
+    legU: { col: SK[2] }, legL: { col: SK[2], foot: 'sandal', skin: SK[2], footCol: '#5a3a24', greave: BRONZE },
+    held: ITEM.khopesh(), shield: SHIELD.cowhide({ col: '#8a5a3a', spots: '#f0e6d0', rim: BRONZE, boss: BRONZE }),
+  }),
+  egy_vizier: () => ({
+    build: { w: 22, belly: 6, limb: 1.25, leg: 1.15 },
+    head: { skin: SK[1], hair: wig(), gear: vizierCrown(), face: { brow: 'smug', mouth: 'line', nose: 'big' }, over: kohl },
+    torso: { col: BRONZE, over: [scaleMail(BRONZE, 40), T.belt(ERA.egypt.accent, 40, 7, GOLDP)], top: collar(1.15), skirt: { len: 86, col: LINEN, flare: 6, hem: GOLDP, folds: false, over: [g => F(P.poly([[g.cx - 4, 46], [g.cx + 12, 46], [g.cx + 18, 92], [g.cx - 10, 92]]), GOLDP) + D(`M${g.cx - 4},46L${g.cx - 10},92M${g.cx + 12},46L${g.cx + 18},92`, OUTLINE, 1.6) + [56, 66, 76].map(y => F(P.rr(-40, y, 90, 4), ERA.egypt.accent)).join('')] } },
+    armU: { col: SK[1], stripe: GOLDP }, armL: { col: SK[1], hand: SK[1], bracer: GOLDP },
+    legU: { col: LINEN, r: 11.5 }, legL: { col: LINEN, r: 9.6, foot: 'sandal', skin: SK[1], footCol: GOLDP },
+    held: ITEM.was(), shield: SHIELD.gilded(),
   }),
 
   // ============================ future

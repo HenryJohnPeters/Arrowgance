@@ -1,0 +1,20 @@
+{
+  "mission": "egypt_01",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 9.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r6 (over target)",
+      "lever": true
+    }
+  ]
+}

@@ -25,7 +25,7 @@ tools/level.sh <Era> shots                 # which objectives a plain (unsteered
 should have most objectives reachable by a plain arc. Later ones should depend more on steering
 and indirect routes, and the per-era percentage it prints is a quick way to check the curve.
 
-Era names: `Medieval Prehistoric Roman West Sixties Future`. With an era name only that era's
+Era names: `Medieval Prehistoric Roman West Sixties Future Egypt`. With an era name only that era's
 files are compiled, so eras can be worked on independently.
 
 The blueprint shows terrain, pieces (white outline = dynamic, black = static, yellow = kinematic,

@@ -17,6 +17,7 @@ namespace ArrowDynamics.Content
             Add(EraDefs.West(), WestMissions.All);
             Add(EraDefs.Sixties(), SixtiesMissions.All);
             Add(EraDefs.Future(), FutureMissions.All);
+            Add(EraDefs.Egypt(), EgyptMissions.All);
         }
 
         private static void Add(EraDef era, System.Func<MissionDef[]> build)

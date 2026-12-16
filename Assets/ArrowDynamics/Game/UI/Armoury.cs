@@ -116,7 +116,9 @@ namespace ArrowDynamics.Game
                 art.RT().At(0.5f, 1f, 0f, -20f, 64f, 192f);
                 art.RT().localRotation = Quaternion.Euler(0f, 0f, -20f);
                 UiKit.Txt(card, b.name, 28, UiKit.Gold, Font3.Title).RT().At(0.5f, 1f, 0f, -220f, 320f, 44f);
-                UiKit.Txt(card, owned ? b.perk : (b.era == "" ? "" : "Defeat the boss of " + EraCatalog.Get(b.era)?.name), 22, UiKit.Cream.WithA(0.85f), Font3.Body).RT().At(0.5f, 1f, 0f, -262f, 310f, 56f);
+                var from = EraCatalog.Get(b.era);
+                string where = from == null ? "" : (from.Premium && !p.Owns(from) ? "The Extended Warranty: " : "") + "Defeat the boss of " + from.name;
+                UiKit.Txt(card, owned ? b.perk : where, 22, UiKit.Cream.WithA(0.85f), Font3.Body).RT().At(0.5f, 1f, 0f, -262f, 310f, 56f);
                 if (owned)
                 {
                     var id = b.id;
@@ -199,6 +201,7 @@ namespace ArrowDynamics.Game
                 Button btn;
                 if (owned) btn = UiKit.Btn(card, equipped ? "Fitted" : "Fit", equipped ? BtnStyle.Gold : BtnStyle.Wood, () => { p.Equip(uid); Game.Audio.Play(Sfx.UiEquip); Refresh(); }, null, 28);
                 else if (t.premium) btn = UiKit.Btn(card, "Wardrobe", BtnStyle.Dark, () => Game.Flow.Shop(() => Game.Flow.Armoury(back)), "icon_shop", 26);
+                else if (t.earnedBy != null) { btn = UiKit.Btn(card, t.earnedBy, BtnStyle.Dark, null, "icon_lock", 20); btn.interactable = false; }
                 else btn = UiKit.Btn(card, t.cost.ToString("N0"), p.CanAfford(t.cost) ? BtnStyle.Gold : BtnStyle.Wood, () => Buy(uid), "icon_coin", 30);
                 btn.RT().At(0.5f, 0f, 0f, 16f, 290f, 70f);
                 if (equipped) btn.interactable = false;
@@ -212,7 +215,7 @@ namespace ArrowDynamics.Game
         }
     }
 
-    /// <summary>Real-money items: the advert-free upgrade, the cosmetic wardrobe and coin purses.</summary>
+    /// <summary>Real-money items: The Extended Warranty, the advert-free upgrade, the cosmetic wardrobe and coin purses.</summary>
     public sealed class ShopScreen : UiScreen
     {
         public Action back;
@@ -228,19 +231,22 @@ namespace ArrowDynamics.Game
                 UiKit.Txt(Root, "The trader is not taking orders at the moment.\nPlease check your connection and try again later.", 40, UiKit.Ink).RT().At(0.5f, 0.45f, 0f, 0f, 1000f, 300f);
                 return;
             }
+            // Top row: the one-off purchases (parchment). Bottom row: coin purses (dark).
             var products = Balance.Products;
+            int bigIndex = 0, smallIndex = 0;
             for (int i = 0; i < products.Length; i++)
             {
                 var pr = products[i];
-                bool owned = (pr.id == Balance.ProductRemoveAds && Game.Profile.data.removeAds) || (pr.id == Balance.ProductWardrobe && Game.Profile.IsUnlocked("outfit:plague"));
-                bool big = i < 2;
+                bool owned = Game.Profile.OwnsProduct(pr.id);
+                bool big = !pr.consumable;
                 var card = UiKit.Frame(Root, big ? "panel" : "panel_dark", 32).RT();
-                if (big) card.At(0.5f, 1f, (i == 0 ? -1 : 1) * 445f, -160f, 870f, 380f);
-                else card.At(0.5f, 0f, (i - 3) * 590f, 60f, 560f, 330f);
+                if (big) card.At(0.5f, 1f, (bigIndex++ - 1) * 590f, -160f, 570f, 420f);
+                else card.At(0.5f, 0f, (smallIndex++ - 1) * 590f, 60f, 560f, 330f);
                 Color ink = big ? UiKit.Ink : UiKit.Cream;
-                UiKit.Icon(card, pr.id == Balance.ProductRemoveAds ? "icon_ad" : pr.id == Balance.ProductWardrobe ? "icon_outfit" : "icon_coin", 110f).RT().At(0f, 1f, 30f, -30f, 110f, 110f);
-                UiKit.Txt(card, pr.name, big ? 46 : 38, big ? UiKit.Red : UiKit.Gold, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 160f, -40f, big ? 680f : 380f, 70f);
-                UiKit.Txt(card, pr.desc, 28, ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 160f, -120f, big ? 680f : 370f, 140f);
+                string icon = pr.id == Balance.ProductWarranty ? "icon_warranty" : pr.id == Balance.ProductRemoveAds ? "icon_ad" : pr.id == Balance.ProductWardrobe ? "icon_outfit" : "icon_coin";
+                UiKit.Icon(card, icon, 110f).RT().At(0f, 1f, 30f, -30f, 110f, 110f);
+                UiKit.Txt(card, pr.name, big ? 40 : 38, big ? UiKit.Red : UiKit.Gold, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 160f, -40f, 380f, 70f);
+                UiKit.Txt(card, pr.desc, 28, ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, big ? 30f : 160f, big ? -150f : -120f, big ? 510f : 370f, big ? 150f : 140f);
                 string id = pr.id;
                 var b = UiKit.Btn(card, owned ? "Owned" : store.Price(id), owned ? BtnStyle.Dark : BtnStyle.Gold, () =>
                 {
@@ -253,7 +259,7 @@ namespace ArrowDynamics.Game
                     });
                 }, null, 36);
                 b.RT().At(1f, 0f, -30f, 26f, 280f, 96f);
-                if (owned || !Balance.Product(id).consumable && owned) b.interactable = false;
+                if (owned) b.interactable = false;
             }
             UiKit.Btn(Root, "Restore purchases", BtnStyle.Dark, () =>
             {

@@ -67,6 +67,8 @@ namespace ArrowDynamics.Core
         public string colour2;
         public int cost;
         public bool premium;
+        /// <summary>Awarded by play (an era reward) instead of bought.</summary>
+        public string earnedBy;
     }
 
     public sealed class ProductInfo
@@ -176,6 +178,8 @@ namespace ArrowDynamics.Core
             new BowInfo { id = "repeater", era = "west", name = "Calloway Repeater", desc = "A lever-action bow. Nobody is sure why it works. Nobody has asked twice.", perk = "+2 arrows, -6% power", quiver = 2, power = 0.94f },
             new BowInfo { id = "carnaby", era = "sixties", name = "The Carnaby", desc = "Fibreglass, paisley, and frankly loud. Swings like a pendulum do.", perk = "+30% composure, +10% steering", regen = 1.3f, steering = 1.10f },
             new BowInfo { id = "magrail", era = "future", name = "Mag-Rail Longbow", desc = "Technically a particle accelerator. It has been told it is a bow and is being very brave about it.", perk = "+16% power, +20% focus, +20% penetration", power = 1.16f, focus = 1.2f, penetration = 1.2f },
+            // Premium-era bows are sidegrades: better at one thing, worse at another, never better than the Mag-Rail overall.
+            new BowInfo { id = "overseer", era = "egypt", name = "The Overseer's Composite", desc = "Horn, sinew and gold leaf, signed off by three scribes and a priest.", perk = "+30% focus, -8% power", focus = 1.3f, power = 0.92f },
         };
 
         public static readonly OutfitInfo[] Outfits =
@@ -199,13 +203,18 @@ namespace ArrowDynamics.Core
             new TrailInfo { id = "chrono", name = "Chronal", colour = "80F0FF", colour2 = "2060FF", cost = 2600 },
             new TrailInfo { id = "aurum", name = "Gilded", colour = "FFF0A0", colour2 = "E0A020", premium = true },
             new TrailInfo { id = "spectral", name = "Spectral", colour = "F0F0FF", colour2 = "40FFC0", premium = true },
+            new TrailInfo { id = "sandstorm", name = "Sandstorm", colour = "F6DC94", colour2 = "B8742E", earnedBy = "Pyramid Schemes, contract 5" },
         };
 
         public const string ProductRemoveAds = "arrowdynamics.removeads";
         public const string ProductWardrobe = "arrowdynamics.wardrobe";
+        public const string ProductWarranty = "arrowdynamics.warranty";
+        /// <summary>Unlock id granted by The Extended Warranty; premium eras name it as their EraDef.pack.</summary>
+        public const string PackWarranty = "pack:warranty";
 
         public static readonly ProductInfo[] Products =
         {
+            new ProductInfo { id = ProductWarranty, name = "The Extended Warranty", price = "£4.99", desc = "More of history, twenty contracts an era, starting with Pyramid Schemes on the Nile." },
             new ProductInfo { id = ProductRemoveAds, name = "Uninterrupted Service", price = "£2.99", desc = "Removes interstitial adverts for good. Optional rewarded adverts stay optional." },
             new ProductInfo { id = ProductWardrobe, name = "The Patron's Wardrobe", price = "£3.99", desc = "Plague Doctor and Tourney Champion outfits, plus the Gilded and Spectral arrow trails." },
             new ProductInfo { id = "arrowdynamics.coins.purse", name = "A Modest Purse", price = "£0.99", consumable = true, coins = 2500, desc = "2,500 coins. Ask no questions." },
@@ -223,6 +232,8 @@ namespace ArrowDynamics.Core
             foreach (var o in Outfits) d["outfit:" + o.id] = o;
             foreach (var t in Trails) d["trail:" + t.id] = t;
             foreach (var p in Products) d["product:" + p.id] = p;
+            // Owning the pack reads as owning the product, so UnlockName and IsKnownUnlock understand it.
+            d[PackWarranty] = d["product:" + ProductWarranty];
             return d;
         }
 
@@ -247,6 +258,7 @@ namespace ArrowDynamics.Core
                 case BowInfo b: return b.name;
                 case OutfitInfo f: return f.name;
                 case TrailInfo t: return t.name;
+                case ProductInfo p: return p.name;
                 default: return unlockId;
             }
         }

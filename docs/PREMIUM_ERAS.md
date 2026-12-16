@@ -1,8 +1,8 @@
 # Premium eras: The Extended Warranty
 
-**Status: design proposal.** Nothing here is built yet. This page sets out the five new eras and
-their 100 contracts, so the content can be agreed before any missions, art or gating code are
-written. Open decisions are listed at the end.
+**Status: Pyramid Schemes is built; the other four eras are a design proposal.** This page sets out
+the five new eras and their 100 contracts. The Pyramid Schemes table records the missions as built;
+the decisions taken are listed at the end.
 
 ## The offer
 
@@ -39,7 +39,7 @@ which keeps the cost down.
 
 | # | Id | Name | Period | Client | Antagonist | Signature mechanics |
 |---|---|---|---|---|---|---|
-| 7 | `egypt` | **Pyramid Schemes** | The Nile, 1250 BC, give or take a dynasty | Khentet, Overseer of Royal Works | Vizier Merenkau | Stone sledges on ramps, bronze sun-mirrors, counterweight doors, the Nile, quicksand, loose obelisks |
+| 7 | `egypt` | **Pyramid Schemes** | The Nile, 1250 BC, give or take a dynasty | Khentet, Overseer of Royal Works | Vizier Merenkau | Cranes and sand hoppers, bronze sun-mirrors, doors opened by weight, sluices and the Nile, loose obelisks and colossi |
 | 8 | `norse` | **Norse Code** | Norway, AD 880, the dark half of the year | Thorunn, shipwright | Jarl Hrafn the Loud | Icicles, thin ice, avalanches, longships, geyser updrafts, gusting blizzards |
 | 9 | `renaissance` | **Renaissance Rivalry** | Venice, 1503 | Maestro Benedetto Fumagalli, inventor | Maestro Ottavio Ladrone, plagiarist | Clockwork and gear wheels, flying machines, glassworks, gondolas, fireworks, masked balls |
 | 10 | `caribbean` | **Rum Business** | Port Mercy, the Caribbean, 1715 | Captain Hester Quill, privateer | Commodore Augustus Gant | Cannons, rigging and cargo nets, powder magazines, careened ships, tides, swaying masts |
@@ -62,33 +62,33 @@ nineteen years. Her budget has not arrived for eleven of them.
 **Antagonist:** Vizier Merenkau, who has been diverting the Pharaoh's stone into a larger pyramid
 for himself. The Pharaoh inspects at the end of the season.
 
-**Palette:** lapis sky to sand-gold haze; accent gold-leaf `E0B040`; terrain `Mat.Dirt` (sand).
+**Palette:** lapis sky to sand-gold haze; accent lapis `3B5BD6`; terrain `Mat.Dirt` (sand).
 **Wildlife:** ibis, scarab, desert cat. **Quadruped:** Nile crocodile (`egy_croc`).
-**Cast:** labourer (civilian), Medjay guard (shield), temple archer, overseer, priest, scribe,
-Vizier Merenkau (boss).
+**Cast:** labourer and scribe (civilians), Medjay guard, temple archer, overseer, priest, the
+Vizier's bodyguard (armoured), Vizier Merenkau (boss).
 
 | # | Title | Type | Contract | Focus |
 |---|---|---|---|---|
-| 1 | Quarry Rights | Assassination | Two of the Vizier's overseers drive the quarry gangs beneath a block on a sledge. The sledge rope is fraying. | Sledges on slopes |
-| 2 | Counterweight | Rescue | Khentet's surveyor hangs from a shaduf over the Nile. Land him on the bank. The crocodiles have their own view. | Shaduf (seesaw), river |
-| 3 | Mirror Image | Assassination | Two temple guards stand where the sun never reaches. The priests' bronze mirrors reach it for them. | Bronze mirrors (ricochet) |
-| 4 | Building Regulations | Siege | The Vizier's granary stands on timber scaffold and the Pharaoh's grain. Take away the scaffold. | Scaffolding, mudbrick |
-| 5 | Feeding Time | Hunt | Sobek's Darling, the Vizier's sacred crocodile, has eaten four tax collectors, only one of them the Vizier's. | Temple pool, loose obelisk |
-| 6 | Pecking Order | Assassination | Three overseers stand on three levels of the construction ramp. A block on log rollers waits at the top. | Rollers, ramps |
-| 7 | Avenue of Opportunity | Ambush | The Vizier's porters carry a stolen gold capstone down the avenue of sphinxes. Several sphinxes have loose heads. | Marchers, precarious statuary |
-| 8 | Sealed Bid | Rescue | Three of Khentet's masons were sealed in the Vizier's tomb to keep his secrets. Its doors open by weight. | Pressure plates, counterweight doors |
-| 9 | Paper Trail | Sabotage | The Vizier keeps a second set of accounts: three papyrus stores, one scriptorium and a brazier by the door. | Igniters, fire spread |
-| 10 | Ramp Up | Siege | The Vizier's pyramid climbs on a ramp of timber cribs. Knock out three and the stone comes back down. | Collapse, sliding blocks |
-| 11 | Seasonal Adjustment | Sabotage | The Vizier's quarry sits below the flood line behind three earth dykes. The Nile has been very patient. | Sluices, water switched on |
-| 12 | Head of State | Assassination | The Vizier's high priest addresses the faithful beneath a colossus. Its head was fitted in a hurry. | Heavy precarious statue |
-| 13 | Sand Timer | Rescue | Khentet's apprentice is in a sand-trap chamber and the sand is running. Three release pins, deep in the tomb. | Time limit, long tomb flight |
-| 14 | Cash Flow | Ambush | The Vizier's gold barge sails downriver beneath the cliff temples. It is not to reach the royal harbour. | Barge mover, cliff-top drops |
-| 15 | Pest Control | Hunt | Two of Sobek's Darling's relatives patrol the irrigation channels. The farmers would like their channels back. | Water channels, shadufs |
-| 16 | Monumental Error | Sabotage | The Vizier has carved his own name on three obelisks meant for the Pharaoh. The inspectors arrive at noon. | Toppling obelisks |
-| 17 | Lap of Honour | Assassination | The Vizier's master of chariots trains on the track every morning. He takes the corners very fast. | Fast movers, timing |
-| 18 | Smoke and Mirrors | Sabotage | The Vizier's oracle performs to order: a speaking statue, a self-lighting altar and a god who weeps on cue. | Interior ricochets, oil jars |
-| 19 | Inspection Day | Siege | The Pharaoh inspects tomorrow. The Vizier's pyramid has a false casing, a false door and a very real gate. | Long climb, layered structures |
-| 20 | Final Resting Place | Boss | Vizier Merenkau waits in his burial chamber atop his pyramid, among sand hoppers, sledges and a hanging capstone. | Phases: sand chutes, sluice, capstone |
+| 1 | Site Visit | Assassination | Two Treasury overseers have taken Khentet's best quarry face. A block on the lip above is held by one rope. | Roped block, crane hopper |
+| 2 | Counterweight | Rescue | Khentet's surveyor hangs in a cage on a shaduf over the Nile. Land him on the ferry or the bank, not in the river. | Shaduf, ferry mover |
+| 3 | Mirror Image | Assassination | Two priests are auditing Khentet's offerings in a sealed temple. The sun gets in by mirror. So can an arrow. | Bronze mirrors (ricochet) |
+| 4 | Building Regulations | Siege | The Treasury has built three granaries out of Khentet's bread allowance. None of them has planning permission. | Rotten staging, mudbrick piers, oil |
+| 5 | Feeding Time | Hunt | Sobek's Darling has eaten four tax collectors, only one of them the Vizier's. An obelisk leans over its sunbathing spot. | Loose obelisk, crocodile |
+| 6 | Chain of Command | Assassination | Three Treasury overseers stand on three steps of Khentet's pyramid, each one higher than the last. | Loose casing, crane, oil |
+| 7 | Avenue of Opportunity | Ambush | Two overseers are walking the gold for Khentet's capstone to the Treasury, under an avenue of sphinxes. | Marchers, loose sphinx heads |
+| 8 | Sealed Bid | Rescue | The Treasury has sealed two of Khentet's masons in two tombs. The doors open by weight on a plate. | Pressure plates, doors |
+| 9 | Paper Trail | Sabotage | The Treasury's case against Khentet is written down, in triplicate, in three papyrus stores. | Torches, fire bowls, fire spread |
+| 10 | Ramp Up | Siege | The Treasury is building a ramp to Khentet's summit to set its own capstone. It stands on three timber cribs. | Oil, a tipping fire bowl, a crane drop |
+| 11 | Seasonal Adjustment | Sabotage | The Treasury has dug three quarry pits below the reservoirs. The flood is due. Bring it forward. | Sluices, water switched on |
+| 12 | Head of State | Assassination | A Treasury priest prays in a covered shrine at the feet of a colossus whose head was fitted in a hurry. | Colossus head, mirror |
+| 13 | Sand Timer | Rescue | Three masons are locked in a tomb as the sand comes in. Two hang on ropes; the third needs a pin knocked out. | Time limit, mirror to a switch |
+| 14 | Cash Flow | Ambush | The Treasury's gold barge sails past the cliff temples at noon. Its paymaster and his overseer are on deck. | Barge mover, cliff-top drops |
+| 15 | Pest Control | Hunt | Two of Sobek's Darling's relatives have moved into Khentet's irrigation channels, and into her labourers. | Counterweight, trapdoor lever |
+| 16 | Monumental Error | Sabotage | The Vizier has carved his own name on three obelisks meant for the Pharaoh. They need taking down a peg. | Obelisks off a ledge, a shore and a rope |
+| 17 | Lap of Honour | Assassination | The Vizier's master of chariots is taking a lap of honour. He has never been beaten. He has never been aimed at, either. | Fast mover, timed drops |
+| 18 | Smoke and Mirrors | Sabotage | The Vizier's oracle has three miracles: a statue that speaks, an altar that lights itself and a god who weeps. | A slot shot, a mirror, a lob |
+| 19 | Inspection Day | Siege | The Vizier's tomb is being inspected before he moves in. Its false casing, false door and real gate should fail. | Oil, torch fire, capstone drop |
+| 20 | Final Resting Place | Boss | Vizier Merenkau is dedicating his own pyramid today, under a gilded capstone he charged to Khentet. | Hoppers, a flood surge, the capstone. Phases: sand chutes, his statue, the capstone lowered |
 
 **Arrival**
 > **narrator:** The bow, having been quiet for a week, made up for it.
@@ -347,7 +347,7 @@ Most of it is content in the existing pipeline. The runtime needs very little th
 
 | Area | Work |
 |---|---|
-| **Gating** | An `EraDef.premium` flag. In `Profile.IsEraUnlocked`, premium eras need the purchase and chain only to each other, not to Future's boss. `Frontier()` skips premium eras the player doesn't own. The product goes in `Balance.Products` and is handled by Restore. |
+| **Gating** | `EraDef.pack` names the purchase an era belongs to (`Balance.PackWarranty`); `Premium` is true when it is set. In `Profile.IsEraUnlocked`, premium eras need the pack and chain only to each other, the first opening once the Medieval boss falls. `EraCatalog.Next`/`Previous` stay on their own track. `Frontier()` skips eras the player can't play. The product is `Balance.ProductWarranty` and is handled by Restore. |
 | **UI** | A second shelf on the Timeline, "The Extended Warranty". Locked eras show a price and lead to the shop. |
 | **Meta** | Daily challenges and achievements leave out premium missions for players who haven't bought them. Achievements: one per era, plus all 100 relics. |
 | **Runtime (new)** | A **cannon** element for Rum Business: lit by fire or a switch, it fires a heavy ball along its barrel. Optional extras: a `Rock` mover for swaying masts and decks, and a water zone that rises for tides. Everything else uses existing elements (Tar for quicksand, Crystal for bronze mirrors, Precarious + Gong for stopped moments, motor hinges for gears). |
@@ -355,19 +355,21 @@ Most of it is content in the existing pipeline. The runtime needs very little th
 | **Art** | Four complete era sets (props, cast, backgrounds, tiles, UI) following [ART_PIPELINE.md](ART_PIPELINE.md). Closing Time mostly reuses art, plus a museum kit. |
 | **Music** | Five tracks in `MusicBank.Tracks`. |
 | **Missions** | 100 missions written with `MissionBuilder`, validated, and given recorded playtest solutions in CI like the current 120. |
-| **Tooling and tests** | Add the eras to `tools/LevelTool/Program.cs`. Update `CoreTests` (6 → 11 eras, 120 → 220 missions) and add gating tests. |
+| **Tooling and tests** | Add the eras to `tools/LevelTool/Program.cs` and the music list in `tools/AudioTool`. `CoreTests` counts six launch eras and checks every era has twenty missions ending in a boss; gating tests cover the pack, tracks, frontier, daily pool and sidegrade bows. |
 
-Suggested order: build **Pyramid Schemes end to end** first, including gating, UI and store. That
-proves the premium path. The other four eras then follow as content only.
+## Status
 
-## Open decisions
+**Pyramid Schemes is built** end to end: gating, Timeline shelf and shop, catalogue, art, music, the
+Sandstorm trail and the Overseer's Composite, and all 20 missions with recorded playtest solutions
+in CI. The other four eras are design only and follow as content.
 
-1. **When premium eras open.** Recommended: on purchase, once the player has beaten the Medieval boss
-   and so knows the controls. Within the premium track, each era opens when the previous premium boss
-   falls. The alternative is to open them only after Future Imperfect, which is better for the story
-   but means fewer buyers ever reach them.
-2. **Price.** £4.99 is suggested for 100 levels, against £3.99 for the cosmetic Wardrobe.
-3. **Premium bows.** Sidegrades as above, or purely cosmetic bow skins with base stats.
-4. **New arrow types.** None are proposed. If wanted, the strongest candidates are a *Grapnel* for
-   Rum Business, which pulls loose pieces towards the archer, and a *Stopwatch* for Closing Time,
-   which freezes whatever it hits in time for a few seconds.
+## Decisions
+
+1. **When premium eras open:** on purchase, once the player has beaten the Medieval boss and so knows
+   the controls. Within the premium track, each era opens when the previous premium boss falls. A
+   premium era with nothing after it returns to the Timeline; the credits stay with the launch story.
+2. **Price:** £4.99 for the pack, against £3.99 for the cosmetic Wardrobe.
+3. **Premium bows:** sidegrades, never better than the Mag-Rail Longbow overall (tested).
+4. **New arrow types:** none. If wanted later, the strongest candidates are a *Grapnel* for Rum
+   Business, which pulls loose pieces towards the archer, and a *Stopwatch* for Closing Time, which
+   freezes whatever it hits in time for a few seconds.

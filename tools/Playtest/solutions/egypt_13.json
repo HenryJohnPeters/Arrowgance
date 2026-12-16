@@ -1,0 +1,46 @@
+{
+  "mission": "egypt_13",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 23,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r2 (cage)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 21.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 53,
+        "Y": 14.4
+      },
+      "steerStart": 0.5133333,
+      "route": null,
+      "why": "rope r5 (cage) (steered)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 54.5,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 71.4,
+        "Y": 4.4
+      },
+      "steerStart": 3.6493337,
+      "route": null,
+      "why": "switch Button (steered)",
+      "lever": true
+    }
+  ]
+}

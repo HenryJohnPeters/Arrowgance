@@ -70,6 +70,13 @@ const BOWS = {
     glow(16, 8, 7, '#38e8d0', 0.7), S(P.ell(16, 8, 3.6, 3.6), '#bffff4', { sw: 2.5, op: 0 }), glow(16, 184, 7, '#38e8d0', 0.7), S(P.ell(16, 184, 3.6, 3.6), '#bffff4', { sw: 2.5, op: 0 }),
     dot(27, 60, 2, '#f04a8a'), dot(27, 132, 2, '#f04a8a'),
   ]),
+  // The Overseer's Composite: horn and sinew, recurved, gold-leaf bands, lapis grip. Signed off in triplicate.
+  overseer: () => L.svg(64, 192, [
+    S(tube(RECURVE, [6, 7, 9, 10, 11, 10, 9, 7, 6]), '#4a3428', { dx: 3, dy: 0, inner: D(P.curve(RECURVE.map(q => [q[0] - 2.6, q[1]])), '#e8d8b0', 2.2) + D(P.curve(RECURVE.slice(2, 7).map(q => [q[0] + 1.5, q[1]])), '#2a1c14', 1.5) }),
+    band(13.5, 24, 4, '#e2b648', 10), band(19, 42, 30, '#e2b648', 12), band(30, 68, 14, '#e2b648', 13), band(30, 124, -14, '#e2b648', 13), band(19, 150, -30, '#e2b648', 12), band(13.5, 168, -4, '#e2b648', 10),
+    [[24.5, 55], [24.5, 137]].map(q => S(`M${q[0]},${q[1] - 4}L${q[0] + 3},${q[1]}L${q[0]},${q[1] + 4}L${q[0] - 3},${q[1]}Z`, '#f4dc84', { sw: 1.5, op: 0 })).join(''),
+    wrap(84, 108, '#3b5bd6', 36, 14), S('M41,90L47,96L41,102Z', '#e2b648', { sw: 2, op: 0 }), nock('#e2b648', 3.8),
+  ]),
 };
 
 // ---------------------------------------------------------------- arrows

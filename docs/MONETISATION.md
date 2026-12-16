@@ -11,6 +11,7 @@ interrupt a contract.
 | Interstitial | Between contracts, after the results have finished animating | Only every `Balance.InterstitialEvery` (4) completed contracts. Never mid-mission, never on failure. Disabled by the ad-free purchase. |
 | Uninterrupted Service (non-consumable) | Tailor & Trader | Removes interstitials permanently. Rewarded adverts stay available and optional. |
 | The Patron's Wardrobe (non-consumable) | Tailor & Trader | Two outfits and two arrow trails. Purely cosmetic. |
+| The Extended Warranty (non-consumable, £4.99) | Timeline, Tailor & Trader | Premium eras of 20 contracts each, starting with Pyramid Schemes. They open once the Medieval boss is beaten. Their bows are sidegrades and their trails are earned in play, so the pack sells more game, not more power. |
 | Coin purses (consumable) | Tailor & Trader | Coins can always be earned by playing; purses only save time. |
 
 Product ids and fallback prices are in `Balance.Products`.

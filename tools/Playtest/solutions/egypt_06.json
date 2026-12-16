@@ -1,0 +1,43 @@
+{
+  "mission": "egypt_06",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 2,
+      "draw": 0.5,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "egy_overseer head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 32,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r4 (over target)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 48.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 74.6,
+        "Y": 26.5965
+      },
+      "steerStart": 1.8800001,
+      "route": null,
+      "why": "egy_overseer head (steered)",
+      "lever": false
+    }
+  ]
+}

@@ -25,7 +25,7 @@ const QUAD = {
   neck: [236, 60], hipF: [214, 112], hipR: [66, 112], tailRoot: [30, 58], legLen: 104,
 };
 // ActorInfo.scale, for the game-size strip (ActorCatalog.cs).
-const SCALE = { med_peasant: 0.95, med_knight: 1.08, med_baron: 1.3, med_boar: 1.4, pre_caveman: 1.02, pre_brute: 1.25, pre_gatherer: 0.95, pre_chief: 1.35, pre_mammoth: 2.6, pre_sabretooth: 1.3, rom_gladiator: 1.08, rom_citizen: 0.97, rom_champion: 1.32, rom_lion: 1.35, west_gunslinger: 1.02, west_heavy: 1.2, west_miner: 0.95, west_baron: 1.25, west_bear: 1.7, six_enforcer: 1.2, six_hardhat: 1.02, six_civilian: 0.98, six_boss: 1.25, six_dog: 0.9, fut_mech: 1.35, fut_clerk: 0.97, fut_overseer: 1.5, fut_hound: 0.95 };
+const SCALE = { med_peasant: 0.95, med_knight: 1.08, med_baron: 1.3, med_boar: 1.4, pre_caveman: 1.02, pre_brute: 1.25, pre_gatherer: 0.95, pre_chief: 1.35, pre_mammoth: 2.6, pre_sabretooth: 1.3, rom_gladiator: 1.08, rom_citizen: 0.97, rom_champion: 1.32, rom_lion: 1.35, west_gunslinger: 1.02, west_heavy: 1.2, west_miner: 0.95, west_baron: 1.25, west_bear: 1.7, six_enforcer: 1.2, six_hardhat: 1.02, six_civilian: 0.98, six_boss: 1.25, six_dog: 0.9, fut_mech: 1.35, fut_clerk: 0.97, fut_overseer: 1.5, fut_hound: 0.95, egy_labourer: 0.97, egy_overseer: 1.03, egy_scribe: 0.95, egy_bodyguard: 1.1, egy_vizier: 1.3, egy_croc: 1.4 };
 
 let _n = 0;
 const part = (img, p) => `<svg x="${-p.a[0]}" y="${-p.a[1]}" width="${p.c[2]}" height="${p.c[3]}" viewBox="${p.c[0]} ${p.c[1]} ${p.c[2]} ${p.c[3]}"><use href="#${img}"/></svg>`;

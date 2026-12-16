@@ -408,6 +408,89 @@ namespace ArrowDynamics.Core
             return s;
         }
 
+        // ================================================================== EGYPT
+        // D Phrygian dominant (Hijaz: D Eb F# G A Bb C), 4/4 at 100 bpm (boss 108), a slight lilt on the 16ths.
+        // Intro 4 | A 8 | B 8 | A' 4 | Outro 4 = 28 bars. Harp ostinato over a tonic drone, a breathy ney lead, oud calls and
+        // heterophony, frame drum in the Upper-Egyptian saidi rhythm, sistrum shakes. Boss: a low reed doubles the ney, temple
+        // trumpets, a war drum and a busier kit.
+        private static Song Egypt(int sr, uint seed, bool intense)
+        {
+            var s = new Song(sr, seed, intense ? 108 : 100, 4, 4, 28)
+            { Swing = 0.54, EchoStepsL = 3, EchoStepsR = 6, EchoFb = 0.3, EchoTone = 2200, VerbFb = 0.85, VerbSize = 1.25, Humanize = 0.005 };
+            s.Prog("D | Eb/D | D | Eb/D |" +
+                   "D | D | Eb | D | Gm | Cm | Eb D | D |" +
+                   "Gm | Gm | Cm | D | Gm | Eb | Cm | D |" +
+                   "D | Eb | Cm D | D |" +
+                   "D | D | Eb/D | Eb/D |");
+
+            // the motif through the Hijaz tetrachord: D up to A, then G-F#-Eb, the augmented second doing the sly part
+            string a = "D5:4 A5:6~ G5:2 F#5:2 Eb5:2 | D5:6 .:2 F#5:1 G5:1 A5:2 Bb5:2 A5:2 | Bb5:4 A5:2 G5:2 F#5:2 G5:2 Eb5:4 | D5:8 .:4 D4:2 F#4:2 |" +
+                       "G4:4 D5:6~ C5:2 Bb4:2 A4:2 | Bb4:2 C5:2 Eb5:4 D5:2 C5:2 G4:4 | G4:2 Bb4:2 Eb5:4 F#5:2 G5:2 A5:4 | G5:2 F#5:2 Eb5:2 F#5:2 D5:6 .:2 |";
+            string b = ".:16 | .:2 D5:2 Eb5:2 D5:2 C5:2 Bb4:2 A4:4 | .:16 | .:2 A4:2 C5:2 Eb5:2 F#5:4 A5:2 F#5:2 |" +
+                       "G5:6 F#5:2 G5:2 A5:2 Bb5:4 | Bb5:4 A5:2 G5:2 Eb5:6 .:2 | Eb5:2 G5:2 C6:6~ Bb5:2 A5:2 G5:2 | F#5:4 Eb5:4 D5:2 C5:2 A4:2 C#5:2 |";
+            string a2 = "D5:4 A5:6~ G5:2 F#5:2 Eb5:2 | Eb5:4 Bb5:6 A5:2 G5:2 F#5:2 | G5:2 F#5:2 Eb5:2 C5:2 D5:2 F#5:2 A5:4 | G5:2 F#5:2 Eb5:2 F#5:2 D5:8 |";
+            var ney = s.Add(Ney(), -15, 0.1, 0.24, 0.35, 74);
+            ney.At(3).N(".:12 Bb4:2 C5:2 |").N(a).N(b).N(a2);
+            ney.At(24).N("D4:4 A4:6~ G4:2 F#4:2 Eb4:2 | D4:12 .:4 |");
+
+            // oud: two sly calls in B (the motif on G, then a turn on C), then heterophony under the ney in A'
+            string call1 = "G3:3 D4:3 C4:2' Bb3:2 A3:2 Bb3:1' A3:1 G3:2 |", call2 = "C4:3 G4:3 F#4:1' G4:1 Eb4:2 D4:2 Eb4:1' D4:1 C4:2 |";
+            string het = "D4:4 A4:4 A4:2' G4:2 F#4:2 Eb4:2 | Eb4:4 Bb4:4 Bb4:2' A4:2 G4:2 F#4:2 |" +
+                         "G4:2 F#4:2 Eb4:2 C4:2 D4:2 F#4:2 A4:2 A4:2' | G4:2 F#4:2 Eb4:2 F#4:2 D4:2 D4:2' D4:4 |";
+            var oud = s.Add(Oud(), -18, 0.3, 0.15, 0.25, 55);
+            oud.At(12).N(call1).At(14).N(call2).At(20).N(het);
+
+            string hA = "1:3 5:3 8:2 5:3 3^:3 8:2 |", hB = "1:2 5:2 8:2 5:1' 8:1' 3^:2 8:2 5:2 3:2 |";
+            string run = "1:2 5:2 8:2 5:2 1:1 3:1 5:1 8:1 3^:1 5^:1 8^:1 3^^:1 |";
+            var harp = s.Add(Harp(), -20, -0.3, 0.12, 0.3, 62);
+            harp.At(0).N(R(4, hA)).N(R(8, hB)).N(R(7, hA) + run).N(R(4, hB)).N(R(4, hA));
+
+            var bass = s.Add(Oud(), -19, 0, 0, 0.15, 40);
+            string bS = "1:4 .:2 1:2 1:4 .:2 5:2 |", bIn = "1:4 .:12 |", bBoss = "1:2 .:2 8:2 1:2 1:2 .:2 5:2 8:2 |";
+            bass.At(0).N(R(4, intense ? bBoss : bIn)).N(R(20, intense ? bBoss : bS)).N(R(4, intense ? bBoss : bIn));
+
+            // the drone drops out for B, so its return in A' lands as a homecoming
+            var drone = s.Add(Drone(), -24, 0, 0, 0.3, 50);
+            drone.Legato = 1.04;
+            drone.At(0).N("D2:64 | D2:64 | D2:64 |").At(20).N("D2:64 | D2:64 |");
+            drone.At(0).N("D3:64 | D3:64 | D3:64 |").At(20).N("D3:64 | D3:64 |");
+
+            // doum (low skin) and tek (rim): maqsum D T . T D . T . to frame, saidi D T . D D . T . to drive
+            string maqD = "X.......x....... |", saiD = "X.....x.x....... |", fillD = "X.....x.x...X.X. |";
+            string maqT = "..x...x...o.x.o. |", saiT = "..x.o.....o.x.o. |", fillT = "..x.o.x.o.x.rrRR |", ghT = "..o...o.....o... |";
+            var doum = s.Add(new Kit(Dk.FrameLow, 0.92), -20, -0.05, 0, 0.18);
+            var tek = s.Add(new Kit(Dk.FrameHigh, 1.12), -25, 0.2, 0, 0.18);
+            var sist = s.Add(new Kit(Dk.Tamb, 1.3), -29, 0.4, 0, 0.22);
+            if (intense)
+            {
+                doum.At(0).D(R(7, R(3, saiD) + fillD));
+                tek.At(0).D(R(7, R(3, "o.x.o.oxo.o.x.oo |") + fillT));
+                sist.At(0).D(R(28, "o.x.r.o.o.x.r.o. |"));
+            }
+            else
+            {
+                doum.At(0).D(R(4, maqD)).D(R(7, saiD) + fillD).D(R(7, maqD) + fillD).D(R(3, saiD) + fillD).D(R(4, maqD));
+                tek.At(2).D(R(2, ghT)).D(R(7, saiT) + fillT).D(R(7, maqT) + fillT).D(R(3, saiT) + fillT).D(R(2, maqT) + R(2, ghT));
+                sist.At(2).D(R(26, "....r.......r..o |"));
+            }
+
+            if (intense)
+            {
+                var reed = s.Add(Bassoon(), -22, -0.2, 0.05, 0.2, 62);
+                reed.Shift = -12;
+                reed.At(4).N(a).N(b).N(a2);
+                // temple trumpets: a rasping call to open and close, and the oud's calls doubled
+                var tpt = s.Add(Brass(520), -19, -0.35, 0.1, 0.3, 62);
+                string fan = "1:2! .:2 1:1' 1:1 5:6 .:4 | .:16 |";
+                tpt.At(0).N(R(2, fan)).At(12).N(call1).At(14).N(call2).At(24).N(R(2, fan));
+                var big = s.Add(new Kit(Dk.BigDrum), -21, 0, 0.05, 0.25);
+                big.At(0).D(R(7, R(3, "X.......X....... |") + "X.......X...x.x. |"));
+                var shk = s.Add(new Kit(Dk.Shaker), -31, -0.4, 0, 0.15);
+                shk.At(0).D(R(28, "xoxoxoxoxoxoxoxo |"));
+            }
+            return s;
+        }
+
         // ------------------------------------------------------------------ helpers
 
         /// <summary>

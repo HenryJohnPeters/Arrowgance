@@ -1,0 +1,40 @@
+{
+  "mission": "egypt_20",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 8,
+      "angle": -5.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "switch Button (timed)",
+      "lever": true
+    },
+    {
+      "wait": 44,
+      "angle": 20,
+      "draw": 0.5,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r8 (timed)",
+      "lever": true
+    },
+    {
+      "wait": 39.5,
+      "angle": -25,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r2 (timed)",
+      "lever": true
+    }
+  ]
+}

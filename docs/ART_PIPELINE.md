@@ -9,6 +9,13 @@ node tools/art/gen_exemplar.cjs [sheet.png]   # the three style exemplars
 node tools/art/gen_<group>.cjs [sheet.png]    # each group writes PNGs + an optional contact sheet
 ```
 
+Adding one era should not re-render (and risk changing) everybody else's files, so the
+generators take a filter: `gen_props.cjs --only a,b` and `gen_decor.cjs --only a,b` (skins),
+`gen_backgrounds.cjs <era>` and `gen_tiles.cjs <era>` (one era's set; the tile run then skips the
+shared materials), `gen_actors.cjs --ids=a,b` (actor ids, bow ids, arrow types, wildlife kinds) and
+`gen_ui.cjs --names a,b` (UI file names). `gen_props`/`gen_decor --check` and the `gen_ui` contract
+report still cover the whole catalogue.
+
 Output goes to `Assets/ArrowDynamics/Resources/Art/<Folder>/<name>.png`. The runtime loads by
 name, packs each era's sprites into an atlas at load time and builds sprites with the pivots
 described here, so **file names, canvas sizes and anchor points on this page are a contract**.
@@ -28,7 +35,8 @@ described here, so **file names, canvas sizes and anchor points on this page are
   era's accents. Each era should be recognisable from its props alone: warm timber and heraldic
   blue/red (medieval); bone, hide, lava orange (prehistoric); marble, terracotta, imperial red
   (roman); sun-bleached wood, rust, denim blue (west); neon pink/teal on charcoal (sixties); dark
-  steel with cyan/magenta glow (future).
+  steel with cyan/magenta glow (future); sandstone, mudbrick and palm green with Nile blue-green,
+  lapis `#3B5BD6` and gold leaf (egypt).
 * **Characters:** large heads, dot eyes, a brow line for attitude, no mouths unless it helps.
   No gore, ever: defeat is slapstick.
 * Deterministic: seed any randomness (`lib.rng('name')`) so re-runs are byte-stable.
@@ -50,8 +58,10 @@ bottom edge.
 * `wood, stone, metal, glass, dirt, cloth, ice, bone, crystal` — 256×256 material fills for plain
   boxes. Low contrast: they sit behind outlines drawn by the runtime.
 * `terrain_<era>` — 256×256 ground body for each era; `rock_<era>` — 256×256 stone/structure
-  body for each era (castle masonry, cave rock, marble, adobe/mine rock, brick/concrete, steel plate).
-* `terrain_<era>_top` — 256×64 surface strip (grass, scrub, sand, kerb, deck plate), tiles in x
+  body for each era (castle masonry, cave rock, marble, adobe/mine rock, brick/concrete, steel plate,
+  limestone/sandstone ashlar).
+* `terrain_<era>_top` — 256×64 surface strip (grass, scrub, sand, kerb, deck plate, drifted sand
+  with dry tufts), tiles in x
   only, sits on top of the ground body with its top edge at the walkable surface.
 
 ### `Backgrounds/` — parallax
@@ -106,7 +116,9 @@ and his held-item cell stays empty (the bow is separate).
 ### `Wildlife/<kind>.png`
 128×64: two 64×64 animation frames side by side (wings up/down, hop/land), facing right. Kinds:
 `crow, rabbit, chicken, pterosaur, dragonfly, lizard, dove, goat, seagull, vulture, armadillo,
-rattlesnake, pigeon, alley_cat, rat, mini_drone, cleaner_bot, robo_pigeon`.
+rattlesnake, pigeon, alley_cat, rat, mini_drone, cleaner_bot, robo_pigeon, ibis, scarab,
+desert_cat`. Ground critters (everything not flown by the runtime: `ibis`, `scarab` and
+`desert_cat` included) stand on (32, 60) in each frame; frame 0 is idle, frame 1 is moving.
 
 ### `Fx/` — particles and effects (white or naturally coloured, tinted at runtime)
 `dot` (64, soft round), `spark` (64×16 streak), `smoke` (128 puff), `splinter` (48×16), `shard`
@@ -128,7 +140,7 @@ Theme: parchment, ink and tarnished gold — an illuminated contract ledger.
   icon_pause, icon_play, icon_settings, icon_replay, icon_share, icon_home, icon_shop, icon_relic,
   icon_focus, icon_quiver, icon_check, icon_cross, icon_ad, icon_daily, icon_trophy, icon_music,
   icon_sound, icon_vibrate, icon_next, icon_back, icon_retry, icon_info, icon_bow, icon_outfit,
-  icon_trail`; one per arrow type `icon_arrow_<id>`; one per upgrade track `icon_up_quiver,
+  icon_trail, icon_warranty` (an hourglass on a wax-sealed scroll: the premium Extended Warranty); one per arrow type `icon_arrow_<id>`; one per upgrade track `icon_up_quiver,
   icon_up_power, icon_up_penetration, icon_up_steering, icon_up_focus, icon_up_regen,
   icon_up_slots`; one per mission type `icon_type_assassination, icon_type_rescue,
   icon_type_ambush, icon_type_siege, icon_type_hunt, icon_type_sabotage, icon_type_boss`.

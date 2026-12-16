@@ -13,13 +13,13 @@ namespace ArrowDynamics.Core
     }
 
     /// <summary>
-    /// The soundtrack, composed as data for a small tracker-style synthesiser (see MusicEngine). Seven original pieces share one
+    /// The soundtrack, composed as data for a small tracker-style synthesiser (see MusicEngine). Eight original pieces share one
     /// hero motif (rise a fifth, step down 4-3-2), stated plainly in "menu" and recast in each era's idiom. Every call renders
     /// from scratch with no shared mutable state, so tracks may render concurrently on worker threads.
     /// </summary>
     public static partial class MusicBank
     {
-        public static readonly string[] Tracks = { "menu", "medieval", "prehistoric", "roman", "west", "sixties", "future" };
+        public static readonly string[] Tracks = { "menu", "medieval", "prehistoric", "roman", "west", "sixties", "future", "egypt" };
 
         /// <summary>Renders a seamless stereo loop. intense = the boss arrangement (faster, heavier). Unknown ids fall back to "menu".</summary>
         public static MusicTrack Render(string id, bool intense = false, int sampleRate = 32000)
@@ -52,6 +52,7 @@ namespace ArrowDynamics.Core
                 case "west": return West(sr, seed, intense);
                 case "sixties": return Sixties(sr, seed, intense);
                 case "future": return Future(sr, seed, intense);
+                case "egypt": return Egypt(sr, seed, intense);
                 default: return Menu(sr, seed, intense);
             }
         }
@@ -97,6 +98,20 @@ namespace ArrowDynamics.Core
             MaxSec = 1.6, Gain = 1.3
         };
 
+        // angular harp: gut strings left to ring into each other, a small bright soundbox
+        private static Pluck Harp() => new Pluck
+        {
+            Bright = 0.62, Decay = 2.4, DecayKey = 0.5, Damp = 0.32, Pick = 0.14, BodyHz = 450, BodyDb = 3, Body2Hz = 2400, Body2Db = 2,
+            Release = 0.7, MaxSec = 2.6, Gain = 0.9
+        };
+
+        // oud: fretless, plectrum near the bridge, deep round body
+        private static Pluck Oud() => new Pluck
+        {
+            Bright = 0.5, Decay = 1.4, DecayKey = 0.4, Damp = 0.42, Pick = 0.1, BodyHz = 150, BodyQ = 1.0, BodyDb = 5, Body2Hz = 1250,
+            Body2Db = 3, Release = 0.1, MaxSec = 1.8, Gain = 1.1
+        };
+
         private static Synth Clarinet() => new Synth
         {
             Pulse = 0.75f, Sine = 0.35f, Cutoff = 1300, KeyTrack = 0.7, EnvAmt = 0.5, FDecay = 0.15, Q = 0.8,
@@ -137,6 +152,14 @@ namespace ArrowDynamics.Core
             Sine = 0.85f, Tri = 0.12f, Cutoff = 2400, KeyTrack = 0.3, A = 0.07, D = 0.5, S = 0.85, Release = 0.16,
             VibDepth = 0.16, VibRate = 4.5, VibDelay = 0.35, Breath = 1.2, BreathTune = 1.0, BreathQ = 2.4, Chiff = 3.0,
             Scoop = 0.3, ScoopTime = 0.06
+        };
+
+        // ney: end-blown reed flute - more air than tone, a slow wide vibrato, slides into every note, a faint reedy edge
+        private static Synth Ney() => new Synth
+        {
+            Sine = 0.7f, Tri = 0.3f, Pulse = 0.1f, Pw = 0.2, Cutoff = 1900, KeyTrack = 0.4, A = 0.08, D = 0.5, S = 0.85, Release = 0.2,
+            VibDepth = 0.18, VibRate = 4.4, VibDelay = 0.4, Breath = 1.5, BreathTune = 1.0, BreathQ = 1.7, Chiff = 1.5,
+            Scoop = 0.35, ScoopTime = 0.07
         };
 
         private static Synth Drone() => new Synth
