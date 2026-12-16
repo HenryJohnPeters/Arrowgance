@@ -355,7 +355,17 @@ namespace ArrowDynamics.Core
             return this;
         }
 
-        public MissionDef Build() => def;
+        /// <summary>
+        /// Snap scenery into place when building (see DecorRules.Settle). Tools switch it off to
+        /// report what the authored data got wrong.
+        /// </summary>
+        public static bool AutoSettleDecor = true;
+
+        public MissionDef Build()
+        {
+            if (AutoSettleDecor) DecorRules.Settle(def);
+            return def;
+        }
     }
 
     // ------------------------------------------------------------------------------------ handles

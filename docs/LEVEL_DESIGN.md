@@ -213,6 +213,25 @@ for more than one bar of steering.
 `Decor(skin, x, baseY, scale, layer)` and `Wildlife(kind, x, y, count)`. Purely visual. Dress
 every mission: at least six decor items and some wildlife from the era's list.
 
+Scenery must sit somewhere believable (`Core/Validation/DecorRules.cs`):
+
+* **Wall-mounted** pieces need a wall, backdrop or fixed structure fully behind them: `banner`,
+  `laurel_banner`, `castle_window`, `stained_glass`, `shield_wall`, `cave_painting`, `mosaic`,
+  `wanted_poster`, `light_strip`, `monitor_wall`. Banners, strip lights and screens may instead
+  hang from a ceiling or ledge. A piece on a rock face must be on layer −1 or above, so it draws
+  in front of the rock.
+* **Everything else** stands on something: its base within 0.6 m of the ground or a platform,
+  and not buried. `warning_holo` is a projection and may float.
+
+`Build()` snaps scenery into place as a level editor would:
+* free-standing pieces drop onto the surface below;
+* buried pieces are lifted out;
+* wall pieces move to the nearest wall within 12 m;
+* anything else is removed.
+
+`tools/level.sh all decor` lists what was moved in the authored data. Place scenery
+deliberately rather than relying on the settle pass.
+
 ## What every mission must have
 
 1. `Summary` (≤ 120 chars), 2–5 `Brief` lines, 1–2 `Outro` lines, a `Hint` (≤ 140 chars).

@@ -381,6 +381,54 @@ namespace ArrowDynamics.Tests
         }
     }
 
+    public class DecorTests
+    {
+        private static MissionBuilder Flat()
+        {
+            var m = new MissionBuilder("Decor Test", MissionType.Assassination).Size(80, 40);
+            m.FlatGround(5f);
+            m.Block(Mat.Stone, 40, 5, 44, 20);           // a wall
+            return m;
+        }
+
+        [Test]
+        public void FloatingSceneryIsDroppedToTheGround()
+        {
+            var m = Flat();
+            m.Decor("bush", 20, 12);                        // seven metres up in the air
+            var def = m.Build();
+            var bush = def.decor[0];
+            Assert.AreEqual(5f + 0.6f, bush.pos.y, 0.15f, "bush should rest on the ground at y = 5");
+            Assert.IsEmpty(DecorRules.Problems(def));
+        }
+
+        [Test]
+        public void WallPiecesMoveOntoTheNearestWallOrAreRemoved()
+        {
+            var m = Flat();
+            m.Decor("mosaic", 36, 12);                      // in open air, a few metres from the wall
+            m.Decor("cave_painting", 10, 30);               // in the sky with no wall anywhere near
+            var def = m.Build();
+            Assert.AreEqual(1, def.decor.Count, "the painting with nowhere to go is removed");
+            Assert.AreEqual("mosaic", def.decor[0].skin);
+            Assert.That(def.decor[0].pos.x, Is.InRange(40f, 44f), "the mosaic hangs on the wall");
+            Assert.IsEmpty(DecorRules.Problems(def));
+        }
+
+        [Test]
+        public void SettlingCanBeTurnedOffToAuditAuthoredData()
+        {
+            MissionBuilder.AutoSettleDecor = false;
+            try
+            {
+                var m = Flat();
+                m.Decor("bush", 20, 12);
+                Assert.IsNotEmpty(DecorRules.Problems(m.Build()));
+            }
+            finally { MissionBuilder.AutoSettleDecor = true; }
+        }
+    }
+
     public class UtilTests
     {
         [Test]

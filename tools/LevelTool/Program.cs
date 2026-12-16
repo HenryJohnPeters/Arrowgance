@@ -24,6 +24,7 @@ namespace ArrowDynamics.Tools
                 case "stats": Stats(); return 0;
                 case "shots": Shots(); return 0;
                 case "export": Export(args.Length > 1 ? args[1] : "out"); return 0;
+                case "decor": return DecorReport();
                 default:
                     Console.WriteLine("usage: LevelTool validate [--quiet] | render <dir> [missionIndex] | catalog | stats | shots");
                     return 2;
@@ -115,6 +116,37 @@ namespace ArrowDynamics.Tools
             Console.WriteLine("ACTORS (kind, era, rig, scale, hp, helmet, armour, points) — name");
             foreach (var a in ActorCatalog.All)
                 Console.WriteLine("  " + a.id.PadRight(16) + (a.era == "" ? "any" : a.era).PadRight(12) + a.rig.ToString().PadRight(10) + a.scale.ToString("0.00").PadRight(6) + ("hp" + a.hp).PadRight(7) + (a.helmet ? "helmet " : "       ") + (a.armour ? "armour " : "       ") + a.points.ToString().PadRight(6) + "— " + a.name);
+        }
+
+        /// <summary>
+        /// Builds every mission WITHOUT the decor settle pass and reports what it would fix, then
+        /// confirms the settled data has no remaining problems.
+        /// </summary>
+        private static int DecorReport()
+        {
+            int raw = 0, left = 0, dropped = 0, lifted = 0, moved = 0, removed = 0, total = 0;
+            MissionBuilder.AutoSettleDecor = false;
+            foreach (var era in EraCatalog.All)
+            {
+                var type = Assembly.GetExecutingAssembly().GetType("ArrowDynamics.Content." + char.ToUpper(era.id[0]) + era.id.Substring(1) + "Missions");
+                var ms = type != null ? (MissionDef[])type.GetMethod("All").Invoke(null, null) : era.Missions;
+                for (int i = 0; i < ms.Length; i++)
+                {
+                    var m = ms[i];
+                    total += m.decor.Count;
+                    var before = DecorRules.Problems(m);
+                    raw += before.Count;
+                    var rep = DecorRules.Settle(m);
+                    dropped += rep.dropped; lifted += rep.lifted; moved += rep.moved; removed += rep.removed;
+                    var after = DecorRules.Problems(m);
+                    left += after.Count;
+                    if (before.Count > 0) Console.WriteLine(era.id + "_" + (i + 1).ToString("00") + ": " + before.Count + " fixed (" + rep.dropped + " dropped, " + rep.lifted + " lifted, " + rep.moved + " moved to a wall, " + rep.removed + " removed)" + (after.Count > 0 ? ", " + after.Count + " LEFT" : ""));
+                }
+            }
+            MissionBuilder.AutoSettleDecor = true;
+            Console.WriteLine();
+            Console.WriteLine(total + " decor items; " + raw + " misplaced as authored: " + dropped + " dropped to the ground, " + lifted + " lifted out of terrain, " + moved + " moved onto a wall, " + removed + " removed. Remaining problems: " + left + ".");
+            return left == 0 ? 0 : 1;
         }
 
         /// <summary>Writes each mission (plus its era palette and the catalogue facts a renderer needs) as JSON.</summary>

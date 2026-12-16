@@ -21,6 +21,8 @@ namespace ArrowDynamics.Core
     {
         public static readonly string[] KnownTutorials = { "aim", "focus", "ropes", "specials" };
 
+
+
         public static ValidationReport Validate(MissionDef m, EraDef era)
         {
             var r = new ValidationReport();
@@ -331,10 +333,12 @@ namespace ArrowDynamics.Core
             foreach (var d in m.decor)
             {
                 var info = PropCatalog.GetDecor(d.skin);
-                if (info == null) r.Error("Unknown decor skin '" + d.skin + "'.");
-                else if (info.era != "" && era != null && info.era != era.id) r.Error("Decor '" + d.skin + "' belongs to era '" + info.era + "'.");
+                if (info == null) { r.Error("Unknown decor skin '" + d.skin + "'."); continue; }
+                if (info.era != "" && era != null && info.era != era.id) r.Error("Decor '" + d.skin + "' belongs to era '" + info.era + "'.");
                 if (d.scale < 0.3f || d.scale > 3f) r.Error("Decor '" + d.skin + "' scale outside 0.3..3.");
             }
+            // Floating, buried or unsupported scenery (normally corrected by DecorRules.Settle at build time).
+            foreach (var problem in DecorRules.Problems(m)) r.Error(problem);
             if (era != null)
                 foreach (var w in m.wildlife)
                     if (Array.IndexOf(era.wildlife, w.kind) < 0) r.Error("Wildlife '" + w.kind + "' is not listed for era '" + era.id + "'.");
