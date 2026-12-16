@@ -239,6 +239,8 @@ namespace ArrowDynamics.Game
                     _latch = null;
                     _a.NoteCause(cause);
                     _a.Wake();
+                    // Whatever rests on the leaf (a cage, a keg) falls to the same shot.
+                    if (cause.IsPlayer) _level.CreditLoad(_a, cause.Next());
                     Game.Audio.PlayAt(Sfx.Lever, _a.Position, 0.8f, 0.8f);
                     _level.NoteActivity(3f);
                 }

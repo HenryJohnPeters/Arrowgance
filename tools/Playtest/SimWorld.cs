@@ -382,6 +382,7 @@ namespace ArrowDynamics.Playtest
             {
                 Defer(() => { if (h.latch != null) { world.DestroyJoint(h.latch); h.latch = null; } });
                 NoteCause(h.a, cause); Wake(h.a); NoteActivity(3f);
+                if (cause.IsPlayer) CreditLoad(h.a, cause.Next()); // mirror of HingeJoint.Actuate
             }
             else if (verb == Verb.Break)
             {
