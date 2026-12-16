@@ -30,6 +30,7 @@ namespace ArrowDynamics.Game
         {
             var panel = UiKit.Frame(Root, "panel", 32).RT().At(0.5f, 0.5f, 0f, 0f, 1300f, 760f);
             UiKit.Pop(panel);
+            UiKit.Shudder(panel);
             UiKit.Title(panel, "Contract Failed", 80, UiKit.Red).RT().At(0.5f, 1f, 0f, -40f, 1100f, 110f);
             UiKit.Txt(panel, _s.FailReason, 46, UiKit.Ink, Font3.Bold).RT().At(0.5f, 1f, 0f, -170f, 1100f, 70f);
             UiKit.Txt(panel, "<i>" + _s.Mission.hint + "</i>", 34, UiKit.Ink.WithA(0.8f), Font3.Body).RT().At(0.5f, 1f, 0f, -270f, 1100f, 140f);
@@ -76,7 +77,13 @@ namespace ArrowDynamics.Game
             // Score and stats.
             var score = UiKit.Title(panel, "0", 84, UiKit.Ink);
             score.RT().At(1f, 1f, -80f, -370f, 640f, 100f).GetComponent<Text>().alignment = TextAnchor.MiddleRight;
-            if (_r.newBest && _r.firstClear == false) UiKit.Txt(panel, "New best", 30, UiKit.Red, Font3.Bold, TextAnchor.MiddleRight).RT().At(1f, 1f, -80f, -460f, 400f, 40f);
+            Text newBest = null;
+            if (_r.newBest && _r.firstClear == false)
+            {
+                newBest = UiKit.Txt(panel, "New best!", 34, UiKit.Red, Font3.Bold, TextAnchor.MiddleRight);
+                newBest.RT().At(1f, 1f, -80f, -460f, 400f, 44f);
+                newBest.gameObject.SetActive(false);
+            }
             string stats =
                 "Arrows used  <b>" + st.arrowsFired + "</b>      Eliminations  <b>" + st.kills + "</b>      Headshots  <b>" + st.headshots + "</b>\n" +
                 "Longest shot  <b>" + (int)st.longestShot + " m</b>      Best chain  <b>" + st.bestChain + "</b>      Time  <b>" + U.TimeText(st.time) + "</b>" +
@@ -118,12 +125,31 @@ namespace ArrowDynamics.Game
                 stars[i].sprite = SpriteBank.Ui("icon_star");
                 var rt = stars[i].RT();
                 Runner.Tween(0.35f, k => { if (rt != null) rt.localScale = Vector3.one * Mathf.LerpUnclamped(2.2f, 1f, Runner.EaseOutBack(k)); }, null, false);
+                // Each star lands with a bloom and a scatter of sparkles; the third lands biggest.
+                bool last = i == 2;
+                Runner.After(0.16f, () =>
+                {
+                    if (rt == null || panel == null) return;
+                    // Stars hang from the panel's top edge by their own top edge; the burst wants the panel-centre offset of the star's middle.
+                    Vector2 centre = rt.anchoredPosition + new Vector2(0f, panel.rect.height * 0.5f - rt.sizeDelta.y * 0.5f);
+                    var burst = UiKit.Burst(panel, centre, UiKit.Gold, last ? 12 : 8, last ? 220f : 170f);
+                    if (burst != null) burst.SetSiblingIndex(rt.GetSiblingIndex()); // bloom behind the star, not over it
+                    UiKit.Shudder(panel, last ? 10f : 5f, 0.25f);
+                });
                 Game.Audio.Play(Sfx.Star, 0.9f, 1f, 0f, i);
                 Haptics.Play(Haptic.Medium);
                 yield return new WaitForSecondsRealtime(0.4f);
             }
             yield return UiKit.CountUp(score, 0, st.score, 1.1f);
+            UiKit.Pop(score.RT(), 0.3f);
+            if (newBest != null)
+            {
+                newBest.gameObject.SetActive(true);
+                UiKit.Pop(newBest.RT(), 0.35f);
+                newBest.gameObject.AddComponent<Pulse>().amount = 0.05f;
+            }
             yield return UiKit.CountUp(coins, 0, _r.TotalCoins, 0.6f, "+");
+            if (_r.TotalCoins > 0) UiKit.Pop(coinRow, 0.3f);
 
             if (_r.TotalCoins > 0 && Game.Ads.CanOfferRewarded && _s.Daily == null)
             {

@@ -40,6 +40,10 @@ namespace ArrowDynamics.Game
         private int _height;
         private bool _async;
         private Level _level;
+        // Frame buffers from discarded shots are reused: a fresh 140 KB array fifteen times a second
+        // is a steady stream of garbage for a phone's collector during exactly the moments that matter.
+        private readonly Stack<ushort[]> _spare = new Stack<ushort[]>();
+        private const int MaxSpare = Fps * 4;
 
         public ReplayClip Best => _best;
         public bool HasReplay => _best != null && _best.frames.Count > Fps;
@@ -80,8 +84,34 @@ namespace ArrowDynamics.Game
             if (!_recording || _current == null) return;
             _recording = false;
             _current.score = scoreDelta;
-            if (_current.frames.Count > Fps && (_best == null || scoreDelta >= _best.score)) _best = _current;
+            if (_current.frames.Count > Fps && (_best == null || scoreDelta >= _best.score)) { Recycle(_best); _best = _current; }
+            else Recycle(_current);
             _current = null;
+        }
+
+        private ushort[] Rent()
+        {
+            int n = Width * _height;
+            while (_spare.Count > 0)
+            {
+                var a = _spare.Pop();
+                if (a != null && a.Length == n) return a;
+            }
+            return new ushort[n];
+        }
+
+        private void Recycle(ReplayClip clip)
+        {
+            if (clip == null) return;
+            ushort[] last = null;
+            for (int i = 0; i < clip.frames.Count && _spare.Count < MaxSpare; i++)
+            {
+                var f = clip.frames[i];
+                if (f == last) continue; // the synchronous path stores each frame twice
+                _spare.Push(f);
+                last = f;
+            }
+            clip.frames.Clear();
         }
 
         private void LateUpdate()
@@ -108,7 +138,7 @@ namespace ArrowDynamics.Game
                     _pending--;
                     if (req.hasError || clip == null) return;
                     var data = req.GetData<byte>();
-                    var px = new ushort[Width * _height];
+                    var px = Rent();
                     for (int i = 0, j = 0; i < px.Length; i++, j += 4)
                         px[i] = (ushort)(((data[j] >> 3) << 11) | ((data[j + 1] >> 2) << 5) | (data[j + 2] >> 3));
                     clip.frames.Add(px);
@@ -121,7 +151,7 @@ namespace ArrowDynamics.Game
                 _cpuTex.ReadPixels(new Rect(0, 0, Width, _height), 0, 0, false);
                 RenderTexture.active = prev;
                 var raw = _cpuTex.GetRawTextureData<byte>();
-                var px = new ushort[Width * _height];
+                var px = Rent();
                 for (int i = 0, j = 0; i < px.Length; i++, j += 3)
                     px[i] = (ushort)(((raw[j] >> 3) << 11) | ((raw[j + 1] >> 2) << 5) | (raw[j + 2] >> 3));
                 clip.frames.Add(px);

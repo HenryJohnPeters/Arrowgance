@@ -48,13 +48,29 @@ namespace ArrowDynamics.Game
         {
             var era = EraCatalog.Get(eraId) ?? EraCatalog.All[0];
             if (_era == era.id) return;
+            bool first = _era == null;
             _era = era.id;
-            foreach (var kv in _seals) kv.Value.localScale = Vector3.one * (kv.Key == era.id ? 1.25f : 0.9f);
+            foreach (var kv in _seals)
+            {
+                var rt = kv.Value;
+                float to = kv.Key == era.id ? 1.25f : 0.9f;
+                if (first) { rt.localScale = Vector3.one * to; continue; }
+                float from = rt.localScale.x;
+                Runner.Tween(0.3f, k => { if (rt != null) rt.localScale = Vector3.one * Mathf.LerpUnclamped(from, to, Runner.EaseOutBack(k)); }, null, false);
+            }
             foreach (Transform c in _page) Destroy(c.gameObject);
             _backdrop = Backdrop.Create(_page, era, 0.25f);
             _page.SetAsFirstSibling();
             Game.Audio.Play(Sfx.Whoosh, 0.4f);
             BuildPage(era);
+            if (!first)
+            {
+                // The new era's page slides up into place as it fades in.
+                var cg = _page.gameObject.Ensure<CanvasGroup>();
+                var page = _page;
+                UiKit.FadeIn(cg, 0.22f);
+                Runner.Tween(0.3f, k => { if (page != null) page.anchoredPosition = new Vector2(0f, Mathf.Lerp(-40f, 0f, 1f - (1f - k) * (1f - k))); }, null, false);
+            }
         }
 
         private void BuildPage(EraDef era)

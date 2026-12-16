@@ -35,7 +35,7 @@ namespace ArrowDynamics.Game
         private TrailRenderer _trail;
         private SpriteRenderer _aura;
         private GameObject _flame;
-        private float _wobble, _wobbleT;
+        private float _wobble, _wobbleT, _stuckAngle;
         private float _endTime;
         private bool _split;
         private float _emberTimer;
@@ -384,7 +384,7 @@ namespace ArrowDynamics.Game
                 if (type == ArrowType.Explosive) { Detonate(point); return false; }
 
                 Game.Fx.Play(FxType.Impact, point, 1f, -dir, null, armoured && o.kind != ImpactKind.Pierce && o.kind != ImpactKind.Stick ? Mat.Metal : Mat.Flesh);
-                if (wasAlive && !actor.Alive) { Game.Clock.HitStop(0.045f); Haptics.Play(Haptic.Heavy); }
+                if (wasAlive && !actor.Alive) { Game.Clock.HitStop(0.045f); Game.Cam.Punch(actor.def.role == ActorRole.Boss ? 1f : 0.55f); Haptics.Play(Haptic.Heavy); }
                 else Haptics.Play(Haptic.Medium);
 
                 switch (o.kind)
@@ -530,13 +530,17 @@ namespace ArrowDynamics.Game
 
         private void StickInto(Transform target, Vector2 point, Vector2 dir, Mat mat)
         {
+            float impact = flight.Speed;
             flight.pos = (point + dir * (mat == Mat.Flesh ? 0.3f : 0.18f)).C();
             flight.vel = (dir * 0.01f).C();
             transform.position = flight.pos.V3();
             transform.rotation = U.Rot(U.Angle(dir));
             if (target != null) transform.SetParent(target, true);
-            _wobble = 14f;
+            _stuckAngle = transform.localEulerAngles.z;
+            // Harder hits bite deeper and shiver more (in degrees either side of the rest angle).
+            _wobble = Mathf.Clamp(impact * 0.16f, 3f, 9f);
             _wobbleT = 0f;
+            if (mat != Mat.Flesh) Game.Cam.Shake(Mathf.Clamp(impact / 220f, 0.05f, 0.22f), point);
             _sr.sortingOrder = Sort.Actor + 200;
             Finish(ArrowEnd.Stuck);
         }
@@ -575,13 +579,13 @@ namespace ArrowDynamics.Game
 
         private void Update()
         {
-            if (end != ArrowEnd.Stuck || _wobble <= 0.05f) return;
-            // The shaft shivers after it bites.
-            _wobbleT += Time.deltaTime;
-            _wobble *= Mathf.Exp(-6f * Time.deltaTime);
-            float baseAngle = transform.localEulerAngles.z;
-            float delta = Mathf.Sin(_wobbleT * 55f) * _wobble * Time.deltaTime * 55f * 0.02f;
-            transform.localRotation = U.Rot(baseAngle + delta);
+            if (end != ArrowEnd.Stuck || _wobble <= 0f) return;
+            // The shaft shivers about the point that bit, dying away in about half a second.
+            float dt = Time.deltaTime;
+            _wobbleT += dt;
+            _wobble *= Mathf.Exp(-7f * dt);
+            if (_wobble < 0.1f) { _wobble = 0f; transform.localRotation = U.Rot(_stuckAngle); return; }
+            transform.localRotation = U.Rot(_stuckAngle + Mathf.Sin(_wobbleT * 48f) * _wobble);
         }
 
         /// <summary>Splitter arrows: fan out two extra unsteered arrows. Returns them (or null if not applicable).</summary>

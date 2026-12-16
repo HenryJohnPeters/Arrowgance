@@ -81,6 +81,12 @@ namespace ArrowDynamics.Game
         public Vector2 ArrowPosition => Arrow != null ? Arrow.Position : (Vector2)Level.ArcherFeet;
         public float Focus01 => Arrow != null && Arrow.Flying ? Arrow.flight.Focus01 : 1f;
         public bool FocusLocked => Arrow != null && Arrow.Flying && Arrow.flight.focusLocked;
+        /// <summary>True while a finger is held down steering the arrow in flight.</summary>
+        public bool Steering => State == Phase.Flying && _steering && Pointer.Held && !Paused;
+        /// <summary>Screen point where the current steering hold began.</summary>
+        public Vector2 SteerOrigin => _steerOrigin;
+        /// <summary>Screen distance that gives full steering deflection.</summary>
+        public static float SteerRadius => Screen.height * 0.11f;
 
         public event Action StateChanged;
         public event Action QuiverChanged;
@@ -359,7 +365,7 @@ namespace ArrowDynamics.Game
             if (_steering && Pointer.Held)
             {
                 input.hold = true;
-                Vector2 d = (Pointer.Pos - _steerOrigin) / (Screen.height * 0.11f) * settings.steerSensitivity;
+                Vector2 d = (Pointer.Pos - _steerOrigin) / SteerRadius * settings.steerSensitivity;
                 if (settings.invertSteer) d.y = -d.y;
                 input.steer = Vector2.ClampMagnitude(d, 1f).C();
             }
@@ -454,6 +460,11 @@ namespace ArrowDynamics.Game
             Score.Finish(Quiver.Count, Elapsed);
             _wonAt = Time.unscaledTime;
             Game.Clock.SlowFor(0.4f, 0.8f);
+            // A shower of gold over the last thing that mattered.
+            Vector2 at = Time.unscaledTime < _poiUntil + 2f ? _poi : Game.Cam.Position;
+            Game.Fx.Play(FxType.Stars, at + Vector2.up * 0.8f, 2.2f, default, new Color(1f, 0.85f, 0.35f));
+            Game.Fx.Play(FxType.Ring, at, 2.6f, default, new Color(1f, 0.92f, 0.6f, 0.7f));
+            Game.Cam.Punch(0.7f);
             Game.Audio.PlayMusic(null);
             Game.Audio.Sting("victory");
             Haptics.Play(Haptic.Success);

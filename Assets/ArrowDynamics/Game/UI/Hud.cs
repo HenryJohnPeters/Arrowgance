@@ -22,21 +22,48 @@ namespace ArrowDynamics.Game
         private float _focusShown = 1f;
         private bool _left;
 
+        // Feedback state.
+        private RectTransform _objChip, _timerRt, _scoreRt;
+        private Image _objChipImg, _bossLag;
+        private int _objDone = -1, _lastSecond = -1, _scoreTarget;
+        private float _scorePunch, _objFlash, _bossLagHold, _bossHp = 1f;
+        private ArrowType _lastSelected = (ArrowType)(-1);
+        private string _scoutLabel;
+        private static readonly Color ChipColour = new Color(0.08f, 0.07f, 0.06f, 0.75f);
+        private static readonly Color FocusBlue = new Color(0.45f, 0.85f, 1f);
+
+        // Touch indicators: the slingshot pull while aiming, the thumbstick while steering.
+        private RectTransform _gesture, _aimAnchor, _aimReach, _aimKnob, _aimBand, _steerRing, _steerKnob;
+        private Image _aimKnobImg, _aimBandImg, _aimReachImg, _steerKnobImg, _steerRingImg;
+        private Text _aimLabel;
+        private int _aimPct = -1;
+        private bool _aimCancel;
+
         protected override void Build()
         {
             _left = Game.Profile.data.settings.leftHanded;
+            _gesture = UiKit.Rect(Root, "gesture");
+            _gesture.gameObject.AddComponent<Canvas>(); // redrawn every frame while a finger is down
+            BuildGestures();
             _popups = UiKit.Rect(Root, "popups");
+            // Popups and speech bubbles move every frame: a nested canvas keeps that from re-batching the rest of the HUD.
+            _popups.gameObject.AddComponent<Canvas>();
             _pause = UiKit.IconBtn(Root, "icon_pause", TogglePause, 104f);
             _pause.RT().At(0f, 1f, 24f, -20f, 104f, 104f);
 
-            var obj = UiKit.Frame(Root, "chip", 28, new Color(0.08f, 0.07f, 0.06f, 0.75f)).RT().At(0.5f, 1f, 0f, -20f, 760f, 84f);
+            _objChipImg = UiKit.Frame(Root, "chip", 28, ChipColour);
+            var obj = _objChip = _objChipImg.RT().At(0.5f, 1f, 0f, -20f, 760f, 84f);
             _objectives = UiKit.Txt(obj, "", 34, UiKit.Cream, Font3.Bold);
             _objectives.RT().Fill(24f, 0f, 24f, 0f);
             _timer = UiKit.Txt(Root, "", 40, UiKit.Gold, Font3.Bold);
-            _timer.RT().At(0.5f, 1f, 0f, -110f, 300f, 60f);
+            _timerRt = _timer.RT().At(0.5f, 1f, 0f, -110f, 300f, 60f);
+            _timerRt.pivot = new Vector2(0.5f, 0.5f);
+            _timerRt.anchoredPosition = new Vector2(0f, -140f);
 
             _score = UiKit.Txt(Root, "0", 54, UiKit.Cream, Font3.Title, TextAnchor.MiddleRight, true);
-            _score.RT().At(1f, 1f, -34f, -22f, 500f, 80f);
+            _scoreRt = _score.RT().At(1f, 1f, -34f, -22f, 500f, 80f);
+            _scoreRt.pivot = new Vector2(1f, 0.5f);
+            _scoreRt.anchoredPosition = new Vector2(-34f, -62f);
 
             _quiver = UiKit.Rect(Root, "quiver").At(_left ? 1f : 0f, 0f, _left ? -24f : 24f, 24f, 700f, 130f);
 
@@ -50,6 +77,14 @@ namespace ArrowDynamics.Game
             _bossName.RT().At(0.5f, 1f, 0f, 0f, 900f, 44f);
             _bossFill = UiKit.Bar(_bossRoot, UiKit.Red);
             _bossFill.transform.parent.RT().At(0.5f, 0f, 0f, 0f, 860f, 36f);
+            // A pale chip trails the health bar so each hit shows how much it took.
+            _bossLag = UiKit.Img(_bossFill.transform.parent, _bossFill.sprite, new Color(1f, 0.92f, 0.75f, 0.9f), "lag");
+            _bossLag.type = Image.Type.Filled;
+            _bossLag.fillMethod = Image.FillMethod.Horizontal;
+            _bossLag.preserveAspect = false;
+            _bossLag.RT().Fill(4f, 4f, 4f, 4f);
+            _bossLag.transform.SetSiblingIndex(0);
+            _bossLag.fillAmount = _bossFill.fillAmount = 1f;
             _bossRoot.gameObject.SetActive(false);
 
             _scout = UiKit.Btn(Root, "Look", BtnStyle.Dark, ToggleScout, "icon_info", 30);
@@ -59,6 +94,118 @@ namespace ArrowDynamics.Game
 
             _promptRoot = UiKit.Rect(Root, "prompt").At(0.5f, 0.62f, 0f, 0f, 1200f, 150f);
             _promptRoot.gameObject.SetActive(false);
+        }
+
+        private void BuildGestures()
+        {
+            var ring = SpriteBank.Fx("ring", 256);
+            var dot = SpriteBank.Fx("dot", 64);
+            var white = SpriteBank.WhiteSprite;
+
+            _aimReachImg = UiKit.Img(_gesture, ring, UiKit.Cream.WithA(0.14f), "reach");
+            _aimReach = _aimReachImg.RT();
+            _aimBandImg = UiKit.Img(_gesture, white, UiKit.Cream.WithA(0.4f), "band");
+            _aimBandImg.preserveAspect = false;
+            _aimBand = _aimBandImg.RT();
+            _aimBand.pivot = new Vector2(0f, 0.5f);
+            _aimAnchor = UiKit.Img(_gesture, ring, UiKit.Cream.WithA(0.6f), "anchor").RT();
+            _aimAnchor.sizeDelta = new Vector2(96f, 96f);
+            _aimKnobImg = UiKit.Img(_gesture, dot, UiKit.Cream.WithA(0.85f), "knob");
+            _aimKnob = _aimKnobImg.RT();
+            _aimKnob.sizeDelta = new Vector2(64f, 64f);
+            _aimLabel = UiKit.Txt(_gesture, "", 30, UiKit.Cream, Font3.Bold, TextAnchor.MiddleCenter, true);
+            _aimLabel.RT().sizeDelta = new Vector2(420f, 50f);
+
+            _steerRingImg = UiKit.Img(_gesture, ring, FocusBlue.WithA(0.35f), "steerRing");
+            _steerRing = _steerRingImg.RT();
+            _steerKnobImg = UiKit.Img(_gesture, dot, FocusBlue.WithA(0.8f), "steerKnob");
+            _steerKnob = _steerKnobImg.RT();
+            _steerKnob.sizeDelta = new Vector2(84f, 84f);
+            ShowAim(false);
+            ShowSteer(false);
+        }
+
+        private void ShowAim(bool on)
+        {
+            if (_aimAnchor.gameObject.activeSelf == on) return;
+            _aimReach.gameObject.SetActive(on); _aimBand.gameObject.SetActive(on); _aimAnchor.gameObject.SetActive(on);
+            _aimKnob.gameObject.SetActive(on); _aimLabel.gameObject.SetActive(on);
+            _aimPct = -1;
+        }
+
+        private void ShowSteer(bool on)
+        {
+            if (_steerRing.gameObject.activeSelf == on) return;
+            _steerRing.gameObject.SetActive(on); _steerKnob.gameObject.SetActive(on);
+        }
+
+        /// <summary>Screen pixels to this HUD's reference units.</summary>
+        private static float ScreenToUnits(float px) => px / Mathf.Max(0.01f, UiKit.Canvas.scaleFactor);
+
+        private Vector2 LocalOf(Vector2 screen)
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_gesture, screen, null, out var local);
+            return local;
+        }
+
+        private static void Centre(RectTransform rt, Vector2 local)
+        {
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = local;
+        }
+
+        private void UpdateGestures()
+        {
+            var archer = _s.Archer;
+            bool aiming = _s.State == Phase.Aiming && archer != null && archer.Aiming && !_s.Paused;
+            ShowAim(aiming);
+            if (aiming)
+            {
+                Vector2 a = LocalOf(archer.PullStart), b = LocalOf(Pointer.Pos);
+                bool drawn = archer.Drawn, full = archer.Draw01 >= 0.999f;
+                float reach = ScreenToUnits(Balance.FullDraw * Screen.height) * 2f;
+                Centre(_aimAnchor, a);
+                Centre(_aimReach, a);
+                _aimReach.sizeDelta = new Vector2(reach, reach);
+                Centre(_aimKnob, b);
+                Vector2 d = b - a;
+                Centre(_aimBand, a);
+                _aimBand.sizeDelta = new Vector2(d.magnitude, full ? 8f : 5f);
+                _aimBand.localRotation = Quaternion.Euler(0f, 0f, U.Angle(d));
+                Color tone = !drawn ? UiKit.Muted : full ? UiKit.Gold : UiKit.Cream;
+                float pulse = full ? 1f + Mathf.Sin(Time.unscaledTime * 14f) * 0.12f : 1f;
+                _aimKnob.localScale = new Vector3(pulse, pulse, 1f);
+                _aimKnobImg.color = tone.WithA(0.9f);
+                _aimBandImg.color = tone.WithA(drawn ? 0.45f : 0.25f);
+                _aimReachImg.color = (full ? UiKit.Gold : UiKit.Cream).WithA(full ? 0.35f : 0.14f);
+                // The label sits on the side of the anchor away from the finger, so the thumb never hides it.
+                Vector2 away = d.sqrMagnitude > 1f ? -d.normalized : Vector2.up;
+                Centre(_aimLabel.rectTransform, a + away * 90f + Vector2.up * 10f);
+                int pct = Mathf.RoundToInt(archer.Draw01 * 100f);
+                if (pct != _aimPct || drawn == _aimCancel)
+                {
+                    _aimPct = pct;
+                    _aimCancel = !drawn;
+                    _aimLabel.text = drawn ? (full ? "Full draw" : pct + "%") : "Release to cancel";
+                    _aimLabel.color = drawn ? (full ? UiKit.Gold : UiKit.Cream) : UiKit.Cream.WithA(0.7f);
+                }
+            }
+
+            bool steering = _s.Steering;
+            ShowSteer(steering);
+            if (steering)
+            {
+                // Full deflection comes sooner at higher sensitivity; the ring shows where it is.
+                float radius = ScreenToUnits(MissionSession.SteerRadius / Mathf.Max(0.25f, Game.Profile.data.settings.steerSensitivity));
+                Vector2 o = LocalOf(_s.SteerOrigin), p = LocalOf(Pointer.Pos);
+                Vector2 off = Vector2.ClampMagnitude(p - o, radius);
+                Centre(_steerRing, o);
+                _steerRing.sizeDelta = new Vector2(radius * 2f, radius * 2f);
+                Centre(_steerKnob, o + off);
+                Color c = _s.FocusLocked ? UiKit.Red : FocusBlue;
+                _steerRingImg.color = c.WithA(0.3f);
+                _steerKnobImg.color = c.WithA(0.85f);
+            }
         }
 
         public void Bind(MissionSession s)
@@ -130,11 +277,20 @@ namespace ArrowDynamics.Game
                 bool sel = _s.Selected == t;
                 var b = UiKit.Btn(_quiver, null, sel ? BtnStyle.Gold : BtnStyle.Dark, () => _s.Select(type));
                 b.RT().At(_left ? 1f : 0f, 0.5f, _left ? -x : x, 0f, sel ? 130f : 112f, sel ? 130f : 112f);
+                if (sel && _lastSelected != t) UiKit.Pop(b.RT(), 0.25f);
                 UiKit.Icon(b.transform, "icon_arrow_" + Balance.Arrow(t).id, 80f).RT().At(0.5f, 0.5f, 0f, 6f, sel ? 86f : 72f, sel ? 86f : 72f);
                 UiKit.Txt(b.transform, "×" + _s.Count(t), 30, sel ? UiKit.Ink : UiKit.Cream, Font3.Bold, TextAnchor.LowerRight).RT().Fill(0f, 6f, 12f, 0f);
                 x += (sel ? 130f : 112f) + 14f;
             }
             if (types.Count == 0) UiKit.Txt(_quiver, "Quiver empty", 34, UiKit.Red, Font3.Bold, _left ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft).RT().Fill();
+            else if (_s.Quiver.Count == 1)
+            {
+                // Make the last arrow feel like the last arrow.
+                var warn = UiKit.Txt(_quiver, "Last arrow", 32, U.Hex("FF7A6E"), Font3.Bold, _left ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft, true);
+                var wr = warn.RT().At(_left ? 1f : 0f, 0.5f, _left ? -(x + 6f) : x + 6f, 0f, 260f, 60f);
+                wr.gameObject.AddComponent<Pulse>().amount = 0.06f;
+            }
+            _lastSelected = _s.Selected;
         }
 
         /// <summary>A small vane under the score showing the level's prevailing wind.</summary>
@@ -159,32 +315,73 @@ namespace ArrowDynamics.Game
             if (l.captivesTotal > 0) parts.Add((l.captivesTotal - l.captivesLeft) + "/" + l.captivesTotal + " freed");
             if (l.objectivesTotal > 0) parts.Add((l.objectivesTotal - l.objectivesLeft) + "/" + l.objectivesTotal + " objectives");
             _objectives.text = string.Join("   ·   ", parts.ToArray());
+
+            // Celebrate progress: the chip pops and glows green for a moment.
+            int done = (l.targetsTotal - l.targetsLeft) + (l.captivesTotal - l.captivesLeft) + (l.objectivesTotal - l.objectivesLeft);
+            if (_objDone >= 0 && done > _objDone)
+            {
+                _objFlash = 1f;
+                UiKit.Pop(_objChip, 0.32f);
+                Game.Audio.Play(Sfx.UiEquip, 0.5f, 1.25f);
+            }
+            _objDone = done;
         }
 
         // ------------------------------------------------------------------ per frame
         private void Update()
         {
             if (_s == null) return;
+            float rdt = Time.unscaledDeltaTime;
             int target = _s.Score.stats.score;
+            if (target != _scoreTarget)
+            {
+                // Each new award gives the score a punch as it starts counting up.
+                if (target > _scoreTarget) _scorePunch = 1f;
+                _scoreTarget = target;
+            }
             if (_scoreShown != target)
             {
-                _scoreShown = (int)Mathf.MoveTowards(_scoreShown, target, Mathf.Max(1f, Mathf.Abs(target - _scoreShown) * 10f * Time.unscaledDeltaTime));
+                _scoreShown = (int)Mathf.MoveTowards(_scoreShown, target, Mathf.Max(1f, Mathf.Abs(target - _scoreShown) * 10f * rdt));
                 _score.text = _scoreShown.ToString("N0");
+            }
+            if (_scorePunch > 0f)
+            {
+                _scorePunch = Mathf.MoveTowards(_scorePunch, 0f, rdt * 4f);
+                float k = 1f + 0.18f * _scorePunch * _scorePunch;
+                _scoreRt.localScale = new Vector3(k, k, 1f);
+                _score.color = Color.Lerp(UiKit.Cream, UiKit.Gold, _scorePunch);
             }
             if (_s.TimeLimit > 0f)
             {
                 float left = _s.TimeLeft;
-                _timer.text = U.TimeText(left);
-                _timer.color = left < 10f ? Color.Lerp(UiKit.Red, UiKit.Cream, Mathf.PingPong(Time.unscaledTime * 3f, 1f)) : UiKit.Gold;
+                int second = Mathf.CeilToInt(left);
+                if (second != _lastSecond)
+                {
+                    _lastSecond = second;
+                    _timer.text = U.TimeText(left);
+                    // The last ten seconds each land with a thump.
+                    if (left < 10f && left > 0f) UiKit.Pop(_timerRt, 0.3f);
+                }
+                Color tc = left < 10f ? Color.Lerp(UiKit.Red, UiKit.Cream, Mathf.PingPong(Time.unscaledTime * 3f, 1f)) : UiKit.Gold;
+                if (_timer.color != tc) _timer.color = tc;
             }
-            else _timer.text = "";
+            else if (_lastSecond != -1) { _lastSecond = -1; _timer.text = ""; }
 
             if (_s.State == Phase.Flying)
             {
-                _focusShown = Mathf.Lerp(_focusShown, _s.Focus01, U.Damp(14f, Time.unscaledDeltaTime));
+                _focusShown = Mathf.Lerp(_focusShown, _s.Focus01, U.Damp(14f, rdt));
                 _focusFill.fillAmount = _focusShown;
-                _focusFill.color = _s.FocusLocked ? Color.Lerp(UiKit.Red, new Color(0.6f, 0.3f, 0.3f), Mathf.PingPong(Time.unscaledTime * 4f, 1f)) : new Color(0.45f, 0.85f, 1f);
+                Color fc = FocusBlue;
+                if (_s.FocusLocked) fc = Color.Lerp(UiKit.Red, new Color(0.6f, 0.3f, 0.3f), Mathf.PingPong(Time.unscaledTime * 4f, 1f));
+                else if (_focusShown < 0.25f) fc = Color.Lerp(FocusBlue, UiKit.Gold, Mathf.PingPong(Time.unscaledTime * 5f, 1f)); // running low
+                _focusFill.color = fc;
             }
+            if (_objFlash > 0f)
+            {
+                _objFlash = Mathf.MoveTowards(_objFlash, 0f, rdt * 1.6f);
+                _objChipImg.color = Color.Lerp(ChipColour, new Color(0.22f, 0.5f, 0.18f, 0.9f), _objFlash);
+            }
+            UpdateGestures();
             if (_s.State == Phase.Aftermath)
             {
                 // Offer to skip the wait once the shot has had a moment to land.
@@ -193,8 +390,18 @@ namespace ArrowDynamics.Game
             }
             else _aftermathFrom = Time.unscaledTime;
 
-            if (_s.Level.boss != null) _bossFill.fillAmount = Mathf.Lerp(_bossFill.fillAmount, _s.Level.boss.Health01, U.Damp(6f, Time.unscaledDeltaTime));
-            _scout.SetLabel(_s.Scouting ? "Back" : "Look");
+            if (_s.Level.boss != null)
+            {
+                float hp = _s.Level.boss.Health01;
+                if (hp < _bossHp - 0.0001f) _bossLagHold = 0.6f;
+                _bossHp = hp;
+                _bossFill.fillAmount = Mathf.Lerp(_bossFill.fillAmount, hp, U.Damp(14f, rdt));
+                _bossLagHold -= rdt;
+                if (_bossLagHold <= 0f) _bossLag.fillAmount = Mathf.MoveTowards(_bossLag.fillAmount, _bossFill.fillAmount, rdt * 0.6f);
+                if (_bossLag.fillAmount < _bossFill.fillAmount) _bossLag.fillAmount = _bossFill.fillAmount;
+            }
+            string scout = _s.Scouting ? "Back" : "Look";
+            if (!ReferenceEquals(scout, _scoutLabel)) { _scoutLabel = scout; _scout.SetLabel(scout); }
 
             for (int i = _barks.Count - 1; i >= 0; i--)
             {

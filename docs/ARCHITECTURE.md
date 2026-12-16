@@ -81,6 +81,12 @@ next arrow is handed over only then, so chain reactions get to finish.
 - **Slow motion** scales the physics step together with time scale, so it stays smooth rather
   than stepping.
 - **Quality tiers:** battery saver (30 fps, fewer particles, no weather), balanced, spectacular.
+- **No garbage during play:** replay frame buffers are reused between shots, and the HUD updates
+  text only when it changes.
+- **Overdraw:** the full-screen tint and focus overlays are switched off while transparent.
+  Static ropes don't rebuild their line meshes.
+- **UI batching:** score pops and the touch indicators have their own nested canvases, so they
+  don't make the main HUD canvas rebuild. Button press effects go idle once settled.
 
 ## Saves
 

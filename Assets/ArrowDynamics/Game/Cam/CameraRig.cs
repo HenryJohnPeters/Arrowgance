@@ -22,6 +22,7 @@ namespace ArrowDynamics.Game
         private bool _hasBounds;
         private Vector2 _shakeOffset;
         private float _roll;
+        private float _punch;
 
         public Vector2 Position => _pos;
         public float Size => _size;
@@ -82,6 +83,16 @@ namespace ArrowDynamics.Game
             _trauma = Mathf.Clamp01(_trauma + amount * falloff);
         }
 
+        /// <summary>
+        /// A momentary zoom-in that springs back (a kill, a blast): impact you feel rather than see.
+        /// <paramref name="amount"/> is 0..1.
+        /// </summary>
+        public void Punch(float amount)
+        {
+            if (Game.Profile != null && Game.Profile.data.settings.reduceFlashes) amount *= 0.4f;
+            _punch = Mathf.Clamp01(Mathf.Max(_punch, amount));
+        }
+
         public bool IsVisible(Vector2 p, float margin = 0f)
         {
             return Mathf.Abs(p.x - _pos.x) < HalfWidth + margin && Mathf.Abs(p.y - _pos.y) < HalfHeight + margin;
@@ -121,12 +132,13 @@ namespace ArrowDynamics.Game
                 _trauma = Mathf.Max(0f, _trauma - dt * 1.7f);
             }
             else { _shakeOffset = Vector2.zero; _roll = 0f; }
+            _punch = Mathf.MoveTowards(_punch, 0f, dt * 3.2f);
             Apply();
         }
 
         private void Apply()
         {
-            Cam.orthographicSize = _size;
+            Cam.orthographicSize = _size * (1f - 0.045f * _punch * (2f - _punch));
             transform.position = new Vector3(_pos.x + _shakeOffset.x, _pos.y + _shakeOffset.y, -10f);
             transform.rotation = Quaternion.Euler(0f, 0f, _roll);
         }

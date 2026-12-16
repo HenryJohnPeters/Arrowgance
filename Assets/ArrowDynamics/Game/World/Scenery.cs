@@ -17,6 +17,8 @@ namespace ArrowDynamics.Game
         private Transform[] _clouds;
         private float[] _cloudSpeed;
         private SpriteRenderer _tint, _vignette, _focusTint;
+        private SpriteRenderer[] _overlays;
+        private float _vignetteAlpha, _sunScale;
         private ParticleSystem _weather;
         private float _layerBaseY;
 
@@ -87,7 +89,8 @@ namespace ArrowDynamics.Game
                 sr.sharedMaterial = SpriteBank.AdditiveMaterial;
                 sr.color = sunColour;
                 sr.sortingOrder = Sort.Sky + 1;
-                _sun.localScale = Vector3.one * (moon ? 2.2f : 3.4f);
+                _sunScale = moon ? 2.2f : 3.4f;
+                _sun.localScale = Vector3.one * _sunScale;
                 var core = _sun.Child("core").AddComponent<SpriteRenderer>();
                 core.sprite = SpriteBank.Get("Fx/dot", 0.5f, 0.5f, SpriteBank.PPU, 64, 64);
                 core.color = moon ? new Color(0.95f, 0.97f, 1f, 1f) : new Color(1f, 0.98f, 0.9f, 1f);
@@ -139,7 +142,12 @@ namespace ArrowDynamics.Game
             // Scene tint and vignette ride on the camera.
             _tint = Overlay("tint", SpriteBank.WhiteSprite, overlay, Sort.Overlay);
             _focusTint = Overlay("focus", SpriteBank.WhiteSprite, new Color(0.1f, 0.25f, 0.5f, 0f), Sort.Overlay + 1);
-            _vignette = Overlay("vignette", SpriteBank.Get("Fx/vignette", 0.5f, 0.5f, SpriteBank.PPU, 512, 512), new Color(0f, 0f, 0f, def.time == TimeOfDay.Day ? 0.35f : 0.6f), Sort.Overlay + 2);
+            _vignetteAlpha = def.time == TimeOfDay.Day ? 0.35f : 0.6f;
+            _vignette = Overlay("vignette", SpriteBank.Get("Fx/vignette", 0.5f, 0.5f, SpriteBank.PPU, 512, 512), new Color(0f, 0f, 0f, _vignetteAlpha), Sort.Overlay + 2);
+            _overlays = new[] { _tint, _focusTint, _vignette };
+            // A fully transparent full-screen quad still costs a screen of blended fill on a phone GPU.
+            _tint.enabled = overlay.a > 0.004f;
+            _focusTint.enabled = false;
 
             BuildWeather(def.weather);
         }
@@ -251,15 +259,25 @@ namespace ArrowDynamics.Game
                 _clouds[i].position = p;
             }
 
-            foreach (var o in new[] { _tint, _focusTint, _vignette })
+            float focus = Game.Clock.Focus01;
+            _focusTint.enabled = focus > 0.01f;
+            for (int i = 0; i < _overlays.Length; i++)
             {
-                if (o == null) continue;
+                var o = _overlays[i];
+                if (o == null || !o.enabled) continue;
                 o.transform.position = new Vector3(c.x, c.y, 0f);
                 float unitsW = o.sprite.rect.width / o.sprite.pixelsPerUnit, unitsH = o.sprite.rect.height / o.sprite.pixelsPerUnit;
                 o.transform.localScale = new Vector3((hw * 2f + 0.5f) / unitsW, (hh * 2f + 0.5f) / unitsH, 1f);
             }
-            float focus = Game.Clock.Focus01;
-            _focusTint.color = new Color(0.08f, 0.2f, 0.45f, 0.16f * focus);
+            if (_focusTint.enabled) _focusTint.color = new Color(0.08f, 0.2f, 0.45f, 0.16f * focus);
+            // Focus narrows the world: the vignette closes in as time slows.
+            _vignette.color = new Color(0f, 0f, 0f, Mathf.Min(0.85f, _vignetteAlpha + 0.28f * focus));
+            if (_sun != null)
+            {
+                // The sun (or moon) breathes very slightly, so a still sky never looks frozen.
+                float breathe = 1f + Mathf.Sin(Time.unscaledTime * 0.7f) * 0.035f;
+                _sun.localScale = new Vector3(_sunScale * breathe, _sunScale * breathe, 1f);
+            }
             if (_weather != null)
             {
                 if (_emitFromBelow) _weather.transform.position = new Vector3(c.x, c.y - hh - 2f, 0f);

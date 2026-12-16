@@ -398,6 +398,81 @@ namespace ArrowDynamics.Game
             Runner.Tween(seconds, k => { if (rt != null) rt.localScale = Vector3.one * Mathf.LerpUnclamped(0.85f, 1f, Runner.EaseOutBack(k)); }, null, false);
         }
 
+        /// <summary>
+        /// A celebratory UI burst: a soft glow that blooms and fades, and a ring of small sparkles
+        /// thrown outwards. Everything is destroyed when it finishes.
+        /// </summary>
+        public static RectTransform Burst(RectTransform parent, Vector2 at, Color colour, int sparkles = 8, float radius = 160f)
+        {
+            if (parent == null) return null;
+            var root = Rect(parent, "burst");
+            root.anchorMin = root.anchorMax = new Vector2(0.5f, 0.5f);
+            root.anchoredPosition = at;
+            root.sizeDelta = Vector2.zero;
+            var glow = Img(root, SpriteBank.Fx("glow", 256), colour.WithA(0.75f), "glow");
+            glow.RT().sizeDelta = new Vector2(radius * 1.6f, radius * 1.6f);
+            var bits = new RectTransform[sparkles];
+            var dirs = new Vector2[sparkles];
+            for (int i = 0; i < sparkles; i++)
+            {
+                float a = (i / (float)sparkles) * 360f + UnityEngine.Random.Range(-14f, 14f);
+                dirs[i] = U.Dir(a) * radius * UnityEngine.Random.Range(0.75f, 1.15f);
+                var b = Img(root, SpriteBank.Fx("star", 64), Color.Lerp(colour, Color.white, 0.45f), "spark");
+                bits[i] = b.RT();
+                float s = UnityEngine.Random.Range(26f, 42f);
+                bits[i].sizeDelta = new Vector2(s, s);
+                bits[i].localRotation = Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(0f, 90f));
+            }
+            var g = glow.RT();
+            Runner.Tween(0.6f, k =>
+            {
+                if (root == null) return;
+                float e = 1f - (1f - k) * (1f - k) * (1f - k);
+                g.localScale = Vector3.one * Mathf.Lerp(0.4f, 1.3f, e);
+                glow.color = colour.WithA(0.75f * (1f - k));
+                for (int i = 0; i < bits.Length; i++)
+                {
+                    bits[i].anchoredPosition = dirs[i] * e;
+                    bits[i].localScale = Vector3.one * Mathf.Lerp(1.2f, 0.2f, k);
+                }
+            }, () => { if (root != null) UnityEngine.Object.Destroy(root.gameObject); }, false);
+            return root;
+        }
+
+        /// <summary>
+        /// Slides each child of <paramref name="container"/> in from <paramref name="offset"/> in turn,
+        /// so a menu assembles itself instead of appearing all at once.
+        /// </summary>
+        public static void StaggerIn(RectTransform container, Vector2 offset, float step = 0.05f, float seconds = 0.35f)
+        {
+            if (container == null) return;
+            for (int i = 0; i < container.childCount; i++)
+            {
+                var rt = container.GetChild(i) as RectTransform;
+                if (rt == null) continue;
+                Vector2 home = rt.anchoredPosition;
+                rt.anchoredPosition = home + offset;
+                var cg = rt.gameObject.Ensure<CanvasGroup>();
+                float startAlpha = cg.alpha;
+                cg.alpha = 0f;
+                Runner.After(i * step, () => Runner.Tween(seconds, k =>
+                {
+                    if (rt == null) return;
+                    float e = 1f - (1f - k) * (1f - k) * (1f - k);
+                    rt.anchoredPosition = home + offset * (1f - e);
+                    cg.alpha = startAlpha * Mathf.Clamp01(k * 2f);
+                }, null, false));
+            }
+        }
+
+        /// <summary>A short horizontal shudder (a door slammed on the contract).</summary>
+        public static void Shudder(RectTransform rt, float pixels = 18f, float seconds = 0.4f)
+        {
+            if (rt == null) return;
+            Vector2 home = rt.anchoredPosition;
+            Runner.Tween(seconds, k => { if (rt != null) rt.anchoredPosition = home + new Vector2(Mathf.Sin(k * 38f) * pixels * (1f - k), 0f); }, () => { if (rt != null) rt.anchoredPosition = home; }, false);
+        }
+
         public static void FadeIn(CanvasGroup cg, float seconds = 0.25f)
         {
             cg.alpha = 0f;
@@ -434,18 +509,55 @@ namespace ArrowDynamics.Game
         }
     }
 
-    /// <summary>Squash on press, spring back on release.</summary>
+    /// <summary>
+    /// Squash on press, spring back on release. The squash is applied on top of whatever scale
+    /// the button already has (selection highlights, pulses, pop-ins), and the component goes
+    /// idle once settled, so a screen full of buttons costs nothing per frame.
+    /// </summary>
     public sealed class PressFx : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
     {
         private float _target = 1f, _scale = 1f;
-        public void OnPointerDown(PointerEventData e) { var b = GetComponent<Button>(); if (b == null || b.interactable) _target = 0.92f; }
+        private Vector3 _base = Vector3.one, _applied;
+        private bool _settled = true, _hasApplied;
+        private Selectable _selectable;
+
+        private void Awake() => _selectable = GetComponent<Selectable>();
+
+        public void OnPointerDown(PointerEventData e)
+        {
+            if (_selectable != null && !_selectable.interactable) return;
+            _target = 0.92f;
+            _settled = false;
+        }
+
         public void OnPointerUp(PointerEventData e) => _target = 1f;
         public void OnPointerExit(PointerEventData e) => _target = 1f;
 
-        private void Update()
+        private void OnDisable()
         {
+            if (_settled) return;
+            if (_hasApplied) transform.localScale = _base;
+            _scale = _target = 1f; _settled = true; _hasApplied = false;
+        }
+
+        // LateUpdate, so tweens and pulses that wrote the scale this frame are respected.
+        private void LateUpdate()
+        {
+            if (_settled) return;
+            Vector3 now = transform.localScale;
+            if (!_hasApplied || now != _applied) _base = now;
             _scale = Mathf.Lerp(_scale, _target, U.Damp(26f, Time.unscaledDeltaTime));
-            transform.localScale = new Vector3(_scale, _scale, 1f);
+            if (_target >= 1f && _scale > 0.998f)
+            {
+                _scale = 1f;
+                transform.localScale = _base;
+                _settled = true;
+                _hasApplied = false;
+                return;
+            }
+            _applied = _base * _scale;
+            transform.localScale = _applied;
+            _hasApplied = true;
         }
     }
 
@@ -468,6 +580,9 @@ namespace ArrowDynamics.Game
             s.Group = rt.gameObject.AddComponent<CanvasGroup>();
             s.Build();
             UiKit.FadeIn(s.Group, 0.22f);
+            // Screens settle into place rather than appearing flat.
+            rt.localScale = Vector3.one * 1.025f;
+            Runner.Tween(0.3f, k => { if (rt != null) rt.localScale = Vector3.one * Mathf.Lerp(1.025f, 1f, 1f - (1f - k) * (1f - k)); }, null, false);
             return s;
         }
 

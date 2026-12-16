@@ -12,7 +12,7 @@ namespace ArrowDynamics.Playtest
 {
     public static class Program
     {
-        //   dotnet tools/Playtest/bin/Playtest.dll play [all|Era|missionId ...] [--out dir] [--report file]
+        //   dotnet tools/Playtest/bin/Playtest.dll play [all|Era|missionId ...] [--out dir] [--report file] [--parallel]
         //   dotnet tools/Playtest/bin/Playtest.dll idle [all|Era]
         public static int Main(string[] args)
         {
@@ -27,7 +27,11 @@ namespace ArrowDynamics.Playtest
             var results = new ConcurrentDictionary<string, MissionResult>();
             var sw = System.Diagnostics.Stopwatch.StartNew();
             int done = 0;
-            Parallel.ForEach(missions, new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, m =>
+            // Box2DSharp keeps shared, unsynchronised state (contact pools), so simulations running on
+            // several threads at once occasionally corrupt each other and throw from inside the solver.
+            // Run one mission at a time unless asked otherwise; --parallel is faster but can report false errors.
+            int threads = args.Contains("--parallel") ? Environment.ProcessorCount : 1;
+            Parallel.ForEach(missions, new ParallelOptions { MaxDegreeOfParallelism = threads }, m =>
             {
                 var era = EraCatalog.Get(m.eraId);
                 MissionResult r;
