@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using ArrowDynamics.Content;
@@ -41,6 +42,41 @@ namespace ArrowDynamics.Playtest
                     Console.WriteLine($"{m.id,-15} reach {reach,5:0} m   goals {near,4:0}..{far,4:0} m   beyond plain reach: {over}/{pts.Count}   boosts {m.pickups.Count(p => p.kind == PickupKind.Boost)}");
                 }
                 Console.WriteLine($"TOTAL beyond plain reach: {beyond}/{total}");
+                return 0;
+            }
+            if (cmd == "break")
+            {
+                // break <mission> <x> <y>: destroy the piece nearest a point, as a perfect arrow would, and watch.
+                var m = Select(new[] { args[1] })[0];
+                var s = new Sim(m, EraCatalog.Get(m.eraId));
+                var at = new Vector2(float.Parse(args[2]), float.Parse(args[3]));
+                Play.StepFor(s, 1f);
+                var victim = s.pieces.Where(p => !p.destroyed).OrderBy(p => Vector2.Distance(p.Position, at)).First();
+                Console.WriteLine($"breaking {victim.def.id} {victim.def.skin ?? victim.def.mat.ToString()} at ({victim.Position.X:0.0},{victim.Position.Y:0.0})");
+                s.Break(victim, new Cause { shot = 1 });
+                Play.Aftermath(s);
+                foreach (var p in s.pieces.Where(p => !p.destroyed && Vector2.Distance(p.Position, Sim.V(p.def.pos)) > 0.3f))
+                    Console.WriteLine($"   moved {p.def.id} {p.def.skin ?? p.def.mat.ToString()}: ({p.def.pos.x:0.0},{p.def.pos.y:0.0}) → ({p.Position.X:0.0},{p.Position.Y:0.0}) rot {(p.carrier == null && p.body != null ? p.body.GetAngle() * 57.3f : 0f):0}° cause {p.cause.shot}+{p.cause.links}");
+                foreach (var act in s.actors) Console.WriteLine($"   actor {act.def.kind} {(act.Alive ? $"alive hp {act.hp:0}" : "DEAD")} at ({act.Position.X:0.0},{act.Position.Y:0.0})");
+                Console.WriteLine(string.Join("\n", s.log));
+                return 0;
+            }
+            if (cmd == "shot")
+            {
+                // shot <mission> <angle> <draw> [<angle> <draw> ...]: fire plain shots and watch what moves.
+                var m = Select(new[] { args[1] })[0];
+                var s = new Sim(m, EraCatalog.Get(m.eraId));
+                var nums = args.Skip(2).Where(a => !a.StartsWith("--") && a != Arg(args, "--wait")).Select(float.Parse).ToArray();
+                for (int i = 0; i + 1 < nums.Length; i += 2)
+                {
+                    var a = Play.Fire(s, new ShotPlan { angle = nums[i], draw = nums[i + 1], wait = float.Parse(Arg(args, "--wait") ?? "1.5") });
+                    Console.WriteLine($"shot {nums[i]}° {nums[i + 1]}: {(a == null ? "not fired" : string.Join(", ", a.touches.Select(t => $"{t.kind} {(t.what is SimPiece tp ? tp.def.skin ?? tp.def.mat.ToString() : t.what is SimActor ta ? ta.def.kind : "")} ({t.at.X:0.0},{t.at.Y:0.0})")))}");
+                    foreach (var p in s.pieces.Where(p => !p.destroyed && Vector2.Distance(p.Position, Sim.V(p.def.pos)) > 0.3f))
+                        Console.WriteLine($"   moved {p.def.id} {p.def.skin ?? p.def.mat.ToString()}: ({p.def.pos.x:0.0},{p.def.pos.y:0.0}) → ({p.Position.X:0.0},{p.Position.Y:0.0}) rot {(p.carrier == null && p.body != null ? p.body.GetAngle() * 57.3f : 0f):0}° cause {p.cause.shot}+{p.cause.links}");
+                    foreach (var act in s.actors) Console.WriteLine($"   actor {act.def.kind} {(act.Alive ? $"alive hp {act.hp:0}" : "DEAD")} at ({act.Position.X:0.0},{act.Position.Y:0.0})");
+                }
+                Console.WriteLine(string.Join("\n", s.log));
+                Console.WriteLine(s.Complete ? "COMPLETE" : s.failed ? "FAILED " + s.failReason : "not complete");
                 return 0;
             }
             if (cmd == "fan")

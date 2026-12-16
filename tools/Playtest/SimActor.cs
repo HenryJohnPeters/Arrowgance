@@ -214,7 +214,7 @@ namespace ArrowDynamics.Playtest
                 _airTime = 0f;
                 var gb = hit.Value.body;
                 if (gb != _ground) { _ground = gb; _groundLast = gb.GetPosition(); }
-                if (gb.BodyType == BodyType.DynamicBody && (gb.LinearVelocity.LengthSquared() > 9f || MathF.Abs(gb.AngularVelocity) > 120f * MathF.PI / 180f))
+                if (gb.BodyType == BodyType.DynamicBody && (gb.LinearVelocity.LengthSquared() > 9f || MathF.Abs(gb.AngularVelocity) > 120f * MathF.PI / 180f) && Impact.Upends(gb.Mass, info.scale))
                 {
                     if (gb.UserData is SimPiece gp2) NoteCause(gp2.CurrentCause(sim));
                     KnockDown(gb.LinearVelocity);
@@ -347,11 +347,12 @@ namespace ArrowDynamics.Playtest
                 amount = MathF.Min(amount, maxHp * 0.35f);
             }
             if (amount <= 0f && hit.impulse <= 0f) return;
+            if (Bot.Verbose && Sim.TraceCollisions) sim.log.Add($"{sim.time:0.00}s {def.kind} takes {amount:0.0} {hit.kind} (hp {hp:0} → {hp - amount:0}) impulse {hit.impulse:0.0} state {_state}");
             hp -= amount;
             if (hp <= 0f) { Die(hit); return; }
             if (amount > 0.5f) Alert(hit.point - hit.dir);
             CheckPhases(hit.cause);
-            if (def.role != ActorRole.Boss && !info.flying && (hit.kind == DamageKind.Blast || hit.kind == DamageKind.Crush) && hit.impulse > 7f)
+            if (def.role != ActorRole.Boss && !info.flying && (hit.kind == DamageKind.Blast || hit.kind == DamageKind.Crush) && hit.impulse > Impact.KnockdownImpulse(info.scale))
                 KnockDown(Vector2.Normalize(hit.dir) * MathF.Min(hit.impulse, 16f));
         }
 

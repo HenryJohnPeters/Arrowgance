@@ -302,7 +302,7 @@ namespace ArrowDynamics.Game
                 var grb = hit.rigidbody;
                 if (grb != _ground) { _ground = grb; if (grb != null) _groundLast = grb.position; }
                 // Standing on something that is itself tumbling is as good as falling.
-                if (grb != null && grb.bodyType == RigidbodyType2D.Dynamic && (grb.linearVelocity.sqrMagnitude > 9f || Mathf.Abs(grb.angularVelocity) > 120f))
+                if (grb != null && grb.bodyType == RigidbodyType2D.Dynamic && (grb.linearVelocity.sqrMagnitude > 9f || Mathf.Abs(grb.angularVelocity) > 120f) && Impact.Upends(grb.mass, Info.scale))
                 {
                     var p = grb.GetComponent<Piece>();
                     NoteCause(p != null ? p.CurrentCause : Cause.None);
@@ -473,7 +473,7 @@ namespace ArrowDynamics.Game
             CheckPhases(hit.cause);
 
             // A hard shove takes ordinary people off their feet.
-            if (def.role != ActorRole.Boss && !Info.flying && (hit.kind == DamageKind.Blast || hit.kind == DamageKind.Crush) && hit.impulse > 7f)
+            if (def.role != ActorRole.Boss && !Info.flying && (hit.kind == DamageKind.Blast || hit.kind == DamageKind.Crush) && hit.impulse > Impact.KnockdownImpulse(Info.scale))
                 KnockDown(hit.dir.normalized * Mathf.Min(hit.impulse, 16f));
         }
 

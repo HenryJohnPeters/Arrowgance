@@ -189,14 +189,51 @@ namespace ArrowDynamics.Playtest
                 Defer(() => { foreach (var f in new List<Box2DSharp.Dynamics.Fixture>(body.FixtureList)) if (f.UserData == p) body.DestroyFixture(f); });
             }
             else { var b = p.body; Defer(() => { b.IsEnabled = false; }); }
-            WakeAround(pos, p.Extent + 1.5f);
+            WakeAround(pos, p.Extent + 1.5f, cause);
             NoteActivity(1.5f);
         }
 
-        public void WakeAround(Vector2 pos, float radius)
+        /// <summary>Level.WakeAround: loose pieces at or above a broken support inherit the shot's credit.</summary>
+        public void WakeAround(Vector2 pos, float radius, Cause credit = default)
         {
             foreach (var f in Overlap(pos, radius, Cat.Piece | Cat.Ragdoll))
-                if (f.Body.BodyType == BodyType.DynamicBody) f.Body.IsAwake = true;
+            {
+                if (f.Body.BodyType != BodyType.DynamicBody) continue;
+                f.Body.IsAwake = true;
+                if (credit.IsPlayer && f.Body.GetPosition().Y > pos.Y - 0.2f && f.UserData is SimPiece q && !q.destroyed) CreditLoad(f.Body, credit.Next());
+            }
+        }
+
+        private static Box2DSharp.Collision.AABB Bounds(Body b)
+        {
+            bool any = false; Box2DSharp.Collision.AABB box = default;
+            foreach (var f in b.FixtureList) { var bb = f.GetAABB(0); if (!any) { box = bb; any = true; } else box.Combine(bb); }
+            return box;
+        }
+
+        /// <summary>
+        /// Level.CreditLoad: a released piece and the loose pieces stacked on it, up the load path.
+        /// Found by bounds, not contacts: a stack that has slept since the level loaded has none.
+        /// </summary>
+        private void CreditLoad(Body root, Cause c)
+        {
+            var seen = new HashSet<Body> { root };
+            var queue = new Queue<Body>(); queue.Enqueue(root);
+            while (queue.Count > 0 && seen.Count < 24)
+            {
+                var b = queue.Dequeue();
+                foreach (var f in b.FixtureList) if (f.UserData is SimPiece q && !q.destroyed) { NoteCause(q, c); if (TraceCollisions) log.Add($"{time:0.00}s credit {q.def.id} {q.def.skin ?? q.def.mat.ToString()}"); }
+                var bb = Bounds(b);
+                var query = new OverlapQuery { mask = Cat.Piece };
+                world.QueryAABB(query, new Box2DSharp.Collision.AABB { LowerBound = bb.LowerBound - new Vector2(0.12f), UpperBound = bb.UpperBound + new Vector2(0.12f) });
+                foreach (var f in query.found)
+                {
+                    var o = f.Body;
+                    if (f.IsSensor || o.BodyType != BodyType.DynamicBody || seen.Contains(o) || !(f.UserData is SimPiece)) continue;
+                    if (Bounds(o).LowerBound.Y < bb.LowerBound.Y + 0.1f) continue;   // alongside or below: not its load
+                    seen.Add(o); queue.Enqueue(o);
+                }
+            }
         }
 
         public static bool TraceCollisions;
