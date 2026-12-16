@@ -23,6 +23,7 @@ namespace ArrowDynamics.Tools
                 case "catalog": Catalog(); return 0;
                 case "stats": Stats(); return 0;
                 case "shots": Shots(); return 0;
+                case "export": Export(args.Length > 1 ? args[1] : "out"); return 0;
                 default:
                     Console.WriteLine("usage: LevelTool validate [--quiet] | render <dir> [missionIndex] | catalog | stats | shots");
                     return 2;
@@ -116,6 +117,35 @@ namespace ArrowDynamics.Tools
                 Console.WriteLine("  " + a.id.PadRight(16) + (a.era == "" ? "any" : a.era).PadRight(12) + a.rig.ToString().PadRight(10) + a.scale.ToString("0.00").PadRight(6) + ("hp" + a.hp).PadRight(7) + (a.helmet ? "helmet " : "       ") + (a.armour ? "armour " : "       ") + a.points.ToString().PadRight(6) + "— " + a.name);
         }
 
+        /// <summary>Writes each mission (plus its era palette and the catalogue facts a renderer needs) as JSON.</summary>
+        private static void Export(string dir)
+        {
+            Directory.CreateDirectory(dir);
+            var opts = new System.Text.Json.JsonSerializerOptions { IncludeFields = true, WriteIndented = false };
+            opts.Converters.Add(new V2Json());
+            opts.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+            foreach (var era in EraCatalog.All)
+                foreach (var m in era.Missions)
+                {
+                    var actors = new List<object>();
+                    foreach (var a in m.actors)
+                    {
+                        var info = ActorCatalog.Get(a.kind);
+                        actors.Add(new { a.id, a.kind, x = a.pos.x, y = a.pos.y, role = a.role.ToString(), a.faceLeft, behaviour = a.behaviour.ToString(), a.shield, a.on, rig = info.rig.ToString(), info.scale, info.flying });
+                    }
+                    var doc = new
+                    {
+                        mission = m,
+                        era = new { era.id, era.name, era.skyTop, era.skyMid, era.skyLow, era.haze, era.accent },
+                        actors,
+                        time = m.time.ToString(),
+                        weather = m.weather.ToString(),
+                    };
+                    File.WriteAllText(Path.Combine(dir, m.id + ".json"), System.Text.Json.JsonSerializer.Serialize(doc, opts));
+                }
+            Console.WriteLine("exported to " + dir);
+        }
+
         private static void Shots()
         {
             Console.WriteLine("Unsteered base-stat arcs vs terrain only. 'plain' = objectives a plain arc reaches directly.");
@@ -137,6 +167,16 @@ namespace ArrowDynamics.Tools
             foreach (var era in EraCatalog.All)
                 foreach (var m in era.Missions)
                     Console.WriteLine(m.id + " " + m.type.ToString().PadRight(14) + (int)m.size.x + "x" + (int)m.size.y + " q" + m.quiver + " actors=" + m.actors.Count + " pieces=" + m.pieces.Count + " ropes=" + m.ropes.Count + " zones=" + m.zones.Count + " switches=" + m.switches.Count + " movers=" + m.movers.Count + "  \"" + m.title + "\"");
+        }
+    }
+
+    /// <summary>Vectors as plain {x, y}: the struct's computed properties would recurse forever.</summary>
+    internal sealed class V2Json : System.Text.Json.Serialization.JsonConverter<V2>
+    {
+        public override V2 Read(ref System.Text.Json.Utf8JsonReader r, Type t, System.Text.Json.JsonSerializerOptions o) => throw new NotSupportedException();
+        public override void Write(System.Text.Json.Utf8JsonWriter w, V2 v, System.Text.Json.JsonSerializerOptions o)
+        {
+            w.WriteStartObject(); w.WriteNumber("x", Math.Round(v.x, 3)); w.WriteNumber("y", Math.Round(v.y, 3)); w.WriteEndObject();
         }
     }
 }

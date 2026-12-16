@@ -75,7 +75,8 @@ namespace ArrowDynamics.Content
             m.Coins(40, 16, 56, 12, 3);
             m.Relic(120, 52);
 
-            m.Decor("arch", 60, 24, 1.6f, -2).Decor("arch", 100, 24, 1.6f, -2).Decor("arch", 140, 24, 1.6f, -2).Decor("arch", 180, 24, 1.6f, -2)
+            // The ground-floor arcade behind the sand (it used to float at the height of the stands).
+            m.Decor("arch", 60, 6, 1.3f, -1).Decor("arch", 100, 6, 1.3f, -1).Decor("arch", 140, 6, 1.3f, -1).Decor("arch", 180, 6, 1.3f, -1)
              .Decor("laurel_banner", 23, 22, 1f, 1).Decor("eagle_standard", 4, 30).Decor("eagle_standard", 239, 24).Decor("bust", 12, 30)
              .Decor("torch_stand", 232, 24).Decor("mosaic", 120, 8, 1.4f, -2).Decor("bones", 90, 6).Decor("laurel_banner", 222, 14, 1f, -1)
              .Decor("rope_coil", 150, 6).Decor("bones", 170, 6);

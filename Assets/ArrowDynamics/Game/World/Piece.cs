@@ -257,6 +257,8 @@ namespace ArrowDynamics.Game
         {
             if (_flame != null) return;
             float w = Mathf.Max(0.5f, def.shape == Shape.Circle ? def.radius * 1.6f : def.size.x * 0.9f);
+            // Built-in flames (torches, braziers, candles) are small and steady; only things that catch fire blaze across their width.
+            if (permanent) w = Mathf.Min(w, 0.7f);
             Vector2 top = new Vector2(0f, (def.shape == Shape.Circle ? def.radius : def.size.y * 0.5f) * (permanent ? 0.7f : 0.5f));
             _flame = Flame.Attach(transform, top, Mathf.Clamp(w, 0.5f, 2.4f), level);
         }

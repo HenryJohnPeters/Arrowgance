@@ -8,6 +8,19 @@ Drag back to draw and release to fire. Once the arrow is in the air, hold the sc
 and drag to steer it. Each era is a chapter of 20 contracts, 120 in total: Medieval Mayhem,
 Prehistoric Problems, Roman Ruin, Wild West, Criminal Sixties and Future Imperfect.
 
+## Previews
+
+Composited from real mission data and the game's own art by `tools/art/preview_scene.cjs` and `preview_menu.cjs`. They follow the runtime's camera, sky, parallax, sorting, character rig and HUD layout, but they are mock-ups, not engine captures.
+
+| | |
+|---|---|
+| ![Main menu](docs/previews/01_main_menu.jpg) | ![Aiming in the first contract](docs/previews/02_medieval_aiming.jpg) |
+| ![Slow-motion shot at a chandelier rope](docs/previews/03_medieval_chandelier.jpg) | ![Chief Grok](docs/previews/04_prehistoric_boss.jpg) |
+| ![The Colosseum](docs/previews/05_roman_colosseum.jpg) | ![Calloway's train](docs/previews/06_west_train_boss.jpg) |
+| ![A London building site](docs/previews/07_sixties_building_site.jpg) | ![A sky-bridge in New Croydon](docs/previews/08_future_skybridge.jpg) |
+
+![The cast](docs/previews/09_cast.jpg)
+
 ## Opening the project
 
 1. Install **Unity 6000.3** (see `ProjectSettings/ProjectVersion.txt`) with the Android and/or iOS build modules.

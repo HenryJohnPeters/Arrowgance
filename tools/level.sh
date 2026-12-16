@@ -12,7 +12,7 @@ era="${1:-all}"; shift || true
 [ "$era" = "all" ] && era=""
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 # Build first and stop on failure: never fall back to a stale binary.
-if ! out=$(dotnet build "$here/LevelTool/LevelTool.csproj" -p:Era="$era" -v q -clp:NoSummary -nologo 2>&1); then
+if ! out=$(dotnet build "$here/LevelTool/LevelTool.csproj" -p:Era="$era" -v q -nologo 2>&1); then
   echo "$out" | grep -E "error" | sed -E 's/ \[[^]]*\]$//' | sort -u
   echo "level tool: build failed" >&2
   exit 1
