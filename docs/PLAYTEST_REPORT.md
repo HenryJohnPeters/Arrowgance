@@ -181,7 +181,7 @@ player-caused break, blast or cut.
   - 19 missions it could not crack were solved by hand with `try`. Each hand solution was
     checked against small changes in angle, draw and timing.
 
-- **Fiddly hand solutions eased.** Four hand solutions won in the harness but were too tight for
+- **Fiddly hand solutions eased.** Six hand solutions won in the harness but were too tight for
   a thumb. `robust` now measures this: each shot is loosed a little off (angle ±0.5/1/2°, draw
   ±0.03, wait −0.25/+0.25/+0.5 s, steering start ±0.15 s) and the wins are counted. The levels
   were changed until every nudge wins:
@@ -192,6 +192,8 @@ player-caused break, blast or cut.
   | prehistoric_08 | 21/26 (second shot 9/13) | 26/26 | The spearman turns under the cage (drop window 0.8 s → 1.7 s) and always hears the first crash; a longer vine on the ice block; a taller clear-ice window. |
   | sixties_18 | 35/38 (first shot 9/12) | 38/38 | A focus pickup just inside the fuel hatch. |
   | future_13 | 26/39 | 39/39 | A lower deflector, a slower laser blink, a lower garden block, a shorter drone patrol and a third focus pickup. |
+| sixties_13 | 27/35 (first shot 3/11) | 37/37 | The look-out stands 4 m behind the pigeon loft instead of 1.4 m, so a lob over the loft can be steered down onto him; flat shots still hit the loft. |
+| west_18 | 9/13 | 13/13 | The four glass relays are 1.6 m tall instead of 1 m; a focus pickup moves behind relay 3 and a new one sits on the run-in to relay 4. |
 
 ## Still open
 
@@ -204,13 +206,18 @@ Nothing found by the playtest is left unfixed. What a headless harness cannot se
   - rope bridges under load
   - catapult releases
   - ragdolls on moving vehicles
-- **Other hand solutions still a little tight.** `robust` on the other 15 hand solutions finds
-  most shots survive ±1° and ±0.25 s, but these fail inside that range: sixties_13's first shot
-  (3/11: fails at ±0.5° and ±0.03 draw) and west_18's first shot (−1° and steering ±0.15 s),
-  which are being eased next; and, more mildly, medieval_12 and medieval_16 (−1°), prehistoric_06
-  (−0.5° on the third shot), prehistoric_16 (±0.03 draw), roman_17 (+0.5° and +1° on the second
-  shot) and future_09 (+0.25 s wait). Bot solutions were not tuned for this; they show only that
-  a line exists, and a player will find their own.
+- **Other hand solutions a little tight.** `robust` on the other 13 hand solutions: four win
+  every nudge (roman_13, future_18, future_19 and medieval_15 bar a late steer). These lose a
+  nudge inside ±1°, ±0.03 draw or ±0.25 s; worth watching in real play:
+  - medieval_12 shot 1 and medieval_16 shot 1: −1°.
+  - medieval_18 shot 3: −0.5° (and ±2°).
+  - prehistoric_16 shot 1: ±0.03 draw.
+  - sixties_08 shot 2: +0.5° and +1°.
+  - future_09: shot 1 waiting 0.25 s longer, shot 2 at −0.03 draw.
+
+  Only a late or early steer (±0.15 s) or ±2° beats prehistoric_06, roman_17 and sixties_15.
+  Bot solutions were not tuned for this; they show only that a line exists, and a player will
+  find their own.
 - **Harness limits worth knowing.**
   - Between shots the harness waits until the world is calm (up to 14 s); a player can shoot
     sooner.
