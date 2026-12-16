@@ -1,3 +1,0 @@
-prehistoric_11 "Bone Idle" [Assassination] quiver 4
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

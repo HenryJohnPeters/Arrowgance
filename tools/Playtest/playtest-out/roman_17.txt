@@ -1,3 +1,0 @@
-roman_17 "Arch Rivals" [Siege] quiver 5
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

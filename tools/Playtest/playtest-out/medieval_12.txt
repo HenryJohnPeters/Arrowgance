@@ -1,3 +1,0 @@
-medieval_12 "Siege Mentality" [Siege] quiver 5
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

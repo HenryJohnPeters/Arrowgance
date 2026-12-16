@@ -1,3 +1,0 @@
-west_07 "Mind the Gap" [Sabotage] quiver 5
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

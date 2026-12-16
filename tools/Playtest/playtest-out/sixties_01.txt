@@ -1,3 +1,0 @@
-sixties_01 "Door Policy" [Assassination] quiver 4
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

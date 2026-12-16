@@ -1,6 +1,0 @@
-medieval_14 "Going Whole Hog" [Hunt] quiver 6
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:
-unstable when disturbed:
-  Wood at (103.6,13.0) moved 0.7 m once disturbed
-  Wood at (102.3,13.7) moved 0.9 m once disturbed

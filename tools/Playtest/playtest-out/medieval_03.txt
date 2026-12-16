@@ -1,3 +1,0 @@
-medieval_03 "The Chandelier Clause" [Assassination] quiver 4
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

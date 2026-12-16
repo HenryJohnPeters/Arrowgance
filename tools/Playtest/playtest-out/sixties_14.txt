@@ -1,3 +1,0 @@
-sixties_14 "Difficult Second Album" [Sabotage] quiver 4
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

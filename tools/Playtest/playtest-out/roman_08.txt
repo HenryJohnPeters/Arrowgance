@@ -1,3 +1,0 @@
-roman_08 "First Past the Post" [Ambush] quiver 5
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

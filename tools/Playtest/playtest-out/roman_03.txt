@@ -1,3 +1,0 @@
-roman_03 "Taking the Waters" [Assassination] quiver 4
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

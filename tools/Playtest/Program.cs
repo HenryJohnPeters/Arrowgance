@@ -13,8 +13,8 @@ namespace ArrowDynamics.Playtest
 {
     public static class Program
     {
-        //   dotnet tools/Playtest/bin/Playtest.dll play [all|Era|missionId ...] [--out dir] [--report file]
-        //   dotnet tools/Playtest/bin/Playtest.dll idle [all|Era]
+        //   dotnet tools/Playtest/bin/Release/net8.0/Playtest.dll <play|idle|mech|...> [all|Era|missionId ...] [flags]
+        //   Every command and flag: docs/PLAYTEST.md.
         public static int Main(string[] args)
         {
             ContentRegistry.EnsureLoaded();
@@ -190,6 +190,14 @@ namespace ArrowDynamics.Playtest
             Console.WriteLine();
             Console.WriteLine(summary.Split("\n## Missions")[0]);
             if (report != null) File.WriteAllText(report, summary);
+            // --strict (for CI): a level that misbehaves untouched, or a crash, fails the run.
+            // "Disturbed" settling is reported but tolerated: see docs/PLAYTEST.md.
+            if (args.Contains("--strict") && ordered.Any(r => r.error != null || r.idleIssues.Count > 0))
+            {
+                foreach (var r in ordered.Where(r => r.error != null || r.idleIssues.Count > 0))
+                    Console.Error.WriteLine($"{r.def.id}: {r.error ?? string.Join("; ", r.idleIssues)}");
+                return 1;
+            }
             return 0;
         }
 

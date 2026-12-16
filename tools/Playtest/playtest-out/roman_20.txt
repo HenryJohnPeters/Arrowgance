@@ -1,3 +1,0 @@
-roman_20 "Thumbs Down" [Boss] quiver 8
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

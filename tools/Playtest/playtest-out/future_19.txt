@@ -1,3 +1,0 @@
-future_19 "Escalation Procedure" [Sabotage] quiver 6
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

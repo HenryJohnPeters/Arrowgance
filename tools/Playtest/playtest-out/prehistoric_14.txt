@@ -1,3 +1,0 @@
-prehistoric_14 "Hot Under the Collar" [Rescue] quiver 6
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

@@ -1,3 +1,0 @@
-roman_10 "Sacred Trust" [Siege] quiver 5
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:

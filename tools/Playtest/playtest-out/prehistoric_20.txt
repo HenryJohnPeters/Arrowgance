@@ -1,5 +1,0 @@
-prehistoric_20 "Unreasonable Demands" [Boss] quiver 8
-NOT SOLVED: ; left targets 0, objectives 0, captives 0
-events:
-unstable when disturbed:
-  log at (174.6,23.0) moved 0.8 m once disturbed
