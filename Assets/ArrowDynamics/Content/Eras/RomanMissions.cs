@@ -22,6 +22,10 @@ namespace ArrowDynamics.Content
             RomanActThree.PrideBeforeAFall(),
             RomanActThree.ReturnToSender(),
             RomanActThree.SchoolOfHardKnocks(),
+            RomanActThree.ArchRivals(),
+            RomanActThree.OutOfOrder(),
+            RomanActThree.ClosingRemarks(),
+            RomanFinale.ThumbsDown(),
         };
     }
 }

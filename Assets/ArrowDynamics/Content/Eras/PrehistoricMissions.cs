@@ -20,6 +20,10 @@ namespace ArrowDynamics.Content
             PrehistoricMiddle.TributeAct(),
             PrehistoricMiddle.MixedSignals(),
             PrehistoricMiddle.ColdStorage(),
+            PrehistoricMiddle.Catnap(),
+            PrehistoricMiddle.StakeHolders(),
+            PrehistoricMiddle.BoneIdle(),
+            PrehistoricMiddle.QuarryRights(),
         };
     }
 

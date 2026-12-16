@@ -31,18 +31,18 @@ function chunk(c) {
 }
 function leafP(c) {
   const d = 'M5,27 Q4,10 26,5 Q28,4 27,7 Q24,26 7,28 Q5,28.5 5,27Z';
-  return P('M5,27 L2,30', stroke(OUTLINE, 3.5)) + P('M5,27 L2.5,29.5', stroke('#e8ecdf', 1.6)) + P(d, lined('#f2f6ea', 2)) + P('M8,26 Q24,22 26,7 Q27,24 8,27Z', fillOnly('#c8d0b8', 0.9)) + P('M6,26 Q14,16 25,7', stroke('#a8b098', 1.4)) + P('M11,20 L9,15 M15,16 L14,11 M13,21 L18,22 M17,17 L22,18', stroke('#a8b098', 1.1));
+  return P('M6,26 L4,28.5', stroke(OUTLINE, 3.5)) + P('M6,26 L4,28.5', stroke('#e8ecdf', 1.4)) + P(d, lined('#f2f6ea', 2)) + P('M8,26 Q24,22 26,7 Q27,24 8,27Z', fillOnly('#c8d0b8', 0.9)) + P('M6,26 Q14,16 25,7', stroke('#a8b098', 1.4)) + P('M11,20 L9,15 M15,16 L14,11 M13,21 L18,22 M17,17 L22,18', stroke('#a8b098', 1.1));
 }
 function feather(c) {
   const vane = 'M6,11 Q14,3 30,3.5 Q42,4 46,9 Q40,11.5 30,12 L36,15 Q24,17.5 12,15 Q7,14 6,11Z';
   return P(vane, lined('#f8f8f6', 2)) + P('M8,12.5 Q20,11.5 30,11 L36,15 Q24,17.5 12,15Z', fillOnly('#cfcfcf', 0.85)) +
-    P('M2,13 Q20,10 45,8.5', stroke(OUTLINE, 3.2)) + P('M2.5,13 Q20,10 44.5,8.6', stroke('#e8e4dc', 1.5)) + P('M14,7 L18,10 M22,5.5 L26,9.6 M30,5 L34,9.2 M16,13 L20,10.8 M24,14 L28,10.6', stroke('#bdbdbd', 1));
+    P('M4,13 Q20,10 44,8.6', stroke(OUTLINE, 3.2)) + P('M4,13 Q20,10 44,8.6', stroke('#e8e4dc', 1.5)) + P('M14,7 L18,10 M22,5.5 L26,9.6 M30,5 L34,9.2 M16,13 L20,10.8 M24,14 L28,10.6', stroke('#bdbdbd', 1));
 }
 function ember(c) { return circle(12, 12, 11.5, { fill: c.rad(falloff(W, 1.8, 0.18, 10)) }) + circle(12, 12, 3.2, { fill: W }); }
 function star(c) {
   const d = starPath(32, 34, 29, 13);
   return P(d, lined(W, 3)) + `<g clip-path="${c.clip(P(d, {}))}">${P(poly([[64, 18], [64, 64], [14, 64]]), fillOnly('#d4d4d4', 0.9))}</g>` + P(d, { fill: 'none', stroke: OUTLINE, strokeWidth: 3, strokeLinejoin: 'round' }) +
-    P('M24,30 L29.5,17', stroke(W, 0)) + circle(27, 29, 2.6, { fill: '#ffffff' });
+    '';
 }
 function ring(c) {
   return circle(128, 128, 112, { fill: c.rad([[0, W, 0], [0.6, W, 0], [0.86, W, 0.12], [0.97, W, 0.3], [1, W, 0]], 0.5, 0.5, 0.5) }) +
@@ -96,7 +96,7 @@ module.exports = [
   { name: 'ash', w: 16, h: 16, draw: ash, kind: 'particle' },
   { name: 'vignette', w: 512, h: 512, draw: vignette, kind: 'overlay' },
   { name: 'trail', w: 128, h: 16, draw: trail, kind: 'glow' },
-  { name: 'bolt', w: 128, h: 32, draw: bolt, kind: 'glow' },
+  { name: 'bolt', w: 128, h: 32, draw: bolt, kind: 'segment' },
   { name: 'frost', w: 128, h: 128, draw: frost, kind: 'particle' },
   { name: 'white', w: 4, h: 4, draw: white, kind: 'solid' },
 ];

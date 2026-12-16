@@ -7,8 +7,9 @@ namespace ArrowDynamics.Content
     /// hero the Marsh firm one rung at a time and files each result as an accident.
     ///   1–5   SixtiesStreets   one signature idea each
     ///   6–12  SixtiesFirm      combinations and moving parts (Cold Snap arrows unlock after 5)
-    ///   13–19 SixtiesHeights   long flights, interiors, timing
-    ///   20    SixtiesBoss      Ronnie 'The Ledger' Marsh
+    ///   13–16 SixtiesHeights   long flights, interiors, timing
+    ///   17–19 SixtiesLate      the wharf, the radio fort, the car park
+    ///   20    SixtiesLate      Ronnie 'The Ledger' Marsh
     /// </summary>
     public static class SixtiesMissions
     {
@@ -30,6 +31,10 @@ namespace ArrowDynamics.Content
             SixtiesHeights.DifficultSecondAlbum(),
             SixtiesHeights.BreakingEven(),
             SixtiesHeights.StreetsInTheSky(),
+            SixtiesLate.DockLeave(),
+            SixtiesLate.DeadAir(),
+            SixtiesLate.PayAndDisplay(),
+            SixtiesLate.ClosingTheBooks(),
         };
     }
 }

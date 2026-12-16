@@ -302,5 +302,205 @@ namespace ArrowDynamics.Content
             m.Optional(OptKind.ArrowsAtMost, 3).Optional(OptKind.EnvironmentKills, 3);
             return m.Build();
         }
+
+        /// <summary>Mission 17 — a triumphal arch for the Champion, still on its timber centring; his statue waits in a shed.</summary>
+        public static MissionDef ArchRivals()
+        {
+            var m = new MissionBuilder("Arch Rivals", MissionType.Siege)
+                .Summary("The faction is raising a triumphal arch to the Champion. Burn its centring and break his statue before the unveiling.")
+                .Size(230, 60).Archer(8, 26).Quiver(5).Time(TimeOfDay.Night)
+                .Brief("client", "The faction is raising a triumphal arch in the Forum to commemorate the Champion's forty-first victory, which was over a man with a net.")
+                .Brief("client", "The stones stand on a timber centring until the mortar sets. The statue for the top is waiting in the sculptor's shed. The unveiling is at dawn.")
+                .Brief("hero", "Take the timber out and the arch comes down by itself. The statue is marble. Marble is not a problem.")
+                .Brief("client", "I have been asked to give a short speech at the unveiling. I should so much prefer to give a short speech at the clearing-up.")
+                .Outro("hero", "The arch is a heap and the Champion's face is in eleven pieces. Somebody will call it a ruin and charge admission.")
+                .Hint("Centring is timber: light its end, or the oil on the far pier. The shed roof is only cloth; its door is round the back.");
+
+            m.Ground(-10, 26, 18, 26, 26, 6, 240, 6);
+
+            // The arch: two piers, the timber centring between them, the voussoirs resting on it.
+            m.Block(Mat.Stone, 80, 6, 86, 14);
+            m.Block(Mat.Stone, 104, 6, 110, 14);
+            m.Box(Mat.Wood, 95, 14, 20, 1.5f).Static().Objective().Flammable().Hp(40);
+            for (int i = 0; i < 15; i++) m.Prop("stone_block", 85.6f + i * 1.25f, 15.5f);
+            m.Prop("oil_amphora", 106.3f, 14);                        // the masons' lamp oil, on the far pier
+            m.Prop("oil_amphora", 107.0f, 14);
+            m.Prop("oil_amphora", 107.7f, 14);
+            m.Prop("brazier", 109.4f, 14);
+            m.Backdrop(Mat.Wood, 73.8f, 6, 73.8f, 10, 74.2f, 10, 74.2f, 6);
+            m.Prop("torch", 74, 10);                                  // the watchman's torch, low on its post
+            m.Guard("rom_legionary", 90, 6).Sentry().Shield().Bark("Nobody walks under the arch till it's dedicated.");
+            m.Guard("rom_legionary", 99, 6).Sentry().Shield();
+
+            // An honorific column on a wedge, leaning towards the arch, with the night watch beneath.
+            float cap = RomanKit.WedgedColumn(m, 124, 6, 3, -1);
+            RomanKit.Bronze(m, 124, cap);
+            m.Guard("rom_gladiator", 117, 6).Patrol(113, 120);
+
+            // The sculptor's shed: a solid front, a cloth roof, a door at the back. The statue inside.
+            m.Block(Mat.Stone, 140, 6, 141, 12.3f);
+            m.Block(Mat.Stone, 159, 9, 160, 12.3f);
+            foreach (float x in new[] { 142.6f, 145.8f, 149f, 152.2f, 155.4f, 158.6f }) m.Prop("awning", x, 12);
+            m.Prop("statue", 150, 6).Objective();
+            m.Civilian("rom_citizen", 145, 6).Sleep().Bark("It isn't finished. The nose is provisional.");
+            m.Prop("crate", 154.5f, 6);
+            m.Guard("rom_auxiliary", 175, 6).Patrol(168, 185);
+
+            // Workmen asleep on the far side of the square.
+            m.Civilian("rom_citizen", 196, 6).Sleep();
+            m.Civilian("rom_citizen", 199, 6).Sleep();
+            m.Prop("brazier", 202.5f, 6);
+
+            m.Boost(51, 47.5f);
+            m.Focus(95, 24);
+            m.Focus(166, 10);
+            m.Coins(66, 13, 82, 15, 4);
+            m.Coins(170, 16, 166, 8, 3);
+            m.Relic(157.5f, 7.4f);
+
+            m.Decor("arch", 40, 6, 1.2f, -2).Decor("eagle_standard", 76, 6).Decor("laurel_banner", 95, 6, 1f, -1).Decor("torch_stand", 112, 6)
+             .Decor("bust", 132, 6).Decor("mosaic", 150, 8.5f, 1f, -2).Decor("market_cart", 190, 6, 1f, -1).Decor("cypress", 214, 6, 1.2f, -2)
+             .Decor("rope_coil", 164, 6).Decor("cypress", 10, 26, 1f, -2).Decor("fountain", 58, 6, 1f, -1).Decor("torch_stand", 205, 6);
+            m.Wildlife("dove", 95, 19, 3).Wildlife("dove", 200, 8, 2).Wildlife("goat", 222, 6, 1);
+
+            m.Optional(OptKind.ChainReaction, 3).Optional(OptKind.NoCivilianHarm);
+            return m.Build();
+        }
+
+        /// <summary>Mission 18 — the hypogeum under the arena. Three lift capstans, reached down the lift shafts between lifts.</summary>
+        public static MissionDef OutOfOrder()
+        {
+            var m = new MissionBuilder("Out of Order", MissionType.Sabotage)
+                .Summary("Tomorrow the Champion rises through the arena floor on a lift. Break the three capstans that would raise him.")
+                .Size(210, 64).Archer(8, 40).Quiver(5).Time(TimeOfDay.Dusk)
+                .Brief("client", "Tomorrow the Champion fights his forty-second bout. He enters, as he always enters, on a lift through a trapdoor in the sand, to applause.")
+                .Brief("client", "I should like him to enter on foot, through a door, to bemusement. The lifts are wound from below by three capstans.")
+                .Brief("hero", "The trapdoors are open while the lifts are down. In between, it's a lid.")
+                .Brief("client", "The men at the capstans are slaves and blameless. That is not sentiment. Blameless men make poor witnesses.")
+                .Outro("hero", "Three capstans in pieces. The lifts will go up when someone carries them up.")
+                .Outro("client", "So he will have to walk out and meet you. I have arranged a seat. Not near you.")
+                .Hint("Wait for a lift to sink before you drop an arrow down its shaft, then turn under the floor. The ramp on the left goes in as well.");
+
+            m.Ground(-10, 40, 18, 40, 28, 6, 220, 6);
+
+            // The arena floor, broken by three lift shafts, and the stands on the right.
+            m.Block(Mat.Stone, 30, 28, 56, 30);
+            m.Block(Mat.Stone, 60, 28, 96, 30);
+            m.Block(Mat.Stone, 100, 28, 136, 30);
+            m.Block(Mat.Stone, 140, 28, 176, 30);
+            m.Block(Mat.Stone, 176, 6, 220, 40);
+
+            // Arches under the floor: walls that hang to 14 m, leaving low passages between the bays.
+            m.Block(Mat.Stone, 40, 14, 41, 28);
+            m.Block(Mat.Stone, 84, 14, 85, 28);
+            m.Block(Mat.Stone, 124, 14, 125, 28);
+            m.Block(Mat.Stone, 164, 14, 165, 28);
+
+            // The lifts, each on its own cycle.
+            m.Box(Mat.Wood, 58, 6.6f, 3.4f, 0.4f).Unbreakable().Path(5f, LoopMode.PingPong, 58, 29.8f).Dwell(2.5f);
+            var lift2 = m.Box(Mat.Wood, 98, 29.6f, 3.4f, 0.4f).Unbreakable().Path(5f, LoopMode.PingPong, 98, 6.8f).Dwell(2.5f);
+            m.Prop("lion_cage", 98, 30).On(lift2);
+            m.Box(Mat.Wood, 138, 17.8f, 3.4f, 0.4f).Unbreakable().Path(4f, LoopMode.PingPong, 138, 29.8f, 138, 6.8f).Dwell(2f);
+
+            // The capstans, with the men who turn them.
+            m.Box(Mat.Wood, 70, 6, 1.6f, 1.4f).Objective().Flammable().Hp(RomanKit.Brittle);
+            m.Box(Mat.Wood, 110, 6, 1.6f, 1.4f).Objective().Flammable().Hp(RomanKit.Brittle);
+            m.Box(Mat.Wood, 150, 6, 1.6f, 1.4f).Objective().Flammable().Hp(RomanKit.Brittle);
+            m.Civilian("rom_citizen", 72.6f, 6).Busy().Bark("Round and round. Mind the lion.");
+            m.Civilian("rom_citizen", 113, 6).Busy();
+            m.Civilian("rom_citizen", 152.6f, 6).Busy();
+            m.Civilian("rom_citizen", 154.3f, 6).Busy();
+
+            // Handlers below, a weight on the hoist over one of them; gladiators drilling on the sand above.
+            m.Guard("rom_gladiator", 118, 6).Patrol(115.5f, 122).Bark("Who's down here without a lamp?");
+            m.Hang("weight", 119, 28, 3);
+            m.Guard("rom_legionary", 158, 6).Sentry().Shield();
+            m.Guard("rom_auxiliary", 44, 30).Patrol(32, 54);
+            m.Guard("rom_gladiator", 76, 30).Busy();
+            m.Guard("rom_gladiator", 79, 30).Busy();
+            m.Prop("torch", 50, 20);
+            m.Prop("torch", 92, 20);
+            m.Prop("torch", 130, 20);
+            m.Prop("oil_amphora", 158.6f + 2.4f, 6);
+            m.Prop("oil_amphora", 161.7f, 6);
+            m.Prop("crate", 172, 6);
+            m.Prop("crate", 173.1f, 6);
+
+            m.Boost(51, 62.5f);
+            m.Focus(58, 36);
+            m.Focus(98, 36);
+            m.Focus(138, 36);
+            m.Focus(34, 12);
+            m.Coins(100, 26, 108, 10, 3);
+            m.Coins(60, 10, 66, 8, 3);
+            m.Relic(170, 24);
+
+            m.Decor("eagle_standard", 186, 40).Decor("laurel_banner", 180, 32, 1f, -1).Decor("bust", 192, 40).Decor("torch_stand", 36, 30)
+             .Decor("rope_coil", 77, 6).Decor("bones", 104, 6).Decor("mosaic", 120, 8, 1f, -2).Decor("arch", 196, 40, 1f, -2)
+             .Decor("cypress", 4, 40, 1f, -2).Decor("torch_stand", 66, 30).Decor("rock_small", 140, 6);
+            m.Wildlife("dove", 80, 36, 4).Wildlife("dove", 200, 44, 3).Wildlife("goat", 12, 40, 1);
+
+            m.Optional(OptKind.NoCivilianHarm).Optional(OptKind.ArrowsAtMost, 4);
+            return m.Build();
+        }
+
+        /// <summary>Mission 19 — the Forum at night. The faction's patron on the Rostra; its treasurer in a temple portico.</summary>
+        public static MissionDef ClosingRemarks()
+        {
+            var m = new MissionBuilder("Closing Remarks", MissionType.Assassination)
+                .Summary("Opulentus speaks from the Rostra tonight while his treasurer counts the takings. Neither is to finish.")
+                .Size(230, 56).Archer(8, 24).Quiver(5).Time(TimeOfDay.Night)
+                .Brief("client", "Senator Opulentus addresses the people from the Rostra tonight on the subject of my character. He has notes.")
+                .Brief("client", "His treasurer meanwhile counts the faction's takings in the portico of Saturn and will leave with them when the speech ends.")
+                .Brief("hero", "Shields either side of the speaker. A crowd in front. A column behind him on a wedge.")
+                .Brief("client", "The crowd are voters. I have counted them. I should like the number to stay the same.")
+                .Outro("hero", "The speech ended early. The crowd applauded the column. The treasurer will not be leaving with anything.")
+                .Outro("client", "Which leaves only the Champion. He has sent word. He would like to meet you in person. I declined on your behalf; he accepted on his.")
+                .Hint("Shields face you; come down from above. The treasurer sits deep in the portico: fly in under the roof. He leaves when the speech does.");
+
+            m.Ground(-10, 24, 16, 24, 28, 6, 146, 6, 148, 9, 188, 9, 191, 6, 240, 6);
+
+            // The crowd, and the Rostra with the speaker between two shields and a column on a wedge behind him.
+            m.Civilian("rom_citizen", 88, 6).Sit().Bark("He's very good. I don't believe a word.");
+            m.Civilian("rom_citizen", 91.5f, 6);
+            m.Civilian("rom_citizen", 95, 6).Busy();
+            m.Civilian("rom_citizen", 98.5f, 6);
+            m.Civilian("rom_citizen", 102, 6).Sit();
+            m.Block(Mat.Stone, 108, 6, 128, 11);
+            m.Target("rom_senator", 118, 11).Bark("Friends. Voters. Creditors.");
+            m.Guard("rom_legionary", 114.5f, 11).Sentry().Shield();
+            m.Guard("rom_legionary", 121.5f, 11).Sentry().Shield();
+            float cap = RomanKit.WedgedColumn(m, 125.5f, 11, 3, -1);
+            RomanKit.Bronze(m, 125.5f, cap);
+            m.Prop("brazier", 110, 11);
+
+            // The portico of Saturn: a deep roof on painted columns, the treasurer at his table, a lamp-oil jar hung over it.
+            m.Block(Mat.Stone, 148, 17, 190, 18.5f);
+            foreach (float x in new[] { 151f, 159f, 167f, 175f, 183f })
+                m.Backdrop(Mat.Stone, x - 0.6f, 9, x - 0.6f, 17, x + 0.6f, 17, x + 0.6f, 9);
+            m.Target("rom_senator", 171, 9).March(232, 45, 1.1f).Bark("Seven thousand and... who's that?");
+            m.Hang("oil_amphora", 171, 17, 3.5f);
+            m.Prop("crate", 174.5f, 9);
+            m.Prop("crate", 175.6f, 9);
+            m.Prop("crate", 175.05f, 10);
+            m.Civilian("rom_citizen", 160, 9).Sit().Bark("I keep the temple. I don't keep count.");
+            m.Guard("rom_legionary", 150.5f, 9).Sentry().Shield();
+            m.Guard("rom_auxiliary", 180, 18.5f).Patrol(160, 188);
+
+            m.Boost(51, 46.5f);
+            m.Focus(100, 22);
+            m.Focus(142, 14);
+            m.Coins(60, 30, 84, 24, 4);
+            m.Coins(132, 16, 146, 13, 3);
+            m.Relic(188.5f, 15.6f);
+
+            m.Decor("arch", 66, 6, 1.3f, -2).Decor("eagle_standard", 106, 6).Decor("laurel_banner", 118, 6.5f, 1f, 1).Decor("torch_stand", 84, 6)
+             .Decor("bust", 135, 6).Decor("mosaic", 168, 11, 1.2f, -2).Decor("torch_stand", 146, 6).Decor("cypress", 210, 6, 1.2f, -2)
+             .Decor("fountain", 202, 6, 1f, -1).Decor("bust", 12, 24).Decor("laurel_banner", 158, 14, 1f, -1).Decor("market_cart", 222, 6, 1f, -1);
+            m.Wildlife("dove", 120, 22, 3).Wildlife("dove", 170, 19, 3).Wildlife("goat", 226, 6, 1);
+
+            m.Optional(OptKind.NoCivilianHarm).Optional(OptKind.EnvironmentKills, 2);
+            return m.Build();
+        }
     }
 }

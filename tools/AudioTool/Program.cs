@@ -50,6 +50,7 @@ namespace ArrowDynamics.Tools
             bool doStings = !any || Array.IndexOf(args, "--stings") >= 0;
             string only = null;
             foreach (var a in args) if (a.StartsWith("--track=")) only = a.Substring(8);
+            if (Array.IndexOf(args, "--parts") >= 0) { Parts(only); return 0; }
             Directory.CreateDirectory(dir);
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
@@ -165,6 +166,21 @@ namespace ArrowDynamics.Tools
             Console.Write(detail);
         }
 
+        /// <summary>Mix diagnostics: every part of every track rendered alone (dry), with its level while playing.</summary>
+        private static void Parts(string only)
+        {
+            foreach (string id in MusicBank.Tracks)
+            {
+                if (only != null && only != id) continue;
+                foreach (bool intense in new[] { false, true })
+                {
+                    Console.WriteLine(id + (intense ? "+boss" : ""));
+                    foreach (var p in MusicBank.BuildSong(id, intense, 32000).AnalyzeParts())
+                        Console.WriteLine(string.Format("   {0,-34} raw {1,6:F1} dB  playing {2,4:P0}  {3,6:F1} ms", p.name, p.rawDb, p.busy, p.ms));
+                }
+            }
+        }
+
         // ------------------------------------------------------------------ measurements
 
         private struct Stats
@@ -234,7 +250,7 @@ namespace ArrowDynamics.Tools
         private static double Centroid(float[] m, int sr)
         {
             const int N = 2048;
-            if (m.Length < N) return 0;
+            if (m.Length < N) { var pad = new float[N]; Array.Copy(m, pad, m.Length); m = pad; }
             var re = new double[N];
             var im = new double[N];
             double num = 0, den = 0;

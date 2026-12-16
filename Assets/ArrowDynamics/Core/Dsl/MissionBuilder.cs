@@ -262,6 +262,13 @@ namespace ArrowDynamics.Core
             return a;
         }
 
+        /// <summary>A handle on a zone created earlier, by id (e.g. a portal's exit: <c>entry.def.link</c>).</summary>
+        public ZoneRef ZoneById(string id)
+        {
+            foreach (var z in def.zones) if (z.id == id) return new ZoneRef(z);
+            throw new ArgumentException("No zone with id '" + id + "'.");
+        }
+
         // ------------------------------------------------------------------ switches
         private SwitchRef Switch(SwitchKind kind, float x, float y)
         {

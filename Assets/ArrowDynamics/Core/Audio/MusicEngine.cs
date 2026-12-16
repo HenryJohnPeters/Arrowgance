@@ -131,7 +131,9 @@ namespace ArrowDynamics.Core
     {
         public readonly Song Song;
         public readonly Inst Inst;
-        public double Pan, Gain = 0.5, Echo, Verb, WidthMs, Strum, Legato = 1.0, Humanize = -1;
+        /// <summary>Level in dBFS of the part's RMS while it plays (the mixer gain-stages each part to this before the master).</summary>
+        public double Level = -20;
+        public double Pan, Echo, Verb, WidthMs, Strum, Legato = 1.0, Humanize = -1;
         public int Center = 60, Voices = 4;
         /// <summary>Semitones added to every note this part writes (for doublings).</summary>
         public int Shift;
@@ -173,7 +175,7 @@ namespace ArrowDynamics.Core
         public Part N(string s)
         {
             int groupStart = 0, groupCount = 0;
-            foreach (string tok in s.Split((char[])null, StringSplitOptions.RemoveEmptyEntries))
+            foreach (string tok in s.Replace("|", " | ").Split((char[])null, StringSplitOptions.RemoveEmptyEntries))
             {
                 if (tok == "|") { CheckBar(s); continue; }
                 string t = tok;
@@ -345,9 +347,10 @@ namespace ArrowDynamics.Core
         public double StepSec => 60.0 / (Bpm * Spb);
         public int LengthSamples => (int)Math.Round(TotalSteps * StepSec * Sr);
 
-        public Part Add(Inst inst, double gain, double pan = 0, double echo = 0, double verb = 0.15, int center = 60)
+        /// <summary>Adds a part. level: dBFS of its RMS while playing; echo/verb: send amounts relative to the dry signal.</summary>
+        public Part Add(Inst inst, double level, double pan = 0, double echo = 0, double verb = 0.15, int center = 60)
         {
-            var p = new Part(this, inst) { Gain = gain, Pan = pan, Echo = echo, Verb = verb, Center = center };
+            var p = new Part(this, inst) { Level = level, Pan = pan, Echo = echo, Verb = verb, Center = center };
             _parts.Add(p);
             return p;
         }
@@ -429,41 +432,8 @@ namespace ArrowDynamics.Core
             var E = new float[n];
             var V = new float[n];
             var nb = new float[sr * 2];
-            for (int p = 0; p < _parts.Count; p++)
-            {
-                var part = _parts[p];
-                var rng = new AudioRng(Seed * 31u + (uint)p * 7919u + 1u);
-                double ang = (AudioDsp.Clamp(part.Pan, -1, 1) + 1) * Math.PI / 4;
-                float g = (float)part.Gain;
-                float gl = (float)Math.Cos(ang) * g * 1.4142f, gr = (float)Math.Sin(ang) * g * 1.4142f;
-                float ge = (float)part.Echo * g, gv = (float)part.Verb * g;
-                int wd = (int)(part.WidthMs * 0.001 * sr);
-                double hum = part.Humanize >= 0 ? part.Humanize : Humanize;
-                foreach (var ev in part.Notes)
-                {
-                    double ts = Time(ev.Step);
-                    double t0 = ts + ev.Offset + hum * 0.5 * (rng.Bip() + rng.Bip());
-                    int len = Math.Max(16, (int)((Time(ev.Step + ev.Len) - ts) * sr * part.Legato));
-                    int need = part.Inst.Length(len, ev.Midi, sr);
-                    if (nb.Length < need) nb = new float[need];
-                    float vel = (float)AudioDsp.Clamp(ev.Vel * (1 + 0.05 * rng.Bip()), 0.05, 1.1);
-                    int cnt = Math.Min(need, part.Inst.Play(nb, len, ev.Midi, vel, ev.Bend, rng, sr));
-                    int s0 = (int)Math.Round(t0 * sr);
-                    if (Loop) { s0 %= n; if (s0 < 0) s0 += n; }
-                    else if (s0 < 0) s0 = 0;
-                    int total = cnt + wd, idx = s0;
-                    for (int i = 0; i < total; i++, idx++)
-                    {
-                        if (idx >= n) { if (!Loop) break; idx -= n; }
-                        float x = i < cnt ? nb[i] : 0f;
-                        float xr = wd == 0 ? x : (i >= wd ? nb[i - wd] : 0f);
-                        L[idx] += x * gl;
-                        R[idx] += xr * gr;
-                        E[idx] += x * ge;
-                        V[idx] += x * gv;
-                    }
-                }
-            }
+            var scratch = new float[n];
+            for (int p = 0; p < _parts.Count; p++) MixPart(p, scratch, L, R, E, V, n, ref nb);
             foreach (var fx in _post) fx(L, R, n);
 
             // ---- effects (pre-rolled over the end of the loop so their state at the start matches the end)
@@ -508,6 +478,103 @@ namespace ArrowDynamics.Core
                 o[2 * i + 1] = AudioDsp.SoftLimit(R[i] * gain, knee, ceil);
             }
             return o;
+        }
+
+        /// <summary>Renders one part, dry and mono, into S (wrapping in loop mode).</summary>
+        private void RenderDry(int p, float[] S, int n, ref float[] nb)
+        {
+            int sr = Sr;
+            var part = _parts[p];
+            var rng = new AudioRng(Seed * 31u + (uint)p * 7919u + 1u);
+            double hum = part.Humanize >= 0 ? part.Humanize : Humanize;
+            Array.Clear(S, 0, n);
+            foreach (var ev in part.Notes)
+            {
+                double ts = Time(ev.Step);
+                double t0 = ts + ev.Offset + hum * 0.5 * (rng.Bip() + rng.Bip());
+                int len = Math.Max(16, (int)((Time(ev.Step + ev.Len) - ts) * sr * part.Legato));
+                int need = part.Inst.Length(len, ev.Midi, sr);
+                if (nb.Length < need) nb = new float[need];
+                float vel = (float)AudioDsp.Clamp(ev.Vel * (1 + 0.05 * rng.Bip()), 0.05, 1.1);
+                int cnt = Math.Min(need, part.Inst.Play(nb, len, ev.Midi, vel, ev.Bend, rng, sr));
+                int s0 = (int)Math.Round(t0 * sr);
+                if (Loop) { s0 %= n; if (s0 < 0) s0 += n; }
+                else if (s0 < 0) s0 = 0;
+                int idx = s0;
+                for (int i = 0; i < cnt; i++, idx++)
+                {
+                    if (idx >= n) { if (!Loop) break; idx -= n; }
+                    S[idx] += nb[i];
+                }
+            }
+        }
+
+        /// <summary>RMS over the quarter-second blocks in which the part is sounding (within 30 dB of its loudest block).</summary>
+        private double ActiveRms(float[] S, int n, out double busy)
+        {
+            int blk = Sr / 4, nb = Math.Max(1, n / blk);
+            var e = new double[nb];
+            double max = 0;
+            for (int b = 0; b < nb; b++)
+            {
+                double ss = 0;
+                int end = b == nb - 1 ? n : (b + 1) * blk;
+                for (int i = b * blk; i < end; i++) ss += S[i] * S[i];
+                e[b] = ss / (end - b * blk);
+                if (e[b] > max) max = e[b];
+            }
+            double sum = 0;
+            int act = 0;
+            for (int b = 0; b < nb; b++) if (e[b] > max * 1e-3) { sum += e[b]; act++; }
+            busy = act / (double)nb;
+            return Math.Sqrt(sum / Math.Max(1, act));
+        }
+
+        private void MixPart(int p, float[] S, float[] L, float[] R, float[] E, float[] V, int n, ref float[] nb)
+        {
+            var part = _parts[p];
+            RenderDry(p, S, n, ref nb);
+            double rms = ActiveRms(S, n, out _);
+            if (rms < 1e-9) return;
+            float g = (float)(Math.Pow(10, part.Level / 20) / rms);
+            double ang = (AudioDsp.Clamp(part.Pan, -1, 1) + 1) * Math.PI / 4;
+            float gl = (float)Math.Cos(ang) * g * 1.4142f, gr = (float)Math.Sin(ang) * g * 1.4142f;
+            float ge = (float)part.Echo * g, gv = (float)part.Verb * g;
+            int wd = (int)(part.WidthMs * 0.001 * Sr);
+            for (int i = 0; i < n; i++)
+            {
+                float x = S[i];
+                float xr = x;
+                if (wd > 0)
+                {
+                    int j = i - wd;
+                    xr = j >= 0 ? S[j] : (Loop ? S[j + n] : 0f);
+                }
+                L[i] += x * gl;
+                R[i] += xr * gr;
+                E[i] += x * ge;
+                V[i] += x * gv;
+            }
+        }
+
+        /// <summary>Diagnostics: each part rendered alone, dry: its raw level while playing, share of the song it plays, render time.</summary>
+        internal List<(string name, double rawDb, double busy, double ms)> AnalyzeParts()
+        {
+            var res = new List<(string, double, double, double)>();
+            int n = Loop ? LengthSamples : LengthSamples + (int)(TailSec * Sr);
+            var nb = new float[Sr * 2];
+            var S = new float[n];
+            for (int p = 0; p < _parts.Count; p++)
+            {
+                var sw = System.Diagnostics.Stopwatch.StartNew();
+                RenderDry(p, S, n, ref nb);
+                double ms = sw.Elapsed.TotalMilliseconds;
+                double rms = ActiveRms(S, n, out double busy);
+                var part = _parts[p];
+                string name = part.Inst.GetType().Name + (part.Inst is Kit k ? "." + k.Kind : "") + "@" + part.Center + " L" + part.Level;
+                res.Add((name, 20 * Math.Log10(rms + 1e-12), busy, ms));
+            }
+            return res;
         }
 
         private void Master(float[] x, int n, int warm)

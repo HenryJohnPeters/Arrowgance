@@ -211,5 +211,222 @@ namespace ArrowDynamics.Content
             m.Optional(OptKind.NoCivilianHarm).Optional(OptKind.Headshots, 1);
             return m.Build();
         }
+            /// <summary>Mission 9 — a pit trap under a sleeping sabre-tooth, and a very large rock behind the hill.</summary>
+        public static MissionDef Catnap()
+        {
+            var m = new MissionBuilder("Catnap", MissionType.Hunt)
+                .Summary("A sabre-tooth is asleep in the long den, on top of a pit Grok's hunters dug and then lost their nerve about.")
+                .Size(160, 56).Archer(8, 14).Quiver(4).Time(TimeOfDay.Dusk)
+                .Brief("client", "A sabre-tooth has taken the long den. It ate one of Grok's hunters, which I applaud, and two of mine, which I do not.")
+                .Brief("hero", "Where is it now?")
+                .Brief("client", "Asleep. On the hunters' pit. They dug it, baited it, and then nobody wanted to be the one to pull the peg.")
+                .Brief("hero", "I'll pull it from here.")
+                .Outro("hero", "One cat, in its own pit. Grok's hunters can have the credit. They did the digging.")
+                .Hint("The peg by the pit drops the lid. Or wake the big rock behind the hill: take the Boost on a steep shot and it rolls down the den.");
+
+            var g = new float[] { -10, 14, 24, 14, 30, 6, 84, 6, 84, 1.5f, 88, 1.5f, 88, 6, 110, 11, 114, 11.5f, 126, 15, 134, 15, 140, 10, 170, 10 };
+            m.Ground(g);
+            // The hill and the long den through it: low mouth facing the archer, back door uphill.
+            m.Solid(Mat.Stone, 61, 10, 66, 11.5f, 80, 12, 92, 12.5f, 104, 15, 112, 16.5f, 114, 21, 108, 30, 90, 34, 72, 31, 62, 23, 59, 15);
+            m.Backdrop(Mat.Stone, 61, 6, 61, 10, 66, 11.5f, 80, 12, 92, 12.5f, 104, 15, 112, 16.5f, 112, 11.4f, 88, 6);
+            // A spire with a nest on it, past the back door.
+            m.Solid(Mat.Stone, 146, 10, 146.4f, 26, 148.6f, 26.4f, 149, 10);
+
+            // The pit: a hide lid on a pin, sharpened tusks underneath, and the cat on top.
+            var lid = m.Trapdoor(84, 88, 6);
+            m.Prop("tusk_spikes", 85, 1.5f);
+            m.Prop("tusk_spikes", 87, 1.5f);
+            m.Target("pre_sabretooth", 86, 6).Sleep();
+            m.Block(Mat.Stone, 79.4f, 6, 81.4f, 7);
+            m.Lever(80.4f, 7).Does(lid, Verb.Release);
+
+            // The back door: a great rock on the slope above it.
+            m.Prop("boulder_large", 122, Roll(g, 122, 1.5f)).Precarious();
+
+            m.Guard("pre_spearman", 80, 32.35f).Sit().Bark("Not my turn. Was never my turn.");
+            m.Guard("pre_caveman", 132.6f, 15).Busy();
+            m.Prop("hide_tent", 129, 15);
+
+            m.Boost(48, 35).Boost(78, 40);
+            m.Focus(66, 9).Focus(100, 36);
+            m.Coins(36, 10.5f, 56, 8.5f, 4);
+            m.Relic(147.5f, 28.2f);
+
+            m.Decor("cycad", 14, 14, 1.1f, -2).Decor("fern", 40, 6).Decor("giant_ribcage", 47, 6, 0.8f, -2).Decor("skull_pile", 75, 6)
+             .Decor("bones", 86.4f, 6, 0.8f).Decor("cave_painting", 70, 7.2f, 0.9f, -2).Decor("mushrooms", 100, At(g, 100))
+             .Decor("nest", 147.5f, 26.4f, 0.9f).Decor("fern", 128, 15, 0.8f, -2).Decor("cycad", 156, 10, 1f, -2).Decor("rock_small", 33, 6);
+            m.Wildlife("pterosaur", 140, 40, 3).Wildlife("lizard", 36, 6, 1).Wildlife("dragonfly", 52, 9, 3);
+
+            m.Optional(OptKind.EnvironmentKills, 1).Optional(OptKind.SpareGuards);
+            return m.Build();
+        }
+
+        /// <summary>Mission 10 — tar pits. A stockade on an island of tar, gas bubbles at its foot and a war lodge under the cliff.</summary>
+        public static MissionDef StakeHolders()
+        {
+            var m = new MissionBuilder("Stake Holders", MissionType.Siege)
+                .Summary("Grok has built a stockade on the tar pits and a war lodge under the cliff behind it. Take down both.")
+                .Size(170, 56).Archer(8, 22).Quiver(5).Time(TimeOfDay.Dusk).Weather(Weather.Embers)
+                .Brief("client", "Grok has built a wall. Of sticks. On an island in the tar. Behind it is his war lodge, where he plans things.")
+                .Brief("hero", "What things?")
+                .Brief("client", "Mostly me, on fire. He has very few ideas, but he has them over and over.")
+                .Brief("hero", "The tar bubbles. Does it do that often?")
+                .Brief("client", "It burps. Loudly. Sometimes the burps catch fire. We do not camp near it, which tells you about Grok.")
+                .Outro("client", "No wall, no lodge. Grok will have to plan in the open, where I can hear him.")
+                .Hint("Tar swallows arrows. The gas bubbles burst and set the wall alight. Light the arrow at his bonfire, then fly flat under the cliff.");
+
+            var g = new float[] { -10, 22, 24, 22, 30, 12, 34, 6, 38, 3, 42, 2, 78, 2, 82, 8, 190, 8 };
+            m.Ground(g);
+            m.Tar(36, 2, 80, 7);
+            // The cliff, with the overhang the war lodge shelters under.
+            m.Solid(Mat.Stone, 108, 19, 110, 17, 140, 17, 142, 6, 180, 6, 180, 46, 152, 46, 140, 34, 124, 26, 112, 22);
+
+            // Gas bubbles on the tar, the last right at the foot of the stockade wall. A burning seep further out.
+            m.Prop("gas_pod", 74.2f, 7);
+            m.Prop("gas_pod", 77.6f, 7);
+            m.Prop("gas_pod", 81, 6.6f);
+            m.Fire(54, 7, 57, 12);
+
+            // The stockade wall.
+            m.Box(Mat.Wood, 84.5f, 8, 1, 4.5f).Static().Flammable().Objective().Hp(70);
+            m.Prop("tusk_spikes", 87.6f, 8);
+
+            // The camp: bonfire, tents, his warriors.
+            m.Prop("campfire", 100, 8);
+            m.Fire(98.6f, 8, 101.4f, 13);
+            m.Prop("hide_tent", 92.4f, 8);
+            m.Prop("meat_rack", 106, 8);
+            m.Guard("pre_spearman", 96, 8).Patrol(95, 97.5f);
+            m.Guard("pre_caveman", 103, 8).Sit().Bark("Fire warm. Wall strong. Grok clever. Ugh.");
+            m.Guard("pre_brute", 114, 8).Sentry();
+            m.Prop("stalactite", 114, 17 - 2.2f);
+
+            // The war lodge, under the overhang.
+            m.Box(Mat.Cloth, 128, 8, 6, 3.6f).Static().Flammable().Objective().Hp(45);
+            m.Prop("totem", 133.6f, 8);
+            m.Prop("totem", 133.6f, 9.4f);
+
+            m.Focus(96, 22).Focus(108, 12.5f).Focus(120, 13);
+            m.Coins(40, 30, 70, 30, 4);
+            m.Relic(119, 25.6f);
+
+            m.Decor("cycad", 12, 22, 1.1f, -2).Decor("fern", 20, 22).Decor("bones", 60, 2, 0.8f).Decor("skull_pile", 48, 2, 0.8f)
+             .Decor("giant_ribcage", 66, 2, 0.9f, -2).Decor("rock_small", 55.5f, 6.4f, 0.8f).Decor("cave_painting", 150, 11, 1.2f, -2)
+             .Decor("standing_stone", 138, 8, 0.8f, -1).Decor("mushrooms", 118, 8).Decor("cycad", 165, 46, 1f, -2).Decor("bush", 28, At(g, 28), 0.8f);
+            m.Wildlife("pterosaur", 90, 40, 3).Wildlife("dragonfly", 50, 9, 4).Wildlife("lizard", 145, 8, 1);
+
+            m.Optional(OptKind.ChainReaction, 3).Optional(OptKind.Distance, 100);
+            return m.Build();
+        }
+
+        /// <summary>Mission 11 — the bone yard cave. A champion lounging on a slab over lava, held up by one sinew rope.</summary>
+        public static MissionDef BoneIdle()
+        {
+            var m = new MissionBuilder("Bone Idle", MissionType.Assassination)
+                .Summary("Grok's champion lounges in the mammoth graveyard on a slab over a lava pit. The slab hangs on one rope.")
+                .Size(170, 56).Archer(8, 20).Quiver(4).Time(TimeOfDay.Dusk).Weather(Weather.Embers)
+                .Brief("client", "Grok's champion has not worked since the thaw. He lies on a slab in the bone cave and has things brought to him.")
+                .Brief("hero", "What things?")
+                .Brief("client", "Meat. Women. Other people's meat. The slab hangs over the fire pit on a single rope, so he feels dangerous.")
+                .Brief("hero", "He'll feel it shortly.")
+                .Outro("hero", "He's gone in the pit. Nobody will miss the work he did.")
+                .Hint("Come in low under the ribs, then turn up to the rope. His head is bare, if you'd rather not trouble the slab.");
+
+            var g = new float[] { -10, 20, 30, 20, 36, 10, 100, 10, 102, 4, 116, 4, 118, 10, 160, 10, 166, 16, 180, 16 };
+            m.Ground(g);
+            // The bone cave: a low mouth, a tall vault over the pit, a nook in the back.
+            m.Solid(Mat.Stone, 66, 22, 80, 23, 96, 24, 108, 25.5f, 122, 25, 136, 23.7f, 137, 27, 141, 27, 142, 22.6f, 150, 20, 156, 14, 158, 9,
+                180, 9, 180, 46, 120, 44, 90, 40, 70, 34, 62, 26);
+            m.Backdrop(Mat.Stone, 66, 10, 66, 22, 96, 24, 122, 25, 150, 20, 156, 14, 156, 10);
+            // Mammoth ribs hanging from the vault near the mouth: an arrow has to come in beneath them.
+            m.Box(Mat.Bone, 71, 15.8f, 0.6f, 6.8f).Static().Rot(-8);
+            m.Box(Mat.Bone, 75.5f, 16.2f, 0.6f, 6.6f).Static().Rot(-6);
+            m.Box(Mat.Bone, 80, 16.6f, 0.6f, 6.2f).Static().Rot(-4);
+            m.Lava(102, 4, 116, 7);
+
+            // The slab, pinned to the far rim and held level by one rope to the vault.
+            var slab = m.Box(Mat.Stone, 110, 11, 14, 0.6f).Unbreakable().Density(2f);
+            m.Hinge(slab, 116.7f, 11.3f).Limits(-2, 95);
+            m.Rope(null, 103.8f, 24.9f, slab, 103.6f, 11.6f);
+            m.Target("pre_brute", 109.5f, 11.6f).Sit().Bark("Bring meat. Bring more meat. Bring... rope looks fine.");
+            m.Prop("stalactite", 109.5f, 25.4f - 2.2f);
+
+            m.Guard("pre_spearman", 82, 10).Patrol(76, 92);
+            m.Guard("pre_caveman", 97, 10).Sit();
+            m.Guard("pre_shaman", 126, 10).Busy().Bark("The bones say he should get up. The bones are ignored.");
+            m.Prop("campfire", 122, 10);
+
+            m.Focus(60, 18).Focus(90, 13).Focus(100, 20);
+            m.Coins(40, 24, 58, 20, 4);
+            m.Relic(139, 25.4f);
+
+            m.Decor("giant_ribcage", 88, 10, 1.3f, -2).Decor("giant_ribcage", 136, 10, 1f, -2).Decor("skull_pile", 94, 10).Decor("bones", 74, 10)
+             .Decor("bones", 130, 10).Decor("skull_pile", 112, 11.6f, 0.7f).Decor("cave_painting", 146, 12, 1f, -2).Decor("cycad", 14, 20, 1.1f, -2)
+             .Decor("fern", 24, 20).Decor("standing_stone", 50, 10, 0.9f, -2).Decor("crystals", 152, 10, 0.8f);
+            m.Wildlife("pterosaur", 40, 44, 2).Wildlife("lizard", 60, 10, 2).Wildlife("dragonfly", 30, 22, 2);
+
+            m.Optional(OptKind.SpareGuards).Optional(OptKind.Headshots, 1);
+            return m.Build();
+        }
+
+        /// <summary>Mission 12 — the flint quarry. Three timber props in a sloping gallery, fire-pits to light the way, a sledge on the move.</summary>
+        public static MissionDef QuarryRights()
+        {
+            var m = new MissionBuilder("Quarry Rights", MissionType.Sabotage)
+                .Summary("Grok's spearheads come from one flint gallery, propped up by three timbers. The hill would like it back.")
+                .Size(190, 56).Archer(8, 26).Quiver(5).Time(TimeOfDay.Day).Weather(Weather.Ash)
+                .Brief("client", "Every spear Grok owns has a point from his flint gallery. The roof is held up with three tree trunks and hope.")
+                .Brief("hero", "Take the trunks away and the hope goes with them.")
+                .Brief("client", "His diggers light the way with fire-pits. They think fire makes the hill friendly.")
+                .Brief("hero", "It'll make the timber friendly. To me.")
+                .Outro("client", "The gallery is closed. Grok will have to throw sharpened sticks, like an animal.")
+                .Hint("Each prop blocks the gallery until it burns. Fly through a fire-pit's flame on the way in; arrows alone take two to a prop.");
+
+            var g = new float[] { -10, 26, 22, 26, 28, 20, 44, 18, 52, 17.5f, 92, 12.5f, 132, 8.5f, 170, 5, 200, 5 };
+            m.Ground(g);
+            // The hill and its gallery: the roof sags to the props at x 80, 112 and 146.
+            m.Solid(Mat.Stone, 52, 23.5f, 64, 22.5f, 76, 21, 79, 17.2f, 81, 17.2f, 84, 20, 100, 18.5f, 110, 16.4f, 111, 14.2f, 113, 14.2f,
+                116, 16, 132, 15, 144, 12.6f, 145, 10.7f, 147, 10.7f, 150, 12.5f, 162, 11.5f, 170, 11.5f, 176, 14, 176, 5, 200, 5,
+                200, 46, 160, 42, 130, 40, 100, 38, 76, 36, 58, 30);
+            m.Backdrop(Mat.Stone, 52, 17.5f, 52, 23.5f, 76, 21, 100, 18.5f, 132, 15, 162, 11.5f, 170, 11.5f, 170, 5, 132, 8.5f, 92, 12.5f);
+
+            // The props.
+            var p1 = m.Prop("beam", 80, At(g, 80));
+            var p2 = m.Prop("beam", 112, At(g, 112));
+            var p3 = m.Prop("beam", 146, At(g, 146));
+            p1.Objective(); p2.Objective(); p3.Objective();
+
+            // Fire-pits on rock steps before each prop, flames tall enough to fly through.
+            m.Block(Mat.Stone, 68, At(g, 70) - 1, 72, At(g, 70) + 1.2f);
+            m.Prop("campfire", 70, At(g, 70) + 1.2f);
+            m.Fire(68.6f, At(g, 70) + 1.2f, 71.4f, At(g, 70) + 4.4f);
+            m.Block(Mat.Stone, 98, At(g, 100) - 1, 102, At(g, 100) + 0.8f);
+            m.Prop("campfire", 100, At(g, 100) + 0.8f);
+            m.Fire(98.6f, At(g, 100) + 0.8f, 101.4f, At(g, 100) + 3.8f);
+            // The deep prop has a gas pocket in the roof beside it instead.
+            m.Prop("gas_pod", 143.6f, 13.2f - 1.2f);
+
+            // The flint sledge, hauled up and down the gallery mouth by diggers who never look up.
+            var sledge = m.Box(Mat.Wood, 40, At(g, 40) + 0.05f, 3, 0.6f).Path(3.5f, LoopMode.PingPong, 58, At(g, 58) + 0.35f).Dwell(1.2f);
+            m.Prop("stone_block", 40, sledge.Top).On(sledge);
+
+            m.Guard("pre_caveman", 90, At(g, 90)).Busy().Bark("Hit rock. Rock hit back. Fair.");
+            m.Guard("pre_caveman", 124, At(g, 124)).Busy();
+            m.Guard("pre_shaman", 158, At(g, 158)).Sit().Bark("The hill is angry. The hill is always angry. Dig.");
+            m.Prop("stalactite", 124, 15.6f - 2.2f);
+
+            m.Focus(66, 19).Focus(96, 16).Focus(128, 12).Focus(140, 10.5f);
+            m.Boost(60, 20);
+            m.Coins(30, 32, 46, 29, 4);
+            m.Relic(173, 7);
+
+            m.Decor("cycad", 12, 26, 1.1f, -2).Decor("fern", 34, At(g, 34)).Decor("rock_small", 48, At(g, 48)).Decor("crystals", 86, At(g, 86), 0.8f)
+             .Decor("skull_pile", 106, At(g, 106), 0.8f).Decor("cave_painting", 120, 11, 1f, -2).Decor("crystals", 152, At(g, 152), 0.7f)
+             .Decor("mushrooms", 166, 5).Decor("standing_stone", 100, 38, 1f, -2).Decor("cycad", 150, 42.6f, 1f, -2).Decor("bones", 60, At(g, 60));
+            m.Wildlife("pterosaur", 80, 48, 3).Wildlife("lizard", 130, 40.4f, 1).Wildlife("dragonfly", 26, 24, 2);
+
+            m.Optional(OptKind.ArrowsAtMost, 3).Optional(OptKind.EnvironmentKills, 1);
+            return m.Build();
+        }
     }
 }

@@ -365,7 +365,7 @@ namespace ArrowDynamics.Content
             m.Hang("girder", 120, 66, 10);
             m.Guard("six_hardhat", 170, 45).Patrol(150, 196).Bark("Overtime's double after midnight. Arrows are extra.");
 
-            m.Boss("six_boss", 112, 30).Patrol(100, 140)
+            m.Boss("six_boss", 112, 30).Patrol(102, 140)
                 .Bark("Nobody audits me, sunshine.")
                 .Phase(0.7f, "Shutters. Nobody leaves till I've had my say.",
                     Act.Do(shutter, Verb.Start))

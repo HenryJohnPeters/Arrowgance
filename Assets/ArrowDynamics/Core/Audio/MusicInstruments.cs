@@ -35,19 +35,27 @@ namespace ArrowDynamics.Core
         public double Drive;
         public bool BandPass;
 
+        /// <summary>PolyBLEP residual for a unit step at phase 0.</summary>
+        private static float Blep(float t, float dt)
+        {
+            if (t < dt) { t /= dt; return t + t - t * t - 1f; }
+            if (t > 1f - dt) { t = (t - 1f) / dt; return t * t + t + t + 1f; }
+            return 0f;
+        }
+
         public override int Play(float[] o, int len, double midi, float vel, float bend, AudioRng r, int sr)
         {
             int rel = (int)(Release * sr) + 1;
             int n = len + rel;
             double f0 = AudioDsp.MidiHz(midi);
             int u1 = Unison < 1 ? 1 : Unison;
-            var ph = new double[u1];
-            var mul = new double[u1];
+            var ph = new float[u1];
+            var mul = new float[u1];
             for (int u = 0; u < u1; u++)
             {
                 ph[u] = r.Next();
                 double sp = u1 == 1 ? 0 : 2.0 * u / (u1 - 1) - 1;
-                mul[u] = Math.Pow(2, Detune * 0.5 * sp / 12);
+                mul[u] = (float)Math.Pow(2, Detune * 0.5 * sp / 12);
             }
             float uni = (float)(1.0 / Math.Sqrt(u1));
             double subPh = 0;
@@ -62,7 +70,8 @@ namespace ArrowDynamics.Core
             double dMul = Math.Exp(-4.0 / Math.Max(1, D * sr));
             double rMul = Math.Exp(-6.9 / rel);
             double cMul = Math.Exp(-1.0 / (0.03 * sr));
-            double env = 0, chiff = Chiff;
+            float env = 0, sus = (float)S, dm = (float)dMul, rm = (float)rMul;
+            double chiff = Chiff;
             double keyF = Math.Pow(f0 / 261.6, KeyTrack);
             double velF = 1 - VelCut + VelCut * vel;
             double dt = f0 / sr;
@@ -85,16 +94,21 @@ namespace ArrowDynamics.Core
                     svf.Set(sr, fc, Q);
                     if (TremDepth > 0) trem = (float)(1 - TremDepth * (0.5 + 0.5 * Math.Sin(AudioDsp.Tau * (TremRate * t + tremPh))));
                 }
-                float x = 0;
+                float x = 0, fdt = (float)dt, pw = (float)Pw;
                 for (int u = 0; u < u1; u++)
                 {
-                    double d = dt * mul[u];
-                    double p = ph[u] + d;
-                    if (p >= 1) p -= 1;
+                    float d = fdt * mul[u];
+                    float p = ph[u] + d;
+                    if (p >= 1f) p -= 1f;
                     ph[u] = p;
-                    if (fsaw != 0) x += fsaw * AudioDsp.Saw(p, d);
-                    if (fpulse != 0) x += fpulse * AudioDsp.Pulse(p, d, Pw);
-                    if (ftri != 0) x += ftri * AudioDsp.Tri(p);
+                    if (fsaw != 0) x += fsaw * (p + p - 1f - Blep(p, d));
+                    if (fpulse != 0)
+                    {
+                        float p2 = p + pw;
+                        if (p2 >= 1f) p2 -= 1f;
+                        x += fpulse * (p - p2 - Blep(p, d) + Blep(p2, d));
+                    }
+                    if (ftri != 0) x += ftri * (p < 0.5f ? 4f * p - 1f : 3f - 4f * p);
                     if (fsine != 0) x += fsine * AudioDsp.SinW(p);
                 }
                 x *= uni;
@@ -121,17 +135,17 @@ namespace ArrowDynamics.Core
                 float y = BandPass ? svf.Band : svf.Low;
                 if (i < len)
                 {
-                    if (i < attN) env += (1.0 - env) / (attN - i);
-                    else env = S + (env - S) * dMul;
+                    if (i < attN) env += (1f - env) / (attN - i);
+                    else env = sus + (env - sus) * dm;
                 }
-                else env *= rMul;
+                else env *= rm;
                 if (bsv != null)
                 {
                     bsv.Tick(r.Bip());
                     y += (float)((Breath + chiff) * bsv.Band);
                     chiff *= cMul;
                 }
-                o[i] = y * (float)env * vel * trem;
+                o[i] = y * env * vel * trem;
             }
             return n;
         }
@@ -341,6 +355,8 @@ namespace ArrowDynamics.Core
         private int _next;
 
         public Kit(Dk kind, double tune = 1.0) { _kind = kind; _tune = tune; }
+
+        public Dk Kind => _kind;
 
         private void Ensure(AudioRng r, int sr)
         {

@@ -38,6 +38,9 @@ namespace ArrowDynamics.Core
             };
         }
 
+        /// <summary>Diagnostics hook for the offline analysis tool.</summary>
+        internal static Song BuildSong(string id, bool intense, int sr) => Build(id, intense, sr);
+
         private static Song Build(string id, bool intense, int sr)
         {
             uint seed = Hash(id) ^ (intense ? 0x5bd1e995u : 0u);
@@ -222,18 +225,18 @@ namespace ArrowDynamics.Core
         {
             var s = OneShot(sr, 11, 120, 4, 4, 2, 2.0);
             s.Prog("Bb Eb | F Bb");
-            var tpt = s.Add(Brass(900), 0.5, 0.1, 0.15, 0.3, 70);
+            var tpt = s.Add(Brass(900), -15, 0.1, 0.15, 0.3, 70);
             tpt.N("F4:2 Bb4:3 F5:3 Eb5:1 D5:1 C5:2 D5:2 F5:2 | Bb5:16!");
-            var horn = s.Add(Brass(500), 0.38, -0.25, 0.1, 0.3, 60);
+            var horn = s.Add(Brass(500), -21, -0.25, 0.1, 0.3, 60);
             horn.Voices = 3;
             horn.N(".:2 x:6 x:8 | x:4 x:12!");
-            var low = s.Add(LowStrings(), 0.45, 0, 0, 0.2, 40);
+            var low = s.Add(LowStrings(), -21, 0, 0, 0.2, 40);
             low.N(".:2 1:6 1:8 | 1:4 1:12");
-            var timp = s.Add(Timpani(), 0.5, 0, 0, 0.2, 41);
+            var timp = s.Add(Timpani(), -19, 0, 0, 0.2, 41);
             timp.N(".:2 F2:6 Bb1:8 | F2:2 F2:2* Bb1:12!");
-            var gl = s.Add(Glock(), 0.22, 0.4, 0.3, 0.3, 84);
+            var gl = s.Add(Glock(), -23, 0.4, 0.3, 0.3, 84);
             gl.At(1).N("Bb5:2 D6:2 F6:2 Bb6:10");
-            var cym = s.Add(new Kit(Dk.Crash), 0.25, -0.2, 0, 0.3);
+            var cym = s.Add(new Kit(Dk.Crash), -27, -0.2, 0, 0.3);
             cym.At(1).D("X...............");
             return s;
         }
@@ -243,13 +246,13 @@ namespace ArrowDynamics.Core
         {
             var s = OneShot(sr, 12, 84, 4, 4, 2, 1.8);
             s.Prog("Gm Eb | Cm D7");
-            var bsn = s.Add(Bassoon(), 0.6, 0.0, 0.15, 0.3, 52);
+            var bsn = s.Add(Bassoon(), -16, 0.0, 0.15, 0.3, 52);
             bsn.N("D4:4 G3:6 A3:2 Bb3:2 A3:2 | Ab3:4~ G3:4 F#3:6 .:2");
-            var cl = s.Add(Clarinet(), 0.35, 0.2, 0.15, 0.3, 62);
+            var cl = s.Add(Clarinet(), -21, 0.2, 0.15, 0.3, 62);
             cl.N(".:8 Eb4:4 D4:4 | C4:8' .:8");
-            var str = s.Add(Strings(1000), 0.3, -0.2, 0, 0.35, 58);
+            var str = s.Add(Strings(1000), -24, -0.2, 0, 0.35, 58);
             str.N("x:8 x:8 | x:8 x:6 .:2");
-            var pz = s.Add(Pizz(), 0.7, 0, 0, 0.2, 43);
+            var pz = s.Add(Pizz(), -19, 0, 0, 0.2, 43);
             pz.N("G2:4 .:4 Eb2:4 .:4 | C2:4 .:4 D2:2 .:2 G1:4!");
             return s;
         }
@@ -259,20 +262,20 @@ namespace ArrowDynamics.Core
         {
             var s = OneShot(sr, 13, 96, 4, 4, 3, 2.6);
             s.Prog("Eb F | Bb _ _ F | Bb");
-            var tpt = s.Add(Brass(850), 0.5, 0.1, 0.12, 0.35, 70);
+            var tpt = s.Add(Brass(850), -15, 0.1, 0.12, 0.35, 70);
             tpt.N(".:14 F4:2 | Bb4:4 F5:6 Eb5:2 D5:2 C5:2 | D5:4 F5:4 Bb5:8!");
-            var horn = s.Add(Brass(480), 0.36, -0.3, 0.1, 0.35, 60);
+            var horn = s.Add(Brass(480), -21, -0.3, 0.1, 0.35, 60);
             horn.Voices = 3;
             horn.N("x:8 x:8 | x:8 x:8 | x:16!");
-            var str = s.Add(Strings(1700), 0.33, 0.3, 0.05, 0.4, 67);
+            var str = s.Add(Strings(1700), -23, 0.3, 0.05, 0.4, 67);
             str.N("x:8 x:8 | x:8 x:8 | x:16");
-            var low = s.Add(LowStrings(), 0.45, 0, 0, 0.25, 40);
+            var low = s.Add(LowStrings(), -21, 0, 0, 0.25, 40);
             low.N("1:8 1:8 | 1:8 1:8 | 1:16");
-            var timp = s.Add(Timpani(), 0.5, 0, 0, 0.25, 41);
+            var timp = s.Add(Timpani(), -19, 0, 0, 0.25, 41);
             timp.N("Eb2:8 F2:8 | Bb1:4 .:4 F2:8* | Bb1:16!");
-            var bell = s.Add(Bell(), 0.2, 0.35, 0.25, 0.4, 82);
+            var bell = s.Add(Bell(), -22, 0.35, 0.25, 0.4, 82);
             bell.At(2).N("Bb5:4 F6:4 Bb6:8");
-            var cym = s.Add(new Kit(Dk.Crash), 0.22, -0.2, 0, 0.3);
+            var cym = s.Add(new Kit(Dk.Crash), -27, -0.2, 0, 0.3);
             cym.At(2).D("X...............");
             return s;
         }
@@ -282,16 +285,16 @@ namespace ArrowDynamics.Core
         {
             var s = OneShot(sr, 14, 90, 4, 4, 3, 2.4);
             s.Prog("Cm | Ab7 | Cm");
-            var low = s.Add(Brass(380), 0.45, -0.15, 0, 0.35, 48);
+            var low = s.Add(Brass(380), -19, -0.15, 0, 0.35, 48);
             low.Voices = 3;
             low.N("x:16 | x:16 | x:16!");
-            var tbn = s.Add(Brass(500), 0.5, 0.15, 0.1, 0.35, 55);
+            var tbn = s.Add(Brass(500), -15, 0.15, 0.1, 0.35, 55);
             tbn.N("C3:4 G3:6 F3:2 Eb3:2 D3:2 | Eb3:8 D3:4 Db3:4 | C3:16!");
-            var timp = s.Add(Timpani(), 0.55, 0, 0, 0.25, 36);
+            var timp = s.Add(Timpani(), -17, 0, 0, 0.25, 36);
             timp.N("C2:16* | Ab1:16* | C2:4! .:12");
-            var bd = s.Add(new Kit(Dk.BassDrum), 0.5, 0, 0, 0.3);
+            var bd = s.Add(new Kit(Dk.BassDrum), -17, 0, 0, 0.3);
             bd.At(2).D("X...............");
-            var cym = s.Add(new Kit(Dk.Crash, 0.8), 0.3, 0.2, 0, 0.35);
+            var cym = s.Add(new Kit(Dk.Crash, 0.8), -24, 0.2, 0, 0.35);
             cym.At(2).D("X...............");
             return s;
         }

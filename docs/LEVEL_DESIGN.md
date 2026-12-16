@@ -100,6 +100,16 @@ Terrain can never be passed through. A ricochet keeps roughly 60–85% of speed.
   falls in.
 * **Death blasts.** `west_bomber`, `fut_drone`, `fut_mech`, `fut_overseer` explode when they go.
 
+Behaviours designs may rely on:
+
+* Any arrow hit on an explosive piece sets it off (unless the piece is frozen).
+* A blast sets off explosives and loosens precarious pieces up to 1.5× its radius. Solid ground
+  between them reduces damage and shove, but it does not stop a chain reaction.
+* A blast triggers any lever, button, gong or tripwire within its radius.
+* Walking characters push loose pieces in their way, and they only turn round at terrain or a
+  ledge. Keep patrol ranges clear of props that hold something up.
+* Use `ZoneById(id)` to get at a zone made earlier, such as a portal's exit (`entry.def.link`).
+
 Kills that the arrow did not deliver in person score as environmental, and each hand-off adds a
 link (arrow → rope → chandelier → knight is a 2-link chain; add a keg the chandelier lands on and
 the guard that flattens and it is 4). `ChainReaction(n)` optionals count links.

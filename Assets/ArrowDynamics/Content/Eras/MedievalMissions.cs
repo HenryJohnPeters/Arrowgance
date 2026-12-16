@@ -29,6 +29,9 @@ namespace ArrowDynamics.Content
             SiegeMentality(),
             PlanningPermission(),
             GoingWholeHog(),
+            RingingEndorsement(),
+            CellDivision(),
+            BargePole(),
         };
 
         /// <summary>

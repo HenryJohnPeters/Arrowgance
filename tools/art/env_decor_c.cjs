@@ -3,7 +3,7 @@ const K = require('./env_decor_kit.cjs');
 const { L, PAL, ERA, OUTLINE, shade, mix, n, O, PO, RO, CO, EO, F, FR, FC, FE, D, HI, BAR, BARS, G, glow, glowE, grad, clipped, wheel, leaf, frondO, pts2d, clump, slab, label, bloom, MD } = K;
 const { rect, circle, ellipse, pathD } = L;
 
-const PINK = ERA.sixties.accent, TEAL = ERA.sixties.b, IRON = '#34484a', CHROME = '#c8d2dc', CREAM = '#f0e4c4';
+const PINK = ERA.sixties.accent, TEAL = ERA.sixties.b, IRON = '#3e5654', CHROME = '#c8d2dc', CREAM = '#f0e4c4';
 const CYAN = ERA.future.accent, MAG = ERA.future.b, STEEL = '#3d4a5e', STEEL2 = '#5a6a80', PANEL = '#2a3446', WARN = '#f0c030';
 const SANS = "'DejaVu Sans', Arial, sans-serif";
 

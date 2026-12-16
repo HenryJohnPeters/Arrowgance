@@ -402,41 +402,41 @@ namespace ArrowDynamics.Content
             m.Guard("med_noble", 79.5f, 8).Bark("Mind the tower! It's on account!");
 
             // The tower: three floors on uprights, the ram beneath, hay at its foot.
-            var deck = Tower(m, 92, 8, 6, 3);
-            m.Box(Mat.Wood, 92, 8, 4.4f, 0.9f).Hp(40).Flammable().Objective();
-            m.Prop("siege_tower_wall", 89.8f, deck[0]);
-            m.Prop("siege_tower_wall", 89.8f, deck[1]);
-            m.Prop("siege_tower_wall", 89.8f, deck[2]).Hp(30).Objective();
-            m.Prop("hay_bale", 87.4f, 8);
-            m.Prop("powder_keg", 95.8f, 8);
-            m.Prop("powder_keg", 96.8f, 8);
-            m.Guard("med_archer", 93, deck[2]).Bark("It's not finished! You can't attack it if it's not finished!");
+            var deck = Tower(m, 100, 8, 6, 3);
+            m.Box(Mat.Wood, 100, 8, 4.4f, 0.9f).Hp(40).Flammable().Objective();
+            m.Prop("siege_tower_wall", 97.8f, deck[0]);
+            m.Prop("siege_tower_wall", 97.8f, deck[1]);
+            m.Prop("siege_tower_wall", 97.8f, deck[2]).Hp(30).Objective();
+            m.Prop("hay_bale", 95.4f, 8);
+            m.Prop("powder_keg", 103.8f, 8);
+            m.Prop("powder_keg", 104.8f, 8);
+            m.Guard("med_archer", 101, deck[2]).Bark("It's not finished! You can't attack it if it's not finished!");
 
             // The crane, with a block of ashlar slung over the fighting deck.
-            m.Block(Mat.Wood, 101.6f, 8, 102.4f, 30);
-            m.Block(Mat.Wood, 88, 30, 104, 30.6f);
-            m.Hang("stone_block", 89.8f, 30, 2);
+            m.Block(Mat.Wood, 109.6f, 8, 110.4f, 30);
+            m.Block(Mat.Wood, 96, 30, 112, 30.6f);
+            m.Hang("stone_block", 97.8f, 30, 2);
 
             // The carpenters, a safe distance down the yard.
-            m.Civilian("med_peasant", 112, 8).Busy().Bark("We're on day rates. We don't care whose tower it is.");
-            m.Civilian("med_peasant", 118, 8).Busy();
-            m.Guard("med_guard", 130, 8).Patrol(122, 140);
-            m.Prop("plank", 113.5f, 8);
-            m.Prop("plank", 113.5f, 8.3f);
-            m.Prop("beam", 120.5f, 8);
-            m.Prop("crate", 124, 8);
-            m.Prop("crate", 125.1f, 8);
+            m.Civilian("med_peasant", 118, 8).Busy().Bark("We're on day rates. We don't care whose tower it is.");
+            m.Civilian("med_peasant", 124, 8).Busy();
+            m.Guard("med_guard", 136, 8).Patrol(128, 146);
+            m.Prop("plank", 119.5f, 8);
+            m.Prop("plank", 119.5f, 8.3f);
+            m.Prop("beam", 126.5f, 8);
+            m.Prop("crate", 130, 8);
+            m.Prop("crate", 131.1f, 8);
 
             m.Focus(36, 20).Boost(42, 26);
             m.Coins(56, 22, 68, 17, 4);                                    // over the palisade
             m.Coins(71, 10.5f, 80, 9, 3);                                  // under the shed roof, through the torch
-            m.Focus(84, 24).Coins(87, 28, 91, 28, 2);                      // up to the crane rope
+            m.Focus(90, 24).Coins(95, 28, 99, 28, 2);                      // up to the crane rope
             m.Relic(73.2f, 9.6f);                                          // in the corner of the forge shed
 
-            m.Decor("tent", 140, 8, 1.1f, -2).Decor("tent", 152, 8, 1f, -2).Decor("banner", 146, 11, 1f, -1).Decor("cart", 106, 8, 1f, -1)
-             .Decor("rope_coil", 100.6f, 8).Decor("oak_tree", 18, 14, 1.1f, -2).Decor("oak_tree", 166, 8, 1.2f, -2).Decor("bush", 48, 6)
-             .Decor("grass_tuft", 60, 7).Decor("rock_small", 36, 6).Decor("shield_wall", 66, 10, 0.9f, 1).Decor("bones", 132, 8);
-            m.Wildlife("crow", 96, 32, 4).Wildlife("rabbit", 44, 6, 2).Wildlife("chicken", 150, 8, 3);
+            m.Decor("tent", 140, 8, 1.1f, -2).Decor("tent", 152, 8, 1f, -2).Decor("banner", 146, 11, 1f, -1).Decor("cart", 114, 8, 1f, -1)
+             .Decor("rope_coil", 108.6f, 8).Decor("oak_tree", 18, 14, 1.1f, -2).Decor("oak_tree", 166, 8, 1.2f, -2).Decor("bush", 48, 6)
+             .Decor("grass_tuft", 60, 7).Decor("rock_small", 36, 6).Decor("shield_wall", 66, 10, 0.9f, 1).Decor("bones", 140, 8);
+            m.Wildlife("crow", 104, 33, 4).Wildlife("rabbit", 44, 6, 2).Wildlife("chicken", 150, 8, 3);
 
             m.Optional(OptKind.ArrowsAtMost, 2).Optional(OptKind.NoCivilianHarm);
             return m.Build();

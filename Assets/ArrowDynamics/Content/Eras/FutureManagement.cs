@@ -315,97 +315,123 @@ namespace ArrowDynamics.Content
             return m.Build();
         }
 
-        /// <summary>Mission 20 — OSWALD. Crane pod, reactor, his own floor laser, his own aircar; the arena changes three times.</summary>
+        /// <summary>
+        /// Mission 20 — OSWALD, the campaign finale. His executive hall: a cargo pod on the mag-crane,
+        /// an unshielded reactor at the end of his own travelator, a ceiling deflector, and his aircar.
+        /// Three phases change the room: laser curtains and sliding deflectors, then inverted gravity
+        /// over the approach with an executive portal, then a barrier and the aircar on the move.
+        /// </summary>
         public static MissionDef PerformanceReview()
         {
             var m = new MissionBuilder("Performance Review", MissionType.Boss)
-                .Summary("OSWALD, Regional Efficiency Manager, will see you now. Bring arrows. He has brought a reactor, a crane and an aircar.")
-                .Size(260, 72).Archer(8, 22).Quiver(8).Time(TimeOfDay.Interior).Weather(Weather.Embers)
-                .Brief("client", "Item twenty. There is no item twenty-one. OSWALD. Regional Efficiency Manager. He optimised the parks, the pensions and the second flavour. Today he is optimising YOU.")
+                .Summary("OSWALD, Regional Efficiency Manager, will see you now. He has brought a reactor, a crane and an aircar.")
+                .Size(270, 90).Archer(10, 30).Quiver(8).Time(TimeOfDay.Interior).Weather(Weather.Embers)
+                .Brief("client", "Item twenty. There is no item twenty-one. OSWALD. He optimised the parks, the pensions and the second flavour. Today he is optimising YOU.")
                 .Brief("OSWALD", "MERCENARY. YOUR ROLE WAS DEPRECATED NINE CENTURIES AGO. PLEASE REPORT FOR REDUNDANCY.")
-                .Brief("hero", "He's plate all over. What's he standing near?")
-                .Brief("client", "A cargo pod on a crane chain, lever on the crane. A reactor he never shielded. A floor laser he ordered himself. His own aircar. I have the paperwork for all of it. I KEPT the paperwork.")
-                .Brief("hero", "Then let's go through it with him. Line by line.")
+                .Brief("hero", "He's plated head to foot. What's he standing near?")
+                .Brief("client", "A cargo pod on the mag-crane. A reactor nobody shielded. A travelator, so he need never walk anywhere again. His aircar. I have the paperwork for all of it. I KEPT the paperwork.")
+                .Brief("hero", "Then we'll go through it with him. Line by line.")
                 .Outro("client", "PERFORMANCE REVIEW COMPLETE. Outcome: does not meet expectations. I have filed it. I have filed it EVERYWHERE.")
-                .Outro("hero", "Killed by his own stock-take. I'll not improve on that today.")
-                .Hint("Four things in this room can hurt him and he bought all of them. Limbs are not plated; nor is anything, to an arrow that has been boosted enough.");
+                .Outro("hero", "Undone by his own inventory. I shan't improve on that today.")
+                .Hint("The travelator runs into his reactor; its switch is on the reactor roof. The pod drops on whoever is under it. Limbs are not plated.");
             m.BossName("OSWALD, Regional Efficiency Manager");
 
-            m.Ground(Mat.Metal, -10, 22, 24, 22, 24, 6, 270, 6);
-            m.Ceiling(Mat.Metal, -10, 64, 270, 64);
+            m.Ground(Mat.Metal, -10, 30, 24, 30, 24, 6, 280, 6);
+            m.Ceiling(Mat.Metal, -10, 84, 280, 84);
+            m.Block(Mat.Metal, 262, 6, 280, 84);              // the window wall, shuttered for the meeting
 
-            // Management dais, with the unshielded reactor let into its right-hand end.
-            m.Block(Mat.Metal, 118, 6, 147, 10);
-            m.Block(Mat.Metal, 147, 6, 158, 9);
-            m.Block(Mat.Metal, 158, 6, 160, 16);
-            m.Prop("power_cell", 148.6f, 9);
-            m.Prop("power_cell", 149.8f, 9);
-            m.Prop("power_cell", 151, 9);
-            m.Prop("plasma_barrel", 152.4f, 9);
-            m.Prop("power_cell", 154, 9);
+            // The executive dais, with the reactor let into its far end.
+            m.Block(Mat.Metal, 118, 6, 158, 10);
+            m.Block(Mat.Metal, 158, 6, 168, 20);              // reactor housing
+            m.Prop("power_cell", 150.9f, 10);
+            m.Prop("power_cell", 151.8f, 10);
+            m.Prop("power_cell", 152.7f, 10);
+            m.Prop("plasma_barrel", 154, 10);
+            m.Prop("plasma_barrel", 155.1f, 10);
+            m.Prop("power_cell", 156.4f, 10);
+            m.Prop("power_cell", 157.3f, 10);
 
-            // Big hit one: the crane pod. Lever on the crane, or the cell by the chain's anchor.
-            var pod = m.Hang("container", 132, 64, 34);
+            // Big hit one: the travelator. Its switch is on the reactor roof; it delivers him to the cells.
+            var travelator = m.Conveyor(118, 10, 150.4f, 10.6f, 4f).Off();
+            m.Lever(163, 20).Does(travelator, Verb.Enable);
+
+            // Big hit two: the cargo pod on the mag-crane. Release lever in the crane cab, or the cell parked by the anchor.
+            m.Block(Mat.Metal, 96, 70, 176, 71);
+            m.Block(Mat.Metal, 94, 62.5f, 104, 63.3f);
+            m.Block(Mat.Metal, 103.4f, 63.3f, 104, 70);
+            var pod = m.Hang("container", 136, 70, 26);
             pod.rope.Chain();
-            m.Block(Mat.Metal, 100, 44, 112, 45);
-            m.Block(Mat.Metal, 105.5f, 45, 106.5f, 64);
-            m.Lever(109, 45).Does(pod.rope, Verb.Break);
-            m.Block(Mat.Metal, 127.5f, 56, 131, 57);
-            m.Prop("power_cell", 129.8f, 57);
+            m.Lever(100, 63.3f).Does(pod.rope, Verb.Break);
+            m.Prop("power_cell", 138.2f, 71);
 
-            // Big hit three: the floor laser he signed for. Lever on the lighting gantry behind him; it runs for three seconds.
-            var floorLaser = m.Laser(120, 10.2f, 146, 11.4f).Off();
-            m.Block(Mat.Metal, 176, 36, 190, 37);
-            m.Block(Mat.Metal, 182.5f, 37, 183.5f, 64);
-            m.Lever(186, 37).Does(floorLaser, Verb.Enable).Does(floorLaser, Verb.Disable, 3f).Repeatable();
+            // A deflector in the ceiling over the reactor: anything flying level up there comes straight down on the cells.
+            m.Prop("mirror_panel", 153.8f, 57).Rot(45);
 
-            // Big hit four: his aircar, parked until the last phase, then circling low over the dais.
-            m.Block(Mat.Metal, 212, 39, 228, 40);
-            m.Block(Mat.Metal, 219.5f, 40, 220.5f, 64);
-            var car = m.Prop("flying_car", 216, 40).Hp(12).Path(9f, LoopMode.PingPong, 170, 30, 146, 14.2f, 120, 14.2f).Stopped();
+            // Big hit three: his aircar, docked until the last phase, then sweeping low over the dais.
+            m.Block(Mat.Metal, 204, 50, 222, 51);
+            var car = m.Prop("flying_car", 213, 51).Path(10f, LoopMode.PingPong, 180, 32, 150, 15.4f, 124, 15.4f).Stopped();
+            m.Guard("fut_bot", 208, 51).Sentry().Bark("THE EXECUTIVE VEHICLE IS NOT FOR STAFF.");
 
-            // Phase furniture: laser curtain and sliding shields (phase one), gravity and a portal (phase two), barrier (phase three).
-            var curtain = m.Laser(114, 10, 114.4f, 40).Blink(1.6f, 1.4f).Off();
-            var shieldA = m.Prop("hover_pad", 110, 14).Rot(90).Path(5f, LoopMode.PingPong, 110, 30.2f).Stopped();
-            var shieldB = m.Prop("hover_pad", 163, 34).Rot(90).Path(6f, LoopMode.PingPong, 163, 18.2f).Stopped();
-            var gravity = m.Gravity(30, 6, 112, 64, -0.6f).Off();
-            var portalIn = m.Portal(60, 14, 150, 34).Off();
-            m.def.zones[m.def.zones.Count - 1].active = false;
-            string portalOut = m.def.zones[m.def.zones.Count - 1].id;
-            var barrier = m.Barrier(116, 10, 117, 26).Off();
+            // The approach: two assembly arms sweeping on their pylons, and the hall's power bus, which
+            // charges any arrow that flies through it while it is live.
+            m.Backdrop(Mat.Metal, 69.6f, 6, 71.2f, 6, 71.2f, 18, 69.6f, 18);
+            var armA = m.Prop("robot_arm", 72, 18);
+            m.Hinge(armA, 70.4f, 18.25f).Motor(50f);
+            m.Backdrop(Mat.Metal, 85.2f, 6, 86.8f, 6, 86.8f, 26, 85.2f, 26);
+            var armB = m.Prop("robot_arm", 87.6f, 26);
+            m.Hinge(armB, 86, 26.25f).Motor(-65f);
+            m.Electric(90.5f, 30, 91.5f, 48).Blink(1.2f, 1.6f);
+            for (int i = 0; i < 6; i++) m.Prop("glass_tube", 172 + i * 3.05f, 77).Rot(90);   // the executive transit tube
 
-            m.Boss("fut_overseer", 136, 10).Patrol(122, 145)
+            // Phase furniture.
+            var curtainA = m.LaserGate(100, 6, 46, 1.4f, 1.2f).Off();
+            var curtainB = m.LaserGate(106, 6, 46, 1.4f, 1.2f, 0.7f).Off();
+            var shieldA = m.Prop("mirror_panel", 112, 6).Path(5f, LoopMode.PingPong, 112, 24.2f).Stopped();
+            var shieldB = m.Prop("mirror_panel", 115.5f, 22).Path(6f, LoopMode.PingPong, 115.5f, 8.2f).Stopped();
+            var gravity = m.Gravity(30, 6, 96, 84, -0.6f).Off();
+            var portalIn = m.Portal(64, 20, 140, 36).Off();
+            var portalOutDef = m.def.zones[m.def.zones.Count - 1];   // Portal() returns the entry; the exit is the zone after it
+            portalOutDef.active = false;
+            string portalOut = portalOutDef.id;
+            var barrier = m.Barrier(116, 10, 117, 34).Off();
+
+            m.Boss("fut_overseer", 130, 10).Patrol(122, 149)
                 .Bark("YOUR PERFORMANCE REVIEW IS OVERDUE.")
                 .Phase(0.75f, "COST CONTROLS: ENGAGED. YOU ARE THE COST.",
-                    Act.Do(curtain, Verb.Enable), Act.Do(shieldA, Verb.Start), Act.Do(shieldB, Verb.Start))
+                    Act.Do(curtainA, Verb.Enable), Act.Do(curtainB, Verb.Enable), Act.Do(shieldA, Verb.Start), Act.Do(shieldB, Verb.Start))
                 .Phase(0.5f, "GRAVITY IS A LEGACY SYSTEM. DEPRECATING.",
                     Act.Do(gravity, Verb.Enable), Act.Do(portalIn, Verb.Enable), Act.Do(portalOut, Verb.Enable))
                 .Phase(0.25f, "ALL STAFF TO THE EXECUTIVE AIRCAR. STAFF: ME.",
                     Act.Do(barrier, Verb.Enable), Act.Do(car, Verb.Start), Act.Do(shieldA, Verb.Stop));
 
-            m.Guard("fut_bot", 120.5f, 10).Sentry().Shield();
-            m.Guard("fut_drone", 80, 34).Patrol(60, 104);
-            m.Guard("fut_drone", 150, 44).Patrol(134, 172);
-            m.Civilian("fut_clerk", 196, 6).Sit().Bark("We're the interns. We're not allowed to leave. Or sit. This is a crouch.");
-            m.Civilian("fut_clerk", 200, 6).Sit();
-            m.Civilian("fut_clerk", 204, 6).Sit();
-            m.Prop("crate_large", 70, 6);
-            m.Prop("crate", 71.6f, 6);
-            m.Prop("coolant_tank", 112.6f, 6);
-            m.Prop("coolant_tank", 166, 6);
+            m.Guard("fut_bot", 108, 6).Sentry().Shield();
+            m.Guard("fut_drone", 66, 40).Patrol(44, 86);
+            m.Guard("fut_drone", 165, 46).Patrol(142, 190);
+            m.Guard("fut_mech", 190, 6).Patrol(178, 200).Bark("THE BOARD IS IN SESSION. THE BOARD IS ALWAYS IN SESSION.");
+            m.Civilian("fut_clerk", 236, 6).Sit().Bark("We're the interns. We aren't allowed to leave. Or sit. This is a crouch.");
+            m.Civilian("fut_clerk", 240, 6).Sit();
+            m.Civilian("fut_clerk", 244, 6).Sit();
+            m.Prop("coolant_tank", 28, 6);
+            m.Prop("crate_large", 74, 6);
+            m.Prop("crate", 75.8f, 6);
+            m.Prop("coolant_tank", 226, 6);
 
-            m.Focus(36, 30).Focus(64, 34).Focus(96, 30).Focus(96, 50).Focus(122, 40).Focus(150, 26).Focus(170, 44).Focus(200, 30).Focus(60, 54).Focus(140, 52);
-            m.Boost(48, 30).Boost(78, 26).Boost(102, 22).Boost(84, 48).Boost(160, 40).Boost(56, 10);
-            m.Coins(40, 31, 100, 30, 6);
-            m.Coins(64, 50, 104, 47.5f, 5);
-            m.Coins(140, 40, 180, 39.5f, 5);
-            m.Relic(172, 8);
+            // The vent over the boardroom: somewhere to put things nobody is meant to find.
+            m.Block(Mat.Metal, 244, 72, 262, 73);
 
-            m.Decor("monitor_wall", 136, 20, 1.8f, -2).Decor("monitor_wall", 128, 20, 1.8f, -2).Decor("monitor_wall", 144, 20, 1.8f, -2).Decor("holo_sign", 136, 44, 2f, -2)
-             .Decor("warning_holo", 153, 10.4f).Decor("warning_holo", 116, 6.2f).Decor("pipe_cluster", 153, 16 - 4, 1f, -2).Decor("pipe_cluster", 240, 6, 1.8f, -2)
-             .Decor("light_strip", 106, 43.6f).Decor("light_strip", 183, 35.6f).Decor("light_strip", 220, 38.6f).Decor("cable_bundle", 162, 6)
-             .Decor("vending_bot", 208, 6).Decor("bonsai_dome", 192, 6).Decor("recycler", 34, 6).Decor("antenna", 16, 22, 1f, -2);
-            m.Wildlife("mini_drone", 50, 44, 4).Wildlife("mini_drone", 200, 50, 4).Wildlife("cleaner_bot", 90, 6, 2).Wildlife("cleaner_bot", 230, 6, 1);
+            m.Boost(40, 36).Focus(58, 38).Focus(96, 30).Boost(110, 40).Focus(170, 30).Focus(186, 14);
+            m.Boost(76, 54).Focus(60, 54).Focus(98, 66).Boost(90, 58).Focus(140, 50).Focus(196, 40);
+            m.Coins(68, 38, 108, 34, 6);
+            m.Coins(110, 60, 148, 58, 5);
+            m.Coins(170, 14, 184, 14, 4);
+            m.Relic(253, 77);
+
+            m.Decor("monitor_wall", 126, 20, 1.8f, -2).Decor("monitor_wall", 138, 20, 1.8f, -2).Decor("monitor_wall", 150, 20, 1.8f, -2).Decor("holo_sign", 138, 28, 2.6f, -2)
+             .Decor("warning_holo", 119, 10).Decor("warning_holo", 160, 20).Decor("pipe_cluster", 163, 6, 1.4f, -2).Decor("pipe_cluster", 252, 6, 1.8f, -2)
+             .Decor("light_strip", 120, 69.6f).Decor("light_strip", 150, 69.6f).Decor("light_strip", 213, 49.6f).Decor("cable_bundle", 172, 6)
+             .Decor("vending_bot", 230, 6).Decor("bonsai_dome", 248, 6).Decor("recycler", 34, 6).Decor("antenna", 16, 30, 1f, -2)
+             .Decor("monitor_wall", 252, 30, 2.2f, -2).Decor("holo_sign", 60, 60, 1.8f, -2);
+            m.Wildlife("mini_drone", 50, 60, 4).Wildlife("mini_drone", 220, 64, 3).Wildlife("cleaner_bot", 90, 6, 2).Wildlife("robo_pigeon", 150, 71.2f, 4);
 
             m.Optional(OptKind.ArrowsAtMost, 5).Optional(OptKind.NoCivilianHarm);
             return m.Build();
