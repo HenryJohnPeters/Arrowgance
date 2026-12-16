@@ -275,45 +275,45 @@ namespace ArrowDynamics.Content
                 .Outro("client", "No wall, no lodge. Grok will have to plan in the open, where I can hear him.")
                 .Hint("Tar swallows arrows. The gas bubbles burst and set the wall alight. Light the arrow at his bonfire, then fly flat under the cliff.");
 
-            var g = new float[] { -10, 22, 24, 22, 30, 12, 34, 6, 38, 3, 42, 2, 78, 2, 82, 8, 190, 8 };
+            var g = new float[] { -10, 22, 24, 22, 30, 12, 34, 6, 38, 3, 42, 2, 86, 2, 90, 8, 190, 8 };
             m.Ground(g);
-            m.Tar(36, 2, 80, 7);
+            m.Tar(36, 2, 88, 7);
             // The cliff, with the overhang the war lodge shelters under.
-            m.Solid(Mat.Stone, 108, 19, 110, 17, 140, 17, 142, 6, 180, 6, 180, 46, 152, 46, 140, 34, 124, 26, 112, 22);
+            m.Solid(Mat.Stone, 116, 19, 118, 17, 148, 17, 150, 6, 180, 6, 180, 46, 160, 46, 148, 34, 132, 26, 120, 22);
 
             // Gas bubbles on the tar, the last right at the foot of the stockade wall. A burning seep further out.
-            m.Prop("gas_pod", 74.2f, 7);
-            m.Prop("gas_pod", 77.6f, 7);
-            m.Prop("gas_pod", 81, 6.6f);
+            m.Prop("gas_pod", 82.2f, 7);
+            m.Prop("gas_pod", 85.6f, 7);
+            m.Prop("gas_pod", 89, 6.6f);
             m.Fire(54, 7, 57, 12);
 
             // The stockade wall.
-            m.Box(Mat.Wood, 84.5f, 8, 1, 4.5f).Static().Flammable().Objective().Hp(70);
-            m.Prop("tusk_spikes", 87.6f, 8);
+            m.Box(Mat.Wood, 92.5f, 8, 1, 4.5f).Static().Flammable().Objective().Hp(70);
+            m.Prop("tusk_spikes", 95.6f, 8);
 
             // The camp: bonfire, tents, his warriors.
-            m.Prop("campfire", 100, 8);
-            m.Fire(98.6f, 8, 101.4f, 13);
-            m.Prop("hide_tent", 92.4f, 8);
-            m.Prop("meat_rack", 106, 8);
-            m.Guard("pre_spearman", 96, 8).Patrol(95, 97.5f);
-            m.Guard("pre_caveman", 103, 8).Sit().Bark("Fire warm. Wall strong. Grok clever. Ugh.");
-            m.Guard("pre_brute", 114, 8).Sentry();
-            m.Prop("stalactite", 114, 17 - 2.2f);
+            m.Prop("campfire", 108, 8);
+            m.Fire(106.6f, 8, 109.4f, 13);
+            m.Prop("hide_tent", 100.4f, 8);
+            m.Prop("meat_rack", 114, 8);
+            m.Guard("pre_spearman", 104, 8).Patrol(103, 105.5f);
+            m.Guard("pre_caveman", 111, 8).Sit().Bark("Fire warm. Wall strong. Grok clever. Ugh.");
+            m.Guard("pre_brute", 122, 8).Sentry();
+            m.Prop("stalactite", 122, 17 - 2.2f);
 
             // The war lodge, under the overhang.
-            m.Box(Mat.Cloth, 128, 8, 6, 3.6f).Static().Flammable().Objective().Hp(45);
-            m.Prop("totem", 133.6f, 8);
-            m.Prop("totem", 133.6f, 9.4f);
+            m.Box(Mat.Cloth, 136, 8, 6, 3.6f).Static().Flammable().Objective().Hp(45);
+            m.Prop("totem", 141.6f, 8);
+            m.Prop("totem", 141.6f, 9.4f);
 
-            m.Focus(96, 22).Focus(108, 12.5f).Focus(120, 13);
+            m.Focus(104, 22).Focus(116, 12.5f).Focus(128, 13);
             m.Coins(40, 30, 70, 30, 4);
-            m.Relic(119, 25.6f);
+            m.Relic(127, 25.6f);
 
             m.Decor("cycad", 12, 22, 1.1f, -2).Decor("fern", 20, 22).Decor("bones", 60, 2, 0.8f).Decor("skull_pile", 48, 2, 0.8f)
-             .Decor("giant_ribcage", 66, 2, 0.9f, -2).Decor("rock_small", 55.5f, 6.4f, 0.8f).Decor("cave_painting", 150, 11, 1.2f, -2)
-             .Decor("standing_stone", 138, 8, 0.8f, -1).Decor("mushrooms", 118, 8).Decor("cycad", 165, 46, 1f, -2).Decor("bush", 28, At(g, 28), 0.8f);
-            m.Wildlife("pterosaur", 90, 40, 3).Wildlife("dragonfly", 50, 9, 4).Wildlife("lizard", 145, 8, 1);
+             .Decor("giant_ribcage", 72, 2, 0.9f, -2).Decor("rock_small", 55.5f, 6.4f, 0.8f).Decor("cave_painting", 162, 11, 1.2f, -2)
+             .Decor("standing_stone", 146, 8, 0.8f, -1).Decor("mushrooms", 126, 8).Decor("cycad", 165, 46, 1f, -2).Decor("bush", 28, At(g, 28), 0.8f);
+            m.Wildlife("pterosaur", 90, 40, 3).Wildlife("dragonfly", 50, 9, 4).Wildlife("lizard", 155, 8, 1);
 
             m.Optional(OptKind.ChainReaction, 3).Optional(OptKind.Distance, 100);
             return m.Build();

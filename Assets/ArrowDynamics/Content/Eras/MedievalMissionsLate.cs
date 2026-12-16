@@ -107,7 +107,7 @@ namespace ArrowDynamics.Content
                 .Brief("client", "The river way is the castle drain. I am told it is perfectly navigable if you are an arrow, or a rat.")
                 .Brief("hero", "Two cages on ropes, one on a trapdoor, and a jailer's lever under the air shaft that drops the lot. Quarrendon kept the instructions simple.")
                 .Outro("hero", "Three reeves, slightly bent, walked out of Quarrendon's dungeon and asked to be paid for the week. Pemberton docked them for the cages.")
-                .Hint("Cages break open when dropped. The drain from the river leads up into the dungeon; the air shaft in the bailey falls straight onto the jailer's lever.");
+                .Hint("Dropped cages break open. The river drain climbs into the dungeon; the bailey air shaft falls straight onto the jailer's lever.");
 
             m.Ground(-10, 14, 18, 14, 20, 6, 56, 6, 58, 10, 74, 13, 88, 16, 170, 16, 170, 30, 230, 30);
             m.Water(20, 6, 57, 9.6f);
@@ -208,8 +208,7 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Wood, 133.6f, 0, 133.6f, 19, 134.4f, 19, 134.4f, 0);
             m.Block(Mat.Wood, 132, 19, 146, 19.6f);
             m.Hang("weight", 142, 19, 6);
-            m.Civilian("med_peasant", 128, 7).Busy();
-            m.Platform(Mat.Wood, 122, 132, 7, 0.6f);                       // the wharf landing stage
+            m.Civilian("med_peasant", 4, 16).Busy().Bark("I was fishing. I'm not now, am I.");
 
             // The town water-gate: wall over the river, portcullis drawn up on the downstream face.
             m.Block(Mat.Stone, 66, 13, 72, 30);
@@ -228,9 +227,9 @@ namespace ArrowDynamics.Content
             m.Relic(202, 12.2f);                                           // under the far bridge
 
             m.Decor("oak_tree", 12, 16, 1.2f, -2).Decor("oak_tree", 100, 4, 1.4f, -2).Decor("oak_tree", 170, 4, 1.3f, -2).Decor("oak_tree", 236, 4, 1.4f, -2)
-             .Decor("banner", 69, 22, 1f, 1).Decor("castle_window", 69, 16, 0.8f, 1).Decor("rope_coil", 124, 7.6f).Decor("cart", 126, 7.6f, 0.8f, -1)
+             .Decor("banner", 69, 22, 1f, 1).Decor("castle_window", 69, 16, 0.8f, 1).Decor("rope_coil", 14, 16).Decor("cart", 126, 4, 0.8f, -2)
              .Decor("tent", 262, 4, 1f, -2).Decor("bush", 2, 16).Decor("banner", 202, 14.5f, 0.8f, -1).Decor("well", 156, 4, 0.8f, -2);
-            m.Wildlife("crow", 140, 24, 4).Wildlife("chicken", 126, 7.6f, 2).Wildlife("rabbit", 6, 16, 1);
+            m.Wildlife("crow", 140, 24, 4).Wildlife("chicken", 2, 16, 2).Wildlife("rabbit", 6, 16, 1);
 
             m.Optional(OptKind.EnvironmentKills, 2).Optional(OptKind.ArrowsAtMost, 3);
             return m.Build();

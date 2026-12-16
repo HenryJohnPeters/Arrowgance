@@ -125,10 +125,13 @@ namespace ArrowDynamics.Game
             return sr;
         }
 
+        private Material _boltMat;
+
         private LineRenderer MakeBolt()
         {
             var lr = new GameObject("bolt").AddComponent<LineRenderer>();
-            lr.sharedMaterial = SpriteBank.AdditiveMaterial;
+            if (_boltMat == null) _boltMat = new Material(SpriteBank.AdditiveMaterial) { mainTexture = SpriteBank.Tex("Fx/bolt", 128, 32), name = "bolt" };
+            lr.sharedMaterial = _boltMat;
             lr.useWorldSpace = true;
             lr.numCapVertices = 2;
             lr.sortingOrder = Sort.Overlay + 12;
@@ -279,7 +282,7 @@ namespace ArrowDynamics.Game
                 float jitter = i == 0 || i == n - 1 ? 0f : R(-0.35f, 0.35f);
                 lr.SetPosition(i, a + d * t + perp * jitter);
             }
-            lr.startWidth = 0.14f; lr.endWidth = 0.08f;
+            lr.startWidth = 0.3f; lr.endWidth = 0.2f;
             _timed.Add(new Timed { c = lr, born = Time.time, life = 0.16f, size = 1f, colour = c, kind = 2 });
             Apply(_timed[_timed.Count - 1], 0f);
         }

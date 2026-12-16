@@ -98,6 +98,14 @@ namespace ArrowDynamics.Game
                     break;
                 case ZoneKind.Laser:
                     _body = Quad("body", new Color(1f, 0.15f, 0.3f, 0.85f), Sort.ZoneFront, true);
+                    {
+                        // The beam texture's bright core runs along its height: stand it along the zone's long axis.
+                        _body.sprite = SpriteBank.Get("Fx/laser", 0.5f, 0.5f, SpriteBank.PPU, 32, 32);
+                        bool vertical = def.size.y >= def.size.x;
+                        float len = vertical ? def.size.y : def.size.x, thick = vertical ? def.size.x : def.size.y;
+                        _body.transform.localRotation = vertical ? Quaternion.identity : U.Rot(90f);
+                        _body.transform.localScale = new Vector3(thick * 2.2f / 0.32f, len / 0.32f, 1f);
+                    }
                     _glow = Quad("halo", new Color(1f, 0.2f, 0.35f, 0.25f), Sort.ZoneFront - 1, true);
                     _glow.transform.localScale = new Vector3(def.size.x + 0.9f, def.size.y + 0.3f, 1f);
                     break;

@@ -89,7 +89,7 @@ function tileSvg(files) {
   let s = L.rect(0, 0, Wd, Hd, { fill: '#2a2e36' }) + L.rect(800, 0, 800, 800, { fill: '#e8e4dc' });
   for (const [x0, col] of [[40, '#fff'], [840, '#2a1b12']]) {
     let x = x0;
-    for (const nm of ['laser', 'rope', 'chain']) {
+    for (const nm of ['laser']) {
       const [w, h] = U.pngSize(files[nm]), k = nm === 'laser' ? 4 : 3;
       for (let j = 0; j < Math.ceil(740 / (h * k)); j++) s += `<image href="${U.dataUri(files[nm])}" x="${x}" y="${40 + j * h * k}" width="${w * k}" height="${h * k}"/>`;
       s += lab(x, 28, nm + ' x' + Math.ceil(740 / (h * k)), col); x += w * k + 120;

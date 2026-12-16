@@ -114,7 +114,7 @@ rattlesnake, pigeon, alley_cat, rat, mini_drone, cleaner_bot, robo_pigeon`.
 `star` (64, five-point), `ring` (256 thin shockwave), `glow` (256 radial falloff), `flame` (192×96:
 three 64×96 frames), `cloud_1`, `cloud_2` (512×192), `rain` (8×64), `snow` (16), `ash` (16),
 `vignette` (512×512, transparent centre, dark edges), `portal` (256 swirl), `laser` (32×32,
-tiles in y), `rope` (16×64, tiles in y), `chain` (16×64, tiles in y), `water_top` (256×32, tiles
+tiles in y), `rope` (64×16, tiles in x, runs along x), `chain` (64×16, tiles in x), `water_top` (256×32, tiles
 in x), `lava_top` (256×32, tiles in x), `bolt` (128×32 lightning segment), `frost` (128 crystal
 burst), `trail` (128×16 soft streak), `pickup_focus`, `pickup_coin`, `pickup_relic`,
 `pickup_boost` (64 each), `target_marker` (64 chevron), `white` (4×4 solid white).

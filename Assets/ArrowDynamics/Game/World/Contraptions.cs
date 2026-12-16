@@ -70,7 +70,7 @@ namespace ArrowDynamics.Game
         private static LineRenderer MakeLine(GameObject go, bool chain)
         {
             var lr = go.AddComponent<LineRenderer>();
-            var tex = SpriteBank.Tex(chain ? "Fx/chain" : "Fx/rope", 16, 64, true);
+            var tex = SpriteBank.Tex(chain ? "Fx/chain" : "Fx/rope", 64, 16, true);
             lr.sharedMaterial = RopeMaterial(tex, chain);
             lr.textureMode = LineTextureMode.Tile;
             lr.alignment = LineAlignment.TransformZ;
@@ -91,8 +91,8 @@ namespace ArrowDynamics.Game
             if (!Mats.TryGetValue(tex, out var m) || m == null)
             {
                 m = new Material(SpriteBank.SpriteMaterial) { mainTexture = tex, name = chain ? "chain" : "rope" };
-                // The strip art runs along its height; the line's U axis runs along its length.
-                m.mainTextureScale = new Vector2(chain ? 2.2f : 1.6f, 1f);
+                // Tile mode repeats U once per world unit; keep one 4:1 tile as long as four line widths.
+                m.mainTextureScale = new Vector2(chain ? 1f / 0.8f : 1f / 0.52f, 1f);
                 Mats[tex] = m;
             }
             return m;

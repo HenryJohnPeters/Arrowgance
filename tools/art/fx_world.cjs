@@ -1,5 +1,5 @@
 // Fx part 2: world effects — flame frames, clouds, portal swirl, and the tiling strips
-// (laser / rope / chain tile in y; water_top / lava_top tile in x).
+// (laser tiles in y; rope / chain / water_top / lava_top tile in x).
 const K = require('./fx_kit.cjs');
 const U = require('./env_util.cjs');
 const { L, OUTLINE, n, shade, circle, ellipse, rect, falloff, P, lined, fillOnly, stroke, poly } = K;
@@ -103,8 +103,10 @@ module.exports = [
   { name: 'cloud_2', w: 512, h: 192, draw: cloud_2, kind: 'cloud' },
   { name: 'portal', w: 256, h: 256, draw: portal, kind: 'glow' },
   { name: 'laser', w: 32, h: 32, draw: laser, kind: 'strip', tile: 'y' },
-  { name: 'rope', w: 16, h: 64, draw: rope, kind: 'strip', tile: 'y' },
-  { name: 'chain', w: 16, h: 64, draw: chain, kind: 'strip', tile: 'y' },
+  // Ropes and chains are drawn upright, then turned to run along x: the runtime draws them with a
+  // LineRenderer in Tile mode, which repeats the texture's U axis along the line.
+  { name: 'rope', w: 64, h: 16, draw: c => `<g transform="translate(0,16) rotate(-90)">${rope(c)}</g>`, kind: 'strip', tile: 'x' },
+  { name: 'chain', w: 64, h: 16, draw: c => `<g transform="translate(0,16) rotate(-90)">${chain(c)}</g>`, kind: 'strip', tile: 'x' },
   { name: 'water_top', w: 256, h: 32, draw: water_top, kind: 'strip', tile: 'x' },
   { name: 'lava_top', w: 256, h: 32, draw: lava_top, kind: 'strip', tile: 'x' },
 ];
