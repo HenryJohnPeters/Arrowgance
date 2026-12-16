@@ -350,14 +350,16 @@ namespace ArrowDynamics.Game
             c._home = d.pos.V() + new Vector2(rng.Range(-2.5f, 2.5f) * Mathf.Min(index, 1) + index * rng.Range(-1.2f, 1.2f), c._flyer && index > 0 ? rng.Range(0f, 1.5f) : 0f);
             go.transform.position = c._home;
             c._sr = go.AddComponent<SpriteRenderer>();
-            for (int i = 0; i < 2; i++) c._frames[i] = SpriteBank.Cell("Wildlife/" + d.kind, i * 64, 0, 64, 64, 32, c._flyer ? 32 : 60, SpriteBank.PPU, 128, 64);
+            // Dragonflies, drones, vultures and pterosaurs are airborne from the start; other birds perch.
+            c._airborne = d.kind == "dragonfly" || d.kind == "mini_drone" || d.kind == "vulture" || d.kind == "pterosaur";
+            // Pivot at the feet for anything standing or perched, at the body for things in the air.
+            int pivotY = !c._flyer ? 60 : c._airborne ? 32 : 50;
+            for (int i = 0; i < 2; i++) c._frames[i] = SpriteBank.Cell("Wildlife/" + d.kind, i * 64, 0, 64, 64, 32, pivotY, SpriteBank.PPU, 128, 64);
             c._sr.sprite = c._frames[0];
             c._sr.sortingOrder = Sort.Actor - 10;
             c._t = rng.Range(0f, 5f);
             c._range = rng.Range(1f, 3f);
             c._dir = rng.Chance(0.5f) ? 1f : -1f;
-            // Dragonflies, drones and vultures are airborne from the start; the rest perch.
-            c._airborne = d.kind == "dragonfly" || d.kind == "mini_drone" || d.kind == "vulture" || d.kind == "pterosaur";
             level.RegisterStreamed(go, d.pos.x, 30f);
             return c;
         }

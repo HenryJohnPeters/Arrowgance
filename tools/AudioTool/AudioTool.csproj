@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Command-line audio verifier: renders every sound effect, music track and sting to WAV and measures them without Unity.
-       Usage: dotnet run -c Release -project tools/AudioTool -- <outDir> [--no-wav] [--sfx] [--music] [--stings] [--track=id] [--no-budget] -->
+       Usage: build with -c Release, then run bin/AudioTool with an output directory; see Program.Main for the options. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>

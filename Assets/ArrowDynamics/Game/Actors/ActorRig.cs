@@ -287,6 +287,11 @@ namespace ArrowDynamics.Game
             Rz(armFarU, bU); Rz(armFarL, bL);
             Rz(legNearU, lU); Rz(legNearL, lL);
             Rz(legFarU, mU); Rz(legFarL, mL);
+
+            // Held items stay roughly upright (they hang off the hand), except when the pose is
+            // the work itself (hammering) or aiming. Shields always face forward, upright.
+            if (item != null) Rz(item, pose == Pose.Busy ? 80f : 93f - (aU + aL) - lean);
+            if (shield != null) Rz(shield, -(bU + bL) - lean);
         }
 
         private void AnimateQuad(Pose pose, float dt, float speed)
