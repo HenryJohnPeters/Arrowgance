@@ -10,7 +10,7 @@ namespace ArrowDynamics.Tools
 {
     public static class Program
     {
-        private static readonly string[] EraClasses = { "Medieval", "Prehistoric", "Roman", "West", "Sixties", "Future" };
+        private static readonly string[] EraClasses = { "Medieval", "Prehistoric", "Roman", "West", "Sixties", "Future", "Egypt" };
 
         public static int Main(string[] args)
         {

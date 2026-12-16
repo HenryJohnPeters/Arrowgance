@@ -141,6 +141,7 @@ namespace ArrowDynamics.Game
             if (old != null && (old.data.premium || Profile.PremiumEdition)) { Profile.data.premium = true; Profile.GrantProduct(Balance.ProductPremium); }
             if (old != null && old.data.removeAds) Profile.data.removeAds = true;
             if (old != null && old.OwnsProduct(Balance.ProductWardrobe)) Profile.GrantProduct(Balance.ProductWardrobe);
+            if (old != null && old.OwnsProduct(Balance.ProductWarranty)) Profile.GrantProduct(Balance.ProductWarranty);
             Profile.Changed += MarkDirty;
             Flush();
         }

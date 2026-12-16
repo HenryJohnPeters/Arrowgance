@@ -388,7 +388,7 @@ namespace ArrowDynamics.Game
             Vector2 pos = transform.position;
             float radius = def.blastRadius > 0f ? def.blastRadius : 4f;
             bool electric = Has(PieceFlags.Electrified);
-            bool fire = Has(PieceFlags.Igniter) || def.skin == "oil_amphora" || def.skin == "whiskey_barrel" || def.skin == "cauldron";
+            bool fire = Has(PieceFlags.Igniter) || def.skin == "oil_amphora" || def.skin == "oil_jar" || def.skin == "whiskey_barrel" || def.skin == "cauldron";
             Vanish(c, false);
             Explosion.Do(level, pos, radius, c, electric ? DamageKind.Shock : DamageKind.Blast, 1f, fire);
         }

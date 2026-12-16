@@ -1,0 +1,43 @@
+{
+  "mission": "egypt_08",
+  "stars": 2,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 11,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rope r5",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 45.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 96,
+        "Y": 6.45
+      },
+      "steerStart": 2.0200002,
+      "route": null,
+      "why": "oil_jar (steered)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 20,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "no viable shot found",
+      "lever": false
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// The 50 UI icons, 96×96. One visual language: light fills (gold for objects, parchment for
+// The 51 UI icons, 96×96. One visual language: light fills (gold for objects, parchment for
 // abstract glyphs, colour only where it means something), a 4 px warm-black outline so they hold
 // at 40 px, one shade low/right and one highlight top/left. Nothing relies on a dark line alone,
 // so every icon reads on parchment and on the ink panels.
@@ -331,6 +331,22 @@ I.type_sabotage = () => {
 I.type_boss = () => skull(48, 58, 1.05) +
   shaded('M20,36 L16,8 L32,20 L48,4 L64,20 L80,8 L76,36 Z', T.gold, { dx: 5, dy: 4 }) + rect(19, 30, 58, 9, Pi(T.gold), 3) +
   circle(48, 22, 4.5, P(T.wax, 2.5)) + circle(29, 26, 3, P(T.wax, 2)) + circle(67, 26, 3, P(T.wax, 2)) + hi('M23,15 L30,21', 2.5, 0.6);
+
+/** Extended Warranty: an hourglass standing on a contract scroll, the deal closed with a wax seal. */
+I.warranty = () => {
+  const out = [];
+  // scroll: the sheet, then a roll at each end
+  out.push(shaded(rrect(14, 50, 68, 34, 3), T.parchLight, { lo: GLYPH_LO, dx: 3, dy: 4 }));
+  out.push(pathD('M50,60 H74 M50,67 H74 M50,74 H64', { fill: 'none', stroke: T.inkLine, strokeWidth: 3, strokeLinecap: 'round', opacity: 0.6 }));
+  for (const x of [7, 75]) out.push(shaded(rrect(x, 45, 14, 44, 6), T.parch, { lo: T.parchDark, dx: 3, dy: 3 }), pathD(`M${x + 4},52 V82`, { fill: 'none', stroke: T.parchDark, strokeWidth: 2.5, strokeLinecap: 'round' }));
+  // the glass
+  out.push(hourglass(34, 42, 34, 66, { sw: 3.5, sand: T.blue, frame: T.gold }));
+  // wax seal with its ribbon tails
+  for (const s of [-1, 1]) out.push(pathD(`M${66 + s * 3},76 L${66 + s * 10},91 L${66 + s * 4},88 L${66 + s * 1},92 Z`, Pi(s < 0 ? T.wax : T.waxDark, { strokeWidth: 3 })));
+  out.push(shaded(roundPoly(starPts(66, 72, 15, 12.5, 10), 2), T.wax, { lo: T.waxDark, dx: 3, dy: 3, sw: 3.5 }));
+  out.push(circle(66, 72, 8, { fill: 'none', stroke: T.waxDark, strokeWidth: 2.5 }), oline('M62,72 L65.500,75.500 L71,68', T.waxLight, 2.5, 0), hi('M57,66 A10,10 0 0 1 62,62', 2.5, 0.6));
+  return out.join('');
+};
 
 I.up_penetration = fit(I.up_penetration, 0.92);
 I.up_steering = fit(I.up_steering, 0.9, -1, -3);

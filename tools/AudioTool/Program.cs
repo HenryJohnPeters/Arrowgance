@@ -27,6 +27,7 @@ namespace ArrowDynamics.Tools
             ["west"] = ("A major + blue notes", new[] { 9, 11, 1, 2, 4, 6, 8, 7, 0, 3 }),
             ["sixties"] = ("E minor", new[] { 4, 6, 7, 9, 11, 0, 2, 3, 10 }),
             ["future"] = ("F# minor", new[] { 6, 8, 9, 11, 1, 2, 4, 5 }),
+            ["egypt"] = ("D phrygian dominant", new[] { 2, 3, 6, 7, 9, 10, 0, 1 }),
         };
 
         private static readonly string[] PcName = { "C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B" };

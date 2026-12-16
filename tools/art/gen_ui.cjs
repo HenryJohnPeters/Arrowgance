@@ -1,7 +1,8 @@
 // UI art: 9-slice frames, icons, logo, app icon, splash arrow, era medallions, time portal, portraits.
-//   cd <repo> && node tools/art/gen_ui.cjs [--only frames,icons,brand,seals,portraits] [--no-sheets]
+//   cd <repo> && node tools/art/gen_ui.cjs [--only frames,icons,brand,seals,portraits] [--names a,b] [--no-sheets] [--sheets DIR]
 // Writes Resources/Art/UI/*.png, checks every file against the table in docs/ART_PIPELINE.md and
-// writes review sheets to the scratch folder (K.SHEETS).
+// writes review sheets to the scratch folder (K.SHEETS, or --sheets DIR). --names renders only the
+// listed files (e.g. --names era_egypt,portrait_egypt,icon_warranty); the contract check still covers all.
 const path = require('node:path');
 const fs = require('node:fs');
 const L = require('./lib.cjs');
@@ -17,7 +18,7 @@ const SECTIONS = {
 };
 
 // ---------------------------------------------------------------- the contract (mirrors docs/ART_PIPELINE.md, UI section)
-const ERAS = ['medieval', 'prehistoric', 'roman', 'west', 'sixties', 'future'];
+const ERAS = ['medieval', 'prehistoric', 'roman', 'west', 'sixties', 'future', 'egypt'];
 const ARROWS = ['standard', 'fire', 'split', 'pierce', 'explosive', 'frost', 'shock'];
 const SLICE = { panel: 32, panel_dark: 32, button: 32, button_gold: 32, button_red: 32, button_dark: 32, chip: 28, bar_bg: 14, bar_fill: 14, tooltip: 20 };
 const SPEC = {
@@ -26,7 +27,7 @@ const SPEC = {
   logo: [1024, 512], icon: [1024, 1024], splash_arrow: [512, 128], portal: [512, 512],
   portrait_hero: [256, 256], portrait_narrator: [256, 256],
 };
-const ICON_NAMES = ['coin', 'star', 'star_empty', 'lock', 'pause', 'play', 'settings', 'replay', 'share', 'home', 'shop', 'relic', 'focus', 'quiver', 'check', 'cross', 'ad', 'daily', 'trophy', 'music', 'sound', 'vibrate', 'next', 'back', 'retry', 'info', 'bow', 'outfit', 'trail', 'crown',
+const ICON_NAMES = ['coin', 'star', 'star_empty', 'lock', 'pause', 'play', 'settings', 'replay', 'share', 'home', 'shop', 'relic', 'focus', 'quiver', 'check', 'cross', 'ad', 'daily', 'trophy', 'music', 'sound', 'vibrate', 'next', 'back', 'retry', 'info', 'bow', 'outfit', 'trail', 'crown', 'warranty',
   ...ARROWS.map(a => 'arrow_' + a),
   'up_quiver', 'up_power', 'up_penetration', 'up_steering', 'up_focus', 'up_regen', 'up_slots',
   'type_assassination', 'type_rescue', 'type_ambush', 'type_siege', 'type_hunt', 'type_sabotage', 'type_boss'];
@@ -135,11 +136,14 @@ async function sheetRound(has, prefix, file) {
 async function main() {
   const argv = process.argv.slice(2), onlyArg = argv.indexOf('--only');
   const only = onlyArg >= 0 ? argv[onlyArg + 1].split(',') : Object.keys(SECTIONS);
-  const sheets = !argv.includes('--no-sheets');
+  const sheets = !argv.includes('--no-sheets'), namesArg = argv.indexOf('--names'), sheetsArg = argv.indexOf('--sheets');
+  const names = namesArg >= 0 ? new Set(argv[namesArg + 1].split(',')) : null;
+  if (sheetsArg >= 0) { K.SHEETS = path.resolve(argv[sheetsArg + 1]); fs.mkdirSync(K.SHEETS, { recursive: true }); }
   const written = new Set(); let problems = 0;
   for (const sec of only) {
     const items = SECTIONS[sec]();
     for (const [name, it] of Object.entries(items)) {
+      if (names && !names.has(name)) continue;
       if (!(name in SPEC)) { console.log(`NOT IN SPEC: ${name}`); problems++; continue; }
       const s = it.svg();
       const m = s.match(/width="([\d.]+)" height="([\d.]+)"/);

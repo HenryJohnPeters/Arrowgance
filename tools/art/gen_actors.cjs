@@ -1,5 +1,7 @@
 // Characters, gear and wildlife. Regenerates everything deterministically:
-//   node tools/art/gen_actors.cjs [contactSheetDir | anything.png] [--only=humanoids,quadrupeds,gear,wildlife]
+//   node tools/art/gen_actors.cjs [contactSheetDir | anything.png] [--only=humanoids,quadrupeds,gear,wildlife] [--ids=a,b]
+// --ids limits generation to those ids (actor ids, bow ids, arrow types, wildlife kinds), e.g. one era's
+// new art, leaving every other PNG untouched; the contract check then runs over whatever exists.
 // Writes  Resources/Art/Actors/<id>.png   (humanoid 512x256, quadruped 512x256, drone 256x128)
 //         Resources/Art/Gear/bow_<id>.png (64x192), Gear/arrow_<type>.png (128x32)
 //         Resources/Art/Wildlife/<kind>.png (128x64, two frames)
@@ -28,6 +30,9 @@ async function main() {
   const onlyArg = args.find(a => a.startsWith('--only='));
   const only = onlyArg ? onlyArg.slice(7).split(',') : null;
   const want = k => !only || only.includes(k);
+  const idsArg = args.find(a => a.startsWith('--ids='));
+  const ids = idsArg ? new Set(idsArg.slice(6).split(',')) : null;
+  const pick = obj => Object.entries(obj).filter(([id]) => !ids || ids.has(id));
   let outDir = args.find(a => !a.startsWith('--')) || DEFAULT_OUT;
   if (/\.png$/i.test(outDir)) outDir = path.dirname(outDir);
   fs.mkdirSync(outDir, { recursive: true });
@@ -41,18 +46,18 @@ async function main() {
   };
 
   if (want('humanoids')) {
-    for (const [id, cfg] of Object.entries({ ...HEROES, ...CAST })) await emit(H.sheet(cfg()), `Actors/${id}.png`, 512, 256, 'humanoid');
+    for (const [id, cfg] of pick({ ...HEROES, ...CAST })) await emit(H.sheet(cfg()), `Actors/${id}.png`, 512, 256, 'humanoid');
   }
   if (want('quadrupeds')) {
-    for (const [id, cfg] of Object.entries(Q.BEASTS)) await emit(Q.sheet(cfg()), `Actors/${id}.png`, 512, 256, 'quadruped');
-    await emit(Q.drone(), 'Actors/fut_drone.png', 256, 128, 'single');
+    for (const [id, cfg] of pick(Q.BEASTS)) await emit(Q.sheet(cfg()), `Actors/${id}.png`, 512, 256, 'quadruped');
+    if (!ids || ids.has('fut_drone')) await emit(Q.drone(), 'Actors/fut_drone.png', 256, 128, 'single');
   }
   if (want('gear')) {
-    for (const [id, fn] of Object.entries(GEAR.BOWS)) await emit(fn(), `Gear/bow_${id}.png`, 64, 192, 'bow');
-    for (const [id, fn] of Object.entries(GEAR.ARROWS)) await emit(fn(), `Gear/arrow_${id}.png`, 128, 32, 'arrow');
+    for (const [id, fn] of pick(GEAR.BOWS)) await emit(fn(), `Gear/bow_${id}.png`, 64, 192, 'bow');
+    for (const [id, fn] of pick(GEAR.ARROWS)) await emit(fn(), `Gear/arrow_${id}.png`, 128, 32, 'arrow');
   }
   if (want('wildlife')) {
-    for (const [id, fn] of Object.entries(WILD.WILDLIFE)) await emit(fn(), `Wildlife/${id}.png`, 128, 64, 'wildlife');
+    for (const [id, fn] of pick(WILD.WILDLIFE)) await emit(fn(), `Wildlife/${id}.png`, 128, 64, 'wildlife');
   }
 
   // ---- contact sheets
@@ -69,7 +74,7 @@ async function main() {
   sheets.push(...await PREVIEW.wildlife(written, outDir, fs.existsSync(heroFile) ? heroFile : null));
 
   await L.close();
-  if (!only) contractCheck();
+  if (!only) contractCheck();   // with --ids: checks the full contract against what is on disk
   const count = dir => written.filter(w => w.rel.startsWith(dir + '/')).length;
   console.log(`Actors: ${count('Actors')}  Gear: ${count('Gear')}  Wildlife: ${count('Wildlife')}  (total ${written.length} PNGs, all sizes verified)`);
   console.log(`Contact sheets in ${outDir}: ${sheets.join(', ')}`);

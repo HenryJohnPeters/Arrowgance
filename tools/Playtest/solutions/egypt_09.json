@@ -1,0 +1,9 @@
+{
+  "mission": "egypt_09", "stars": 3, "arrows": 3, "by": "hand", "kit": "base",
+  "note": "Lamp oil for the stall, a torch-lit arrow through the scriptorium window, and a skip off the scriptorium roof into the quay lamp's rope.",
+  "shots": [
+    { "wait": 1.5, "angle": 75.5, "draw": 0.5, "steerGoal": null, "steerStart": 0, "route": null, "why": "high onto the lamp oil beside the market stall", "lever": true },
+    { "wait": 3, "angle": 15, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "through the torch at the scriptorium window and into the shelf", "lever": true },
+    { "wait": 3, "angle": 27, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "skip off the scriptorium roof into the quay lamp's rope: the lamp lands in the reeds", "lever": true }
+  ]
+}

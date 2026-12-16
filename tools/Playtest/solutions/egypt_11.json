@@ -1,0 +1,40 @@
+{
+  "mission": "egypt_11",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 78.5,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "switch Button",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 2,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "switch Button",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 23,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "switch Button",
+      "lever": true
+    }
+  ]
+}

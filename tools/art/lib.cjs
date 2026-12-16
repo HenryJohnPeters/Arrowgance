@@ -31,6 +31,7 @@ const ERA = {
   west:        { accent: '#c8622c', a: '#9a5a34', b: '#3a6aa8', ground: '#9a5a34', leaf: '#8a9a4c', rock: '#b06a40' },
   sixties:     { accent: '#f03e8c', a: '#1c1840', b: '#38c8c8', ground: '#3a3a44', leaf: '#4a6a5a', rock: '#6a5a58' },
   future:      { accent: '#38e8d0', a: '#183c6c', b: '#f04a8a', ground: '#1e2a3a', leaf: '#3ac89a', rock: '#2a3a4e' },
+  egypt:       { accent: '#3b5bd6', a: '#d8b878', b: '#c9953a', ground: '#a07a48', leaf: '#5f8a3c', rock: '#c9a26a' },
 };
 
 // ---------------------------------------------------------------- colour maths

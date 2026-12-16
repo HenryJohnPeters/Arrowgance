@@ -258,9 +258,49 @@ function mabel() {
   return portrait(ERA.future.accent, body.join(''), over.join(''), { fieldCol: mix(T.parch, ERA.future.a, 0.45) });
 }
 
+// ---------------------------------------------------------------- egypt: Khentet, Overseer of Royal Works
+function khentet() {
+  const skin = '#b27650', lo = '#8a5638', linen = '#f1ead8', linenLo = '#cbbf9e', wig = '#221c24', wigLine = '#4a4458', E = ERA.egypt, body = [], over = [];
+  body.push(pathD('M32,262 C38,214 68,192 102,186 H154 C188,192 218,214 224,262 Z', Pp(linen)), flat('M154,188 C188,196 218,216 224,262 H184 C184,230 174,206 154,188 Z', linenLo, 0.6));
+  body.push(stroke('M62,226 L80,262 M84,214 L104,262 M172,214 L156,262 M194,226 L178,262', linenLo, 2.5));
+  // the cubit rod over her shoulder: dark wood, gold-leaf divisions
+  const rod = [rect(-6, -80, 12, 170, Pp('#5a3c26', { strokeWidth: 3 }), 2)];
+  for (let k = 0; k < 9; k++) rod.push(line(-6, -70 + k * 16, k % 2 ? -1 : 2, -70 + k * 16, { stroke: T.goldLight, strokeWidth: 2 }));
+  rod.push(rect(-7, -86, 14, 10, Pp(T.gold, { strokeWidth: 3 }), 2), hi('M-3,-72 V40', 2, 0.3));
+  body.push(tf(rod.join(''), 'translate(192 196) rotate(16)'));
+  // broad collar of faience beads, lapis and carnelian
+  const collar = 'M72,198 C80,246 176,246 184,198 L158,184 C150,212 106,212 98,184 Z';
+  body.push(`<clipPath id="kc"><path d="${collar}"/></clipPath>`, pathD(collar, Pp('#3f9a8c')));
+  body.push(g([[18, '#3f9a8c', 9], [27, E.accent, 7], [35, '#f1ead8', 4], [42, '#b8503a', 7], [51, T.gold, 6]].map(([d, c, w]) => pathD(`M${70 - d * 0.1},${184} C${82 - d * 0.2},${206 + d * 0.9} ${174 + d * 0.2},${206 + d * 0.9} ${186 + d * 0.1},184`, { fill: 'none', stroke: c, strokeWidth: w, transform: `translate(0 ${d - 22})` })).join(''), { 'clip-path': 'url(#kc)' }));
+  body.push(pathD(collar, { fill: 'none', stroke: OUTLINE, strokeWidth: SW }));
+  over.push(rect(115, 164, 26, 24, Pp(lo)));
+  // the reed pen she keeps tucked behind an ear (the wig hides its lower end)
+  over.push(oline('M156,118 L198,62', '#c9a86a', 4, 2.5), pathD('M196,64 L202,56 L200,66 Z', { fill: OUTLINE }));
+  // a chin-length wig, blunt fringe, behind the face
+  over.push(pathD('M76,156 C66,104 92,66 128,66 C164,66 190,104 180,156 Q176,164 166,162 H90 Q80,164 76,156 Z', Pp(wig)));
+  over.push(stroke('M84,104 L80,150 M92,96 L88,156 M172,104 L176,150 M164,96 L168,156', wigLine, 2));
+  const head = 'M90,118 C90,90 166,90 166,118 C166,146 152,172 128,172 C104,172 90,146 90,118 Z';
+  over.push(pathD(head, Pp(skin)), flat('M152,98 C164,108 166,116 166,120 C165,148 150,172 130,174 C148,158 156,132 152,98 Z', lo, 0.5));
+  // fringe and a lapis fillet
+  over.push(pathD('M86,110 C84,80 104,70 128,70 C152,70 172,80 170,110 Q128,104 86,110 Z', Pp(wig)), stroke('M98,84 L98,104 M110,78 L110,103 M122,76 V102 M134,76 V102 M146,78 V103 M158,84 V104', wigLine, 2));
+  over.push(pathD('M84,94 C110,84 146,84 172,94', { fill: 'none', stroke: OUTLINE, strokeWidth: 8, strokeLinecap: 'round' }), pathD('M84,94 C110,84 146,84 172,94', { fill: 'none', stroke: E.accent, strokeWidth: 3.5, strokeLinecap: 'round' }));
+  over.push(pathD('M128,88 C122,80 120,72 124,68 C126,74 128,76 128,76 C128,76 130,74 132,68 C136,72 134,80 128,88 Z', Pp('#f1ead8', { strokeWidth: 2.5 })), circle(128, 88, 3, { fill: T.gold, stroke: OUTLINE, strokeWidth: 1.5 }));
+  over.push(circle(84, 156, 5, Pp(T.gold, { strokeWidth: 2.5 })), circle(172, 156, 5, Pp(T.gold, { strokeWidth: 2.5 })));
+  // exasperated, not unkind: eyes rolled up at yet another delay, one brow hoisted, mouth pressed flat
+  for (const x of [111, 145]) over.push(ellipse(x, 126, 9.5, 6.5, { fill: '#fbf6ea', stroke: OUTLINE, strokeWidth: 2.5 }), circle(x + 2, 122.5, 4.2, { fill: OUTLINE }), circle(x + 0.8, 121.3, 1.3, { fill: '#fff', opacity: 0.85 }));
+  over.push(ink('M101,124 Q96,123 92,119', 3), ink('M155,124 Q160,123 164,119', 3), ink('M102,130 Q111,134 120,130', 1.8, { opacity: 0.8 }), ink('M136,130 Q145,134 154,130', 1.8, { opacity: 0.8 }));
+  over.push(ink('M99,112 Q110,109 121,112', 3.2), ink('M135,108 Q146,98 158,104', 3.2));
+  over.push(stroke('M93,128 l-4,2 M163,128 l4,2', lo, 1.8, { opacity: 0.7 }));
+  over.push(stroke('M127,128 C126,138 122,143 126,146 C129,148 133,147 134,144', lo, 2.8));
+  over.push(pathD('M117,157 Q128,155 140,156 Q132,163 123,162 Q118,161 117,157 Z', { fill: '#8e4a3c' }), ink('M116,157 Q128,155 141,156', 2.6));
+  over.push(circle(103, 143, 6.5, { fill: '#d8705a', opacity: 0.22 }), circle(153, 143, 6.5, { fill: '#d8705a', opacity: 0.22 }));
+  return portrait(E.accent, body.join(''), over.join(''), { fieldCol: '#b8cde6' });
+}
+
 const PORTRAITS = {
   portrait_hero: { svg: hero, size: [256, 256] }, portrait_narrator: { svg: narrator, size: [256, 256] },
   portrait_medieval: { svg: pemberton, size: [256, 256] }, portrait_prehistoric: { svg: oona, size: [256, 256] }, portrait_roman: { svg: cautus, size: [256, 256] },
   portrait_west: { svg: thorne, size: [256, 256] }, portrait_sixties: { svg: hale, size: [256, 256] }, portrait_future: { svg: mabel, size: [256, 256] },
+  portrait_egypt: { svg: khentet, size: [256, 256] },
 };
 module.exports = { PORTRAITS };

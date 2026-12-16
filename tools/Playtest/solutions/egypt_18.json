@@ -1,0 +1,40 @@
+{
+  "mission": "egypt_18",
+  "stars": 3,
+  "arrows": 3,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 41,
+      "draw": 0.5,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "oil_jar",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 23,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "objective grain_jar",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 54.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "objective grain_jar",
+      "lever": false
+    }
+  ]
+}

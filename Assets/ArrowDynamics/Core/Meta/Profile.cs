@@ -219,14 +219,40 @@ namespace ArrowDynamics.Core
             get { int n = 0; foreach (var r in data.missions) if (r.relic) n++; return n; }
         }
 
-        /// <summary>An era opens when the boss of the era before it has been defeated.</summary>
+        /// <summary>True for launch eras, and for premium eras once their pack has been bought.</summary>
+        public bool Owns(EraDef era) => era != null && (era.pack == null || IsUnlocked(era.pack));
+
+        /// <summary>The era's final boss has been beaten (an era with no missions counts as beaten).</summary>
+        public bool IsEraBeaten(EraDef era)
+        {
+            var ms = era.Missions;
+            return ms.Length == 0 || IsCompleted(ms[ms.Length - 1].id);
+        }
+
+        /// <summary>
+        /// An era opens when the boss of the era before it on its track has been defeated. Premium eras must
+        /// also be owned; the first of them opens once the first launch era is beaten, so the player has
+        /// learnt to aim and steer, and each later one when the premium era before it falls.
+        /// </summary>
         public bool IsEraUnlocked(EraDef era)
         {
-            int i = EraCatalog.IndexOf(era.id);
-            if (i <= 0) return true;
-            var prev = EraCatalog.All[i - 1];
-            var ms = prev.Missions;
-            return ms.Length == 0 || IsCompleted(ms[ms.Length - 1].id);
+            if (era == null || !Owns(era)) return false;
+            var prev = EraCatalog.Previous(era);
+            if (prev != null) return IsEraBeaten(prev);
+            if (!era.Premium) return true;
+            var first = EraCatalog.FirstLaunchEra;
+            return first == null || IsEraBeaten(first);
+        }
+
+        /// <summary>Contracts in every era the player owns: the denominator for stars and relics.</summary>
+        public int OwnedMissionCount
+        {
+            get
+            {
+                int n = 0;
+                foreach (var era in EraCatalog.All) if (Owns(era)) n += era.Missions.Length;
+                return n;
+            }
         }
 
         public bool IsMissionUnlocked(MissionDef m)
@@ -244,8 +270,11 @@ namespace ArrowDynamics.Core
         /// <summary>No interstitials: the Royal Warrant or the older ad-free purchase.</summary>
         public bool AdsRemoved => IsPremium || data.removeAds;
 
-        /// <summary>True for eras beyond the free ones, whose later contracts need the Royal Warrant.</summary>
-        public static bool IsWarrantEra(EraDef era) => era != null && EraCatalog.IndexOf(era.id) >= Balance.FreeEras;
+        /// <summary>
+        /// True for launch eras beyond the free ones, whose later contracts need the Royal Warrant. Premium eras
+        /// are never warrant eras: they are sold whole as their own pack (The Extended Warranty).
+        /// </summary>
+        public static bool IsWarrantEra(EraDef era) => era != null && !era.Premium && EraCatalog.IndexOf(era.id) >= Balance.FreeEras;
 
         /// <summary>
         /// True when this contract is part of the full game and the player does not hold the warrant. The
@@ -311,6 +340,7 @@ namespace ArrowDynamics.Core
         {
             if (productId == Balance.ProductPremium) return IsPremium;
             if (productId == Balance.ProductRemoveAds) return AdsRemoved;
+            if (productId == Balance.ProductWarranty) return IsUnlocked(Balance.PackWarranty);
             if (productId == Balance.ProductWardrobe)
             {
                 foreach (var o in Balance.Outfits) if (o.premium && !IsUnlocked("outfit:" + o.id)) return false;
@@ -326,7 +356,8 @@ namespace ArrowDynamics.Core
             MissionDef last = null;
             foreach (var era in EraCatalog.All)
             {
-                if (!IsEraUnlocked(era)) break;
+                // Skip rather than stop: premium eras sit after the launch campaign but open independently of it.
+                if (!IsEraUnlocked(era)) continue;
                 foreach (var m in era.Missions)
                 {
                     last = m;
@@ -390,7 +421,7 @@ namespace ArrowDynamics.Core
             else if (unlockId.StartsWith("trail:"))
             {
                 var t = Balance.Trail(unlockId.Substring(6));
-                if (t.premium || "trail:" + t.id != unlockId) return false;
+                if (t.premium || t.earnedBy != null || "trail:" + t.id != unlockId) return false;
                 cost = t.cost;
             }
             else return false;
@@ -404,6 +435,7 @@ namespace ArrowDynamics.Core
         {
             if (productId == Balance.ProductPremium) GrantPremium();
             else if (productId == Balance.ProductRemoveAds) data.removeAds = true;
+            else if (productId == Balance.ProductWarranty) Unlock(Balance.PackWarranty);
             else if (productId == Balance.ProductWardrobe) GrantWardrobe();
             else
             {
@@ -539,6 +571,7 @@ namespace ArrowDynamics.Core
                     sum.nextEraId = next?.id;
                     if (!string.IsNullOrEmpty(era.rewardBow) && Unlock("bow:" + era.rewardBow)) sum.unlocks.Add("bow:" + era.rewardBow);
                     AddStat(Stat.BossesDefeated, 1);
+                    AddStat(Stat.BossOf(era.id), 1);
                 }
             }
             if (RelicCount >= 40 && Unlock("outfit:relic_hunter")) sum.unlocks.Add("outfit:relic_hunter");
@@ -636,5 +669,7 @@ namespace ArrowDynamics.Core
         public const string CoinsEarned = "coins";
         public const string UpgradesBought = "upgrades";
         public const string ReplaysShared = "shares";
+        /// <summary>Set to 1 when the named era's final boss is first beaten.</summary>
+        public static string BossOf(string eraId) => "boss:" + eraId;
     }
 }

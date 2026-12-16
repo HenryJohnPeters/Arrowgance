@@ -133,5 +133,30 @@ namespace ArrowDynamics.Content
             e.departure.Add(L("narrator", "He was right not to."));
             return e;
         }
+
+        // ------------------------------------------------------------------ The Extended Warranty (premium)
+        // Five further eras sold as one purchase; see docs/PREMIUM_ERAS.md. They form their own track.
+
+        public static EraDef Egypt()
+        {
+            var e = new EraDef
+            {
+                id = "egypt", order = 70, name = "Pyramid Schemes", period = "The Nile, 1250 BC, give or take a dynasty",
+                tagline = "Built to last. Mostly to last you.",
+                client = "Khentet", clientTitle = "Overseer of Royal Works. Nineteen years on one pyramid.",
+                skyTop = "1F4E9A", skyMid = "7FC4E8", skyLow = "FFE6A8", haze = "F2DFB4",
+                accent = "3B5BD6", ground = "A07A48", groundTop = "D8B878", rock = "C9A26A",
+                terrain = Mat.Dirt, wildlife = new[] { "ibis", "scarab", "desert_cat" }, rewardBow = "overseer",
+                pack = Balance.PackWarranty,
+            };
+            e.rewards[5] = "trail:sandstorm";
+            e.arrival.Add(L("narrator", "The bow, having been quiet for a week, made up for it."));
+            e.arrival.Add(L("hero", "Sand. Half a pyramid. Everyone carrying something heavy uphill."));
+            e.arrival.Add(L("client", "You arrived through my scaffolding. I have notes. I also have a list."));
+            e.arrival.Add(L("client", "The last archer with that bow charged double and left before the mortar was dry."));
+            e.departure.Add(L("client", "The Vizier is entombed, ahead of schedule. It is the first thing in this kingdom to be ahead of schedule."));
+            e.departure.Add(L("hero", "The bow's humming. North, I think. Somewhere colder."));
+            return e;
+        }
     }
 }

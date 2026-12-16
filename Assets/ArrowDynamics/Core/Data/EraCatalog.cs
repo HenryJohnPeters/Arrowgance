@@ -32,6 +32,13 @@ namespace ArrowDynamics.Core
         public string groundTop = "5E8C3A";
         public string rock = "7A7468";
 
+        /// <summary>
+        /// Unlock id of the purchase that includes this era (Balance.PackWarranty), or null for the launch
+        /// campaign. Premium eras form their own track: they chain to one another, not to the launch eras.
+        /// </summary>
+        public string pack;
+        public bool Premium => pack != null;
+
         public Mat terrain = Mat.Dirt;
         public string[] wildlife = new string[0];
         /// <summary>Bow awarded for defeating this era's boss.</summary>
@@ -91,11 +98,55 @@ namespace ArrowDynamics.Core
             return -1;
         }
 
-        /// <summary>The era after <paramref name="id"/>, or null if it is the last one.</summary>
+        /// <summary>
+        /// The era after <paramref name="id"/> on the same track (launch campaign or premium), or null if it is
+        /// the last one: the launch campaign ends at its final boss whatever the player owns.
+        /// </summary>
         public static EraDef Next(string id)
         {
             int i = IndexOf(id);
-            return i >= 0 && i + 1 < Eras.Count ? Eras[i + 1] : null;
+            if (i < 0) return null;
+            for (int j = i + 1; j < Eras.Count; j++) if (Eras[j].Premium == Eras[i].Premium) return Eras[j];
+            return null;
+        }
+
+        /// <summary>The era before <paramref name="era"/> on the same track, or null if it opens its track.</summary>
+        public static EraDef Previous(EraDef era)
+        {
+            int i = IndexOf(era.id);
+            for (int j = i - 1; j >= 0; j--) if (Eras[j].Premium == era.Premium) return Eras[j];
+            return null;
+        }
+
+        /// <summary>The first era of the launch campaign.</summary>
+        public static EraDef FirstLaunchEra
+        {
+            get
+            {
+                for (int i = 0; i < Eras.Count; i++) if (!Eras[i].Premium) return Eras[i];
+                return null;
+            }
+        }
+
+        /// <summary>The last era of the launch campaign, whose boss ends the story and rolls the credits.</summary>
+        public static EraDef LastLaunchEra
+        {
+            get
+            {
+                for (int i = Eras.Count - 1; i >= 0; i--) if (!Eras[i].Premium) return Eras[i];
+                return null;
+            }
+        }
+
+        /// <summary>Eras in the launch campaign (the ones the Royal Warrant covers), not counting premium eras.</summary>
+        public static int LaunchEraCount
+        {
+            get
+            {
+                int n = 0;
+                for (int i = 0; i < Eras.Count; i++) if (!Eras[i].Premium) n++;
+                return n;
+            }
         }
 
         public static MissionDef FindMission(string missionId)

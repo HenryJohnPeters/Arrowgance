@@ -50,7 +50,7 @@ function sheet(cfg) {
     // headScale/tailScale shrink a part about its pivot so it stays inside its cell (no clipped outlines)
     cell(288, 0, 160, 128, 36, 70, cfg.headScale ? G(cfg.head, `scale(${cfg.headScale})`) : cfg.head),
     cell(448, 0, 64, 128, 32, 14, lg(cfg.front)),
-    cell(448, 128, 64, 128, 32, 14, lg({ rear: true, ...cfg.rear })),
+    cell(448, 128, 64, 128, 32, 14, lg(typeof cfg.rear === 'string' ? cfg.rear : { rear: true, ...cfg.rear })),
     cell(288, 128, 128, 64, 112, 32, cfg.tailScale ? G(cfg.tail, `scale(${cfg.tailScale})`) : cfg.tail),
   ]);
 }
@@ -208,6 +208,38 @@ const BEASTS = {
       front: { col: c, rt: 12, rb: 7, foot: 'metal', inner: F(P.rr(-40, 34, 80, 9), lt) + D('M-40,34h80M-40,43h80', OUTLINE, 2) + dot(0, 0, 6, lt) + D(P.ell(0, 0, 6, 6), OUTLINE, 2) },
       rear: { col: c, rt: 15, rb: 6.5, foot: 'metal', inner: F(P.rr(-40, 40, 80, 9), lt) + D('M-40,40h80M-40,49h80', OUTLINE, 2) + dot(0, 2, 7, lt) + D(P.ell(0, 2, 7, 7), OUTLINE, 2) },
       tail: D('M2,0L-22,-10L-46,-20', OUTLINE, 9) + D('M2,0L-22,-10L-46,-20', lt, 4.5) + D('M-10,-9l4,8M-22,-14l4,8M-34,-19l4,8', OUTLINE, 2) + S(P.ell(0, 0, 8, 8), dk, { sw: 2.5 }) + glow(-50, -22, 16, cy, 0.6) + S(P.ell(-50, -22, 6, 6), cy, { sw: 2.5, op: 0 }) + dot(-52, -24, 1.8, '#fff', 0.8),
+    };
+  },
+  // ---- Nile crocodile: long and low, short bent legs splayed, long ridged tail
+  egy_croc: () => {
+    const c = '#6f7a42', dk = '#4a522c', lt = '#cfc08a', tooth = '#f6f0de';
+    const plates = (x0, x1, ys, w = 11, h = 9, op = 0.5) => { let d = ''; ys.forEach((y, k) => { for (let x = x0 + (k % 2) * 7; x < x1; x += 14) d += P.rr(x, y, w, h, 3); }); return D(d, dk, 1.6, op); };
+    const crocLeg = (rear) => {
+      const pts = rear ? [[0, -6], [10, 24], [16, 54], [6, 76], [-6, 94]] : [[0, -6], [-8, 28], [-14, 58], [-4, 80], [6, 94]];
+      const w = rear ? [38, 32, 25, 19, 15] : [30, 26, 21, 17, 14];
+      const toes = rear ? [[-16, 104], [-16, 94], [0, 88], [22, 91], [34, 98], [34, 104]] : [[-10, 104], [-10, 94], [6, 89], [22, 92], [31, 99], [31, 104]];
+      return S(P.blob(toes), c, { sw: 2.5, op: 0.1, inner: D(rear ? 'M16,93l6,11M25,95l5,9' : 'M14,94l5,10M22,95l5,9', dk, 2) })
+        + S(tube(pts, w), c, { dx: 4, dy: 2, inner: plates(-20, 20, rear ? [8, 22] : [6, 20], 9, 8, 0.45) + D(rear ? 'M-12,60q10,6 20,2M-10,74q8,4 16,0' : 'M-16,62q10,4 18,0M-12,76q8,4 14,0', dk, 1.8, 0.6), hi: HL(rear ? 'M-10,2Q-6,20 0,40' : 'M-8,2Q-12,20 -14,40', 2.5, 0.25) })
+        + D(rear ? 'M29,103l3,1M33,99l2,-1' : 'M26,103l3,1M30,99l2,-1', '#e8e0c8', 1.6);
+    };
+    const toothRow = (x0, x1, y, up) => { let d = ''; for (let x = x0; x < x1; x += 8) d += up ? `M${x},${y}l3,-6l3,6Z` : `M${x},${y}l3,6l3,-6Z`; return S(d, tooth, { sw: 1.8, op: 0 }); };
+    return {
+      body: body({
+        pts: [[4, 56], [40, 51], [90, 55], [150, 57], [210, 59], [252, 65], [277, 84], [282, 110], [270, 136], [230, 151], [150, 157], [90, 156], [50, 145], [24, 118], [6, 92]], col: c, belly: lt, bellyY: 136, hl: 'M40,58Q120,54 200,62',
+        back: spikes(along([[12, 54], [90, 55], [150, 57], [210, 59], [256, 66]], 11), 8, dk, 'crocback'),
+        inner: F('M0,40L288,40L288,74Q150,66 0,72Z', dk, 0.3) + plates(24, 266, [80, 96, 112], 11, 9, 0.4) + F(P.blob([[60, 84], [96, 78], [104, 104], [70, 112]]), dk, 0.25) + F(P.blob([[160, 86], [196, 80], [204, 108], [168, 114]]), dk, 0.25)
+          + D('M70,146v10M90,148v10M110,149v10M130,150v10M150,150v10M170,149v10M190,147v10M210,144v10M230,139v10', shade(lt, -0.3), 1.8),
+      }),
+      head: S(P.blob([[-30, 26], [4, 32], [60, 34], [100, 33], [117, 30], [112, 40], [80, 45], [30, 47], [-6, 49], [-30, 42]]), lt, { sw: 3, dx: 3, dy: 3, inner: D('M0,40h60M-10,44h40', shade(lt, -0.3), 1.6, 0.7) })
+        + toothRow(24, 110, 31, true)
+        + S(P.blob([[-32, -2], [-16, -14], [2, -18], [20, -12], [40, -4], [70, 2], [98, 8], [114, 12], [121, 20], [117, 28], [96, 30], [60, 30], [20, 31], [-10, 32], [-32, 24]]), c, { dx: 4, dy: 5, inner: plates(-28, 30, [-2, 12], 10, 8, 0.45) + D('M40,10q20,2 40,10M48,20q20,0 40,4', dk, 1.6, 0.55), hi: HL('M-20,-8Q0,-16 22,-10', 3, 0.25) })
+        + toothRow(30, 112, 29, false)
+        + S(P.ell(110, 12, 6, 4.5), c, { sw: 2.5, op: 0 }) + dot(111, 11.5, 1.6, OUTLINE)
+        + S(P.ell(6, -14, 11, 8), c, { sw: 2.5, op: 0.15 }) + S(P.ell(8, -15, 5.5, 4.8), '#d8c848', { sw: 2, op: 0 }) + F(P.rr(7, -19.5, 2.4, 9, 1.2), OUTLINE) + dot(6.5, -17, 1, '#fff', 0.8)
+        + D('M-4,-23L18,-19', OUTLINE, 3.5) + D('M20,31Q14,36 8,32', OUTLINE, 2),
+      front: crocLeg(false), rear: crocLeg(true),
+      tail: spikes(along([[-106, 24], [-98, 19], [-80, 12], [-58, 7], [-34, 2], [-10, -1], [12, -3]], 9), 7, dk, 'croctail')
+        + S(tube([[14, 16], [-10, 17], [-34, 19], [-58, 21], [-80, 23], [-98, 25], [-108, 26]], [38, 34, 28, 22, 16, 10, 4]), c, { sw: 3, dx: 3, dy: 3, inner: F('M-120,26L20,26L20,40L-120,40Z', lt, 0.8) + D('M-20,0l-3,30M-44,4l-3,26M-68,10l-3,20M-88,15l-2,14', dk, 4, 0.5) + plates(-100, 10, [8], 9, 7, 0.4), hi: HL('M8,4Q-30,8 -70,16', 2.5, 0.25) }),
     };
   },
 };

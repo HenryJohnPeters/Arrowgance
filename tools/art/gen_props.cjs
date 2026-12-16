@@ -13,7 +13,7 @@ const path = require('node:path');
 const L = require('./lib.cjs');
 const K = require('./props_kit.cjs');
 
-const GROUPS = ['shared', 'medieval', 'prehistoric', 'roman', 'west', 'sixties', 'future', 'switches'];
+const GROUPS = ['shared', 'medieval', 'prehistoric', 'roman', 'west', 'sixties', 'future', 'egypt', 'switches'];
 const CATALOG = path.resolve(__dirname, '../../Assets/ArrowDynamics/Core/Data/PropCatalog.cs');
 const OUT_DIR = path.join(L.ROOT, 'Props');
 const DEFAULT_SHEETS = '/tmp/claude-0/s/546216622752/scratchpad/art_props';

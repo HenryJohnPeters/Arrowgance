@@ -16,11 +16,11 @@ namespace ArrowDynamics.Core
         public static readonly string[] WallMounted =
         {
             "banner", "laurel_banner", "castle_window", "stained_glass", "shield_wall", "cave_painting", "mosaic",
-            "wanted_poster", "light_strip", "monitor_wall",
+            "wanted_poster", "light_strip", "monitor_wall", "hieroglyphs", "sun_banner",
         };
 
         /// <summary>Hung from above: fine under a ceiling, beam or ledge as well as on a wall.</summary>
-        private static readonly string[] MayHang = { "banner", "laurel_banner", "light_strip", "monitor_wall" };
+        private static readonly string[] MayHang = { "banner", "laurel_banner", "light_strip", "monitor_wall", "sun_banner" };
 
         /// <summary>Projections: drawn floating, so they need no footing.</summary>
         private static readonly string[] Floating = { "warning_holo" };

@@ -1,0 +1,9 @@
+{
+  "mission": "egypt_19", "stars": 3, "arrows": 3, "by": "hand", "kit": "base",
+  "note": "Lamp oil cracks the casing, a torch-lit arrow burns the cedar door, and the capstone flattens the gate.",
+  "shots": [
+    { "wait": 1.5, "angle": -13, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the lamp oil stacked against the false casing stone", "lever": true },
+    { "wait": 1.5, "angle": 8, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "through the chapel torch into the cedar false door", "lever": true },
+    { "wait": 1.5, "angle": 32, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the capstone's rope on the tomb crane, over the gate", "lever": true }
+  ]
+}

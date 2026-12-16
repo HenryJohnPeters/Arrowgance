@@ -36,9 +36,12 @@ namespace ArrowDynamics.Tests
         [Test]
         public void PitchMatchesTheContent()
         {
-            Assert.AreEqual(6, EraCatalog.All.Count, "the offer says 6 eras");
-            Assert.AreEqual(120, EraCatalog.TotalMissions, "the offer says 120 contracts");
-            Assert.Less(Balance.FreeEras, EraCatalog.All.Count, "something must be left to unlock");
+            // The warrant is the launch campaign; premium eras are The Extended Warranty and are not counted.
+            int launchMissions = 0;
+            foreach (var era in EraCatalog.All) if (!era.Premium) launchMissions += era.Missions.Length;
+            Assert.AreEqual(6, EraCatalog.LaunchEraCount, "the offer says 6 eras");
+            Assert.AreEqual(120, launchMissions, "the offer says 120 contracts");
+            Assert.Less(Balance.FreeEras, EraCatalog.LaunchEraCount, "something must be left to unlock");
             Assert.Less(Balance.TasterContracts, EraCatalog.All[Balance.FreeEras].Missions.Length);
             var sovereign = Balance.Bow("sovereign");
             Assert.IsTrue(sovereign.premium);
@@ -53,10 +56,35 @@ namespace ArrowDynamics.Tests
             foreach (var era in EraCatalog.All)
                 foreach (var m in era.Missions)
                 {
-                    bool expected = EraCatalog.IndexOf(era.id) >= Balance.FreeEras && m.index > Balance.TasterContracts;
+                    bool expected = !era.Premium && EraCatalog.IndexOf(era.id) >= Balance.FreeEras && m.index > Balance.TasterContracts;
                     Assert.AreEqual(expected, p.RequiresPremium(m), m.id);
                 }
-            Assert.AreEqual((EraCatalog.All.Count - Balance.FreeEras) * (20 - Balance.TasterContracts), p.ContractsBehindWarrant());
+            Assert.AreEqual((EraCatalog.LaunchEraCount - Balance.FreeEras) * (20 - Balance.TasterContracts), p.ContractsBehindWarrant());
+        }
+
+        [Test]
+        public void PremiumErasAreTheExtendedWarrantyNotTheRoyalWarrant()
+        {
+            var p = new Profile();
+            int premiumEras = 0;
+            foreach (var era in EraCatalog.All)
+            {
+                if (!era.Premium) continue;
+                premiumEras++;
+                Assert.IsFalse(Profile.IsWarrantEra(era), era.id + " is sold whole by its pack");
+                foreach (var m in era.Missions) Assert.IsFalse(p.RequiresPremium(m), m.id);
+            }
+            Assert.Greater(premiumEras, 0);
+
+            p.GrantProduct(Balance.ProductPremium);
+            Assert.IsFalse(p.OwnsProduct(Balance.ProductWarranty), "the Royal Warrant is the launch campaign only");
+            Assert.That(Balance.PremiumIncludes, Has.No.Member(Balance.ProductWarranty));
+            foreach (var era in EraCatalog.All) Assert.AreEqual(!era.Premium, p.Owns(era), era.id);
+
+            p.GrantProduct(Balance.ProductWarranty);
+            Assert.IsTrue(p.OwnsProduct(Balance.ProductWarranty));
+            Assert.IsTrue(p.IsPremium, "buying the pack keeps the warrant");
+            foreach (var era in EraCatalog.All) Assert.IsTrue(p.Owns(era), era.id);
         }
 
         [Test]
@@ -80,7 +108,7 @@ namespace ArrowDynamics.Tests
         public void WarrantOpensEverythingAndCompletedContractsAreNeverTakenAway()
         {
             var p = new Profile();
-            var late = EraCatalog.All[EraCatalog.All.Count - 1].Missions[10];
+            var late = EraCatalog.LastLaunchEra.Missions[10];
             Assert.IsTrue(p.RequiresPremium(late));
             p.GrantProduct(Balance.ProductPremium);
             Assert.IsFalse(p.RequiresPremium(late));

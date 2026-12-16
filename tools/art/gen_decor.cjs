@@ -1,9 +1,10 @@
 // Scenery sprites: Resources/Art/Decor/<skin>.png for every Decor(...) entry in PropCatalog.cs.
 // Canvas = size x 100 px; the object's base sits on the bottom edge; wall-mounted pieces fill
-// their canvas. Drawing code lives in env_decor_<a|b|c>.cjs, helpers in env_decor_kit.cjs.
+// their canvas. Drawing code lives in env_decor_<a|b|c|d>.cjs, helpers in env_decor_kit.cjs.
 //
 //   node tools/art/gen_decor.cjs                regenerate everything, contact sheets, then --check
 //   node tools/art/gen_decor.cjs --only a,b     regenerate just those skins (+ a 2x zoom sheet)
+//   node tools/art/gen_decor.cjs --sheets DIR   write contact / zoom sheets to DIR
 //   node tools/art/gen_decor.cjs --check        no rendering: parse PropCatalog.cs and report
 //                                               missing / mis-sized PNGs and table mismatches
 //
@@ -17,11 +18,11 @@ const U = require('./env_util.cjs');
 
 const CATALOG = path.resolve(__dirname, '../../Assets/ArrowDynamics/Core/Data/PropCatalog.cs');
 const OUT_DIR = path.join(L.ROOT, 'Decor');
-const SHEETS = '/tmp/claude-0/s/546216622752/scratchpad/art_decor';
-const ERAS = ['shared', 'medieval', 'prehistoric', 'roman', 'west', 'sixties', 'future'];
+let SHEETS = '/tmp/claude-0/s/546216622752/scratchpad/art_decor';
+const ERAS = ['shared', 'medieval', 'prehistoric', 'roman', 'west', 'sixties', 'future', 'egypt'];
 
 function table() {
-  const all = [...require('./env_decor_a.cjs'), ...require('./env_decor_b.cjs'), ...require('./env_decor_c.cjs')]
+  const all = [...require('./env_decor_a.cjs'), ...require('./env_decor_b.cjs'), ...require('./env_decor_c.cjs'), ...require('./env_decor_d.cjs')]
     .map(e => ({ ...e, pw: Math.round(e.w * 100), ph: Math.round(e.h * 100) }));
   const seen = new Set();
   for (const e of all) { if (seen.has(e.skin)) throw new Error('duplicate skin in decor table: ' + e.skin); seen.add(e.skin); }
@@ -84,11 +85,12 @@ async function scaleSheet(entries, out, scale, bg, ground, width = 1600) {
   await L.render(L.svg(width, H, [L.rect(0, 0, width, H, { fill: bg }), ...body]), out);
 }
 
-const BACKDROP = { shared: ['#8fa6b4', '#5c4a32'], medieval: ['#9ab8c8', '#5c4a32'], prehistoric: ['#c8a088', '#4a3428'], roman: ['#c4d4dc', '#8a6a48'], west: ['#e0b890', '#9a5a34'], sixties: ['#2a2a48', '#3a3a44'], future: ['#1c2638', '#1e2a3a'] };
+const BACKDROP = { shared: ['#8fa6b4', '#5c4a32'], medieval: ['#9ab8c8', '#5c4a32'], prehistoric: ['#c8a088', '#4a3428'], roman: ['#c4d4dc', '#8a6a48'], west: ['#e0b890', '#9a5a34'], sixties: ['#2a2a48', '#3a3a44'], future: ['#1c2638', '#1e2a3a'], egypt: ['#e8d8b0', '#a07a48'] };
 
 async function main() {
   const args = process.argv.slice(2), opt = f => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : null; };
   const tab = table();
+  if (opt('--sheets')) SHEETS = opt('--sheets');
   if (args.includes('--check')) process.exit(check(tab) ? 0 : 1);
   const only = opt('--only') ? new Set(opt('--only').split(',')) : null;
   const todo = only ? tab.filter(e => only.has(e.skin)) : tab;

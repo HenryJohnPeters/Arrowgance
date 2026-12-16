@@ -132,18 +132,28 @@ namespace ArrowDynamics.Game
         private void Bows()
         {
             var p = Game.Profile;
+            // Four to a row. Two rows fill the panel; past that (premium-era bows) the grid scrolls.
+            var grid = _body;
+            int rows = (Balance.Bows.Length + 3) / 4;
+            if (rows > 2)
+            {
+                UiKit.Scroll(_body, false, out grid).RT().Fill();
+                grid.sizeDelta = new Vector2(0f, 30f + rows * 400f);
+            }
             for (int i = 0; i < Balance.Bows.Length; i++)
             {
                 var b = Balance.Bows[i];
                 bool owned = p.IsUnlocked("bow:" + b.id), equipped = p.data.bow == b.id;
                 bool teaser = b.premium && !owned; // shown in full colour: it is for sale, not a secret
-                var card = UiKit.Frame(_body, "panel_dark", 32, owned || teaser ? Color.white : new Color(0.6f, 0.6f, 0.6f)).RT().At(0f, 1f, 30f + (i % 4) * 352f, -30f - (i / 4) * 400f, 335f, 385f);
+                var card = UiKit.Frame(grid, "panel_dark", 32, owned || teaser ? Color.white : new Color(0.6f, 0.6f, 0.6f)).RT().At(0f, 1f, 30f + (i % 4) * 352f, -30f - (i / 4) * 400f, 335f, 385f);
                 var art = UiKit.Img(card, SpriteBank.Get("Gear/bow_" + b.id, 0.5f, 0.5f, 100f, 64, 192), owned || teaser ? Color.white : new Color(0.1f, 0.1f, 0.12f), "bow");
                 art.RT().At(0.5f, 1f, 0f, -20f, 64f, 192f);
                 art.RT().localRotation = Quaternion.Euler(0f, 0f, -20f);
                 if (b.premium) WarrantUi.Badge(card, 64f, -10f);
                 UiKit.Txt(card, b.name, 28, UiKit.Gold, Font3.Title).RT().At(0.5f, 1f, 0f, -220f, 320f, 44f);
-                UiKit.Txt(card, owned || teaser ? b.perk : (b.era == "" ? "" : "Defeat the boss of " + EraCatalog.Get(b.era)?.name), 22, UiKit.Cream.WithA(0.85f), Font3.Body).RT().At(0.5f, 1f, 0f, -262f, 310f, 56f);
+                var from = EraCatalog.Get(b.era);
+                string where = from == null ? "" : (from.Premium && !p.Owns(from) ? "The Extended Warranty: " : "") + "Defeat the boss of " + from.name;
+                UiKit.Txt(card, owned || teaser ? b.perk : where, 22, UiKit.Cream.WithA(0.85f), Font3.Body).RT().At(0.5f, 1f, 0f, -262f, 310f, 56f);
                 if (teaser)
                 {
                     UiKit.Btn(card, "Royal Warrant", BtnStyle.Gold, () => Game.Flow.Warrant(() => Game.Flow.Armoury(back)), "icon_crown", 26).RT().At(0.5f, 0f, 0f, 16f, 280f, 70f);
@@ -231,6 +241,7 @@ namespace ArrowDynamics.Game
                 Button btn;
                 if (owned) btn = UiKit.Btn(card, equipped ? "Fitted" : "Fit", equipped ? BtnStyle.Gold : BtnStyle.Wood, () => { p.Equip(uid); Game.Audio.Play(Sfx.UiEquip); Refresh(); }, null, 28);
                 else if (t.premium) btn = UiKit.Btn(card, "Wardrobe", BtnStyle.Dark, () => Game.Flow.Shop(() => Game.Flow.Armoury(back)), "icon_shop", 26);
+                else if (t.earnedBy != null) { btn = UiKit.Btn(card, t.earnedBy, BtnStyle.Dark, null, "icon_lock", 20); btn.interactable = false; }
                 else btn = UiKit.Btn(card, t.cost.ToString("N0"), p.CanAfford(t.cost) ? BtnStyle.Gold : BtnStyle.Wood, () => Buy(uid), "icon_coin", 30);
                 btn.RT().At(0.5f, 0f, 0f, 16f, 290f, 70f);
                 if (equipped) btn.interactable = false;
@@ -245,8 +256,9 @@ namespace ArrowDynamics.Game
     }
 
     /// <summary>
-    /// Real-money items. The Royal Warrant (the full game) leads as a hero card; the ad-free upgrade and the
-    /// wardrobe it includes sit below with their own prices, so the comparison is honest; coin purses last.
+    /// Real-money items. The Royal Warrant (the full game) leads as a hero card. Below it, the other one-off
+    /// purchases: The Extended Warranty (premium eras, not part of the warrant), then the ad-free upgrade and
+    /// the wardrobe the warrant includes, each with its own price so the comparison is honest. Coin purses last.
     /// </summary>
     public sealed class ShopScreen : UiScreen
     {
@@ -268,6 +280,7 @@ namespace ArrowDynamics.Game
             var profile = Game.Profile;
             Hero(store, profile);
 
+            // Middle row: the other one-off purchases (parchment), three across. Bottom row: coin purses (dark).
             var products = Balance.Products;
             int mid = 0, low = 0;
             for (int i = 0; i < products.Length; i++)
@@ -277,16 +290,31 @@ namespace ArrowDynamics.Game
                 bool owned = !pr.consumable && profile.OwnsProduct(pr.id);
                 bool big = !pr.consumable;
                 var card = UiKit.Frame(Root, big ? "panel" : "panel_dark", 32).RT();
-                if (big) card.At(0.5f, 1f, (mid++ == 0 ? -1 : 1) * 445f, -480f, 870f, 240f);
+                if (big) card.At(0.5f, 1f, (mid++ - 1) * 590f, -475f, 570f, 250f);
                 else card.At(0.5f, 0f, (low++ - 1) * 590f, 40f, 560f, 290f);
                 Color ink = big ? UiKit.Ink : UiKit.Cream;
-                UiKit.Icon(card, pr.id == Balance.ProductRemoveAds ? "icon_ad" : pr.id == Balance.ProductWardrobe ? "icon_outfit" : "icon_coin", 100f).RT().At(0f, 1f, 26f, -24f, 100f, 100f);
-                UiKit.Txt(card, pr.name, big ? 42 : 36, big ? UiKit.Red : UiKit.Gold, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 150f, -26f, big ? 690f : 380f, 64f);
-                UiKit.Txt(card, pr.desc, 26, ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 150f, -96f, big ? 420f : 380f, 120f);
+                string icon = pr.id == Balance.ProductWarranty ? "icon_warranty" : pr.id == Balance.ProductRemoveAds ? "icon_ad" : pr.id == Balance.ProductWardrobe ? "icon_outfit" : "icon_coin";
                 string id = pr.id;
-                string label = owned ? (profile.IsPremium ? "In your warrant" : "Owned") : store.Price(id);
-                var b = UiKit.Btn(card, label, owned ? BtnStyle.Dark : BtnStyle.Gold, () => Buy(id), owned && profile.IsPremium ? "icon_crown" : null, 34);
-                b.RT().At(1f, 0f, -26f, 22f, 280f, 92f);
+                // Only what the warrant actually includes reads "In your warrant"; the Extended Warranty is separate.
+                bool viaWarrant = owned && profile.IsPremium && Array.IndexOf(Balance.PremiumIncludes, id) >= 0;
+                string label = owned ? (viaWarrant ? "In your warrant" : "Owned") : store.Price(id);
+                Button b;
+                if (big)
+                {
+                    UiKit.Icon(card, icon, 90f).RT().At(0f, 1f, 22f, -20f, 90f, 90f);
+                    UiKit.Txt(card, pr.name, 34, UiKit.Red, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 126f, -22f, 424f, 56f);
+                    UiKit.Txt(card, pr.desc, 22, ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 126f, -80f, 424f, 80f);
+                    b = UiKit.Btn(card, label, owned ? BtnStyle.Dark : BtnStyle.Gold, () => Buy(id), viaWarrant ? "icon_crown" : null, 30);
+                    b.RT().At(1f, 0f, -22f, 16f, 250f, 74f);
+                }
+                else
+                {
+                    UiKit.Icon(card, icon, 100f).RT().At(0f, 1f, 26f, -24f, 100f, 100f);
+                    UiKit.Txt(card, pr.name, 36, UiKit.Gold, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 150f, -26f, 380f, 64f);
+                    UiKit.Txt(card, pr.desc, 26, ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 150f, -96f, 380f, 120f);
+                    b = UiKit.Btn(card, label, owned ? BtnStyle.Dark : BtnStyle.Gold, () => Buy(id), null, 34);
+                    b.RT().At(1f, 0f, -26f, 22f, 280f, 92f);
+                }
                 if (owned) b.interactable = false;
             }
             UiKit.Btn(Root, "Restore purchases", BtnStyle.Dark, () =>
@@ -332,7 +360,7 @@ namespace ArrowDynamics.Game
             UiKit.Btn(card, "What's included", BtnStyle.Wood, () => Game.Flow.Warrant(() => Game.Flow.Shop(back)), "icon_info", 24).RT().At(1f, 0f, -30f, 10f, 300f, 60f);
             int saving = store.PremiumSavingPercent();
             if (saving > 0)
-                UiKit.Txt(card, "Save " + saving + "% on what it includes, plus " + (EraCatalog.All.Count - Balance.FreeEras) + " more eras", 24, UiKit.Red, Font3.Bold, TextAnchor.MiddleLeft).RT().At(0f, 0f, 212f, 16f, 560f, 44f);
+                UiKit.Txt(card, "Save " + saving + "% on what it includes, plus " + (EraCatalog.LaunchEraCount - Balance.FreeEras) + " more eras", 24, UiKit.Red, Font3.Bold, TextAnchor.MiddleLeft).RT().At(0f, 0f, 212f, 16f, 560f, 44f);
         }
 
         private void Buy(string id)

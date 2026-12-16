@@ -1,0 +1,9 @@
+{
+  "mission": "egypt_16", "stars": 3, "arrows": 3, "by": "hand", "kit": "base",
+  "note": "One arrow per obelisk: strike the loose one, break the shore under the second, cut the third's rope.",
+  "shots": [
+    { "wait": 1.5, "angle": 18, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the loose obelisk on the plinth edge: it topples off and breaks", "lever": true },
+    { "wait": 1.5, "angle": 20, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the timber shore under the second obelisk's heavy side", "lever": true },
+    { "wait": 1.5, "angle": 38, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the rope holding the third obelisk at the top of the ramp", "lever": true }
+  ]
+}

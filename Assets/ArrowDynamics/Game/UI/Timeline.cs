@@ -8,12 +8,14 @@ namespace ArrowDynamics.Game
 {
     /// <summary>
     /// The interactive timeline: eras as seals strung along a line through history, and the
-    /// selected era's twenty contracts laid out as a winding trail of wax-sealed nodes.
+    /// selected era's twenty contracts laid out as a winding trail of wax-sealed nodes. The launch
+    /// campaign and the premium eras (The Extended Warranty) are two tracks, one shown at a time.
     /// </summary>
     public sealed class TimelineScreen : UiScreen
     {
         private RectTransform _eraRow, _page;
         private string _era;
+        private bool? _premiumTrack;
         private Backdrop _backdrop;
         private readonly Dictionary<string, RectTransform> _seals = new Dictionary<string, RectTransform>();
 
@@ -22,13 +24,38 @@ namespace ArrowDynamics.Game
             _page = UiKit.Rect(Root, "page");
             Header("Timeline", () => Game.Flow.MainMenu());
             _eraRow = UiKit.Rect(Root, "eras").At(0.5f, 1f, 0f, -150f, 1700f, 170f);
+        }
+
+        /// <summary>The seals of one track, plus the button that switches to the other track.</summary>
+        private void BuildRow(bool premium)
+        {
+            _premiumTrack = premium;
+            _seals.Clear();
+            foreach (Transform c in _eraRow) Destroy(c.gameObject);
+            var eras = new List<EraDef>();
+            bool anyPremium = false;
+            foreach (var e in EraCatalog.All)
+            {
+                if (e.Premium) anyPremium = true;
+                if (e.Premium == premium) eras.Add(e);
+            }
+            // Seals share the left of the row; the track switch sits at the right end.
+            const float span = 1200f, centre = -190f;
+            if (anyPremium)
+            {
+                var sw = premium
+                    ? UiKit.Btn(_eraRow, "Campaign", BtnStyle.Wood, () => Select(Landing(false)), "icon_back", 30)
+                    : UiKit.Btn(_eraRow, "Extended Warranty", BtnStyle.Gold, () => Select(Landing(true)), "icon_warranty", 26);
+                sw.RT().At(0.5f, 0.5f, 710f, 0f, 300f, 110f);
+            }
+            float width = anyPremium ? span : 1600f, mid = anyPremium ? centre : 0f;
             var line = UiKit.Block(_eraRow, UiKit.Gold.WithA(0.8f), "line");
-            line.RT().At(0.5f, 0.5f, 0f, 0f, 1600f, 6f);
-            var eras = EraCatalog.All;
+            line.RT().At(0.5f, 0.5f, mid, 0f, width, 6f);
+            line.transform.SetAsFirstSibling();
             for (int i = 0; i < eras.Count; i++)
             {
                 var era = eras[i];
-                float x = (i - (eras.Count - 1) * 0.5f) * (1600f / Mathf.Max(1, eras.Count - 1));
+                float x = eras.Count == 1 ? mid : mid + (i - (eras.Count - 1) * 0.5f) * (width / (eras.Count - 1));
                 bool open = Game.Profile.IsEraUnlocked(era);
                 var b = UiKit.Btn(_eraRow, null, BtnStyle.Dark, () => Select(era.id));
                 // Seals stand on their own rather than on a button plate.
@@ -45,17 +72,34 @@ namespace ArrowDynamics.Game
             }
         }
 
+        /// <summary>Where switching to a track lands: its furthest open era, else its first.</summary>
+        private static string Landing(bool premium)
+        {
+            var p = Game.Profile;
+            EraDef first = null, best = null;
+            foreach (var e in EraCatalog.All)
+            {
+                if (e.Premium != premium) continue;
+                if (first == null) first = e;
+                if (p.IsEraUnlocked(e)) best = e;
+            }
+            return (best ?? first ?? EraCatalog.All[0]).id;
+        }
+
         public void Select(string eraId)
         {
             var era = EraCatalog.Get(eraId) ?? EraCatalog.All[0];
             if (_era == era.id) return;
             bool first = _era == null;
             _era = era.id;
+            // Switching track (or the first visit) builds a fresh row of seals: those snap to size, the rest ease.
+            bool rebuilt = _premiumTrack != era.Premium;
+            if (rebuilt) BuildRow(era.Premium);
             foreach (var kv in _seals)
             {
                 var rt = kv.Value;
                 float to = kv.Key == era.id ? 1.25f : 0.9f;
-                if (first) { rt.localScale = Vector3.one * to; continue; }
+                if (first || rebuilt) { rt.localScale = Vector3.one * to; continue; }
                 float from = rt.localScale.x;
                 Runner.Tween(0.3f, k => { if (rt != null) rt.localScale = Vector3.one * Mathf.LerpUnclamped(from, to, Runner.EaseOutBack(k)); }, null, false);
             }
@@ -100,9 +144,22 @@ namespace ArrowDynamics.Game
                 UiKit.Btn(_page, label, BtnStyle.Gold, () => Game.Flow.Warrant(() => Game.Flow.Timeline(era.id)), "icon_crown", 28).RT().At(0f, 0f, 60f, 8f, 560f, 84f);
             }
 
+            if (!profile.Owns(era))
+            {
+                // A premium era the player has not bought: the offer, never a dead end.
+                var offer = Balance.Product(Balance.ProductWarranty);
+                var panel = UiKit.Frame(_page, "panel_dark", 32).RT().At(0.5f, 0.42f, 300f, 0f, 1000f, 420f);
+                UiKit.Icon(panel, "icon_warranty", 120f).RT().At(0.5f, 1f, 0f, -24f, 120f, 120f);
+                UiKit.Title(panel, offer.name, 52).RT().At(0.5f, 1f, 0f, -146f, 900f, 70f);
+                UiKit.Txt(panel, "The bow came with one previous owner. This is the small print.\n" + offer.desc, 32, UiKit.Cream, Font3.Body).RT().Fill(40f, 120f, 40f, 216f);
+                UiKit.Btn(panel, Game.Store.Available ? Game.Store.Price(offer.id) : "Tailor & Trader", BtnStyle.Gold,
+                    () => Game.Flow.Shop(() => Game.Flow.Timeline(era.id)), "icon_shop", 34).RT().At(0.5f, 0f, 0f, 24f, 380f, 90f);
+                return;
+            }
+
             if (!open)
             {
-                var prev = EraCatalog.All[Mathf.Max(0, EraCatalog.IndexOf(era.id) - 1)];
+                var prev = EraCatalog.Previous(era) ?? EraCatalog.FirstLaunchEra;
                 var lockPanel = UiKit.Frame(_page, "panel_dark", 32).RT().At(0.5f, 0.42f, 300f, 0f, 1000f, 360f);
                 UiKit.Icon(lockPanel, "icon_lock", 120f).RT().At(0.5f, 1f, 0f, -30f, 120f, 120f);
                 UiKit.Txt(lockPanel, "The bow has not brought you here yet.\nDefeat the boss of <b>" + prev.name + "</b> to open the portal.", 38, UiKit.Cream, Font3.Body).RT().Fill(40f, 30f, 40f, 160f);
@@ -311,8 +368,8 @@ namespace ArrowDynamics.Game
             string Row(string k, string v) => "<b>" + v + "</b>  " + k + "\n";
             string s =
                 Row("contracts completed", profile.GetStat(Stat.MissionsCompleted).ToString("N0")) +
-                Row("stars", profile.TotalStars + " / " + EraCatalog.TotalMissions * 3) +
-                Row("relics", profile.RelicCount + " / " + EraCatalog.TotalMissions) +
+                Row("stars", profile.TotalStars + " / " + profile.OwnedMissionCount * 3) +
+                Row("relics", profile.RelicCount + " / " + profile.OwnedMissionCount) +
                 Row("eliminations", profile.GetStat(Stat.Kills).ToString("N0")) +
                 Row("headshots", profile.GetStat(Stat.Headshots).ToString("N0")) +
                 Row("left to the scenery", profile.GetStat(Stat.EnvironmentKills).ToString("N0")) +

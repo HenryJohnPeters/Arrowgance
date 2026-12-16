@@ -35,6 +35,17 @@ All of this is enforced in Core (`Profile.IsPremium`, `RequiresPremium`, `CanPla
 | `Balance.InterstitialEvery` | 4 | Completed contracts between interstitials (free game) |
 | `Balance.RewardedAdCoins` | 150 | Armoury "watch for coins" reward |
 
+## The Extended Warranty (premium eras)
+
+Premium eras are a second, separate purchase: **The Extended Warranty** (`arrowdynamics.warranty`,
+non-consumable, £4.99). It is not part of the Royal Warrant, which is the six-era launch campaign. The
+pack opens premium eras of 20 contracts each, starting with Pyramid Schemes on the Nile. They sit on
+their own track on the timeline, open once the Medieval boss is beaten, and chain to one another
+rather than to the launch eras. Their bows are sidegrades and their trails are earned in play, so the
+pack sells more game, not more power. The Royal Warrant's free-game limits (`FreeEras`,
+`TasterContracts`) never apply to premium eras; the pack opens them whole. See
+[PREMIUM_ERAS.md](PREMIUM_ERAS.md) for the eras and their contracts.
+
 ## Products
 
 Create these in Google Play Console and App Store Connect with exactly these ids. Fallback prices are
@@ -45,6 +56,7 @@ only shown while the store has not answered; real, localised prices always come 
 | `arrowdynamics.royalwarrant` | Non-consumable | £4.99 / $4.99 | The full game (table above), including the two items below |
 | `arrowdynamics.removeads` | Non-consumable | £2.99 / $2.99 | No interstitials (rewarded adverts become instant) |
 | `arrowdynamics.wardrobe` | Non-consumable | £3.99 / $3.99 | The Patron's Wardrobe |
+| `arrowdynamics.warranty` | Non-consumable | £4.99 / $4.99 | The Extended Warranty: every premium era (not included in the Royal Warrant) |
 | `arrowdynamics.coins.purse` | Consumable | £0.99 / $0.99 | 2,500 coins |
 | `arrowdynamics.coins.chest` | Consumable | £3.99 / $3.99 | 12,000 coins |
 | `arrowdynamics.coins.hoard` | Consumable | £8.99 / $8.99 | 32,000 coins |
@@ -61,6 +73,8 @@ reports real prices for the Warrant and everything it includes in one currency.
 - **Main menu**: a Royal Warrant card (free) or the stipend / seal (owned).
 - **Tailor & Trader**: the Warrant as the hero card, "Best value", with what it includes.
 - **Armoury**: The Sovereign shown in full colour with a crown; the stipend replaces "watch for coins".
+- **The Extended Warranty**: the "Extended Warranty" track on the timeline (an unowned premium era shows
+  the offer in place of its contracts), and its own card on Tailor & Trader beneath the Warrant.
 - **After an interstitial**: a short toast that the Warrant ends them.
 
 ## Adverts

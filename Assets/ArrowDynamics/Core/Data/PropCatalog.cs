@@ -188,6 +188,30 @@ namespace ArrowDynamics.Core
             Box("future", "plasma_barrel", 0.9f, 1.2f, Mat.Metal, 8, Dyn, X, "Plasma canister. Very large blast.", 0f, 5.5f);
             Box("future", "cryo_pod", 1.4f, 2.6f, Mat.Glass, 20, Dyn, Cg | Fr, "Cryo pod. Holds one unwilling occupant.");
 
+            // ---------------------------------------------------------------- egypt (premium: The Extended Warranty)
+            Box("egypt", "casing_block", 2.0f, 1.2f, Mat.Stone, 0, Dyn, Hv, "Limestone casing block. Slides down ramps and through whoever is at the bottom.", 3.5f);
+            Ball("egypt", "log_roller", 0.3f, Mat.Wood, 25, Dyn, F, "Timber roller. Lay them under a block and it rolls.");
+            Box("egypt", "obelisk", 1.0f, 6.0f, Mat.Stone, 80, Dyn, Hv, "Granite obelisk. Top-heavy: topple it, or make it Precarious.", 3f);
+            Box("egypt", "sphinx_head", 1.4f, 1.4f, Mat.Stone, 0, Dyn, Hv, "Loose sphinx head. Make it Precarious on its plinth.", 4f);
+            Box("egypt", "colossus_head", 2.4f, 2.6f, Mat.Stone, 0, Dyn, Hv, "Colossal statue head. Precarious on its shoulders, fatal underneath.", 4f);
+            Box("egypt", "bronze_mirror", 0.3f, 2.4f, Mat.Crystal, 0, Sta, PieceFlags.None, "Polished bronze sun-mirror: arrows always ricochet cleanly.");
+            Box("egypt", "shaduf_arm", 6.0f, 0.3f, Mat.Wood, 0, Dyn, PieceFlags.None, "Shaduf sweep. Hinge it near the counterweight end; hang a bucket or cage from the long end.", 1.5f);
+            Box("egypt", "oil_jar", 0.6f, 0.9f, Mat.Stone, 4, Dyn, Fr | X | F, "Jar of lamp oil. Smashes into a fireball.", 0f, 2.8f);
+            Box("egypt", "grain_jar", 0.6f, 0.9f, Mat.Stone, 4, Dyn, Fr, "Storage jar. Smashes.");
+            Box("egypt", "papyrus_shelf", 1.6f, 1.8f, Mat.Wood, 20, Dyn, F, "Shelves of papyrus rolls. Burns fast; a sabotage objective.");
+            Box("egypt", "granary", 2.4f, 3.0f, Mat.Stone, 60, Dyn, Hv, "Mudbrick granary bin. A siege objective.", 2f);
+            Box("egypt", "fire_bowl", 0.9f, 1.1f, Mat.Metal, 25, Dyn, Ig, "Bronze fire bowl on a tripod. Lights arrows; tip it onto something flammable.");
+            Box("egypt", "war_chariot", 2.8f, 1.5f, Mat.Wood, 40, BodyKind.Kinematic, F, "Chariot. Give it a mover path; the driver rides on it.");
+            Box("egypt", "nile_barge", 7.0f, 1.2f, Mat.Wood, 0, BodyKind.Kinematic, F, "Nile barge. Give it a mover path; stand people on deck.");
+            Box("egypt", "sand_hopper", 1.8f, 1.8f, Mat.Wood, 25, Dyn, Hv, "Hopper full of sand. Heavy: hang it, or prop it over someone.", 6f);
+            Box("egypt", "capstone", 2.0f, 1.4f, Mat.Metal, 0, Dyn, Hv, "Gilded capstone. Sacred, extremely heavy and indestructible.", 10f);
+            Box("egypt", "sarcophagus", 2.2f, 1.0f, Mat.Stone, 0, Dyn, Hv, "Stone sarcophagus, lid and all.", 5f);
+            Box("egypt", "spear_rack", 1.8f, 1.6f, Mat.Wood, 20, Dyn, F | Hz, "Rack of spears. Bad to fall on.");
+            Box("egypt", "dyke_sluice", 0.5f, 3.0f, Mat.Wood, 30, Sta, PieceFlags.None, "Sluice board in an earth dyke. Break it to release the water wired behind it.");
+            Box("egypt", "pharaoh_statue", 1.2f, 3.2f, Mat.Stone, 50, Dyn, Hv | Fr, "Statue of the Pharaoh. Top-heavy.", 4f);
+            Box("egypt", "reed_bundle", 1.4f, 0.8f, Mat.Cloth, 15, Dyn, F, "Dried reeds. Burns enthusiastically.");
+            Box("egypt", "mudbrick_pier", 0.6f, 3.0f, Mat.Stone, 7, Dyn, PieceFlags.None, "Mudbrick pier. Two good hits and what it holds comes down.");
+
             // ---------------------------------------------------------------- scenery
             Decor("", "bush", 2.0f, 1.2f); Decor("", "rock_small", 1.2f, 0.8f); Decor("", "grass_tuft", 1.0f, 0.6f);
             Decor("", "rope_coil", 0.8f, 0.5f); Decor("", "bones", 1.2f, 0.5f);
@@ -222,6 +246,11 @@ namespace ArrowDynamics.Core
             Decor("future", "pipe_cluster", 3.0f, 2.0f); Decor("future", "light_strip", 3.0f, 0.3f); Decor("future", "bonsai_dome", 1.4f, 1.6f);
             Decor("future", "warning_holo", 1.2f, 1.2f); Decor("future", "cable_bundle", 2.4f, 1.0f); Decor("future", "monitor_wall", 3.2f, 2.0f);
             Decor("future", "recycler", 1.2f, 1.4f);
+
+            Decor("egypt", "palm_tree", 3.0f, 6.5f); Decor("egypt", "papyrus_reeds", 2.0f, 1.8f); Decor("egypt", "hieroglyphs", 2.4f, 1.8f);
+            Decor("egypt", "sphinx_statue", 4.2f, 2.6f); Decor("egypt", "lotus_column", 1.4f, 6.0f); Decor("egypt", "pottery", 1.4f, 1.0f);
+            Decor("egypt", "canopic_jars", 1.0f, 0.8f); Decor("egypt", "obelisk_small", 0.9f, 4.0f); Decor("egypt", "sun_banner", 1.0f, 3.0f);
+            Decor("egypt", "mud_hut", 3.4f, 2.8f); Decor("egypt", "brick_stack", 1.6f, 0.8f);
         }
     }
 }

@@ -85,7 +85,7 @@ namespace ArrowDynamics.Game
 
             string small = "One payment. No subscription. Yours for good, on every device you restore it to.";
             int saving = store.PremiumSavingPercent();
-            if (saving > 0) small = "<b>Save " + saving + "%</b> on ad removal and the wardrobe bought separately, and " + Math.Max(0, EraCatalog.All.Count - Balance.FreeEras) + " more eras on top.\n" + small;
+            if (saving > 0) small = "<b>Save " + saving + "%</b> on ad removal and the wardrobe bought separately, and " + Math.Max(0, EraCatalog.LaunchEraCount - Balance.FreeEras) + " more eras on top.\n" + small;
             if (!available) small = "The Crown's clerks cannot be reached just now. Check your connection and try again.";
             UiKit.Txt(foot, small, 24, UiKit.Cream.WithA(0.9f), Font3.Body, TextAnchor.MiddleLeft).RT().At(0f, 0.5f, 20f, 20f, 620f, 110f);
             var restore = UiKit.Btn(foot, "Restore purchases", BtnStyle.Dark, Restore, "icon_replay", 24);
@@ -102,7 +102,7 @@ namespace ArrowDynamics.Game
                 return "“" + _mission.title + "” and " + (profile.ContractsBehindWarrant() - 1) + " more contracts are waiting beyond " + era?.name + "'s border.";
             }
             int waiting = profile.ContractsBehindWarrant();
-            return waiting > 0 ? waiting + " contracts, " + (EraCatalog.All.Count - Balance.FreeEras) + " eras and their bosses are waiting behind the seal." : "";
+            return waiting > 0 ? waiting + " contracts, " + (EraCatalog.LaunchEraCount - Balance.FreeEras) + " eras and their bosses are waiting behind the seal." : "";
         }
 
         private void Buy()
@@ -213,7 +213,7 @@ namespace ArrowDynamics.Game
             crown.RT().At(0f, 1f, 20f, -16f, 120f, 120f);
             crown.gameObject.AddComponent<Pulse>().amount = 0.05f;
             UiKit.Title(card, "The Royal Warrant", 46, UiKit.Gold).RT().At(0f, 1f, 150f, -22f, 450f, 64f).GetComponent<Text>().alignment = TextAnchor.MiddleLeft;
-            UiKit.Txt(card, "The full game: all " + EraCatalog.All.Count + " eras, no adverts, double coins and a royal bow.", 26, UiKit.Ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 152f, -92f, 440f, 90f);
+            UiKit.Txt(card, "The full game: all " + EraCatalog.LaunchEraCount + " eras, no adverts, double coins and a royal bow.", 26, UiKit.Ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 152f, -92f, 440f, 90f);
             var go = UiKit.Btn(card, "Unlock the full game  ·  " + Game.Store.Price(Balance.ProductPremium), BtnStyle.Gold, () => Game.Flow.Warrant(Game.Flow.MainMenu), "icon_crown", 34);
             go.RT().At(0.5f, 0f, 0f, 26f, 570f, 104f);
         }

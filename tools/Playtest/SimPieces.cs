@@ -154,7 +154,7 @@ namespace ArrowDynamics.Playtest
             Vector2 pos = p.Position;
             float radius = p.def.blastRadius > 0f ? p.def.blastRadius : 4f;
             bool electric = p.Has(PieceFlags.Electrified);
-            bool fire = p.Has(PieceFlags.Igniter) || p.def.skin == "oil_amphora" || p.def.skin == "whiskey_barrel" || p.def.skin == "cauldron";
+            bool fire = p.Has(PieceFlags.Igniter) || p.def.skin == "oil_amphora" || p.def.skin == "oil_jar" || p.def.skin == "whiskey_barrel" || p.def.skin == "cauldron";
             Vanish(p, c);
             Explode(pos, radius, c, electric ? DamageKind.Shock : DamageKind.Blast, 1f, fire);
         }

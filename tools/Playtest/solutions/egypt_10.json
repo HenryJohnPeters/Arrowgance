@@ -1,0 +1,9 @@
+{
+  "mission": "egypt_10", "stars": 3, "arrows": 3, "by": "hand", "kit": "base",
+  "note": "The lamp oil for the first crib, the fire bowl off its post onto the second, the crane rope for the third.",
+  "shots": [
+    { "wait": 1.5, "angle": 8, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the lamp oil beside the first crib", "lever": true },
+    { "wait": 3, "angle": 22, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the fire bowl on its post: it tips onto the second crib", "lever": true },
+    { "wait": 3, "angle": 34, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the crane rope over the third crib", "lever": true }
+  ]
+}

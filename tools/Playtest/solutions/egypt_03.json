@@ -1,0 +1,33 @@
+{
+  "mission": "egypt_03",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 50,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "egy_priest head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 36.5,
+      "draw": 0.35,
+      "steerGoal": {
+        "X": 56,
+        "Y": 7.55
+      },
+      "steerStart": 2.3306668,
+      "route": null,
+      "why": "egy_priest head (steered)",
+      "lever": false
+    }
+  ]
+}

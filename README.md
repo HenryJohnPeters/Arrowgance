@@ -5,8 +5,10 @@
 A 2D side-scrolling mobile archery game for iOS and Android, built in Unity 6. You play an unnamed
 medieval mercenary whose enchanted bow bends time and keeps dropping him somewhere else in history.
 Drag back to draw and release to fire. Once the arrow is in the air, hold the screen to slow time
-and drag to steer it. Each era is a chapter of 20 contracts, 120 in total: Medieval Mayhem,
-Prehistoric Problems, Roman Ruin, Wild West, Criminal Sixties and Future Imperfect.
+and drag to steer it. Each era is a chapter of 20 contracts. The launch campaign has six, 120 contracts
+in total: Medieval Mayhem, Prehistoric Problems, Roman Ruin, Wild West, Criminal Sixties and Future
+Imperfect. The Extended Warranty (£4.99) adds premium eras on their own track, starting with
+Pyramid Schemes on the Nile; they open once the Medieval boss is beaten.
 
 ## Previews
 
@@ -42,14 +44,14 @@ Unity -batchmode -quit -projectPath . -executeMethod ArrowDynamics.EditorTools.B
 Unity -batchmode -quit -projectPath . -executeMethod ArrowDynamics.EditorTools.Builds.IOS
 ```
 
-Every player build runs the mission validator first and fails if any of the 120 missions has an error.
+Every player build runs the mission validator first and fails if any mission has an error.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `Assets/ArrowDynamics/Core` | Engine-independent rules: data model, level DSL, flight model, impact rules, scoring, progression and saves, achievements, daily challenges, validator, GIF encoder, procedural audio synthesis. No `UnityEngine` references (`noEngineReferences`). |
-| `Assets/ArrowDynamics/Content` | The six eras and their 120 missions, written as C# data with `MissionBuilder`. |
+| `Assets/ArrowDynamics/Content` | The six launch eras, the premium eras and their missions, written as C# data with `MissionBuilder`. |
 | `Assets/ArrowDynamics/Game` | Unity runtime: boot, services (save, audio, sprites/atlases, haptics, ads/store seams, sharing), world simulation (pieces, ropes, hinges, movers, zones, switches, explosions, fire), characters and ragdolls, arrows, camera, mission session, replays, UI. |
 | `Assets/ArrowDynamics/Monetisation` | Unity IAP and AdMob adapters (compiled only when those packages are installed). |
 | `Assets/ArrowDynamics/Editor` | Project setup, art import rules, build gate and build entry points. |
@@ -65,7 +67,7 @@ Requires the .NET 8 SDK and Node 18+ with Playwright/Chromium.
 
 ```
 dotnet test tools/Tests                          # the EditMode suite under plain .NET
-tools/level.sh all validate                      # validate all 120 missions
+tools/level.sh all validate                      # validate every mission
 tools/level.sh Roman render out 7                # SVG blueprint of roman_07 (node tools/svg2png.cjs for PNG)
 tools/level.sh all catalog                       # every prop, scenery item and character
 dotnet run --project tools/AudioTool -- out/     # render and measure every sound and track
@@ -82,3 +84,4 @@ mistakes without opening the editor. See the comment in `tools/verify/Game.cspro
 - [docs/ART_PIPELINE.md](docs/ART_PIPELINE.md): house style, and the file and sheet contract the runtime relies on.
 - [docs/MONETISATION.md](docs/MONETISATION.md): the free game and the Royal Warrant (the full game, bought once), adverts, store products, the Unity IAP and AdMob adapters, and the release checklist.
 - [docs/ADDING_AN_ERA.md](docs/ADDING_AN_ERA.md): step by step guide to a seventh chapter.
+- [docs/PREMIUM_ERAS.md](docs/PREMIUM_ERAS.md): five premium eras and their 100 contracts; Pyramid Schemes is built, the rest are proposed.

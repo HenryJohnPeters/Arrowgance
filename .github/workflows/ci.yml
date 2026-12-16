@@ -20,7 +20,7 @@ jobs:
         run: dotnet build tools/verify/Core.csproj
       - name: EditMode suite under .NET
         run: dotnet test tools/Tests
-      - name: Validate all 120 missions
+      - name: Validate every mission (launch campaign and premium eras)
         run: tools/level.sh all validate --quiet
       - name: Playtest - idle stability and march routes (headless Box2D)
         run: |

@@ -1,0 +1,23 @@
+{
+  "mission": "egypt_17",
+  "stars": 3,
+  "arrows": 1,
+  "by": "bot",
+  "note": null,
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 27.5,
+      "angle": 18.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 56,
+        "Y": 16.3
+      },
+      "steerStart": 0.5425,
+      "route": null,
+      "why": "rope r4 (steered) (timed)",
+      "lever": true
+    }
+  ]
+}
