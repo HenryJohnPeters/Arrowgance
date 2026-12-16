@@ -5,6 +5,11 @@
 //   tools/level.sh all export <jsonDir>
 //   node tools/art/preview_scene.cjs <mission.json> <out.png> [--mode aim|flight] [--cx X] [--cy Y]
 //        [--arrow X,Y,DEG] [--aim DEG] [--draw 0..1] [--no-hud] [--title]
+//        [--pull X,Y]          aim mode: the touch indicator, with the finger first down at screen X,Y
+//        [--steer X,Y,DX,DY]   flight mode: the steering stick, held at X,Y and pushed by DX,DY px
+//        [--cinema bars|chapter|cast|boss|verdict|failed] [--kicker S] [--caption S] [--line S] [--tilt DEG] [--low]
+//                              a directed moment (Director + Hud): letterbox bars, the title card of
+//                              that kind, gauges hidden, vignette closed in, camera tilted by DEG
 const fs = require('node:fs');
 const path = require('node:path');
 const L = require('./lib.cjs');
@@ -19,6 +24,7 @@ const flag = k => args.includes('--' + k);
 const doc = JSON.parse(fs.readFileSync(args[0], 'utf8'));
 const m = doc.mission, era = doc.era;
 const mode = opt('mode', 'aim');
+const cinema = opt('cinema');
 
 // ------------------------------------------------------------------ images
 const cache = new Map(); const defs = [];
@@ -299,13 +305,14 @@ const overlays = [];
 if (overlay) overlays.push(`<rect width="${W}" height="${H}" fill="${hex(overlay[0], overlay[1])}"/>`);
 if (mode === 'flight' && flag('focus')) overlays.push(`<rect width="${W}" height="${H}" fill="rgba(20,51,115,0.16)"/>`);
 const vig = img('Fx/vignette');
-overlays.push(`<use href="#${vig.id}" transform="scale(${W / 512} ${H / 512})" opacity="${doc.time === 'Day' ? 0.35 : 0.6}"/>`);
+// Focus closes the vignette in (Scenery.LateUpdate).
+overlays.push(`<use href="#${vig.id}" transform="scale(${W / 512} ${H / 512})" opacity="${Math.min(0.85, (doc.time === 'Day' ? 0.35 : 0.6) + (mode === 'flight' && flag('focus') ? 0.28 : 0) + (cinema ? 0.12 : 0))}"/>`);
 
 const font = f => fs.readFileSync(path.join(path.dirname(ART), 'Fonts', f)).toString('base64');
 const css = `<style>@font-face{font-family:Almendra;src:url(data:font/ttf;base64,${font('Almendra-Bold.ttf')})}@font-face{font-family:AlegreyaX;src:url(data:font/ttf;base64,${font('AlegreyaSans-ExtraBold.ttf')})}
 .t{font-family:Almendra;fill:#e8c060;stroke:#2a1b12;stroke-width:6px;paint-order:stroke}.b{font-family:AlegreyaX;fill:#f4efe4}</style>`;
 const hud = [];
-if (!flag('no-hud')) {
+if (!flag('no-hud') && !cinema) {
   const k = H / 1080, ui = n => img('UI/' + n);
   const nine = (n, x, y, w, h, b = 32) => { const im = ui(n); const sw = im.w, sh = im.h; let s = '';
     const xs = [0, b, sw - b, sw], ys = [0, b, sh - b, sh], dx = [x, x + b * k, x + w - b * k, x + w], dy = [y, y + b * k, y + h - b * k, y + h];
@@ -324,17 +331,81 @@ if (!flag('no-hud')) {
     hud.push(nine('button_gold', 24, H - 154, 130, 130) + icon('icon_arrow_standard', 46, H - 140, 86) + `<text class="b" x="142" y="${H - 34}" font-size="30" text-anchor="end" style="fill:#2a1b12">×${q}</text>`);
     if (sp) hud.push(nine('button_dark', 168, H - 145, 112, 112) + icon('icon_arrow_' + sp, 188, H - 132, 72) + `<text class="b" x="268" y="${H - 42}" font-size="30" text-anchor="end">×1</text>`);
     hud.push(nine('button_dark', W - 244, H - 124, 220, 100) + icon('icon_info', W - 232, H - 106, 64) + `<text class="b" x="${W - 60}" y="${H - 62}" font-size="32" text-anchor="end">Look</text>`);
+    // Touch indicator (Hud.UpdateGestures): the full-draw reach ring and anchor where the finger went
+    // down, the band back to the finger, and the draw read-out on the far side of the anchor.
+    if (opt('pull')) {
+      const [ax, ay] = opt('pull').split(',').map(Number), a = aim * Math.PI / 180, reach = 0.28 * H;
+      const fx = ax - Math.cos(a) * draw * reach, fy = ay + Math.sin(a) * draw * reach;
+      const full = draw >= 0.999, drawn = draw >= 0.12, tone = !drawn ? '#8a7a62' : full ? '#e8c060' : '#f4efe4';
+      const ring = img('Fx/ring'), dot = img('Fx/dot');
+      const ringAt = (x, y, d, o) => `<use href="#${ring.id}" transform="translate(${x - d / 2} ${y - d / 2}) scale(${d / ring.w})" opacity="${o}"/>`;
+      const len = Math.hypot(fx - ax, fy - ay), ang = Math.atan2(fy - ay, fx - ax) * 180 / Math.PI;
+      hud.push(ringAt(ax, ay, reach * 2, full ? 0.35 : 0.14));
+      hud.push(`<rect x="${ax}" y="${ay - 2.5}" width="${len}" height="5" fill="${tone}" opacity="${drawn ? 0.45 : 0.25}" transform="rotate(${ang} ${ax} ${ay})"/>`);
+      hud.push(ringAt(ax, ay, 96, 0.6));
+      hud.push(`<use href="#${dot.id}" transform="translate(${fx - 32} ${fy - 32})" opacity="0.9"/>`);
+      const lx = ax + Math.cos(a) * 90, ly = ay - Math.sin(a) * 90 - 10;
+      hud.push(`<text class="b" x="${lx}" y="${ly + 10}" font-size="30" text-anchor="middle" style="fill:${tone};stroke:#000;stroke-opacity:0.55;stroke-width:4px;paint-order:stroke">${!drawn ? 'Release to cancel' : full ? 'Full draw' : Math.round(draw * 100) + '%'}</text>`);
+    }
   } else {
     const f = parseFloat(opt('focus-level', 0.62));
     hud.push(icon('icon_focus', W / 2 - 330, H - 106, 70) + nine('bar_bg', W / 2 - 250, H - 88, 570, 34, 14) + `<rect x="${W / 2 - 246}" y="${H - 84}" width="${562 * f}" height="26" rx="13" fill="#73d9ff"/>`);
+    // Steering stick (Hud.UpdateGestures): a ring the size of full deflection and the thumb within it.
+    if (opt('steer')) {
+      const [sx, sy, dx, dy] = opt('steer').split(',').map(Number), r = 0.11 * H, l = Math.hypot(dx, dy), c = l > r ? r / l : 1;
+      const ring = img('Fx/ring'), dot = img('Fx/dot');
+      hud.push(`<g opacity="0.3" filter="url(#${tintFilter('73d9ff')})"><use href="#${ring.id}" transform="translate(${sx - r} ${sy - r}) scale(${2 * r / ring.w})"/></g>`);
+      hud.push(`<g opacity="0.85" filter="url(#${tintFilter('73d9ff')})"><use href="#${dot.id}" transform="translate(${sx + dx * c - 42} ${sy + dy * c - 42}) scale(${84 / dot.w})"/></g>`);
+    }
   }
   if (flag('title')) hud.push(`<text class="t" x="${W / 2}" y="${H * 0.34}" font-size="96" text-anchor="middle">${m.title}</text><text class="b" x="${W / 2}" y="${H * 0.34 + 70}" font-size="42" text-anchor="middle" style="stroke:#000;stroke-width:5px;paint-order:stroke">${doc.primary || ''}</text>`);
 }
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${css}${filters.join('')}${defs.join('')}</defs>` +
-  out.join('') + decor.far.join('') + back.join('') + body.join('') + decor.back.join('') + piecesBack.join('') + zonesBack.join('') + ropes.join('') +
+// ------------------------------------------------------------------ cinema (Director + Hud.ShowCaption)
+const cine = [];
+if (cinema) {
+  const bar = 0.105 * H, esc = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  // Hud.Spaced puts a space between letters; SVG would collapse those, so letter-spacing stands in.
+  const spaced = t => `<tspan style="letter-spacing:0.32em">${esc(t)}</tspan>`;
+  const cream = '#f4efe4', gold = '#e8c060', red = '#ff6a5a';
+  const title = (x, y, size, fill, text, anchor = 'middle') => `<text class="t" x="${x}" y="${y + size * 0.34}" font-size="${size}" text-anchor="${anchor}" style="fill:${fill}">${esc(text)}</text>`;
+  const body = (x, y, size, fill, text, anchor = 'middle', extra = '') => `<text class="b" xml:space="preserve" x="${x}" y="${y + size * 0.36}" font-size="${size}" text-anchor="${anchor}" style="fill:${fill};stroke:#000;stroke-opacity:0.5;stroke-width:${extra ? 3 : 4}px;paint-order:stroke${extra}">${text}</text>`;
+  const rules = (y, text, size, colour, len) => { const half = text.length * size * 0.47 + 28; return `<rect x="${W / 2 - half - len}" y="${y - 1.5}" width="${len}" height="3" fill="${colour}"/><rect x="${W / 2 + half}" y="${y - 1.5}" width="${len}" height="3" fill="${colour}"/>`; };
+  const kicker = opt('kicker', ''), caption = opt('caption', m.title), line = opt('line');
+  cine.push(`<rect width="${W}" height="${bar}" fill="#000"/><rect y="${H - bar}" width="${W}" height="${bar}" fill="#000"/>`);
+  if (cinema === 'chapter') {
+    const top = flag('low') ? H - 400 : 170; // --low: under a raised close-up instead of in the sky
+    cine.push(body(W / 2, top + 20, 28, gold, spaced(kicker)) + rules(top + 20, kicker, 28, gold, 170));
+    cine.push(title(W / 2, top + 108, 96, cream, caption));
+    if (line) cine.push(body(W / 2, top + 202, 36, cream, esc(line)));
+  } else if (cinema === 'cast') {
+    const top = H - 360;
+    cine.push(`<rect x="100" y="${H - 340}" width="7" height="180" fill="${gold}"/>`);
+    cine.push(body(134, top + 18, 26, gold, spaced(kicker), 'start'));
+    cine.push(title(130, top + 84, 70, cream, caption, 'start'));
+    if (line) cine.push(body(134, top + 161, 32, 'rgba(244,239,228,0.85)', esc(line), 'start', ';font-family:AlegreyaM;font-style:italic'));
+  } else if (cinema === 'boss') {
+    const top = H - 460;
+    cine.push(body(W / 2, top + 23, 34, red, spaced(kicker || 'BOSS')) + rules(top + 23, kicker || 'BOSS', 34, red, 240));
+    cine.push(title(W / 2, top + 131, 124, cream, caption));
+    if (line) cine.push(body(W / 2, top + 246, 40, gold, esc(line)));
+  } else if (cinema === 'verdict' || cinema === 'failed') {
+    const top = H / 2 - 30 - 150, tone = cinema === 'verdict' ? gold : red;
+    cine.push(body(W / 2, top + 20, 28, cream, spaced(kicker || m.title.toUpperCase())) + rules(top + 20, kicker || m.title, 28, tone, 200));
+    cine.push(title(W / 2, top + 127, 128, tone, opt('caption', cinema === 'verdict' ? 'Contract fulfilled' : 'Contract failed')));
+    if (line) cine.push(body(W / 2, top + 244, 40, cream, esc(line), 'middle', ';font-family:AlegreyaM'));
+  }
+}
+// A Dutch angle (CameraRig.Tilt: the camera rolled by DEG, so the world turns the other way on screen).
+// Scaled a touch so the turned corners stay covered.
+const tilt = parseFloat(opt('tilt', 0));
+const world = out.join('') + decor.far.join('') + back.join('') + body.join('') + decor.back.join('') + piecesBack.join('') + zonesBack.join('') + ropes.join('') +
   piecesMid.join('') + actorsSvg.join('') + heroSvg.join('') + arrowSvg.join('') + strips.join('') + piecesFront.join('') + decor.front.join('') + pickups.join('') + zonesFront.join('') +
-  glows.join('') + overlays.join('') + hud.join('') + `</svg>`;
+  glows.join('');
+const css2 = `<style>@font-face{font-family:AlegreyaM;src:url(data:font/ttf;base64,${font('AlegreyaSans-Medium.ttf')})}</style>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${css}${cinema ? css2 : ''}${filters.join('')}${defs.join('')}</defs>` +
+  (tilt ? `<g transform="translate(${W / 2} ${H / 2}) rotate(${tilt}) scale(${1 + Math.abs(tilt) * 0.022}) translate(${-W / 2} ${-H / 2})">${world}</g>` : world) +
+  overlays.join('') + hud.join('') + cine.join('') + `</svg>`;
 
 (async () => {
   const file = path.resolve(args[1]);

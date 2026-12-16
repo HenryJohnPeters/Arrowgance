@@ -9,7 +9,7 @@ namespace ArrowDynamics.Playtest
     public enum ArrowEnd { Flying, Stuck, Dropped, Burned, Lost, Expired, Exploded, Sunk }
 
     /// <summary>What the arrow touched, for the bot's planning.</summary>
-    public struct Touch { public string kind; public object what; public Vector2 at; public float t; }
+    public struct Touch { public string kind; public object what; public Vector2 at; public float t; public bool burning; }
 
     /// <summary>Transcribed from Game/Arrow/ArrowController.cs.</summary>
     public sealed class SimArrow
@@ -22,7 +22,7 @@ namespace ArrowDynamics.Playtest
         public readonly List<Touch> touches = new List<Touch>();
         public readonly List<Vector2> path = new List<Vector2>();
         private readonly HashSet<Fixture> _ignored = new HashSet<Fixture>();
-        private readonly Sim _s;
+        private readonly Sim _s; public Sim World => _s;
         public bool Flying => end == ArrowEnd.Flying;
         public Vector2 Position => Sim.V(flight.pos);
         /// <summary>Planning mode: nothing in the world is changed; the arrow stops at its first contact.</summary>
@@ -46,7 +46,7 @@ namespace ArrowDynamics.Playtest
             flight.gravityScale = zs.gravityScale; flight.dragScale = zs.dragScale; flight.windAccel = Sim.C(zs.wind);
             if (zs.lava) { Finish(ArrowEnd.Burned); return; }
             if (zs.tar) { Finish(ArrowEnd.Sunk); return; }
-            if (zs.fire && !onFire && type != ArrowType.Frost) onFire = true;
+            if (zs.fire && !onFire && type != ArrowType.Frost) { onFire = true; touches.Add(new Touch { kind = "lit", at = before, t = flight.flightTime }); }
             if (zs.electric) charged = true;
             if (zs.water)
             {
@@ -242,7 +242,7 @@ namespace ArrowDynamics.Playtest
                     if (piece.Has(PieceFlags.Igniter) && !onFire && type != ArrowType.Frost) { onFire = true; touches.Add(new Touch { kind = "lit", what = piece, at = point, t = flight.flightTime }); }
                     from = point; return true;
                 }
-                touches.Add(new Touch { kind = "piece", what = piece, at = point, t = flight.flightTime });
+                touches.Add(new Touch { kind = "piece", what = piece, at = point, t = flight.flightTime, burning = onFire });
                 if (dryRun) { Finish(ArrowEnd.Stuck); return false; }
                 if (piece.Has(PieceFlags.Igniter) && !onFire && type != ArrowType.Frost) onFire = true;
                 if (piece.Has(PieceFlags.Electrified)) charged = true;

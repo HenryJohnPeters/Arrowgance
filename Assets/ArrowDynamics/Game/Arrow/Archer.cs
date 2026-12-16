@@ -10,7 +10,11 @@ namespace ArrowDynamics.Game
     public sealed class Archer : MonoBehaviour
     {
         private const int Dots = 16;
-        private const float MinDraw = 0.12f;
+        /// <summary>Draws shorter than this are a cancel, not a shot.</summary>
+        public const float MinDraw = 0.12f;
+        /// <summary>What the guide treats as solid: terrain, props and people (not triggers).</summary>
+        private static ContactFilter2D _guideFilter = new ContactFilter2D { useLayerMask = true, layerMask = Layers.WorldMask | Layers.PieceMask | Layers.ActorMask, useTriggers = false };
+        private static readonly RaycastHit2D[] GuideHits = new RaycastHit2D[4];
 
         public ActorRig rig;
         public bool Aiming { get; private set; }
@@ -22,7 +26,10 @@ namespace ArrowDynamics.Game
         private SpriteRenderer _nockedSr;
         private LineRenderer _string;
         private readonly SpriteRenderer[] _dots = new SpriteRenderer[Dots];
-        private readonly V2[] _path = new V2[Dots + 1];
+        // Two spare points so the dots can flow forward along the arc without running off its end.
+        private readonly V2[] _path = new V2[Dots + 2];
+        private SpriteRenderer _marker;
+        private float _flow;
         private Vector2 _pullStart;
         private float _shownDraw, _restAngle = 25f;
         private int _lastTick;
@@ -52,6 +59,10 @@ namespace ArrowDynamics.Game
         }
 
         public ArrowStats Stats => _stats;
+        /// <summary>Screen point where the current draw started (for the HUD's pull indicator).</summary>
+        public Vector2 PullStart => _pullStart;
+        /// <summary>True while the current draw is long enough to loose an arrow.</summary>
+        public bool Drawn => Aiming && Draw01 >= MinDraw;
 
         private void BuildBow(string bowId)
         {
@@ -89,6 +100,11 @@ namespace ArrowDynamics.Game
                 sr.enabled = false;
                 _dots[i] = sr;
             }
+            // Where the arc first meets something solid.
+            _marker = root.Child("marker").AddComponent<SpriteRenderer>();
+            _marker.sprite = SpriteBank.Fx("ring", 256);
+            _marker.sortingOrder = Sort.Fx + 2;
+            _marker.enabled = false;
         }
 
         public void SetNocked(ArrowType type, bool hasArrow)
@@ -163,6 +179,9 @@ namespace ArrowDynamics.Game
                 _restAngle = AimAngle;
                 Game.Audio.Play(Sfx.BowRelease, 0.6f + Draw01 * 0.4f, 0.9f + Draw01 * 0.25f);
                 Haptics.Play(Haptic.Medium);
+                // A little thump at the bow: a puff of air and a nudge to the camera, bigger for a full draw.
+                Game.Fx.Play(FxType.Ring, origin, 0.35f + Draw01 * 0.35f, default, new Color(1f, 0.97f, 0.9f, 0.35f + Draw01 * 0.25f));
+                Game.Cam.Shake(0.1f + Draw01 * 0.15f, origin);
             }
             Draw01 = 0f;
             return ok;
@@ -172,7 +191,6 @@ namespace ArrowDynamics.Game
         {
             float dt = Time.unscaledDeltaTime;
             _shownDraw = Aiming ? Draw01 : Mathf.MoveTowards(_shownDraw, 0f, dt * 12f);
-            if (Aiming) _shownDraw = Draw01;
             _recoil = Mathf.MoveTowards(_recoil, 0f, dt * 4f);
             float angle = Aiming ? AimAngle : _restAngle;
             // The string twangs forward past rest for a moment after a shot.
@@ -184,25 +202,63 @@ namespace ArrowDynamics.Game
 
         private void UpdateGuide()
         {
-            bool show = Aiming && Draw01 >= MinDraw && _showGuide;
+            bool show = Drawn && _showGuide;
             if (!show)
             {
-                for (int i = 0; i < Dots; i++) _dots[i].enabled = false;
+                if (_marker.enabled || _dots[0].enabled)
+                {
+                    for (int i = 0; i < Dots; i++) _dots[i].enabled = false;
+                    _marker.enabled = false;
+                }
                 return;
             }
             float speed = ArrowFlight.LaunchSpeed(Draw01, _stats.maxLaunchSpeed);
             Vector2 wind = _level.def.wind.V() + _level.rules.extraWind;
             ArrowFlight.Predict(Muzzle.C(), (U.Dir(AimAngle) * speed).C(), wind.C(), 0.06f, _path);
             Color c = U.Hex(Balance.Arrow(_nockedType).colour);
+
+            // Stop the guide where the arc first meets something solid, so it never draws through walls.
+            float stop = _path.Length - 1;
+            Vector2 hitPoint = default;
+            for (int i = 0; i < _path.Length - 1; i++)
+            {
+                Vector2 a = _path[i].V(), b = _path[i + 1].V();
+                int n = Physics2D.Linecast(a, b, _guideFilter, GuideHits);
+                float best = float.MaxValue;
+                for (int k = 0; k < n; k++) if (GuideHits[k].collider != null && GuideHits[k].distance < best) { best = GuideHits[k].distance; hitPoint = GuideHits[k].point; }
+                if (best == float.MaxValue) continue;
+                float len = Vector2.Distance(a, b);
+                stop = i + (len > 1e-4f ? best / len : 0f);
+                break;
+            }
+
+            // The dots drift forward along the arc so it reads as motion, not a dotted line.
+            _flow = Mathf.Repeat(_flow + Time.unscaledDeltaTime * 2.4f, 1f);
             for (int i = 0; i < Dots; i++)
             {
                 var sr = _dots[i];
-                float t = i / (float)(Dots - 1);
+                float s = i + 1 + _flow;
+                if (s >= stop) { sr.enabled = false; continue; }
+                int seg = Mathf.Min((int)s, _path.Length - 2);
+                float t = (s - 1f) / Dots;
                 sr.enabled = true;
-                sr.transform.position = _path[i + 1].V3();
-                float s = Mathf.Lerp(0.34f, 0.12f, t);
-                sr.transform.localScale = new Vector3(s, s, 1f);
-                sr.color = c.WithA(Mathf.Lerp(0.9f, 0.05f, t));
+                sr.transform.position = Vector2.Lerp(_path[seg].V(), _path[seg + 1].V(), s - seg);
+                float size = Mathf.Lerp(0.34f, 0.12f, t);
+                sr.transform.localScale = new Vector3(size, size, 1f);
+                float alpha = Mathf.Lerp(0.9f, 0.05f, t) * (i == 0 ? _flow : 1f);
+                sr.color = c.WithA(alpha);
+            }
+
+            bool marked = stop < _path.Length - 1;
+            _marker.enabled = marked;
+            if (marked)
+            {
+                float t = Mathf.Clamp01((stop - 1f) / Dots);
+                float pulse = 1f + Mathf.Sin(Time.unscaledTime * 10f) * 0.12f;
+                float size = Mathf.Lerp(0.3f, 0.18f, t) * pulse;
+                _marker.transform.position = hitPoint;
+                _marker.transform.localScale = new Vector3(size, size, 1f);
+                _marker.color = c.WithA(Mathf.Lerp(0.95f, 0.35f, t));
             }
         }
     }

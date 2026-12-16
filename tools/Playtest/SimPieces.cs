@@ -173,6 +173,10 @@ namespace ArrowDynamics.Playtest
 
         private void Vanish(SimPiece p, Cause cause)
         {
+            NoteCause(p, cause);
+            aftershocks.Note(C(p.Position), p.Extent, cause, time);
+            // Whoever stood on it lost their footing to the shot that broke it.
+            if (cause.IsPlayer && p.body != null && p.carrier == null) foreach (var a in actors) if (a.Ground == p.body) a.Credit(cause.Next());
             p.destroyed = true; p.burning = false; p.fuse = -1f;
             log.Add($"{time:0.0}s {(p.Has(PieceFlags.Objective) ? "OBJECTIVE " : "")}{p.def.skin ?? p.def.mat.ToString()} destroyed{(cause.IsPlayer ? " (shot " + cause.shot + " +" + cause.links + ")" : "")}");
             Vector2 pos = p.Position;
@@ -189,14 +193,65 @@ namespace ArrowDynamics.Playtest
                 Defer(() => { foreach (var f in new List<Box2DSharp.Dynamics.Fixture>(body.FixtureList)) if (f.UserData == p) body.DestroyFixture(f); });
             }
             else { var b = p.body; Defer(() => { b.IsEnabled = false; }); }
-            WakeAround(pos, p.Extent + 1.5f);
+            WakeAround(pos, p.Extent + 1.5f, cause);
             NoteActivity(1.5f);
         }
 
-        public void WakeAround(Vector2 pos, float radius)
+        /// <summary>Level.WakeAround: loose pieces at or above a broken support inherit the shot's credit.</summary>
+        public void WakeAround(Vector2 pos, float radius, Cause credit = default)
         {
             foreach (var f in Overlap(pos, radius, Cat.Piece | Cat.Ragdoll))
-                if (f.Body.BodyType == BodyType.DynamicBody) f.Body.IsAwake = true;
+            {
+                if (f.Body.BodyType != BodyType.DynamicBody) continue;
+                f.Body.IsAwake = true;
+                if (credit.IsPlayer && f.Body.GetPosition().Y > pos.Y - 0.2f && f.UserData is SimPiece q && !q.destroyed) CreditLoad(f.Body, credit.Next());
+            }
+        }
+
+        private static Box2DSharp.Collision.AABB Bounds(Body b)
+        {
+            bool any = false; Box2DSharp.Collision.AABB box = default;
+            foreach (var f in b.FixtureList) { var bb = f.GetAABB(0); if (!any) { box = bb; any = true; } else box.Combine(bb); }
+            return box;
+        }
+
+        /// <summary>
+        /// Level.CreditLoad: a released piece and the loose pieces stacked on it, up the load path.
+        /// Found by bounds, not contacts: a stack that has slept since the level loaded has none.
+        /// </summary>
+        public void CreditLoad(SimPiece p, Cause c) { if (c.IsPlayer && p != null && p.Dynamic) CreditLoad(p.body, c); }
+
+        private void CreditLoad(Body root, Cause c)
+        {
+            var seen = new HashSet<Body> { root };
+            var queue = new Queue<Body>(); queue.Enqueue(root);
+            while (queue.Count > 0 && seen.Count < 24)
+            {
+                var b = queue.Dequeue();
+                foreach (var f in b.FixtureList)
+                {
+                    if (!(f.UserData is SimPiece q) || q.destroyed) continue;
+                    NoteCause(q, c);
+                    if (TraceCollisions) log.Add($"{time:0.00}s credit {q.def.id} {q.def.skin ?? q.def.mat.ToString()}");
+                    // A bridge or a trapdoor falls as one: follow the hinges.
+                    foreach (var h in def.hinges)
+                    {
+                        string other = h.pieceA == q.def.id ? h.pieceB : h.pieceB == q.def.id ? h.pieceA : null;
+                        var op = other != null ? FindPiece(other) : null;
+                        if (op != null && !op.destroyed && op.Dynamic && seen.Add(op.body)) queue.Enqueue(op.body);
+                    }
+                }
+                var bb = Bounds(b);
+                var query = new OverlapQuery { mask = Cat.Piece };
+                world.QueryAABB(query, new Box2DSharp.Collision.AABB { LowerBound = bb.LowerBound - new Vector2(0.12f), UpperBound = bb.UpperBound + new Vector2(0.12f) });
+                foreach (var f in query.found)
+                {
+                    var o = f.Body;
+                    if (f.IsSensor || o.BodyType != BodyType.DynamicBody || seen.Contains(o) || !(f.UserData is SimPiece)) continue;
+                    if (Bounds(o).LowerBound.Y < bb.LowerBound.Y + 0.1f) continue;   // alongside or below: not its load
+                    seen.Add(o); queue.Enqueue(o);
+                }
+            }
         }
 
         public static bool TraceCollisions;
@@ -210,7 +265,19 @@ namespace ArrowDynamics.Playtest
             if (other != null && other != p)
             {
                 var oc = other.CurrentCause(this);
-                if (oc.IsPlayer && speed > 2f) NoteCause(p, oc);
+                if (oc.IsPlayer && speed > 2f)
+                {
+                    bool fresh = !p.CurrentCause(this).IsPlayer;
+                    NoteCause(p, oc);
+                    if (fresh) CreditLoad(p, oc);
+                }
+            }
+            else if (other == null && speed > 2f && otherFix.UserData is SimActor ra && ra.LastCause.IsPlayer)
+            {
+                // A body flung by the player's shot carries it too.
+                bool fresh = !p.CurrentCause(this).IsPlayer;
+                NoteCause(p, ra.LastCause.Next());
+                if (fresh) CreditLoad(p, ra.LastCause.Next());
             }
             if (p.Has(PieceFlags.Precarious) && !p.dropped && speed > 2f) Drop(p, other != null ? other.CurrentCause(this) : Cause.None);
             float otherMass = other != null ? other.Mass : (otherFix.Body.BodyType == BodyType.DynamicBody ? otherFix.Body.Mass : 50f);
@@ -261,9 +328,10 @@ namespace ArrowDynamics.Playtest
             var j = r.joint; r.joint = null;
             if (j != null) Defer(() => world.DestroyJoint(j));
             Cause next = cause.IsPlayer ? cause.Next() : cause;
-            if (r.a != null) { NoteCause(r.a, next); Wake(r.a); }
-            if (r.b != null) { NoteCause(r.b, next); Wake(r.b); }
+            if (r.a != null) { NoteCause(r.a, next); Wake(r.a); CreditLoad(r.a, next); }
+            if (r.b != null) { NoteCause(r.b, next); Wake(r.b); CreditLoad(r.b, next); }
             log.Add($"{time:0.0}s {(r.def.chain ? "chain" : "rope")} {r.def.id} cut{(cause.IsPlayer ? " (shot " + cause.shot + ")" : "")}");
+            aftershocks.Note(C(point), 3f, cause, time);
             if (scored) score.OnRopeCut(cause, C(point));
             NoteActivity(2.5f);
         }
@@ -292,6 +360,7 @@ namespace ArrowDynamics.Playtest
             Cause next = cause.IsPlayer ? cause.Next() : cause;
             log.Add($"{time:0.0}s EXPLOSION r{radius:0.0} at ({pos.X:0},{pos.Y:0}){(cause.IsPlayer ? " shot " + cause.shot + " +" + cause.links : "")}");
             score.OnExplosion(cause, C(pos));
+            aftershocks.Note(C(pos), radius, cause, time);
             WakeAround(pos, radius * 1.6f);
             NoteNoise(pos, radius * 4f);
             NoteActivity(3f);

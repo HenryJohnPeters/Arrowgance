@@ -24,19 +24,23 @@ namespace ArrowDynamics.Content
             m.Ground(Mat.Stone, -10, 6, 30, 6, 34, 7, 120, 7);
             m.Block(Mat.Stone, 44, 7, 45.2f, 11.5f);                 // precinct wall: no flat shots at the wedge
 
-            // The banking portico: one bay, sealed by the column in front and a wall with a back door.
-            float top = RomanKit.WedgedColumn(m, 62, 7, 3, -1);      // 13.3
-            m.Block(Mat.Stone, 72, 10, 73.4f, top);                  // back wall over a 3 m doorway
-            RomanKit.Lintel(m, 61.2f, 73f, top);
-            RomanKit.Bronze(m, 66, top + 0.6f);
+            // The banking portico: one bay, sealed by the column in front and a blind wall behind.
+            float cap = RomanKit.WedgedColumn(m, 62, 7, 3, -1);      // 13.3
+            // The lintel rides on a builders' roller left over the wedge side of the capital: no
+            // grip to pin the column upright, and its weight leans the column towards the wedge.
+            m.Ball(Mat.Stone, 61.6f, cap, 0.3f).Heavy().Unbreakable();
+            float top = cap + 0.6f;
+            m.Block(Mat.Stone, 67, 7, 68.4f, top);                   // blind back wall: no way in but down
+            RomanKit.Lintel(m, 61.2f, 67.35f, top);         // barely on the wall: it slides off when the column goes
+            RomanKit.Bronze(m, 65, top + 0.6f);
             m.Block(Mat.Stone, 90, 7, 91.2f, 14);                    // far wall of the back court
-            m.Backdrop(Mat.Stone, 62.5f, 7, 62.5f, top, 72, top, 72, 7);
+            m.Backdrop(Mat.Stone, 62.5f, 7, 62.5f, top, 67, top, 67, 7);
 
             // Lamp oil for the portico's night lamps, stacked where the sentry turns round.
             m.Prop("oil_amphora", 46f, 7);
             m.Prop("oil_amphora", 46.7f, 7);
 
-            m.Target("rom_senator", 64.4f, 7).Bark("Interest is compounding as we speak.");
+            m.Target("rom_senator", 64f, 7).Patrol(63f, 64.4f).Bark("Interest is compounding as we speak.");   // pacing his counter
             m.Guard("rom_legionary", 53, 7).Patrol(47, 59).Shield();
             m.Guard("rom_gladiator", 80, 7).Sentry();
             m.Civilian("rom_citizen", 39, 7).Patrol(36, 42);
@@ -52,12 +56,12 @@ namespace ArrowDynamics.Content
             m.Coins(84, 12, 76, 9, 3);
             m.Relic(87.5f, 8.6f);
 
-            m.Decor("arch", 22, 6, 1.1f, -2).Decor("fountain", 51, 7, 1f, -1).Decor("bust", 68, 7, 1f, -1).Decor("laurel_banner", 72.7f, 13.9f, 1f, -1)
-             .Decor("cypress", 14, 6, 1.1f, -2).Decor("cypress", 96, 7, 1.2f, -2).Decor("market_cart", 30.5f, 6.3f, 1f, -1).Decor("mosaic", 66.5f, 9.5f, 1f, -2)
+            m.Decor("arch", 22, 6, 1.1f, -2).Decor("fountain", 51, 7, 1f, -1).Decor("bust", 70, 7, 1f, -1).Decor("laurel_banner", 67.7f, 13.9f, 1f, -1)
+             .Decor("cypress", 14, 6, 1.1f, -2).Decor("cypress", 96, 7, 1.2f, -2).Decor("market_cart", 30.5f, 6.3f, 1f, -1).Decor("mosaic", 64.8f, 9.5f, 1f, -2)
              .Decor("torch_stand", 60.6f, 7).Decor("eagle_standard", 46.2f, 7);
             m.Wildlife("dove", 66, 17, 3).Wildlife("dove", 26, 6, 2);
 
-            m.Optional(OptKind.EnvironmentKills, 1).Optional(OptKind.ArrowsAtMost, 1);
+            m.Optional(OptKind.MultiKill, 2).Optional(OptKind.ArrowsAtMost, 1);
             return m.Build();
         }
 

@@ -165,6 +165,8 @@ namespace ArrowDynamics.Game
             else if (!DailyChallenge.IsDoneToday(profile, DailyChallenge.DayNumber(System.DateTime.UtcNow))) Badge(daily.transform);
             UiKit.Btn(col, "Records", BtnStyle.Wood, () => Game.Flow.Achievements(), "icon_star").RT().At(1f, 1f, 0f, -310f, 300f, 120f);
             UiKit.Btn(col, "Tailor & Trader", BtnStyle.Dark, () => Game.Flow.Shop(), "icon_shop", 34).RT().At(0.5f, 1f, 0f, -450f, 620f, 110f);
+            UiKit.StaggerIn(col, new Vector2(-140f, 0f), 0.045f);
+            logo.gameObject.AddComponent<Pulse>().amount = 0.012f;
 
             WarrantUi.MenuCard(Root);
 

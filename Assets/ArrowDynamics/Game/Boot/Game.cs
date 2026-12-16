@@ -161,6 +161,9 @@ namespace ArrowDynamics.Game
             _slowUntil = Mathf.Max(_slowUntil, Time.unscaledTime + realSeconds);
         }
 
+        /// <summary>Ends any held slow motion now (a skipped intro must not leave the player aiming in it).</summary>
+        public void ClearSlow() => _slowUntil = 0f;
+
         public void SetPaused(bool paused)
         {
             Paused = paused;

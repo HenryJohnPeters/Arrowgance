@@ -25,6 +25,7 @@ namespace ArrowDynamics.Game
         private Vector2 _cutPoint;
         private LineRenderer _stub;
         private const int Points = 10;
+        private Vector2 _drawnA = new Vector2(float.NaN, float.NaN), _drawnB;
 
         public Vector2 EndA => _ra != null ? (Vector2)_ra.transform.TransformPoint(_localA) : (a != null ? (Vector2)a.transform.TransformPoint(_localA) : _localA);
         public Vector2 EndB => _rb != null ? (Vector2)_rb.transform.TransformPoint(_localB) : (b != null ? (Vector2)b.transform.TransformPoint(_localB) : _localB);
@@ -101,6 +102,7 @@ namespace ArrowDynamics.Game
         private void Redraw()
         {
             Vector2 pa = EndA, pb = EndB;
+            _drawnA = pa; _drawnB = pb;
             float dist = Vector2.Distance(pa, pb);
             float sag = dist < _length ? Mathf.Sqrt(Mathf.Max(0f, _length * _length - dist * dist)) * 0.35f : 0f;
             for (int i = 0; i < Points; i++)
@@ -114,7 +116,14 @@ namespace ArrowDynamics.Game
 
         private void LateUpdate()
         {
-            if (!cut) { Redraw(); return; }
+            if (!cut)
+            {
+                // A rope at rest keeps the line it has: rebuilding every line mesh every frame adds up on a phone.
+                Vector2 pa = EndA, pb = EndB;
+                if ((pa - _drawnA).sqrMagnitude < 1e-6f && (pb - _drawnB).sqrMagnitude < 1e-6f) return;
+                Redraw();
+                return;
+            }
             // After a cut the two halves whip back towards their anchors and hang.
             float k = Mathf.Clamp01((Time.time - _cutTime) / 0.35f);
             float ease = 1f - (1f - k) * (1f - k);
@@ -159,11 +168,12 @@ namespace ArrowDynamics.Game
             _stub = MakeLine(stubGo, def.chain);
 
             Cause next = cause.IsPlayer ? cause.Next() : cause;
-            if (a != null) { a.NoteCause(next); a.Wake(); }
-            if (b != null) { b.NoteCause(next); b.Wake(); }
+            if (a != null) { a.NoteCause(next); a.Wake(); level.CreditLoad(a, next); }
+            if (b != null) { b.NoteCause(next); b.Wake(); level.CreditLoad(b, next); }
 
             Game.Audio.PlayAt(def.chain ? Sfx.ChainSnap : Sfx.RopeSnap, point, 0.9f);
             Game.Fx.Play(def.chain ? FxType.Sparks : FxType.RopeFray, point, 1f, Vector2.up, new Color(1f, 0.9f, 0.6f));
+            level.aftershocks.Note(point.C(), 3f, cause, Time.time);
             if (scored) level.OnRopeCut(this, cause, point);
             level.NoteActivity(2.5f);
         }
@@ -485,6 +495,7 @@ namespace ArrowDynamics.Game
             Game.Fx.Play(FxType.Explosion, pos, radius, default, kind == DamageKind.Shock ? new Color(0.5f, 0.9f, 1f) : new Color(1f, 0.62f, 0.2f));
             Game.Audio.PlayAt(radius >= 5f ? Sfx.ExplosionBig : Sfx.Explosion, pos, 1f);
             Game.Cam.Shake(Mathf.Clamp(radius / 5f, 0.4f, 1.2f), pos);
+            if (Game.Cam.IsVisible(pos, radius)) Game.Cam.Punch(Mathf.Clamp(radius / 6f, 0.35f, 1f));
             Game.Clock.HitStop(0.05f);
             Haptics.Play(Haptic.Heavy);
             level.OnExplosion(pos, radius, cause);
