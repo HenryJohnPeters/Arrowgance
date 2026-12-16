@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ArrowDynamics.Core;
 using UnityEngine;
+using Behaviour = ArrowDynamics.Core.Behaviour;
 
 namespace ArrowDynamics.Game
 {

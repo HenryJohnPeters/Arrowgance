@@ -3,6 +3,7 @@
 // Writes Resources/Art/UI/*.png, checks every file against the table in docs/ART_PIPELINE.md and
 // writes review sheets to the scratch folder (K.SHEETS).
 const path = require('node:path');
+const fs = require('node:fs');
 const L = require('./lib.cjs');
 const K = require('./ui_kit.cjs');
 const { T } = K;
@@ -147,11 +148,18 @@ async function main() {
       written.add(name);
     }
   }
-  const fs = require('node:fs');
   const has = name => fs.existsSync(path.join(L.ROOT, 'UI', name + '.png'));
 
   // ---- checks
+  // Contract check: every name in the UI section of ART_PIPELINE.md must exist at exactly its size.
   const chk = K.checkSpec('UI', SPEC);
+  console.log('---- UI contract (name, required size, actual size)');
+  const rows = Object.entries(SPEC).map(([nm, [w, h]]) => {
+    const f = path.join(L.ROOT, 'UI', nm + '.png'), got = fs.existsSync(f) ? K.pngSize(f) : null;
+    const ok = got && got[0] === w && got[1] === h;
+    return `${ok ? 'OK ' : 'BAD'} ${(nm + (nm in SLICE ? ` [b${SLICE[nm]}]` : '')).padEnd(30)} ${(w + 'x' + h).padEnd(9)} ${got ? got.join('x') : 'missing'}`;
+  });
+  for (let i = 0; i < rows.length; i += 2) console.log(rows[i].padEnd(60) + (rows[i + 1] || ''));
   chk.lines.forEach(l => console.log(l)); problems += chk.bad;
   for (const [name, b] of Object.entries(SLICE)) if (has(name)) {
     const d = K.sliceDelta(path.join(L.ROOT, 'UI', name + '.png'), b);

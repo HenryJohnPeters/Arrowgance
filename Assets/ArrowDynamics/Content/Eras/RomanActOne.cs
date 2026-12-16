@@ -235,9 +235,9 @@ namespace ArrowDynamics.Content
         }
 
         /// <summary>Mission 5 — a caged witness hung over the harbour. Time the barge, or wind him back over the quay.</summary>
-        public static MissionDef SuspendedSentence()
+        public static MissionDef HungJury()
         {
-            var m = new MissionBuilder("Suspended Sentence", MissionType.Rescue)
+            var m = new MissionBuilder("Hung Jury", MissionType.Rescue)
                 .Summary("Cautus's alibi is locked in a cage over the harbour. Land him on the barge or the quay, not in the sea.")
                 .Size(120, 46).Archer(8, 8).Quiver(4).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
                 .Brief("client", "My clerk Minutius, who can swear that I was elsewhere on eleven separate occasions, has been caged by the Champion's dockers and hung over the water.")

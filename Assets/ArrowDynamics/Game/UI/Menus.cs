@@ -14,7 +14,6 @@ namespace ArrowDynamics.Game
     {
         private RawImage[] _layers = new RawImage[3];
         private readonly float[] _speed = { 0.004f, 0.009f, 0.018f };
-        private RectTransform _streak;
         private float _nextStreak = 2f;
 
         public static Backdrop Create(Transform parent, EraDef era, float dim = 0f)

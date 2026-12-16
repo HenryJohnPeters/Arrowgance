@@ -16,6 +16,10 @@ namespace ArrowDynamics.Content
             PrehistoricEarly.WellDone(),
             PrehistoricEarly.AMammothUndertaking(),
             PrehistoricEarly.BranchOffice(),
+            PrehistoricMiddle.BadOmen(),
+            PrehistoricMiddle.TributeAct(),
+            PrehistoricMiddle.MixedSignals(),
+            PrehistoricMiddle.ColdStorage(),
         };
     }
 

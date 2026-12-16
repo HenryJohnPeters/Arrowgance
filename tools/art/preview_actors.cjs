@@ -39,16 +39,18 @@ function humanoid(file, pose = {}, marks = false) {
   const o = [];
   o.push(limb(HUM.armFar, HUM.armU, HUM.armL, p.faU, p.faL, HUM.armLen, true));
   o.push(limb(HUM.legFar, HUM.legU, HUM.legL, p.flU, p.flL, HUM.legLen, true));
-  o.push(limb(HUM.legNear, HUM.legU, HUM.legL, p.lU, p.lL, HUM.legLen, false));
+  // runtime sorting: far arm -5/-4, far leg -3, torso 0, near leg 1, head 2, item 3, near arm 4/5, shield 6
   o.push(part(id, HUM.torso));
+  o.push(limb(HUM.legNear, HUM.legU, HUM.legL, p.lU, p.lL, HUM.legLen, false));
   o.push(at(0, 0, p.head, part(id, HUM.head)));
+  o.push(limb(HUM.armNear, HUM.armU, HUM.armL, p.aU, p.aL, HUM.armLen, false, p.held ? at(0, 30, HUM.itemRot, part(id, HUM.held)) : ''));
+  // the shield is sorted in front of everything (sortingOrder 6)
   if (p.shield) {
     const r = d => d * Math.PI / 180, a1 = r(p.faU), a2 = r(p.faU + p.faL);
     // ActorRig: shield on the far forearm at (0.1, -0.2) m from the elbow, i.e. 10 px forward, 20 px down
     const ex = HUM.armFar[0] - Math.sin(a1) * 30, ey = HUM.armFar[1] + Math.cos(a1) * 30;
     o.push(at(ex + Math.cos(a2) * 10 - Math.sin(a2) * 20, ey + Math.sin(a2) * 10 + Math.cos(a2) * 20, p.faU + p.faL, part(id, HUM.shield)));
   }
-  o.push(limb(HUM.armNear, HUM.armU, HUM.armL, p.aU, p.aL, HUM.armLen, false, p.held ? at(0, 30, HUM.itemRot, part(id, HUM.held)) : ''));
   if (marks) for (const j of [[0, 0], HUM.armNear, HUM.legNear]) o.push(`<circle cx="${j[0]}" cy="${j[1]}" r="2" fill="#f0f"/>`);
   // feet: hip + thigh + shin + sole below the torso neck
   const feet = HUM.hip[1] + HUM.legLen + HUM.sole;
@@ -58,16 +60,20 @@ function humanoid(file, pose = {}, marks = false) {
 function quadruped(file, pose = {}) {
   const [id, def] = defImg(file, 512, 256), p = { head: 0, f: 0, r: 0, ff: 0, fr: 0, tail: 0, ...pose };
   const o = [];
-  o.push(at(QUAD.tailRoot[0], QUAD.tailRoot[1], p.tail, part(id, QUAD.tail)));
-  o.push(at(QUAD.hipF[0] + 14, QUAD.hipF[1], p.ff, part(id, QUAD.legF), true), at(QUAD.hipR[0] + 14, QUAD.hipR[1], p.fr, part(id, QUAD.legR), true));
+  // ActorRig.BuildQuadruped: far legs 0.06 m forward, near legs 0.05 m back, at 169 px/m
+  o.push(at(QUAD.hipF[0] + 10, QUAD.hipF[1], p.ff, part(id, QUAD.legF), true), at(QUAD.hipR[0] + 10, QUAD.hipR[1], p.fr, part(id, QUAD.legR), true));
+  o.push(at(QUAD.tailRoot[0], QUAD.tailRoot[1], p.tail, part(id, QUAD.tail)));   // sorting: far legs -3, tail -1, body 0
   o.push(part(id, QUAD.body));
-  o.push(at(QUAD.hipF[0], QUAD.hipF[1], p.f, part(id, QUAD.legF)), at(QUAD.hipR[0], QUAD.hipR[1], p.r, part(id, QUAD.legR)));
+  o.push(at(QUAD.hipF[0] - 8, QUAD.hipF[1], p.f, part(id, QUAD.legF)), at(QUAD.hipR[0] - 8, QUAD.hipR[1], p.r, part(id, QUAD.legR)));
   o.push(at(QUAD.neck[0], QUAD.neck[1], p.head, part(id, QUAD.head)));
   return { def, body: `<g transform="translate(0 ${-(QUAD.hipF[1] + QUAD.legLen)})">${o.join('')}</g>` };
 }
 
-const STAND = { aU: -6, aL: -8, faU: 8, faL: -6, flU: 5 };
-const STRIDE = { head: -4, aU: 32, aL: -46, faU: -58, faL: -62, lU: -30, lL: 24, flU: 26, flL: 30, shield: true };
+// Poses copied from ActorRig.AnimateHumanoid (Unity degrees, counter-clockwise) and converted to SVG (clockwise).
+const unity = u => ({ head: -(u.head || 0), aU: -u.aU, aL: -u.aL, faU: -u.bU, faL: -u.bL, lU: -(u.lU || 0), lL: -(u.lL || 0), flU: -(u.mU || 0), flL: -(u.mL || 0), shield: !!u.shield });
+const STAND = unity({ aU: 5, aL: 8, bU: -3, bL: 8 });                                   // Pose.Idle
+const STRIDE = unity({ aU: -18, aL: 20, bU: 18, bL: 20, lU: 22.6, lL: -21.4, mU: -22.6, mL: 0 }); // Pose.Walk, mid-stride
+const SENTRY = unity({ aU: 70, aL: 30, bU: 60, bL: 70, shield: true });                // Pose.Sentry with .Shield()
 const FAR = '<filter id="far"><feColorMatrix type="matrix" values="0.62 0 0 0 0  0 0.6 0 0 0  0 0 0.64 0 0  0 0 0 1 0"/></filter>';
 const BG = '#74828e';
 
@@ -89,15 +95,16 @@ async function page(figs, cellW, cellH, cols, out, footY) {
 async function build(written, outDir) {
   const names = [];
   const hum = written.filter(w => w.group === 'humanoid'), quad = written.filter(w => w.group === 'quadruped'), single = written.filter(w => w.group === 'single');
-  // 1) full-size: standing (with held item) + stride (with shield raised), four characters per row
+  // 1) full-size: idle, walk and sentry-with-shield, exactly as the runtime poses them; three characters per row
   for (let i = 0; i < hum.length; i += 12) {
     const figs = [];
     for (const h of hum.slice(i, i + 12)) {
-      figs.push({ ...humanoid(h.file, STAND), label: h.label, x: 110 });
-      figs.push({ ...humanoid(h.file, STRIDE), label: '', x: 100 });
+      figs.push({ ...humanoid(h.file, STAND), label: h.label, x: 105 });
+      figs.push({ ...humanoid(h.file, STRIDE), label: 'walk', x: 105 });
+      figs.push({ ...humanoid(h.file, SENTRY), label: 'sentry+shield', x: 95 });
     }
     const name = `rig_humanoids_${1 + i / 12}.png`;
-    await page(figs, 250, 330, 8, path.join(outDir, name), 300); names.push(name);
+    await page(figs, 210, 400, 9, path.join(outDir, name), 370); names.push(name);
   }
   if (quad.length) {
     const figs = [];
@@ -110,8 +117,9 @@ async function build(written, outDir) {
   // 2) game size: everybody at roughly the on-screen size (1.8 m = 80 px), scaled by ActorInfo.scale
   const figs = [];
   for (const h of hum) figs.push({ ...humanoid(h.file, STAND), label: h.label.replace(/^hero_/, 'h_'), s: 80 / 182 * (SCALE[h.label] || 1), x: 44 });
-  for (const q of quad) figs.push({ ...quadruped(q.file, {}), label: q.label, s: 80 / 182 * (SCALE[q.label] || 1), x: 4 });
-  for (const d of single) { const [id, def] = defImg(d.file, 256, 128); figs.push({ def, body: `<g transform="translate(-128 -190)"><use href="#${id}"/></g>`, label: d.label, s: 80 / 182, x: 60 }); }
+  // quadruped sheets are cut at 169 px/m and the drone at 160 px/m (ActorRig.QuadPPU / SinglePPU)
+  for (const q of quad) figs.push({ ...quadruped(q.file, {}), label: q.label, s: 80 / 182 * 100 / 169 * (SCALE[q.label] || 1), x: 4 });
+  for (const d of single) { const [id, def] = defImg(d.file, 256, 128); figs.push({ def, body: `<g transform="translate(-128 -190)"><use href="#${id}"/></g>`, label: d.label, s: 80 / 182 * 100 / 160, x: 60 }); }
   if (figs.length) { await page(figs, 130, 190, 13, path.join(outDir, 'rig_gamesize.png'), 168); names.push('rig_gamesize.png'); }
   return names;
 }

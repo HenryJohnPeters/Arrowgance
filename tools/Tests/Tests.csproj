@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the Unity EditMode test suite (Assets/ArrowDynamics/Tests/EditMode) under plain .NET.
+       The tests touch only engine-independent code, so the same files run in both places.
+       dotnet test tools/Tests -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/ArrowDynamics/Core/**/*.cs" />
+    <Compile Include="../../Assets/ArrowDynamics/Content/**/*.cs" />
+    <Compile Include="../../Assets/ArrowDynamics/Tests/EditMode/**/*.cs" />
+    <!-- -p:SkipAudio=true while the synthesis code is being edited. -->
+    <Compile Remove="../../Assets/ArrowDynamics/Core/Audio/**/*.cs" Condition="'$(SkipAudio)' == 'true'" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

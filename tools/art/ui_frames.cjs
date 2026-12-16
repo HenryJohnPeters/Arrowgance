@@ -24,6 +24,15 @@ function panel(dark) {
   const ruled = `M${a + k},${a} H${b - k} a${k},${k} 0 0 0 ${k},${k} V${by - k} a${k},${k} 0 0 0 ${-k},${k} H${a + k} a${k},${k} 0 0 0 ${-k},${-k} V${a + k} a${k},${k} 0 0 0 ${k},${-k} Z`;
   out.push(pathD(ruled, { fill: 'none', stroke: rule, strokeWidth: 2, opacity: dark ? 0.95 : 0.8 }));
   out.push(rr(a + 4.5, a + 4.5, b - a - 9, by - a - 9, 2, rule, 1, { opacity: dark ? 0.55 : 0.4 }));
+  // Illuminator's flourishes: a pair of little scrolls leaving each corner stud along the rules (all inside the 32 px corner).
+  const curl = 'M5.5,4.5 C9,6.5 13,6.8 16,5 C17.6,3.8 17,1.6 15.2,1.9 C14,2.2 14,3.6 15,3.9';
+  const curlCol = dark ? T.gold : T.goldDark;
+  for (const [x, y, sx, sy] of [[a + 1.5, a + 1.5, 1, 1], [b - 1.5, a + 1.5, -1, 1], [a + 1.5, by - 1.5, 1, -1], [b - 1.5, by - 1.5, -1, -1]]) {
+    for (const flip of [false, true]) {
+      const t = `translate(${x} ${y}) scale(${sx * 0.74} ${sy * 0.74})${flip ? ' matrix(0 1 1 0 0 0)' : ''}`;
+      out.push(pathD(curl, { fill: 'none', stroke: curlCol, strokeWidth: 2.2, strokeLinecap: 'round', transform: t }));
+    }
+  }
   // Gold-leaf studs in the notches.
   for (const [x, y] of [[a + 1.5, a + 1.5], [b - 1.5, a + 1.5], [a + 1.5, by - 1.5], [b - 1.5, by - 1.5]]) {
     out.push(pathD(`M${x},${y - 5} L${x + 5},${y} L${x},${y + 5} L${x - 5},${y} Z`, P(T.gold, 1.6)));

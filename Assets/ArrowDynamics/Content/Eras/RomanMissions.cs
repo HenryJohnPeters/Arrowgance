@@ -10,7 +10,7 @@ namespace ArrowDynamics.Content
             RomanActOne.MidnightOil(),
             RomanActOne.TakingTheWaters(),
             RomanActOne.CatAmongTheDoves(),
-            RomanActOne.SuspendedSentence(),
+            RomanActOne.HungJury(),
             RomanActTwo.RankAndFile(),
             RomanActTwo.LaunchParty(),
             RomanActTwo.FirstPastThePost(),
@@ -18,6 +18,10 @@ namespace ArrowDynamics.Content
             RomanActTwo.SacredTrust(),
             RomanActTwo.HouseRules(),
             RomanActTwo.TheCornLaws(),
+            RomanActThree.ConduitUnbecoming(),
+            RomanActThree.PrideBeforeAFall(),
+            RomanActThree.ReturnToSender(),
+            RomanActThree.SchoolOfHardKnocks(),
         };
     }
 }

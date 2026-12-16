@@ -1,0 +1,14 @@
+{
+    "name": "ArrowDynamics.Game",
+    "rootNamespace": "ArrowDynamics.Game",
+    "references": ["ArrowDynamics.Core", "ArrowDynamics.Content", "UnityEngine.UI"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

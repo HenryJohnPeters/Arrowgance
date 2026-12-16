@@ -124,7 +124,7 @@ namespace ArrowDynamics.Core
             => penetration * TypePenetration(type) * (speed / 30f);
 
         public static float BaseDamage(float speed, ArrowType type)
-            => 12f * MathX.Clamp(speed / 30f, 0.45f, 1.7f) * TypeDamage(type);
+            => 14f * MathX.Clamp(speed / 28f, 0.5f, 1.7f) * TypeDamage(type);
 
         /// <summary>
         /// Resolves an arrow striking a prop or terrain.
@@ -203,7 +203,9 @@ namespace ArrowDynamics.Core
 
             if (armoured)
             {
-                const float plate = 0.95f;
+                // Above a full-draw base arrow (energy ≈ 1.13), so plate holds until the player has
+                // bought better arrowheads or brings a pilum.
+                const float plate = 1.25f;
                 if (energy <= plate)
                 {
                     // Plate holds: glance off if shallow, otherwise clang and drop.

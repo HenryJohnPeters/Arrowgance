@@ -276,7 +276,7 @@ I.type_assassination = () => rot([
 I.type_rescue = () => {
   const out = [];
   // an opened manacle with a snapped link, and the key that did it
-  out.push(oline('M17,66 a8,6 0 1 0 0.100,0', T.steelDark, 5, 3));
+  out.push(oline('M9.05,72 a8,6 0 1 0 16,0 a8,6 0 1 0 -16,0 Z', T.steelDark, 5, 3));
   out.push(oline('M58,16 A26,26 0 1 0 64,52', T.steel, 10, O, { strokeLinecap: 'butt' }));
   out.push(hi('M19,26 A23,23 0 0 1 38,13', 3, 0.75));
   out.push(rect(52, 7, 13, 17, Pi(T.steelDark, { strokeWidth: 3 }), 3));

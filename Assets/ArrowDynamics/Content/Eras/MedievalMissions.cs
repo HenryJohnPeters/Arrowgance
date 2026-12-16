@@ -4,8 +4,8 @@ namespace ArrowDynamics.Content
 {
     /// <summary>
     /// The medieval era: Lord Pemberton's alphabetical list, from two toll collectors to Baron
-    /// Blackthorne. Missions 1–3 are the onboarding (MedievalOnboarding.cs); 4–8 live here,
-    /// 9–14 in MedievalMissionsMid.cs and 15–20 in MedievalMissionsLate.cs.
+    /// Blackthorne. Missions 1–3 are the onboarding (MedievalOnboarding.cs); 4–7 live here,
+    /// 8–14 in MedievalMissionsMid.cs and 15–20 in MedievalMissionsLate.cs.
     ///
     /// Range note for anyone editing: with base stats an unsteered arrow carries about 72 m on the
     /// level (drag included) and steering cannot add energy, so everything a mission requires sits
@@ -22,6 +22,10 @@ namespace ArrowDynamics.Content
             SuspendedSentence(),
             ACrashingBoar(),
             FireSale(),
+            MoatPoint(),
+            RunOfTheMill(),
+            GallowsHumour(),
+            ListsAndGrievances(),
         };
 
         /// <summary>

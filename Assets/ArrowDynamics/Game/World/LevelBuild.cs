@@ -192,6 +192,7 @@ namespace ArrowDynamics.Game
 
             if (t.backdrop) return;
 
+            go.AddComponent<TerrainTag>().mat = t.mat;
             var poly = go.AddComponent<PolygonCollider2D>();
             var pts = new Vector2[t.pts.Length];
             for (int i = 0; i < pts.Length; i++) pts[i] = t.pts[i].V();

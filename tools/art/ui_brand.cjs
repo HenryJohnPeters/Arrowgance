@@ -186,7 +186,7 @@ function appIcon() {
   const orb = a => { const x = Math.cos(a) * RX, y = Math.sin(a) * RY; return [C[0] + x * Math.cos(TILT) - y * Math.sin(TILT), C[1] + x * Math.sin(TILT) + y * Math.cos(TILT)]; };
   const seg = (a0, a1, k = 60) => Array.from({ length: k + 1 }, (_, i) => orb((a0 + (a1 - a0) * i / k) * Math.PI / 180));
   // parameter runs clockwise on screen: starts top-right behind the hood (-25°), goes over the back to the left (-180°), round the front (-360° = right).
-  const A0 = -62, A1 = -368, wAt = a => 4 + 40 * Math.pow((a - A0) / (A1 - A0), 1.15);
+  const A0 = -62, A1 = -326, wAt = a => 4 + 40 * Math.pow((a - A0) / (A1 - A0), 1.15);
   const part = (a0, a1) => ribbon(seg(a0, a1), t => wAt(a0 + (a1 - a0) * t));
   const back = part(A0, -180), front = part(-180, A1);
   const trailPaint = d => pathD(d, { fill: OUTLINE, stroke: OUTLINE, strokeWidth: OW * 1.5, strokeLinejoin: 'round' }) + pathD(d, { fill: '#ffe9a8' });
@@ -231,7 +231,7 @@ function appIcon() {
   out.push(trailPaint(front));
   const tipA = A1 * Math.PI / 180, [hx, hy] = orb(tipA), [h2x, h2y] = orb(tipA + 0.02), ang = Math.atan2(hy - h2y, hx - h2x) * 180 / Math.PI;
   // a proper broadhead on a short length of shaft, riding the front of the trail (not a cursor)
-  const sc = 2.1, hl = 54 * sc, hw = 21 * sc, shaft = 24;
+  const sc = 2.5, hl = 54 * sc, hw = 21 * sc, shaft = 24;
   const ah = [];
   ah.push(pathD(`M${-shaft - hl * 0.6},0 H${-hl * 0.7}`, { stroke: OUTLINE, strokeWidth: 30, strokeLinecap: 'round', fill: 'none' }));
   ah.push(pathD(`M${-shaft - hl * 0.6},0 H${-hl * 0.7}`, { stroke: T.wood, strokeWidth: 16, strokeLinecap: 'round', fill: 'none' }));

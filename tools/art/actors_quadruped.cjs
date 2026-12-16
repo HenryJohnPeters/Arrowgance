@@ -47,10 +47,11 @@ function sheet(cfg) {
   const lg = x => typeof x === 'string' ? x : leg(x);
   return L.svg(512, 256, [
     cell(0, 0, 288, 160, 0, 0, cfg.body),
-    cell(288, 0, 160, 128, 36, 70, cfg.head),
+    // headScale/tailScale shrink a part about its pivot so it stays inside its cell (no clipped outlines)
+    cell(288, 0, 160, 128, 36, 70, cfg.headScale ? G(cfg.head, `scale(${cfg.headScale})`) : cfg.head),
     cell(448, 0, 64, 128, 32, 14, lg(cfg.front)),
     cell(448, 128, 64, 128, 32, 14, lg({ rear: true, ...cfg.rear })),
-    cell(288, 128, 128, 64, 112, 32, cfg.tail),
+    cell(288, 128, 128, 64, 112, 32, cfg.tailScale ? G(cfg.tail, `scale(${cfg.tailScale})`) : cfg.tail),
   ]);
 }
 /** Body: outlined blob + lighter underside + clipped extras. o: { pts, col, belly, bellyY, inner, back (svg behind), top (svg over) } */
@@ -68,6 +69,7 @@ const BEASTS = {
   med_boar: () => {
     const c = '#5d4232', dk = '#3a2a22', lt = '#8a6a50';
     return {
+      headScale: 0.94,
       body: body({
         pts: [[22, 64], [40, 36], [100, 20], [168, 12], [228, 20], [262, 50], [268, 94], [240, 134], [150, 148], [70, 140], [26, 114]], col: c, belly: lt, bellyY: 118,
         back: spikes(along([[40, 40], [100, 22], [168, 14], [232, 22]], 13), 12, dk, 'boarback'),
@@ -89,6 +91,7 @@ const BEASTS = {
     const c = '#8f5c3a', dk = '#5f3a26', lt = '#b07a4e';
     const fringe = pts => { const r = rng('mam' + pts.length); let d = `M${pts[0][0]},${pts[0][1] - 30}`; pts.forEach((q, i) => { d += `L${q[0]},${q[1]}L${q[0] + 7},${q[1] - 9 - r.range(0, 4)}`; }); return S(d + `L${pts[pts.length - 1][0] + 8},${pts[pts.length - 1][1] - 30}Z`, dk, { op: 0 }); };
     return {
+      headScale: 0.86, tailScale: 0.84,
       body: body({
         pts: [[20, 72], [34, 38], [90, 12], [160, 6], [225, 12], [264, 42], [270, 96], [246, 136], [150, 146], [60, 142], [22, 118]], col: c, hl: 'M60,34Q110,16 170,16',
         back: fringe(along([[34, 150], [250, 152]], 14).map((q, i) => [q[0], q[1] + (i % 2 ? 5 : 0)])),
@@ -132,6 +135,7 @@ const BEASTS = {
     const c = '#dba95c', mane = '#8f4f24', md = '#6a3618', lt = '#f0dcae';
     const ring = (cx, cy, r0, r1, n, seed) => { const r = rng(seed), p = []; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, rr = i % 2 ? r1 * r.range(0.94, 1.06) : r0; p.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a) * 0.98]); } return P.blob(p); };
     return {
+      headScale: 0.9,
       body: body({
         pts: [[22, 66], [42, 44], [110, 42], [180, 36], [232, 32], [264, 56], [266, 100], [238, 126], [150, 118], [80, 124], [34, 114]], col: c, belly: lt, bellyY: 100, hl: 'M60,50Q110,42 170,42',
         inner: F(P.ell(236, 70, 40, 60), mane, 0.9) + D('M196,50q6,24 0,50', md, 2.5),

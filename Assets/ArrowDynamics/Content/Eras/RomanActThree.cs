@@ -1,0 +1,305 @@
+using ArrowDynamics.Core;
+
+namespace ArrowDynamics.Content
+{
+    /// <summary>
+    /// Roman missions 13–19: long flights, interiors, timing and several objectives at once.
+    /// Cautus works his way up the Champion's faction (patron, beasts, secretary, school, arch,
+    /// arena machinery, paymaster) and grows steadily less comfortable about it.
+    /// </summary>
+    public static class RomanActThree
+    {
+        /// <summary>
+        /// A rope bridge slung between two posts rather than two ground anchors, so the end ropes
+        /// are long diagonals an arrow can actually find. Deck walkable at <paramref name="y"/>.
+        /// </summary>
+        private static RopeRef[] PostBridge(MissionBuilder m, float x0, float x1, float y, int planks, float postTop)
+        {
+            float gap = 0.25f;
+            float w = (x1 - x0 - gap * 2f) / planks;
+            PieceRef prev = null, first = null;
+            for (int i = 0; i < planks; i++)
+            {
+                float cx = x0 + gap + w * (i + 0.5f);
+                var p = m.Box(Mat.Wood, cx, y - 0.25f, w - 0.06f, 0.25f).Flammable().Hp(18);
+                if (prev != null) m.Hinge(prev, p, cx - w * 0.5f, y - 0.125f);
+                else first = p;
+                prev = p;
+            }
+            m.Block(Mat.Wood, x0 - 1.2f, y, x0 - 0.6f, postTop);
+            m.Block(Mat.Wood, x1 + 0.6f, y, x1 + 1.2f, postTop);
+            var a = m.Rope(null, x0 - 0.9f, postTop, first, first.Left + 0.1f, y - 0.05f);
+            var b = m.Rope(null, x1 + 0.9f, postTop, prev, prev.Right - 0.1f, y - 0.05f);
+            return new[] { a, b };
+        }
+
+        /// <summary>Mission 13 — the aqueduct. A sluice in a long covered channel, a tank under the arches, a lever at the far end.</summary>
+        public static MissionDef ConduitUnbecoming()
+        {
+            var m = new MissionBuilder("Conduit Unbecoming", MissionType.Sabotage)
+                .Summary("Senator Opulentus has tapped the public aqueduct for his baths. Undo his plumbing in three places.")
+                .Size(220, 64).Archer(8, 32).Quiver(5).Time(TimeOfDay.Day)
+                .Brief("client", "Senator Opulentus, who pays the Champion's wages, has tapped the public aqueduct for his private baths. The fountains are dry and the mob blames the nearest senator.")
+                .Brief("client", "Frequently me. Three things divert the water: a sluice inside the covered channel, a header tank under the arches, and a lever in the castellum at the far end.")
+                .Brief("hero", "Break all three and the water goes back to the fountains.")
+                .Brief("client", "Where the mob will drink it and be told, discreetly, whom to thank. Also the Champion has asked after my health. Twice. Nobody asks twice.")
+                .Outro("hero", "The fountains are running again. A man at the bottom of the hill thanked me for the weather.")
+                .Hint("The covered channel is long and low: go in at the mouth and steer, or drop through the hatch. The wind over the arches carries a high shot.");
+
+            m.Ground(-10, 32, 18, 32, 30, 6, 178, 6, 186, 16, 230, 16);
+
+            // Settling tower at the head of the arcade, the channel deck, and its piers.
+            m.Block(Mat.Stone, 33, 6, 38, 30);
+            m.Block(Mat.Stone, 38, 27, 206, 28.5f);
+            foreach (float x in new[] { 50f, 68f, 86f, 104f, 122f, 140f, 158f, 176f })
+                m.Block(Mat.Stone, x - 1.3f, 6, x + 1.3f, 27);
+            m.Water(38, 28.5f, 200, 29.5f);
+
+            // The covered run, with one inspection hatch. The sluice is deep inside it.
+            m.Block(Mat.Stone, 64, 33, 90, 34.2f);
+            m.Block(Mat.Stone, 94, 33, 142, 34.2f);
+            m.Prop("sluice_gate", 118, 28.5f).Hp(RomanKit.Brittle).Objective();
+            m.Guard("rom_legionary", 100, 34.2f).Patrol(95.5f, 112).Shield().Bark("Nobody goes down the hatch. Nobody fits.");
+
+            // The header tank in the arch bay, staging over it with the plumbers' brazier, lamp oil beside it.
+            m.Box(Mat.Wood, 131, 6, 3.2f, 2.4f).Objective().Flammable().Hp(40);
+            var deck = RomanKit.Staging(m, 131, 6, 4.4f, 1, true);
+            m.Prop("brazier", 131, deck[0]);
+            m.Prop("oil_amphora", 134.1f, 6);
+            m.Prop("oil_amphora", 134.8f, 6);
+            m.Prop("torch", 123.6f, 11);
+            m.Guard("rom_gladiator", 126, 6).Patrol(124.5f, 128).Bark("It's a tank. What would anyone want with a tank?");
+
+            // The castellum: the channel runs in under a parapet; the diversion lever is at the back.
+            m.Block(Mat.Stone, 186, 16, 206, 27);
+            m.Block(Mat.Stone, 206, 16, 207.4f, 31);
+            m.Block(Mat.Stone, 186, 34, 208, 35.2f);
+            m.Block(Mat.Stone, 186, 32, 187, 34);
+            m.Backdrop(Mat.Stone, 187, 28.5f, 187, 34, 206, 34, 206, 28.5f);
+            var fountain = m.Water(146, 6, 166, 6.9f).Off();
+            m.Lever(203, 28.5f).Objective().Does(fountain, Verb.Enable, 2f);
+            m.Guard("rom_auxiliary", 197, 35.2f).Bark("Water's not my department. The roof is.");
+
+            // The public fountain, dry, and the people waiting at it.
+            m.Civilian("rom_citizen", 151, 6).Sit().Bark("Three days dry. They say it's the heat.");
+            m.Civilian("rom_citizen", 156, 6).Busy();
+            m.Civilian("rom_citizen", 161, 6).Sit();
+
+            // The valley wind, strongest over the arches.
+            m.Wind(40, 38, 200, 64, 7, 2);
+
+            m.Boost(60, 55.5f);
+            m.Focus(78, 31.2f);
+            m.Focus(92, 40);
+            m.Focus(162, 36);
+            m.Coins(67, 31, 86, 31, 4);
+            m.Coins(144, 40, 180, 32, 4);
+            m.Relic(42, 9);
+
+            m.Decor("cypress", 4, 32, 1.1f, -2).Decor("bust", 12, 32).Decor("fountain", 156, 6, 1f, -1).Decor("vine_trellis", 168, 6, 1f, -2)
+             .Decor("market_cart", 98, 6, 1f, -1).Decor("rope_coil", 108, 34.2f).Decor("laurel_banner", 196, 28.5f, 1f, -1).Decor("torch_stand", 211, 16)
+             .Decor("cypress", 218, 16, 1.1f, -2).Decor("eagle_standard", 202, 35.2f).Decor("rock_small", 26, 14).Decor("grass_tuft", 60, 6);
+            m.Wildlife("dove", 110, 40, 3).Wildlife("goat", 214, 16, 2).Wildlife("dove", 156, 9, 2);
+
+            m.Optional(OptKind.Distance, 180).Optional(OptKind.NoCivilianHarm);
+            return m.Build();
+        }
+
+        /// <summary>Mission 14 — the catacombs. One lion asleep under a hung slab, one on its beat in the den below.</summary>
+        public static MissionDef PrideBeforeAFall()
+        {
+            var m = new MissionBuilder("Pride Before a Fall", MissionType.Hunt)
+                .Summary("The Champion stables two arena lions in the old catacombs. Cautus would rather they never saw an arena.")
+                .Size(230, 64).Archer(8, 40).Quiver(6).Time(TimeOfDay.Dusk)
+                .Brief("client", "This morning I received a lion's tooth in a small cedar box. There was no note. The Champion does not write; he has people.")
+                .Brief("client", "Two of his lions are stabled in the old catacombs on the Via Latina, waiting for the games. I would prefer they waited indefinitely.")
+                .Brief("hero", "One upper gallery, one lower, a shaft between and two light wells from the hill.")
+                .Brief("hero", "Lions take three arrows, or one well-placed stone. The catacomb builders left plenty of stone.")
+                .Outro("hero", "Two lions, two stones. The gravediggers carried on digging. They've seen worse come through.")
+                .Hint("Lions shrug off body shots; heads and heavy things work. The light wells drop straight into the galleries.");
+
+            m.Ground(-10, 40, 30, 40, 34, 26, 100, 26, 100, 13, 160, 13, 166, 9, 240, 9);
+
+            // The hill, the upper gallery's roof, the slab between the galleries, and the den's end wall.
+            m.Block(Mat.Stone, 40, 32, 84, 48);
+            m.Block(Mat.Stone, 88, 32, 160, 48);
+            m.Block(Mat.Stone, 100, 18, 146, 26);
+            m.Block(Mat.Stone, 150, 18, 184, 26);
+            m.Block(Mat.Stone, 160, 26, 184, 48);
+            m.Block(Mat.Stone, 188, 18, 240, 48);
+            m.Block(Mat.Stone, 224, 9, 240, 18);
+
+            // Upper gallery: a torch at the mouth, lion one asleep under the first light well and a sarcophagus slab hung in it.
+            m.Prop("torch", 44, 29.5f);
+            m.Hang("stone_slab", 86, 48, 12.5f);
+            m.Target("rom_lion", 86, 26).Sleep();
+            m.Platform(Mat.Stone, 90, 94, 29, 0.4f);                  // a loculus shelf of lamp oil beside him
+            m.Prop("oil_amphora", 91.3f, 29);
+            m.Prop("oil_amphora", 92.0f, 29);
+            m.Prop("oil_amphora", 92.7f, 29);
+            m.Guard("rom_gladiator", 136, 26).Sentry().Bark("I feed them. I don't argue with them.");
+            m.Guard("rom_auxiliary", 154, 26).Sleep();                // the night keeper, in the dead end past the shaft
+
+            // Lower gallery: the gravediggers at the quiet end; the den, a hoisted block, lamp oil where the lion turns.
+            m.Civilian("rom_citizen", 108, 13).Sit().Bark("We dig. We don't ask what for.");
+            m.Civilian("rom_citizen", 113, 13).Busy();
+            m.Target("rom_lion", 196, 9).Patrol(178, 212);
+            m.Hang("stone_block", 196, 18, 0.6f);
+            m.Prop("torch", 170, 14.5f);
+            m.Prop("oil_amphora", 213.6f, 9);
+            m.Prop("oil_amphora", 214.3f, 9);
+            m.Prop("oil_amphora", 215.0f, 9);
+            m.Guard("rom_gladiator", 220, 9).Sentry().Bark("Who let the light in?");
+            m.Prop("crate", 217.2f, 9);
+
+            m.Boost(52, 57);
+            m.Focus(86, 52);
+            m.Focus(186, 52);
+            m.Focus(120, 29);
+            m.Coins(50, 29, 76, 29, 4);
+            m.Coins(186, 44, 186, 24, 4);
+            m.Relic(158, 28);
+
+            m.Decor("cypress", 4, 40, 1.1f, -2).Decor("cypress", 120, 48, 1f, -2).Decor("cypress", 206, 48, 1.2f, -2).Decor("bones", 60, 26)
+             .Decor("bones", 140, 13).Decor("bust", 70, 26, 1f, -2).Decor("mosaic", 122, 28, 1f, -2).Decor("mosaic", 200, 11, 1.2f, -2)
+             .Decor("torch_stand", 104, 13).Decor("rope_coil", 147, 26).Decor("bones", 196, 9).Decor("arch", 18, 40, 0.9f, -2).Decor("bush", 150, 48);
+            m.Wildlife("dove", 60, 50, 3).Wildlife("goat", 140, 48, 2).Wildlife("dove", 210, 50, 2);
+
+            m.Optional(OptKind.EnvironmentKills, 2).Optional(OptKind.NoCivilianHarm);
+            return m.Build();
+        }
+
+        /// <summary>Mission 15 — the Appian Way. A secretary walks to Capua with the wrong letters; a tomb, a cutting, a bridge, a post-house.</summary>
+        public static MissionDef ReturnToSender()
+        {
+            var m = new MissionBuilder("Return to Sender", MissionType.Ambush)
+                .Summary("The Champion's secretary walks to Capua with eleven letters in Cautus's hand. He is not to arrive.")
+                .Size(250, 56).Archer(8, 20).Quiver(5).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
+                .Brief("client", "The Champion's secretary leaves for Capua at dawn with eleven letters in my hand. I did not write them. The hand, I concede, is mine.")
+                .Brief("hero", "On foot, down the Appian Way, between two shields.")
+                .Brief("client", "He must not arrive. The letters must not arrive. Nothing must happen that anyone could describe as an ambush.")
+                .Brief("hero", "A tomb arch, a cutting through the hill, a rope bridge, a post-house. Something on that road will happen to him.")
+                .Outro("hero", "He went into the river with his satchel. The ink will have run long before Capua.")
+                .Outro("client", "I have had my seal recut. Purely as a precaution. And my cook replaced. And my locks.")
+                .Hint("He walks steadily and runs once alarmed. Let him reach the trap before you spring it. The cutting is roofed: steer under it.");
+
+            m.Ground(-10, 20, 16, 20, 22, 8, 146, 8, 146, 1, 172, 1, 172, 8, 260, 8);
+            m.Water(146, 1, 172, 3.6f);
+
+            // The secretary and his escort, walking for the post-house at the far end.
+            m.Target("rom_senator", 40, 8).March(245, 4, 1.3f).Bark("I'm a secretary. I just carry things.");
+            m.Guard("rom_legionary", 35, 8).March(245, 4, 1.3f).Shield();
+            m.Guard("rom_legionary", 46, 8).March(245, 4, 1.3f).Shield().Bark("Keep up, scribbler.");
+
+            // A tomb arch over the road with a bronze of the deceased teetering on its cornice.
+            m.Backdrop(Mat.Stone, 56, 8, 56, 13, 57.5f, 13, 57.5f, 8);
+            m.Backdrop(Mat.Stone, 64.5f, 8, 64.5f, 13, 66, 13, 66, 8);
+            m.Block(Mat.Stone, 56, 13, 66, 14.5f);
+            RomanKit.LooseBronze(m, 66, 14.5f, 1);
+            m.Civilian("rom_citizen", 52, 8).Sit().Bark("I'm visiting my uncle. He's in the wall.");
+
+            // The cutting: a roofed stretch of road with a loose block in its ceiling.
+            m.Solid(Mat.Stone, 96, 12, 96, 16, 104, 24, 116, 24, 124, 16, 124, 12);
+            m.Prop("stone_block", 110, 10.8f).Precarious();
+            m.Prop("torch", 98, 10.4f);
+
+            // The rope bridge over the stream, slung from two posts.
+            PostBridge(m, 146, 172, 8, 8, 13.5f);
+            m.Decor("rope_coil", 143.5f, 8);
+
+            // The post-house: a portico roof with a lamp-oil amphora hung under it, a lookout on top.
+            m.Backdrop(Mat.Stone, 198, 8, 198, 12, 199, 12, 199, 8);
+            m.Backdrop(Mat.Stone, 214, 8, 214, 12, 215, 12, 215, 8);
+            m.Backdrop(Mat.Stone, 230, 8, 230, 12, 231, 12, 231, 8);
+            m.Block(Mat.Stone, 196, 12, 233, 13);
+            m.Hang("oil_amphora", 210, 12, 0.6f);
+            m.Hang("oil_amphora", 222, 12, 0.6f);
+            m.Guard("rom_auxiliary", 212, 13).Bark("Rider from the city! No. Walker.");
+            m.Civilian("rom_citizen", 240, 8).Sit().Bark("Horses are extra.");
+
+            m.Focus(90, 18);
+            m.Focus(104, 10);
+            m.Boost(52, 30);
+            m.Focus(160, 18);
+            m.Coins(126, 14, 142, 11, 4);
+            m.Coins(180, 18, 194, 11, 4);
+            m.Relic(159, 5.2f);
+
+            m.Decor("cypress", 30, 8, 1.2f, -2).Decor("cypress", 76, 8, 1.2f, -2).Decor("cypress", 86, 8, 1f, -2).Decor("cypress", 180, 8, 1.2f, -2)
+             .Decor("bust", 61, 14.5f).Decor("arch", 4, 20, 0.8f, -2).Decor("market_cart", 236, 8, 1f, -1).Decor("eagle_standard", 204, 8)
+             .Decor("torch_stand", 192, 8).Decor("rock_small", 130, 8).Decor("bush", 136, 8).Decor("grass_tuft", 70, 8);
+            m.Wildlife("dove", 61, 16, 2).Wildlife("goat", 132, 8, 3).Wildlife("dove", 220, 14, 3);
+
+            m.Optional(OptKind.EnvironmentKills, 1).Optional(OptKind.SpareGuards);
+            return m.Build();
+        }
+
+        /// <summary>Mission 16 — the ludus. Two of Cautus's household in the cells, his nephew in a beast cage over the practice sand.</summary>
+        public static MissionDef SchoolOfHardKnocks()
+        {
+            var m = new MissionBuilder("School of Hard Knocks", MissionType.Rescue)
+                .Summary("The Champion's school has taken Cautus's cook, his secretary and his nephew. Remove three instructors.")
+                .Size(200, 56).Archer(8, 30).Quiver(5).Time(TimeOfDay.Day).Weather(Weather.Dust)
+                .Brief("client", "The Champion's gladiatorial school has acquired my cook, my secretary and my nephew. Nobody sold them. They were simply acquired.")
+                .Brief("client", "It is a message. I have read it. I should now like to reply.")
+                .Brief("hero", "A drill master on a balcony, the lanista upstairs in the cell block, and a beast-master under a cage on the practice sand.")
+                .Brief("client", "The cage holds my nephew, who has always wanted to be a gladiator. Do try not to encourage him.")
+                .Outro("hero", "Drill master, lanista, beast-master. The cook asked whether I'd eaten. The nephew asked whether I was hiring.")
+                .Hint("The balcony stands on rotten timber over a rack of tridents. A cage dropped onto sand breaks open. The lanista keeps to his room.");
+
+            m.Ground(-10, 30, 20, 30, 20, 6, 210, 6);
+
+            // The ludus wall and its lookout.
+            m.Block(Mat.Stone, 30, 6, 32, 14);
+            m.Guard("rom_auxiliary", 31, 14).Bark("Visitors by appointment.");
+
+            // The yard: the drill master on rotten staging over the trident rack; the pupils sparring.
+            var floors = RomanKit.Staging(m, 60, 6, 3.6f, 2, true);
+            m.Prop("trident_rack", 60, 6);
+            m.Target("rom_gladiator", 60.5f, floors[1]).Bark("Again! Slower! No, faster!");
+            m.Guard("rom_gladiator", 74, 6).Busy();
+            m.Guard("rom_gladiator", 77, 6).Busy();
+            m.Box(Mat.Wood, 84, 6, 0.4f, 2f).Static().Hp(20);         // the palus, hacked half through
+            m.Prop("trident_rack", 46, 6);
+            m.Prop("brazier", 90, 6);
+
+            // The cell block: the hostages below, the lanista above under a hoisted block of practice stone.
+            var storeys = m.Building(Mat.Stone, 100, 140, 6, 2, 6f);
+            m.Hostage("rom_citizen", 130, storeys[0]).Sit().Bark("I was told there would be a kitchen.");
+            m.Hostage("rom_citizen", 134, storeys[0]).Sit();
+            m.Guard("rom_legionary", 96, 6).Sentry().Shield();
+            m.Hang("stone_block", 118, 17.5f, 1.4f);
+            m.Target("rom_senator", 118, storeys[1]).Bark("Everything here is for sale. Except, apparently, you.");
+            m.Prop("crate", 136, storeys[1]);
+            m.Prop("crate", 137.1f, storeys[1]);
+            m.Prop("torch", 103, 15);
+            m.Platform(Mat.Stone, 100, 140, 18.5f, 0.5f);
+            m.Block(Mat.Stone, 100, 18.5f, 101, 20);                  // roof parapet
+
+            // The practice sand: a gantry with the nephew's cage, the beast-master pacing beneath it.
+            m.Backdrop(Mat.Wood, 154, 6, 154, 19.6f, 155, 19.6f, 155, 6);
+            m.Block(Mat.Wood, 154, 19, 172, 19.6f);
+            var cage = m.Hang("lion_cage", 164, 19, 2.6f);
+            m.Captive("rom_citizen", cage).Bark("Uncle says I'm not to enjoy this.");
+            m.Target("rom_gladiator", 164, 6).Patrol(160, 168).Bark("Nobody touches the boy. He's booked.");
+            m.Block(Mat.Stone, 180, 6, 182, 10);                      // arena barrier
+            m.Prop("amphora", 178.6f, 6);
+            m.Civilian("rom_citizen", 190, 6).Busy().Bark("I just rake the sand.");
+
+            m.Boost(51, 52);
+            m.Focus(96, 22);
+            m.Focus(150, 26);
+            m.Coins(70, 26, 92, 17, 4);
+            m.Coins(140, 30, 160, 24, 3);
+            m.Relic(163, 21.5f);
+
+            m.Decor("eagle_standard", 37, 6).Decor("laurel_banner", 120, 14, 1f, -1).Decor("bust", 110, 12).Decor("mosaic", 122, 8, 1f, -2)
+             .Decor("torch_stand", 92.5f, 6).Decor("arch", 192, 6, 1f, -2).Decor("cypress", 14, 30, 1f, -2).Decor("rope_coil", 158, 6)
+             .Decor("rock_small", 170, 6).Decor("market_cart", 196, 6, 0.9f, -1);
+            m.Wildlife("dove", 120, 22, 3).Wildlife("dove", 60, 16, 2).Wildlife("goat", 198, 6, 1);
+
+            m.Optional(OptKind.ArrowsAtMost, 3).Optional(OptKind.EnvironmentKills, 3);
+            return m.Build();
+        }
+    }
+}

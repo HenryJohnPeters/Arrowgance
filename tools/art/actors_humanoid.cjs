@@ -246,7 +246,7 @@ function upperArm(a, b) {
   const r = Math.min(12.2, (a.r || 8.5) * (b.limb || 1)), o = [];
   o.push(S(P.cap(0, 0, 0, 30, r, r * 0.92), a.col, { dx: 3, dy: 2, inner: (a.stripe ? F(P.rr(-20, 14, 40, 6), a.stripe) + D('M-20,14h40M-20,20h40', OUTLINE, 1.5) : '') + (a.inner || '') }));
   if (a.joint) o.push(S(P.ell(0, 30, r * 0.75, r * 0.75), a.joint, { sw: 2.5, op: 0 }));
-  if (a.pauldron) { const p = a.pauldron, w = r + (p.big ? 8 : 4.5), h = p.big ? 13 : 11; o.push(S(`M${-w},5Q${-w - 1},${-h} 0,${-h}Q${w + 1},${-h} ${w},5Q0,10 ${-w},5Z`, p.col, { hi: HL(`M${-w + 4},-3Q${-w + 5},${-h + 4} -1,${-h + 3}`, 2.5, 0.45) })); if (p.trim) o.push(D(`M${-w + 1},4Q0,9 ${w - 1},4`, p.trim, 2.5)); if (p.spike) o.push(S(`M-4,${-h + 1}L0,${-h - 9}L4,${-h + 1}Z`, p.col, { sw: 2.5, op: 0 })); }
+  if (a.pauldron) { const p = a.pauldron, w = r + (p.big ? 8 : 4.5), h = p.big ? 11.5 : 10.5; /* shoulder anchor is 14 px below the cell top */ o.push(S(`M${-w},5Q${-w - 1},${-h} 0,${-h}Q${w + 1},${-h} ${w},5Q0,10 ${-w},5Z`, p.col, { hi: HL(`M${-w + 4},-3Q${-w + 5},${-h + 4} -1,${-h + 3}`, 2.5, 0.45) })); if (p.trim) o.push(D(`M${-w + 1},4Q0,9 ${w - 1},4`, p.trim, 2.5)); if (p.spike) o.push(S(`M${-w + 3},${-h + 3}L${-w - 7},${-h - 1}L${-w + 1},${-h + 9}Z`, p.col, { sw: 2.5, op: 0 })); }
   if (a.cuffTop) o.push(S(P.rr(-r - 1, 20, r * 2 + 2, 8, 3), a.cuffTop, { sw: 2.5, op: 0 }));
   return o.join('');
 }
