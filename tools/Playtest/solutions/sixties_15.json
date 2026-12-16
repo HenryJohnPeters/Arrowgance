@@ -1,0 +1,90 @@
+{
+  "mission": "sixties_15",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "kit": "base",
+  "note": "Dive onto the gunman from above so the arrow stops in the floor, not the croupier; then one arrow under the gallery partition, along the ceiling through both ropes (safe and lift weight) and the counting-room window, over the guards and through the office glass onto the cage lever.",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 12.0,
+      "draw": 1.0,
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 9.5
+        },
+        {
+          "X": 45.0,
+          "Y": 13.0
+        },
+        {
+          "X": 56.0,
+          "Y": 13.0
+        },
+        {
+          "X": 62.0,
+          "Y": 6.5
+        },
+        {
+          "X": 62.3,
+          "Y": 5.0
+        }
+      ],
+      "steerGoal": null,
+      "why": "up through the door, then dive steeply onto the gunman at 62"
+    },
+    {
+      "wait": 1.0,
+      "angle": 16.5,
+      "draw": 1.0,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 27.0,
+          "Y": 8.0
+        },
+        {
+          "X": 36.0,
+          "Y": 14.5
+        },
+        {
+          "X": 48.0,
+          "Y": 19.5
+        },
+        {
+          "X": 58.0,
+          "Y": 20.0
+        },
+        {
+          "X": 86.0,
+          "Y": 23.4
+        },
+        {
+          "X": 122.0,
+          "Y": 23.4
+        },
+        {
+          "X": 140.0,
+          "Y": 23.6
+        },
+        {
+          "X": 146.0,
+          "Y": 23.0
+        },
+        {
+          "X": 184.0,
+          "Y": 18.5
+        },
+        {
+          "X": 200.0,
+          "Y": 16.5
+        }
+      ],
+      "steerGoal": null,
+      "why": "ropes r12 and r17 in one line, then through the office glass onto the cage release lever"
+    }
+  ]
+}

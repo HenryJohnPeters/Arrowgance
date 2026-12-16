@@ -1,0 +1,70 @@
+{
+  "mission": "sixties_13",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "kit": "base",
+  "note": "Look-out by a plain lob; cut the davit rope so the safe lands on the minder; then climb into the tailwind above the roofs, ride it past the boosts and focus pickups, and dip through the glasshouse pane into the oil drum beside the bookkeeper.",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 44.0,
+      "draw": 0.5,
+      "steerStart": 0,
+      "route": null,
+      "steerGoal": null,
+      "why": "look-out head, short lob"
+    },
+    {
+      "wait": 1.5,
+      "angle": 53.0,
+      "draw": 1.0,
+      "steerStart": 0,
+      "route": null,
+      "steerGoal": null,
+      "why": "rope r11: safe onto the minder on the fire escape"
+    },
+    {
+      "wait": 1.5,
+      "angle": 50.0,
+      "draw": 1.0,
+      "steerStart": 0.8,
+      "route": [
+        {
+          "X": 56.0,
+          "Y": 52.0
+        },
+        {
+          "X": 100.0,
+          "Y": 54.0
+        },
+        {
+          "X": 140.0,
+          "Y": 54.0
+        },
+        {
+          "X": 168.0,
+          "Y": 44.0
+        },
+        {
+          "X": 185.0,
+          "Y": 32.0
+        },
+        {
+          "X": 192.0,
+          "Y": 25.0
+        },
+        {
+          "X": 196.5,
+          "Y": 24.0
+        },
+        {
+          "X": 201.5,
+          "Y": 22.6
+        }
+      ],
+      "steerGoal": null,
+      "why": "high road tailwind, down through the glasshouse pane into the oil drum"
+    }
+  ]
+}

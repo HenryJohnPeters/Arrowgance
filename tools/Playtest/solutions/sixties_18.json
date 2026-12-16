@@ -1,0 +1,140 @@
+{
+  "mission": "sixties_18",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "kit": "base",
+  "note": "Under the generator tower and up through the fuel hatch onto the breaker; along the lane under the gale (first boost), over the second boost and down through the studio skylight onto the valves; then the same lane with the second boost, up the mast updraught onto the aerial coil.",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 3.5,
+      "draw": 1.0,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 10.0,
+          "Y": 23.0
+        },
+        {
+          "X": 45.0,
+          "Y": 23.0
+        },
+        {
+          "X": 60.0,
+          "Y": 12.0
+        },
+        {
+          "X": 62.0,
+          "Y": 16.0
+        },
+        {
+          "X": 64.0,
+          "Y": 20.0
+        },
+        {
+          "X": 76.0,
+          "Y": 18.0
+        },
+        {
+          "X": 77.0,
+          "Y": 17.0
+        }
+      ],
+      "steerGoal": null,
+      "why": "low dive under tower A, up through the fuel hatch onto the breaker lever"
+    },
+    {
+      "wait": 1.0,
+      "angle": 15.0,
+      "draw": 1.0,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 20.0,
+          "Y": 26.0
+        },
+        {
+          "X": 44.0,
+          "Y": 30.0
+        },
+        {
+          "X": 66.0,
+          "Y": 31.0
+        },
+        {
+          "X": 90.0,
+          "Y": 32.0
+        },
+        {
+          "X": 98.0,
+          "Y": 33.5
+        },
+        {
+          "X": 110.0,
+          "Y": 33.0
+        },
+        {
+          "X": 120.0,
+          "Y": 31.0
+        },
+        {
+          "X": 125.0,
+          "Y": 28.5
+        },
+        {
+          "X": 125.4,
+          "Y": 17.0
+        }
+      ],
+      "steerGoal": null,
+      "why": "boost at 44, hop over the boost at 98, dive through the skylight onto the valve rack"
+    },
+    {
+      "wait": 1.0,
+      "angle": 17.0,
+      "draw": 1.0,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 44.0,
+          "Y": 30.0
+        },
+        {
+          "X": 66.0,
+          "Y": 31.0
+        },
+        {
+          "X": 98.0,
+          "Y": 31.0
+        },
+        {
+          "X": 128.0,
+          "Y": 31.0
+        },
+        {
+          "X": 150.0,
+          "Y": 29.0
+        },
+        {
+          "X": 155.0,
+          "Y": 28.0
+        },
+        {
+          "X": 155.0,
+          "Y": 42.0
+        },
+        {
+          "X": 162.0,
+          "Y": 47.0
+        },
+        {
+          "X": 170.0,
+          "Y": 45.3
+        }
+      ],
+      "steerGoal": null,
+      "why": "lane at y 31 (boost at 98, focus pickups), into the updraught beside the mast, onto the aerial coil"
+    }
+  ]
+}
