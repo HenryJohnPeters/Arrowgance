@@ -226,11 +226,11 @@ namespace ArrowDynamics.Core
             tpt.N("F4:2 Bb4:3 F5:3 Eb5:1 D5:1 C5:2 D5:2 F5:2 | Bb5:16!");
             var horn = s.Add(Brass(500), 0.38, -0.25, 0.1, 0.3, 60);
             horn.Voices = 3;
-            horn.N(". :2 x:6 x:8 | x:4 x:12!");
+            horn.N(".:2 x:6 x:8 | x:4 x:12!");
             var low = s.Add(LowStrings(), 0.45, 0, 0, 0.2, 40);
-            low.N(". :2 1:6 1:8 | 1:4 1:12");
+            low.N(".:2 1:6 1:8 | 1:4 1:12");
             var timp = s.Add(Timpani(), 0.5, 0, 0, 0.2, 41);
-            timp.N(". :2 F2:6 Bb1:8 | F2:2 F2:2* Bb1:12!");
+            timp.N(".:2 F2:6 Bb1:8 | F2:2 F2:2* Bb1:12!");
             var gl = s.Add(Glock(), 0.22, 0.4, 0.3, 0.3, 84);
             gl.At(1).N("Bb5:2 D6:2 F6:2 Bb6:10");
             var cym = s.Add(new Kit(Dk.Crash), 0.25, -0.2, 0, 0.3);
@@ -258,9 +258,9 @@ namespace ArrowDynamics.Core
         private static Song StingEraComplete(int sr)
         {
             var s = OneShot(sr, 13, 96, 4, 4, 3, 2.6);
-            s.Prog("Bb Gm | Eb F | Bb");
+            s.Prog("Eb F | Bb _ _ F | Bb");
             var tpt = s.Add(Brass(850), 0.5, 0.1, 0.12, 0.35, 70);
-            tpt.N(".:6 F4:2 | Bb4:4 F5:6 Eb5:2 D5:2 C5:2 | D5:4 F5:4 Bb5:8!");
+            tpt.N(".:14 F4:2 | Bb4:4 F5:6 Eb5:2 D5:2 C5:2 | D5:4 F5:4 Bb5:8!");
             var horn = s.Add(Brass(480), 0.36, -0.3, 0.1, 0.35, 60);
             horn.Voices = 3;
             horn.N("x:8 x:8 | x:8 x:8 | x:16!");
@@ -269,7 +269,7 @@ namespace ArrowDynamics.Core
             var low = s.Add(LowStrings(), 0.45, 0, 0, 0.25, 40);
             low.N("1:8 1:8 | 1:8 1:8 | 1:16");
             var timp = s.Add(Timpani(), 0.5, 0, 0, 0.25, 41);
-            timp.N("Bb1:8 G1:8 | Eb2:4 .:4 F2:8* | Bb1:16!");
+            timp.N("Eb2:8 F2:8 | Bb1:4 .:4 F2:8* | Bb1:16!");
             var bell = s.Add(Bell(), 0.2, 0.35, 0.25, 0.4, 82);
             bell.At(2).N("Bb5:4 F6:4 Bb6:8");
             var cym = s.Add(new Kit(Dk.Crash), 0.22, -0.2, 0, 0.3);

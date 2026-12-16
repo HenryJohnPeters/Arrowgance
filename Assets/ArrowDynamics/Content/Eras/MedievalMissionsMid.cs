@@ -302,5 +302,216 @@ namespace ArrowDynamics.Content
             m.Optional(OptKind.NoCivilianHarm).Optional(OptKind.SpareGuards);
             return m.Build();
         }
+
+        /// <summary>
+        /// Mission 12 — a stone castle under siege. Burn the two timber hoardings and the gate. The gate
+        /// hides behind a lowered portcullis: dive down the murder hole, or lob into the bailey and come
+        /// back through the inner arch. A headwind blows over the battlements.
+        /// </summary>
+        public static MissionDef SiegeMentality()
+        {
+            var m = new MissionBuilder("Siege Mentality", MissionType.Siege)
+                .Summary("Pemberton's levies have sat outside Castle Mortlake for a month. Burn its hoardings and its gate so they can go home.")
+                .Size(150, 50).Archer(14, 10).Quiver(5).Time(TimeOfDay.Day)
+                .Brief("client", "My levies have been outside Mortlake since Lady Day. They have eaten the siege rations and most of the siege engine.")
+                .Brief("hero", "The engine's still there. Nobody to work it.")
+                .Brief("client", "The engineer went home. Lady Mortlake has hung timber galleries on her towers and dropped her portcullis. She calls it a lock-in.")
+                .Brief("hero", "Two hoardings and a gate. The wind comes off the battlements and the gate is behind iron. There is a hole in the gatehouse roof for pouring things on visitors.")
+                .Outro("hero", "The hoardings went up and the gate came down. Lady Mortlake has surrendered to Pemberton and asked who Blackthorne should send the bill to.")
+                .Hint("Light arrows at the camp torch. The wind over the walls pushes back. The gate: down the murder hole, or round through the bailey.");
+
+            m.Ground(-10, 10, 34, 10, 40, 6, 56, 6, 56, 1, 67.6f, 1, 67.6f, 6, 160, 6);
+            m.Water(56, 1, 67.6f, 4.5f);
+            m.Platform(Mat.Wood, 55.6f, 68, 6, 0.5f);                      // the bridge over the moat
+
+            // Pemberton's camp: a torch on a pole, and the abandoned catapult.
+            m.Block(Mat.Wood, 19.8f, 10, 20.2f, 12.6f);
+            m.Prop("torch", 20, 12.6f);
+            var arm = m.Catapult(30, 10, true, out var shot);
+            m.Lever(32.6f, 10).Does(arm, Verb.Release);
+
+            // Gatehouse: portcullis down, murder hole, the defenders' oil, and the gate.
+            m.Block(Mat.Stone, 68, 11, 71.4f, 22);
+            m.Block(Mat.Stone, 73.4f, 11, 78, 22);
+            m.Block(Mat.Stone, 68, 22, 68.8f, 23.2f);
+            m.Prop("portcullis", 69.7f, 6);
+            m.Prop("cauldron", 72.4f, 6);
+            m.Prop("gate", 75.4f, 6).Hp(60);
+            m.Box(Mat.Wood, 75.7f, 22, 4.6f, 2.6f).Static().Flammable().Hp(45).Objective();
+            m.Prop("powder_keg", 76.6f, 24.6f);
+            m.Guard("med_archer", 70, 22).Bark("Lady says it's a lock-in. Nobody in, nobody out, nobody paid.");
+
+            // The bailey.
+            m.Guard("med_guard", 90, 6).Patrol(82, 98);
+            m.Guard("med_knight", 100.5f, 6).Sentry();
+            m.Civilian("med_peasant", 94, 6).Busy().Bark("I just do the stables. Nobody besieges the stables.");
+            m.Prop("hay_bale", 85.6f, 6);
+            m.Prop("hay_bale", 85.6f, 7);
+            m.Prop("barrel", 87.4f, 6);
+            m.Prop("torch", 103.6f, 9.6f);
+
+            // The keep, with the second hoarding and the second keg.
+            m.Block(Mat.Stone, 104, 6, 112, 24);
+            m.Box(Mat.Wood, 108, 24, 9, 2.6f).Static().Flammable().Hp(45).Objective();
+            m.Prop("powder_keg", 109.6f, 26.6f);
+            m.Guard("med_archer", 106, 26.6f);
+
+            // The wind off the battlements.
+            m.Wind(62, 23, 124, 36, -8, 0);
+
+            m.Focus(40, 18).Boost(46, 28);
+            m.Coins(52, 26, 66, 30, 3);                                    // up over the gatehouse
+            m.Coins(72.4f, 30, 72.4f, 23.5f, 3);                           // straight down the murder hole
+            m.Focus(88, 18).Coins(84, 14, 80, 9, 3);                       // or round through the bailey
+            m.Relic(72.4f, 16);                                            // halfway down the murder hole
+
+            m.Decor("tent", 8, 10, 1f, -2).Decor("banner", 24, 10, 1f, -1).Decor("cart", 38, 8.6f, 1f, -2).Decor("castle_window", 108, 15, 1f, 1)
+             .Decor("banner", 75, 13.5f, 1f, 1).Decor("shield_wall", 69.4f, 16, 1f, 1).Decor("well", 96, 6, 0.9f, -1).Decor("oak_tree", 124, 6, 1.2f, -2)
+             .Decor("oak_tree", 140, 6, 1.1f, -2).Decor("grass_tuft", 46, 6).Decor("rope_coil", 26, 10).Decor("bush", 118, 6);
+            m.Wildlife("crow", 108, 30, 4).Wildlife("chicken", 90, 6, 3).Wildlife("rabbit", 44, 6, 2);
+
+            m.Optional(OptKind.StandardOnly).Optional(OptKind.SpareGuards);
+            return m.Build();
+        }
+
+        /// <summary>
+        /// Mission 13 — Blackthorne's engineers are building a siege tower for Pemberton's walls.
+        /// Destroy the ram underneath and the fighting deck on top: light the hay off the forge, or
+        /// blow the powder by the ram and drop the crane's stone on the deck.
+        /// </summary>
+        public static MissionDef PlanningPermission()
+        {
+            var m = new MissionBuilder("Planning Permission", MissionType.Sabotage)
+                .Summary("Blackthorne's engineers are building a siege tower with Pemberton's name on it. The ram and the top deck must go.")
+                .Size(180, 52).Archer(12, 14).Quiver(4).Time(TimeOfDay.Dusk)
+                .Brief("client", "Master Nevill is building a siege tower in Nettle Bottom. He is under N. The tower, I am reliably told, is for me.")
+                .Brief("hero", "Whose money?")
+                .Brief("client", "Blackthorne's. Nevill could not afford the nails. Burn the ram and the fighting deck and the rest is firewood.")
+                .Brief("hero", "A palisade, a forge under a shed, hay at the foot of the tower and a crane with a stone on it. They've done half my work.")
+                .Outro("hero", "Nevill's tower is a pile of warm timber. He has written to Blackthorne for more nails. I gather the reply was short.")
+                .Hint("The forge torch is under the shed roof: come over the palisade and drop in low. The powder sits beside the ram.");
+
+            m.Ground(-10, 14, 24, 14, 30, 6, 58, 6, 64, 8, 190, 8);
+
+            // Palisade and the forge shed.
+            m.Block(Mat.Wood, 66.6f, 8, 67.4f, 15);
+            m.Block(Mat.Wood, 72, 12, 82, 12.6f);
+            m.Backdrop(Mat.Wood, 72, 8, 72, 12, 72.4f, 12, 72.4f, 8);
+            m.Backdrop(Mat.Wood, 81.6f, 8, 81.6f, 12, 82, 12, 82, 8);
+            m.Prop("torch", 77, 8);
+            m.Guard("med_noble", 79.5f, 8).Bark("Mind the tower! It's on account!");
+
+            // The tower: three floors on uprights, the ram beneath, hay at its foot.
+            var deck = Tower(m, 92, 8, 6, 3);
+            m.Box(Mat.Wood, 92, 8, 4.4f, 0.9f).Hp(40).Flammable().Objective();
+            m.Prop("siege_tower_wall", 89.8f, deck[0]);
+            m.Prop("siege_tower_wall", 89.8f, deck[1]);
+            m.Prop("siege_tower_wall", 89.8f, deck[2]).Hp(30).Objective();
+            m.Prop("hay_bale", 87.4f, 8);
+            m.Prop("powder_keg", 95.8f, 8);
+            m.Prop("powder_keg", 96.8f, 8);
+            m.Guard("med_archer", 93, deck[2]).Bark("It's not finished! You can't attack it if it's not finished!");
+
+            // The crane, with a block of ashlar slung over the fighting deck.
+            m.Block(Mat.Wood, 101.6f, 8, 102.4f, 30);
+            m.Block(Mat.Wood, 88, 30, 104, 30.6f);
+            m.Hang("stone_block", 89.8f, 30, 2);
+
+            // The carpenters, a safe distance down the yard.
+            m.Civilian("med_peasant", 112, 8).Busy().Bark("We're on day rates. We don't care whose tower it is.");
+            m.Civilian("med_peasant", 118, 8).Busy();
+            m.Guard("med_guard", 130, 8).Patrol(122, 140);
+            m.Prop("plank", 113.5f, 8);
+            m.Prop("plank", 113.5f, 8.3f);
+            m.Prop("beam", 120.5f, 8);
+            m.Prop("crate", 124, 8);
+            m.Prop("crate", 125.1f, 8);
+
+            m.Focus(36, 20).Boost(42, 26);
+            m.Coins(56, 22, 68, 17, 4);                                    // over the palisade
+            m.Coins(71, 10.5f, 80, 9, 3);                                  // under the shed roof, through the torch
+            m.Focus(84, 24).Coins(87, 28, 91, 28, 2);                      // up to the crane rope
+            m.Relic(73.2f, 9.6f);                                          // in the corner of the forge shed
+
+            m.Decor("tent", 140, 8, 1.1f, -2).Decor("tent", 152, 8, 1f, -2).Decor("banner", 146, 11, 1f, -1).Decor("cart", 106, 8, 1f, -1)
+             .Decor("rope_coil", 100.6f, 8).Decor("oak_tree", 18, 14, 1.1f, -2).Decor("oak_tree", 166, 8, 1.2f, -2).Decor("bush", 48, 6)
+             .Decor("grass_tuft", 60, 7).Decor("rock_small", 36, 6).Decor("shield_wall", 66, 10, 0.9f, 1).Decor("bones", 132, 8);
+            m.Wildlife("crow", 96, 32, 4).Wildlife("rabbit", 44, 6, 2).Wildlife("chicken", 150, 8, 3);
+
+            m.Optional(OptKind.ArrowsAtMost, 2).Optional(OptKind.NoCivilianHarm);
+            return m.Build();
+        }
+
+        /// <summary>
+        /// Mission 14 — two boars in Oxley Chase at night. The first crosses a pit trap (lever under
+        /// a stone shelf) beneath a slung log; the second runs a ravine with a pile of logs held on the
+        /// slope by one stake, under a footbridge that is losing its stones.
+        /// </summary>
+        public static MissionDef GoingWholeHog()
+        {
+            var m = new MissionBuilder("Going Whole Hog", MissionType.Hunt)
+                .Summary("Lord Oxley hunts his two prize boars at dawn. Pemberton would like them dead by midnight, and not by Oxley.")
+                .Size(210, 52).Archer(10, 16).Quiver(6).Time(TimeOfDay.Night)
+                .Brief("client", "Oxley is under O. He is hunting tomorrow with Blackthorne as his guest. His two prize boars are the entertainment.")
+                .Brief("hero", "And you'd like the entertainment cancelled.")
+                .Brief("client", "I would like Oxley to spend a long morning making conversation with Blackthorne. That will do more damage than you could.")
+                .Brief("hero", "His foresters have dug a pit, slung a log and stacked timber on the ravine side. It's a well-kept chase. Pity.")
+                .Outro("hero", "Two boars, no hunt. Oxley's beaters were very decent about it. One asked if I'd seen his pig. I said I had.")
+                .Hint("The pit lever hides under the stone shelf by the far oak. The log pile on the ravine slope stands on a single stake.");
+
+            m.Ground(-10, 16, 24, 16, 30, 10, 57, 10, 57, 5, 62, 5, 62, 10, 92, 10, 96, 14, 100, 14, 120, 4, 150, 4, 158, 12, 220, 12);
+
+            // Two great oaks over the clearing: their crowns keep lobs off.
+            m.Block(Mat.Wood, 44, 10, 46, 21.5f);
+            m.Solid(Mat.Wood, 36, 21, 40, 24.5f, 52, 26, 60, 24, 62, 21);
+            m.Block(Mat.Wood, 84, 10, 86, 21.5f);
+            m.Solid(Mat.Wood, 70, 21, 74, 24.5f, 86, 26, 94, 24, 92, 21);
+
+            // The pit trap, latched shut, and its lever under a shelf of rock by the far oak.
+            m.Prop("spikes", 58.4f, 5);
+            m.Prop("spikes", 60.6f, 5);
+            var pit = m.Trapdoor(57, 62, 10);
+            m.Block(Mat.Stone, 76, 12.8f, 83.4f, 14);
+            m.Lever(80.6f, 10).Does(pit, Verb.Release);
+            // The slung log under the first oak.
+            m.HangBox(Mat.Wood, 52, 21, 4.6f, 4, 0.9f).Heavy().Density(3f).Flammable();
+
+            m.Target("med_boar", 68, 10).Patrol(50, 78).Bark("HRRNNK.");
+
+            // The ravine: a log pile on a stake up the near slope, a footbridge shedding stones over the floor.
+            m.Box(Mat.Wood, 106, 10.6f, 0.4f, 2.4f).Static().Hp(10).Flammable();
+            m.Ball(Mat.Wood, 104.9f, 11.75f, 0.6f).Heavy().Density(2.5f).Flammable();
+            m.Ball(Mat.Wood, 103.6f, 12.4f, 0.6f).Heavy().Density(2.5f).Flammable();
+            m.Ball(Mat.Wood, 102.3f, 13.05f, 0.6f).Heavy().Density(2.5f).Flammable();
+            m.Block(Mat.Stone, 127, 13, 143, 14);
+            m.Backdrop(Mat.Stone, 127, 4, 127, 13, 128.4f, 13, 128.4f, 4);
+            m.Backdrop(Mat.Stone, 141.6f, 4, 141.6f, 13, 143, 13, 143, 4);
+            m.Prop("stone_block", 132, 11.8f).Precarious();
+            m.Prop("stone_block", 138, 11.8f).Precarious();
+            m.Prop("torch", 127.7f, 14);
+
+            m.Target("med_boar", 134, 4).Patrol(122, 146).Bark("SNRRK.");
+
+            // Oxley's beaters, watching from the far rim, and his huntsman.
+            m.Guard("med_archer", 162, 12).Bark("That's his lordship's pig! That's his lordship's other pig!");
+            m.Civilian("med_peasant", 167, 12).Busy();
+            m.Civilian("med_peasant", 170.5f, 12);
+            m.Civilian("med_monk", 174, 12).Sit().Bark("I'm only here for the blessing of the hounds.");
+            m.Prop("torch", 165, 12);
+
+            m.Focus(34, 20).Coins(38, 17, 54, 14.5f, 4);                   // under the first crown
+            m.Coins(64, 30, 66, 23, 3).Boost(66, 32);                      // down through the gap in the crowns
+            m.Focus(98, 22).Boost(104, 25).Coins(112, 18, 126, 9, 4);      // over the rim, into the ravine
+            m.Focus(150, 20);
+            m.Relic(59.5f, 7.2f);                                          // down the pit, once it has opened
+
+            m.Decor("oak_tree", 16, 16, 1.2f, -2).Decor("oak_tree", 110, 15, 1.3f, -2).Decor("oak_tree", 186, 12, 1.2f, -2).Decor("oak_tree", 202, 12, 1.1f, -2)
+             .Decor("bush", 28, 11.5f).Decor("bush", 96, 14).Decor("bones", 66, 10).Decor("bones", 140, 4).Decor("rock_small", 118, 4.6f)
+             .Decor("grass_tuft", 74, 10).Decor("rope_coil", 49, 10).Decor("cart", 180, 12, 1f, -1).Decor("tent", 194, 12, 1f, -2);
+            m.Wildlife("crow", 50, 28, 3).Wildlife("rabbit", 90, 10, 2).Wildlife("crow", 150, 16, 2).Wildlife("rabbit", 160, 12, 1);
+
+            m.Optional(OptKind.EnvironmentKills, 2).Optional(OptKind.NoCivilianHarm);
+            return m.Build();
+        }
     }
 }

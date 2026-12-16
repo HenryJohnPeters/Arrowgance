@@ -259,6 +259,7 @@ namespace ArrowDynamics.Game
                         Vector2 exit = beam.partner.Centre + new Vector2(0f, Mathf.Clamp(offset.y, -1.2f, 1.2f)) + dir * 1.1f;
                         flight.pos = exit.C();
                         _trail.Clear();
+                        level.RefreshStreaming();
                         Place();
                         return;
                     }

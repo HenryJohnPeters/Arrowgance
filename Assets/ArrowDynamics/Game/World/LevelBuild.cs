@@ -341,6 +341,20 @@ namespace ArrowDynamics.Game
             _streamed.Add(new Streamed { go = go, x = x, half = half, on = true });
         }
 
+        /// <summary>Re-evaluates streaming and culling immediately (after a teleport, say).</summary>
+        public void RefreshStreaming() => UpdateStreaming(true);
+
+        private bool NearActor(Vector2 pos, float extent)
+        {
+            for (int i = 0; i < actors.Count; i++)
+            {
+                var a = actors[i];
+                if (a == null || !a.Alive) continue;
+                if ((a.Position - pos).sqrMagnitude < (extent + 4f) * (extent + 4f)) return true;
+            }
+            return false;
+        }
+
         private void UpdateStreaming(bool force = false)
         {
             _streamTimer -= Time.unscaledDeltaTime;
@@ -376,7 +390,8 @@ namespace ArrowDynamics.Game
                 Vector2 pos = p.transform.position;
                 for (int k = 0; k < _interest.Count && !close; k++) close = (pos - _interest[k]).sqrMagnitude < near * near;
                 if (close) { if (!p.rb.simulated) p.rb.simulated = true; }
-                else if (p.rb.simulated && p.rb.IsSleeping() && !p.burning) p.rb.simulated = false;
+                // Never cull anything a character might be standing on or leaning against.
+                else if (p.rb.simulated && p.rb.IsSleeping() && !p.burning && !NearActor(pos, p.Extent)) p.rb.simulated = false;
             }
         }
     }

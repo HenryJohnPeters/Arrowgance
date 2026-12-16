@@ -26,6 +26,9 @@ namespace ArrowDynamics.Content
             RunOfTheMill(),
             GallowsHumour(),
             ListsAndGrievances(),
+            SiegeMentality(),
+            PlanningPermission(),
+            GoingWholeHog(),
         };
 
         /// <summary>

@@ -232,7 +232,12 @@ namespace ArrowDynamics.Game
             }
             atlas.Apply(false, true);
             AtlasTextures.Add(atlas);
-            foreach (var t in sources) { Textures.Remove(names[sources.IndexOf(t)]); Resources.UnloadAsset(t); }
+            // Sprites already cut from the standalone copies (menus) would be left pointing at an
+            // unloaded texture: drop them so they are rebuilt from the atlas on next use.
+            var stale = new List<string>();
+            foreach (var kv in Sprites) if (kv.Value != null && sources.Contains(kv.Value.texture)) stale.Add(kv.Key);
+            foreach (string k in stale) { Object.Destroy(Sprites[k]); Sprites.Remove(k); }
+            for (int i = 0; i < sources.Count; i++) { Textures.Remove(names[i]); Resources.UnloadAsset(sources[i]); }
         }
 
         private static void ReleaseAtlases()

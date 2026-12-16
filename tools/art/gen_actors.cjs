@@ -6,6 +6,11 @@
 // plus contact sheets (raw sheets and rig-assembled previews) into the scratch directory.
 // Layouts and anchors: docs/ART_PIPELINE.md. Config-driven: see actors_cast.cjs / actors_quadruped.cjs.
 const path = require('node:path');
+// Byte-stable output: lib.cjs reuses one Chromium page, and Chromium's partial raster (re-rastering only
+// the dirty rect) occasionally shifts anti-aliasing on thick curved strokes by a few pixels between runs.
+// Forcing full raster makes every run identical. This only adds a flag to lib.cjs's own launch.
+{ const { chromium } = require('playwright'), launch = chromium.launch.bind(chromium);
+  chromium.launch = (o = {}) => launch({ ...o, args: [...(o.args || []), '--disable-partial-raster'] }); }
 const fs = require('node:fs');
 const L = require('./lib.cjs');
 const A = require('./actors_lib.cjs');

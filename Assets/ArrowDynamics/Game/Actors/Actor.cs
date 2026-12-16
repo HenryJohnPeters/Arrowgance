@@ -664,6 +664,8 @@ namespace ArrowDynamics.Game
             if (!Alive || _ragdolled) return;
             var piece = c.collider.GetComponentInParent<Piece>();
             if (piece == null || piece.rb == null) return;
+            // Whatever we are standing on or riding is not attacking us.
+            if (piece.rb == _ground || (def.on != null && piece.def.id == def.on)) return;
             float speed = c.relativeVelocity.magnitude;
             Vector2 point = c.contactCount > 0 ? c.GetContact(0).point : (Vector2)Centre;
             Cause pc = piece.CurrentCause;

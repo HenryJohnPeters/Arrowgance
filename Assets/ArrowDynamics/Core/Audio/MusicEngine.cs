@@ -133,6 +133,8 @@ namespace ArrowDynamics.Core
         public readonly Inst Inst;
         public double Pan, Gain = 0.5, Echo, Verb, WidthMs, Strum, Legato = 1.0, Humanize = -1;
         public int Center = 60, Voices = 4;
+        /// <summary>Semitones added to every note this part writes (for doublings).</summary>
+        public int Shift;
         public readonly List<MNote> Notes = new List<MNote>();
         private double _cursor;
         private int[] _prevVoicing;
@@ -235,6 +237,7 @@ namespace ArrowDynamics.Core
 
         private void Emit(int midi, double len, float vel, float bend, bool roll, double offset)
         {
+            midi += Shift;
             if (!roll) { Add(_cursor, len, midi, vel, offset, bend); return; }
             int n = Math.Max(1, (int)Math.Round(len * 2));
             for (int i = 0; i < n; i++)

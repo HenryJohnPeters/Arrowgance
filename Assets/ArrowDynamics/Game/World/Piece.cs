@@ -236,7 +236,7 @@ namespace ArrowDynamics.Game
 
         public void Wake()
         {
-            if (rb != null && rb.bodyType == RigidbodyType2D.Dynamic) rb.WakeUp();
+            if (rb != null && rb.bodyType == RigidbodyType2D.Dynamic) { rb.simulated = true; rb.WakeUp(); }
         }
 
         /// <summary>Precarious pieces let go and fall.</summary>

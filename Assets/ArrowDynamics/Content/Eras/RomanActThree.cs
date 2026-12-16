@@ -176,7 +176,7 @@ namespace ArrowDynamics.Content
         {
             var m = new MissionBuilder("Return to Sender", MissionType.Ambush)
                 .Summary("The Champion's secretary walks to Capua with eleven letters in Cautus's hand. He is not to arrive.")
-                .Size(250, 56).Archer(8, 20).Quiver(5).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
+                .Size(200, 56).Archer(8, 30).Quiver(5).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
                 .Brief("client", "The Champion's secretary leaves for Capua at dawn with eleven letters in my hand. I did not write them. The hand, I concede, is mine.")
                 .Brief("hero", "On foot, down the Appian Way, between two shields.")
                 .Brief("client", "He must not arrive. The letters must not arrive. Nothing must happen that anyone could describe as an ambush.")
@@ -185,52 +185,51 @@ namespace ArrowDynamics.Content
                 .Outro("client", "I have had my seal recut. Purely as a precaution. And my cook replaced. And my locks.")
                 .Hint("He walks steadily and runs once alarmed. Let him reach the trap before you spring it. The cutting is roofed: steer under it.");
 
-            m.Ground(-10, 20, 16, 20, 22, 8, 146, 8, 146, 1, 172, 1, 172, 8, 260, 8);
-            m.Water(146, 1, 172, 3.6f);
+            m.Ground(-10, 30, 16, 30, 24, 8, 112, 8, 112, 1, 132, 1, 132, 8, 210, 8);
+            m.Water(112, 1, 132, 3.6f);
 
             // The secretary and his escort, walking for the post-house at the far end.
-            m.Target("rom_senator", 40, 8).March(245, 4, 1.3f).Bark("I'm a secretary. I just carry things.");
-            m.Guard("rom_legionary", 35, 8).March(245, 4, 1.3f).Shield();
-            m.Guard("rom_legionary", 46, 8).March(245, 4, 1.3f).Shield().Bark("Keep up, scribbler.");
+            m.Target("rom_senator", 34, 8).March(190, 4, 1.3f).Bark("I'm a secretary. I just carry things.");
+            m.Guard("rom_legionary", 29, 8).March(190, 4, 1.3f).Shield();
+            m.Guard("rom_legionary", 40, 8).March(190, 4, 1.3f).Shield().Bark("Keep up, scribbler.");
 
             // A tomb arch over the road with a bronze of the deceased teetering on its cornice.
-            m.Backdrop(Mat.Stone, 56, 8, 56, 13, 57.5f, 13, 57.5f, 8);
-            m.Backdrop(Mat.Stone, 64.5f, 8, 64.5f, 13, 66, 13, 66, 8);
-            m.Block(Mat.Stone, 56, 13, 66, 14.5f);
-            RomanKit.LooseBronze(m, 66, 14.5f, 1);
-            m.Civilian("rom_citizen", 52, 8).Sit().Bark("I'm visiting my uncle. He's in the wall.");
+            m.Backdrop(Mat.Stone, 44, 8, 44, 13, 45.5f, 13, 45.5f, 8);
+            m.Backdrop(Mat.Stone, 52.5f, 8, 52.5f, 13, 54, 13, 54, 8);
+            m.Block(Mat.Stone, 44, 13, 54, 14.5f);
+            RomanKit.LooseBronze(m, 54, 14.5f, 1);
+            m.Civilian("rom_citizen", 48, 14.5f).Sit().Bark("I'm visiting my uncle. He's in the wall.");
 
             // The cutting: a roofed stretch of road with a loose block in its ceiling.
-            m.Solid(Mat.Stone, 96, 12, 96, 16, 104, 24, 116, 24, 124, 16, 124, 12);
-            m.Prop("stone_block", 110, 10.8f).Precarious();
-            m.Prop("torch", 98, 10.4f);
+            m.Solid(Mat.Stone, 76, 12, 76, 16, 84, 24, 92, 24, 100, 16, 100, 12);
+            m.Prop("stone_block", 88, 10.8f).Precarious();
+            m.Prop("torch", 78, 10.4f);
 
             // The rope bridge over the stream, slung from two posts.
-            PostBridge(m, 146, 172, 8, 8, 13.5f);
-            m.Decor("rope_coil", 143.5f, 8);
+            PostBridge(m, 112, 132, 8, 7, 13.5f);
 
-            // The post-house: a portico roof with a lamp-oil amphora hung under it, a lookout on top.
-            m.Backdrop(Mat.Stone, 198, 8, 198, 12, 199, 12, 199, 8);
-            m.Backdrop(Mat.Stone, 214, 8, 214, 12, 215, 12, 215, 8);
-            m.Backdrop(Mat.Stone, 230, 8, 230, 12, 231, 12, 231, 8);
-            m.Block(Mat.Stone, 196, 12, 233, 13);
-            m.Hang("oil_amphora", 210, 12, 0.6f);
-            m.Hang("oil_amphora", 222, 12, 0.6f);
-            m.Guard("rom_auxiliary", 212, 13).Bark("Rider from the city! No. Walker.");
-            m.Civilian("rom_citizen", 240, 8).Sit().Bark("Horses are extra.");
+            // The post-house: a portico roof with lamp-oil amphorae hung under it, a lookout on top.
+            m.Backdrop(Mat.Stone, 152, 8, 152, 12, 153, 12, 153, 8);
+            m.Backdrop(Mat.Stone, 164, 8, 164, 12, 165, 12, 165, 8);
+            m.Backdrop(Mat.Stone, 176, 8, 176, 12, 177, 12, 177, 8);
+            m.Block(Mat.Stone, 150, 12, 179, 13);
+            m.Hang("oil_amphora", 158, 12, 0.6f);
+            m.Hang("oil_amphora", 170, 12, 0.6f);
+            m.Guard("rom_auxiliary", 165, 13).Bark("Rider from the city! No. Walker.");
+            m.Civilian("rom_citizen", 198, 8).Sit().Bark("Horses are extra.");
 
-            m.Focus(90, 18);
-            m.Focus(104, 10);
-            m.Boost(52, 30);
-            m.Focus(160, 18);
-            m.Coins(126, 14, 142, 11, 4);
-            m.Coins(180, 18, 194, 11, 4);
-            m.Relic(159, 5.2f);
+            m.Boost(51, 52.5f);
+            m.Focus(70, 18);
+            m.Focus(80, 10);
+            m.Focus(122, 20);
+            m.Coins(102, 14, 110, 11, 3);
+            m.Coins(138, 16, 148, 11, 3);
+            m.Relic(122, 5.2f);
 
-            m.Decor("cypress", 30, 8, 1.2f, -2).Decor("cypress", 76, 8, 1.2f, -2).Decor("cypress", 86, 8, 1f, -2).Decor("cypress", 180, 8, 1.2f, -2)
-             .Decor("bust", 61, 14.5f).Decor("arch", 4, 20, 0.8f, -2).Decor("market_cart", 236, 8, 1f, -1).Decor("eagle_standard", 204, 8)
-             .Decor("torch_stand", 192, 8).Decor("rock_small", 130, 8).Decor("bush", 136, 8).Decor("grass_tuft", 70, 8);
-            m.Wildlife("dove", 61, 16, 2).Wildlife("goat", 132, 8, 3).Wildlife("dove", 220, 14, 3);
+            m.Decor("cypress", 20, 8, 1.2f, -2).Decor("cypress", 62, 8, 1.2f, -2).Decor("cypress", 70, 8, 1f, -2).Decor("cypress", 140, 8, 1.2f, -2)
+             .Decor("bust", 49.5f, 14.5f).Decor("arch", 4, 30, 0.8f, -2).Decor("market_cart", 192, 8, 1f, -1).Decor("eagle_standard", 156, 8)
+             .Decor("torch_stand", 146, 8).Decor("rock_small", 104, 8).Decor("rope_coil", 109.5f, 8).Decor("grass_tuft", 58, 8).Decor("vine_trellis", 185, 8, 1f, -2);
+            m.Wildlife("dove", 49, 18, 2).Wildlife("goat", 104, 8, 3).Wildlife("dove", 168, 15, 3);
 
             m.Optional(OptKind.EnvironmentKills, 1).Optional(OptKind.SpareGuards);
             return m.Build();

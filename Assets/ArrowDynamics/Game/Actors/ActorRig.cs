@@ -101,12 +101,13 @@ namespace ArrowDynamics.Game
             Sprite Cell(int x, int y, int w, int h, float px, float py) => SpriteBank.Cell(path, x, y, w, h, px, py, P, 512, 256);
 
             // Draw order back to front: far arm, far leg, torso, head, near leg, near arm.
-            armFarU = Add("armFarU", body, new Vector2(0.03f, 0.44f), Cell(320, 0, 64, 64, 32, 14), -4, 0.76f, 0.5f, new Vector2(0.14f, 0.32f), new Vector2(0f, -0.15f), 0f);
+            // Sorting is by order, not hierarchy, so the torso can be built first and both arms hang off it.
+            torso = Add("torso", body, Vector2.zero, Cell(192, 0, 128, 128, 64, 82), 0, 1f, 3f, new Vector2(0.42f, 0.54f), new Vector2(0f, 0.26f), 0f);
+            torso.isTorso = true;
+            armFarU = Add("armFarU", torso.t, new Vector2(0.03f, 0.44f), Cell(320, 0, 64, 64, 32, 14), -4, 0.76f, 0.5f, new Vector2(0.14f, 0.32f), new Vector2(0f, -0.15f), 0f);
             armFarL = Add("armFarL", armFarU.t, new Vector2(0f, -0.30f), Cell(384, 0, 64, 64, 32, 12), -5, 0.76f, 0.4f, new Vector2(0.13f, 0.32f), new Vector2(0f, -0.15f), 130f);
             legFarU = Add("legFarU", body, new Vector2(0.04f, 0f), Cell(320, 64, 64, 64, 32, 12), -3, 0.76f, 0.9f, new Vector2(0.17f, 0.4f), new Vector2(0f, -0.19f), 100f);
             legFarL = Add("legFarL", legFarU.t, new Vector2(0f, -0.38f), Cell(384, 64, 64, 64, 22, 10), -3, 0.76f, 0.7f, new Vector2(0.16f, 0.4f), new Vector2(0f, -0.2f), 130f);
-            torso = Add("torso", body, Vector2.zero, Cell(192, 0, 128, 128, 64, 82), 0, 1f, 3f, new Vector2(0.42f, 0.54f), new Vector2(0f, 0.26f), 0f);
-            torso.isTorso = true;
             head = Add("head", torso.t, new Vector2(0f, 0.52f), Cell(0, 0, 192, 192, 96, 150), 2, 1f, 1f, new Vector2(0.5f, 0.5f), new Vector2(0f, 0.27f), 45f);
             head.isHead = true;
             legNearU = Add("legNearU", body, new Vector2(-0.04f, 0f), Cell(320, 64, 64, 64, 32, 12), 1, 1f, 0.9f, new Vector2(0.17f, 0.4f), new Vector2(0f, -0.19f), 100f);
@@ -270,6 +271,8 @@ namespace ArrowDynamics.Game
                     bU = 90f + aimAngle; bL = 0f;
                     aU = 90f + aimAngle - 18f - draw * 20f; aL = 30f + draw * 105f;
                     lean = Mathf.Clamp(-aimAngle * 0.12f, -8f, 8f) + draw * 3f; headTilt = aimAngle * 0.25f;
+                    // Arms ride the torso, so take its lean back out: the bow must point where the arrow will go.
+                    bU -= lean; aU -= lean;
                     lU = -10f; mU = 14f;
                     break;
                 default:
