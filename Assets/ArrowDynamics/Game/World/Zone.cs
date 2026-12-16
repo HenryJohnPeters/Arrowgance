@@ -278,7 +278,12 @@ namespace ArrowDynamics.Game
             bool dynamic = rb.bodyType == RigidbodyType2D.Dynamic;
 
             var actor = other.GetComponentInParent<Actor>();
+            // A knocked-down actor's bones live under the ragdoll root, not the actor: find it through the relay.
+            if (actor == null) { var relay = other.GetComponent<RagdollRelay>(); if (relay != null) actor = relay.actor; }
             var piece = actor == null ? other.GetComponentInParent<Piece>() : null;
+            // Every hitbox and every bone reports its own stay: hurt each actor once per physics step.
+            bool hurt = false;
+            if (actor != null && (!_touched.TryGetValue(actor, out float last) || last != Time.fixedTime)) { _touched[actor] = Time.fixedTime; hurt = true; }
 
             switch (def.kind)
             {
@@ -288,7 +293,7 @@ namespace ArrowDynamics.Game
 
                 case ZoneKind.Water:
                     if (piece != null && piece.burning) piece.Extinguish();
-                    if (actor != null)
+                    if (hurt)
                     {
                         actor.Extinguish();
                         if (actor.Alive && def.size.y >= 1.5f && actor.Position.y + 0.9f < _rect.yMax)
@@ -313,7 +318,7 @@ namespace ArrowDynamics.Game
                     break;
 
                 case ZoneKind.Lava:
-                    if (actor != null) actor.Damage(new Hit { amount = 999f, kind = DamageKind.Fire, cause = actor.LastCause, point = actor.Position, dir = Vector2.up });
+                    if (actor != null) { if (hurt) actor.Damage(new Hit { amount = 999f, kind = DamageKind.Fire, cause = actor.LastCause, point = actor.Position, dir = Vector2.up }); }
                     else if (piece != null)
                     {
                         if (piece.Has(PieceFlags.Flammable)) piece.Ignite(piece.CurrentCause);
@@ -324,13 +329,13 @@ namespace ArrowDynamics.Game
 
                 case ZoneKind.Laser:
                 case ZoneKind.Electric:
-                    if (actor != null) actor.Damage(new Hit { amount = 60f * dt * 10f, kind = DamageKind.Shock, cause = actor.LastCause.IsPlayer ? actor.LastCause : level.ZoneCause(this), point = actor.Position + Vector2.up, dir = Vector2.up });
+                    if (actor != null) { if (hurt) actor.Damage(new Hit { amount = 60f * dt * 10f, kind = DamageKind.Shock, cause = actor.LastCause.IsPlayer ? actor.LastCause : level.ZoneCause(this), point = actor.Position + Vector2.up, dir = Vector2.up }); }
                     else if (piece != null && (piece.Has(PieceFlags.Explosive) || piece.Has(PieceFlags.Fragile)))
                         piece.Damage(new Hit { amount = 10f, kind = DamageKind.Shock, cause = piece.CurrentCause.IsPlayer ? piece.CurrentCause : level.ZoneCause(this), point = piece.Position, dir = Vector2.up });
                     break;
 
                 case ZoneKind.Fire:
-                    if (actor != null) actor.Damage(new Hit { amount = 30f * dt, kind = DamageKind.Fire, cause = actor.LastCause.IsPlayer ? actor.LastCause : level.ZoneCause(this), point = actor.Position, dir = Vector2.up });
+                    if (actor != null) { if (hurt) actor.Damage(new Hit { amount = 30f * dt, kind = DamageKind.Fire, cause = actor.LastCause.IsPlayer ? actor.LastCause : level.ZoneCause(this), point = actor.Position, dir = Vector2.up }); }
                     else if (piece != null)
                     {
                         if (piece.Has(PieceFlags.Flammable)) piece.Ignite(piece.CurrentCause.IsPlayer ? piece.CurrentCause : level.ZoneCause(this));
@@ -352,9 +357,12 @@ namespace ArrowDynamics.Game
             }
         }
 
+        private readonly System.Collections.Generic.Dictionary<Actor, float> _touched = new System.Collections.Generic.Dictionary<Actor, float>();
+
         private void FixedUpdate()
         {
             if (_hum > 0f) _hum -= Time.fixedDeltaTime;
+            if (_touched.Count > 32) _touched.Clear();
         }
 
         public void Actuate(Verb verb, Cause cause)

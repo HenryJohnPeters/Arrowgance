@@ -12,7 +12,7 @@ namespace ArrowDynamics.Playtest
 {
     public static class Program
     {
-        //   dotnet tools/Playtest/bin/Playtest.dll play [all|Era|missionId ...] [--out dir] [--report file] [--parallel]
+        //   dotnet tools/Playtest/bin/Playtest.dll play [all|Era|missionId ...] [--out dir] [--report file]
         //   dotnet tools/Playtest/bin/Playtest.dll idle [all|Era]
         public static int Main(string[] args)
         {
@@ -20,6 +20,49 @@ namespace ArrowDynamics.Playtest
             Bot.Verbose = args.Contains("--verbose");
             Sim.TraceCollisions = args.Contains("--trace"); if (args.Contains("--trace")) Idle.TraceFrames = 90;
             string cmd = args.Length > 0 ? args[0] : "play";
+            if (cmd == "reach")
+            {
+                // How far away are the things a player must hit, against how far a plain arrow flies?
+                int beyond = 0, total = 0;
+                foreach (var m in Select(args.Skip(1).Where(a => !a.StartsWith("--")).ToArray()))
+                {
+                    var s = new Sim(m, EraCatalog.Get(m.eraId));
+                    float reach = 0f;
+                    for (float ang = 0f; ang <= 80f; ang += 2f)
+                    {
+                        var a = Play.Probe(s, new ShotPlan { angle = ang, draw = 1f });
+                        if (a.path.Count > 0) reach = MathF.Max(reach, a.path[^1].X - m.archer.x);
+                    }
+                    var pts = m.actors.Where(a => a.role == ActorRole.Target || a.role == ActorRole.Boss || a.role == ActorRole.Hostage).Select(a => a.pos.x)
+                        .Concat(m.pieces.Where(p => p.Has(PieceFlags.Objective)).Select(p => p.pos.x)).Select(x => x - m.archer.x).ToList();
+                    float far = pts.Count > 0 ? pts.Max() : 0f, near = pts.Count > 0 ? pts.Min() : 0f;
+                    int over = pts.Count(d => d > reach);
+                    beyond += over; total += pts.Count;
+                    Console.WriteLine($"{m.id,-15} reach {reach,5:0} m   goals {near,4:0}..{far,4:0} m   beyond plain reach: {over}/{pts.Count}   boosts {m.pickups.Count(p => p.kind == PickupKind.Boost)}");
+                }
+                Console.WriteLine($"TOTAL beyond plain reach: {beyond}/{total}");
+                return 0;
+            }
+            if (cmd == "fan")
+            {
+                // Where plain shots land: furthest reach per draw, and what each first touches.
+                foreach (var m in Select(args.Skip(1).Where(a => !a.StartsWith("--")).ToArray()))
+                {
+                    var s = new Sim(m, EraCatalog.Get(m.eraId));
+                    foreach (float draw in new[] { 0.5f, 0.8f, 1f })
+                    {
+                        float best = 0f; string what = "";
+                        for (float ang = -10f; ang <= 85f; ang += 1f)
+                        {
+                            var a = Play.Probe(s, new ShotPlan { angle = ang, draw = draw });
+                            float x = a.path.Count > 0 ? a.path[^1].X : 0f;
+                            if (x > best) { best = x; what = $"{ang}° → {(a.touches.Count > 0 ? a.touches[0].kind : "none")} at ({a.path[^1].X:0},{a.path[^1].Y:0})"; }
+                        }
+                        Console.WriteLine($"{m.id} draw {draw}: furthest x {best:0} ({what})");
+                    }
+                }
+                return 0;
+            }
             string outDir = Arg(args, "--out") ?? "playtest-out";
             string report = Arg(args, "--report");
             var missions = Select(args.Skip(1).Where(a => !a.StartsWith("--") && a != outDir && a != report).ToArray());
@@ -27,11 +70,68 @@ namespace ArrowDynamics.Playtest
             var results = new ConcurrentDictionary<string, MissionResult>();
             var sw = System.Diagnostics.Stopwatch.StartNew();
             int done = 0;
-            // Box2DSharp keeps shared, unsynchronised state (contact pools), so simulations running on
-            // several threads at once occasionally corrupt each other and throw from inside the solver.
-            // Run one mission at a time unless asked otherwise; --parallel is faster but can report false errors.
-            int threads = args.Contains("--parallel") ? Environment.ProcessorCount : 1;
-            Parallel.ForEach(missions, new ParallelOptions { MaxDegreeOfParallelism = threads }, m =>
+
+            // Box2DSharp keeps shared static state, so worlds cannot be stepped on parallel threads.
+            // Several missions run as shards in child processes instead, merged here.
+            string shard = Arg(args, "--shard");
+            int shards = Math.Min(Environment.ProcessorCount, missions.Count);
+            if (shard == null && shards > 1 && !args.Contains("--serial"))
+            {
+                string tmp = Path.Combine(outDir, ".shards");
+                Directory.CreateDirectory(tmp);
+                var self = System.Reflection.Assembly.GetEntryAssembly().Location;
+                var procs = new List<System.Diagnostics.Process>();
+                for (int k = 0; k < shards; k++)
+                {
+                    var psi = new System.Diagnostics.ProcessStartInfo("dotnet") { RedirectStandardOutput = true, UseShellExecute = false };
+                    psi.ArgumentList.Add(self);
+                    foreach (var a in args) if (a != "--report" && a != report) psi.ArgumentList.Add(a);
+                    psi.ArgumentList.Add("--shard"); psi.ArgumentList.Add($"{k}/{shards}");
+                    psi.ArgumentList.Add("--json"); psi.ArgumentList.Add(tmp);
+                    var pr = System.Diagnostics.Process.Start(psi);
+                    pr.OutputDataReceived += (_, e) =>
+                    {
+                        if (e.Data == null || !e.Data.StartsWith("[")) return;
+                        int n = System.Threading.Interlocked.Increment(ref done);
+                        lock (Console.Out) Console.WriteLine($"[{n}/{missions.Count}]" + e.Data.Substring(e.Data.IndexOf(']') + 1));
+                    };
+                    pr.BeginOutputReadLine();
+                    procs.Add(pr);
+                }
+                foreach (var pr in procs) pr.WaitForExit();
+                foreach (var m in missions)
+                {
+                    string f = Path.Combine(tmp, m.id + ".json");
+                    var r = File.Exists(f) ? System.Text.Json.JsonSerializer.Deserialize<MissionResult>(File.ReadAllText(f), Json) : new MissionResult { error = "shard produced no result" };
+                    r.def = m;
+                    results[m.id] = r;
+                }
+                Directory.Delete(tmp, true);
+            }
+            else
+            {
+                var mine = missions;
+                if (shard != null)
+                {
+                    int k = int.Parse(shard.Split('/')[0]), n = int.Parse(shard.Split('/')[1]);
+                    mine = missions.Where((m, i) => i % n == k).ToList();
+                }
+                string json = Arg(args, "--json");
+                foreach (var m in mine) Run(m, cmd, outDir, json, results, ref done, missions.Count);
+                if (shard != null) return 0;
+            }
+            var ordered = missions.Select(m => results[m.id]).ToList();
+            string summary = Summary(ordered, cmd, sw.Elapsed);
+            Console.WriteLine();
+            Console.WriteLine(summary.Split("\n## Missions")[0]);
+            if (report != null) File.WriteAllText(report, summary);
+            return 0;
+        }
+
+        private static readonly System.Text.Json.JsonSerializerOptions Json = new System.Text.Json.JsonSerializerOptions { IncludeFields = true, PreferredObjectCreationHandling = System.Text.Json.Serialization.JsonObjectCreationHandling.Populate };
+
+        private static void Run(MissionDef m, string cmd, string outDir, string json, ConcurrentDictionary<string, MissionResult> results, ref int done, int total)
+        {
             {
                 var era = EraCatalog.Get(m.eraId);
                 MissionResult r;
@@ -43,15 +143,15 @@ namespace ArrowDynamics.Playtest
                 catch (Exception e) { r = new MissionResult { def = m, error = e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace }; }
                 results[m.id] = r;
                 File.WriteAllText(Path.Combine(outDir, m.id + ".txt"), Detail(r));
+                if (json != null)
+                {
+                    var def = r.def; r.def = null;
+                    File.WriteAllText(Path.Combine(json, m.id + ".json"), System.Text.Json.JsonSerializer.Serialize(r, Json));
+                    r.def = def;
+                }
                 int n = System.Threading.Interlocked.Increment(ref done);
-                lock (Console.Out) Console.WriteLine($"[{n}/{missions.Count}] {Line(r, cmd)}");
-            });
-            var ordered = missions.Select(m => results[m.id]).ToList();
-            string summary = Summary(ordered, cmd, sw.Elapsed);
-            Console.WriteLine();
-            Console.WriteLine(summary.Split("\n## Missions")[0]);
-            if (report != null) File.WriteAllText(report, summary);
-            return 0;
+                lock (Console.Out) Console.WriteLine($"[{n}/{total}] {Line(r, cmd)}");
+            }
         }
 
         private static string Arg(string[] a, string k) { int i = Array.IndexOf(a, k); return i >= 0 && i + 1 < a.Length ? a[i + 1] : null; }

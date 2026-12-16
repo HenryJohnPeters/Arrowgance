@@ -464,6 +464,14 @@ namespace ArrowDynamics.Playtest
             return q.found;
         }
 
+        /// <summary>The solid thing (terrain, piece, actor part) at a point, or null for open air.</summary>
+        public object SolidAt(Vector2 p)
+        {
+            foreach (var f in Overlap(p, 0.01f, Cat.World | Cat.Piece | Cat.Actor))
+                if (!f.IsSensor && f.TestPoint(p)) return f.UserData ?? f;
+            return null;
+        }
+
         public static float DistanceToFixture(Fixture f, Vector2 p)
         {
             var aabb = f.GetAABB(0);
