@@ -283,7 +283,7 @@ namespace ArrowDynamics.Core
                 }
                 if (!info.flying && string.IsNullOrEmpty(a.on))
                 {
-                    if (!InSolid(a.pos + new V2(0f, -0.45f)) && !PieceBelow(m, a.pos, 0.6f))
+                    if (!InSolid(a.pos + new V2(0f, -0.08f)) && !InSolid(a.pos + new V2(0f, -0.2f)) && !InSolid(a.pos + new V2(0f, -0.45f)) && !PieceBelow(m, a.pos, 0.6f))
                         r.Error(what + " at " + a.pos + " is not standing on anything (nearest surface must be within 0.45 m below the feet).");
                     if (InSolid(a.pos + new V2(0f, 0.3f))) r.Error(what + " has its feet sunk into terrain at " + a.pos + ".");
                 }

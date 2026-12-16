@@ -24,6 +24,10 @@ namespace ArrowDynamics.Content
             PrehistoricMiddle.StakeHolders(),
             PrehistoricMiddle.BoneIdle(),
             PrehistoricMiddle.QuarryRights(),
+            PrehistoricLate.PeckingOrder(),
+            PrehistoricLate.HotUnderTheCollar(),
+            PrehistoricLate.BurningBridges(),
+            PrehistoricLate.FireDrill(),
         };
     }
 

@@ -234,5 +234,262 @@ namespace ArrowDynamics.Content
             m.Optional(OptKind.EnvironmentKills, 2).Optional(OptKind.ArrowsAtMost, 3);
             return m.Build();
         }
+
+        /// <summary>
+        /// Mission 18 — Blackthorne's outer castle, three gates deep. The barbican gate under a cauldron
+        /// of oil; the gatehouse gate behind its own powder, reached low on the bailey tailwind; the inner
+        /// gate up on the motte beside a torch, reached high through the headwind or through the opened
+        /// gatehouse.
+        /// </summary>
+        public static MissionDef HostileTakeover()
+        {
+            var m = new MissionBuilder("Hostile Takeover", MissionType.Siege)
+                .Summary("Sir Simon Stoat holds Stoatsford for Blackthorne: three gates, one behind the other. Pemberton wants all three open.")
+                .Size(280, 64).Archer(10, 16).Quiver(6).Time(TimeOfDay.Day)
+                .Brief("client", "S. Sir Simon Stoat, who holds Stoatsford for Blackthorne. It is the last castle between me and him.")
+                .Brief("hero", "Barbican, gatehouse, inner gate. Three doors.")
+                .Brief("client", "My levies will do the rest. They are very good at rest. Open the gates and I shall take the castle into my care.")
+                .Brief("hero", "The wind's against anything high and behind anything low along the bailey. Oil over the first gate, powder by the second, a torch beside the third.")
+                .Outro("hero", "Stoatsford is open on all three sides that matter. Pemberton's levies walked in and asked where lunch was. Sir Simon has gone to Blackthorne.")
+                .Hint("Low along the bailey the wind helps; above the walls it fights you. Clear the gatehouse and the low road goes all the way to the motte.");
+
+            m.Ground(-10, 8, 122, 8, 122, 2, 134, 2, 134, 8, 180, 8, 198, 22, 310, 22);
+
+            // Pemberton's lines: the archer's platform, a torch, a catapult nobody can work.
+            m.Platform(Mat.Wood, 4, 16, 16, 0.6f);
+            m.Backdrop(Mat.Wood, 5, 8, 5, 15.4f, 5.4f, 15.4f, 5.4f, 8);
+            m.Backdrop(Mat.Wood, 14.6f, 8, 14.6f, 15.4f, 15, 15.4f, 15, 8);
+            m.Block(Mat.Wood, 21.8f, 8, 22.2f, 15.6f);
+            m.Prop("torch", 22, 15.6f);
+            var arm = m.Catapult(34, 8, true, out var shot);
+            m.Lever(36.6f, 8).Does(arm, Verb.Release);
+
+            // Gate one: the barbican, with the oil hung out over the gate on a ledge.
+            m.Block(Mat.Stone, 64, 12.6f, 76, 20);
+            m.Block(Mat.Stone, 64, 20, 65, 21.4f);
+            m.Block(Mat.Stone, 75, 20, 76, 21.4f);
+            m.Block(Mat.Stone, 62.4f, 12.6f, 64, 13.1f);
+            m.Prop("cauldron", 63.3f, 13.1f);
+            m.Prop("gate", 64.4f, 8).Hp(60);
+            m.Guard("med_archer", 68, 20).Bark("Stoatsford does not open. Ever. It's in the deeds.");
+            m.Guard("med_archer", 72, 20);
+
+            // The outer bailey, with the wind blowing down it towards the moat.
+            m.Wind(78, 8, 122, 13, 7, 0);
+            m.Guard("med_guard", 96, 8).Patrol(80, 112);
+            m.Prop("hay_bale", 100, 8);
+            m.Prop("hay_bale", 101.5f, 8);
+            m.Prop("barrel", 104, 8);
+            m.Prop("torch", 76.4f, 10);
+
+            // Gate two: moat, drawbridge, gatehouse, and the defenders' powder in the passage.
+            m.Water(122, 2, 134, 6.4f);
+            m.Drawbridge(134, 8, -12, 133.4f, 20);
+            m.Block(Mat.Stone, 134, 12.6f, 146, 24);
+            m.Block(Mat.Stone, 134, 24, 135, 25.4f);
+            m.Prop("powder_keg", 138.4f, 8);
+            m.Prop("powder_keg", 139.4f, 8);
+            m.Prop("gate", 141, 8).Hp(60);
+            m.Guard("med_knight", 140, 24).Sentry();
+            m.Guard("med_archer", 144, 24);
+
+            // The battlement wind.
+            m.Wind(60, 22, 150, 40, -9, 0);
+
+            // Inner bailey, the motte, and gate three beside its torch.
+            m.Civilian("med_peasant", 156, 8).Busy().Bark("We're pressed men. We'd like to be unpressed.");
+            m.Civilian("med_peasant", 162, 8).Busy();
+            m.Guard("med_guard", 170, 8).Patrol(166, 178);
+            m.Block(Mat.Stone, 204, 26.6f, 216, 40);
+            m.Block(Mat.Stone, 216, 22, 240, 44);
+            m.Prop("gate", 204.6f, 22).Hp(60);
+            m.Prop("torch", 203.4f, 25.6f);
+            m.Prop("hay_bale", 201.4f, 22);
+            m.Guard("med_noble", 228, 44).Bark("Pemberton? Pemberton can't afford a siege!");
+            m.Guard("med_archer", 210, 40);
+
+            m.Focus(30, 20).Coins(40, 13, 58, 10.5f, 4);                   // gate one, flat and low
+            m.Boost(80, 10.5f).Coins(90, 10, 120, 10, 4).Focus(110, 11);   // gate two, low along the bailey
+            m.Boost(50, 30).Coins(70, 36, 130, 36, 5).Focus(100, 38);      // the high road, into the wind
+            m.Boost(156, 30).Focus(172, 31).Boost(186, 29).Coins(190, 28, 200, 26.4f, 3);
+            m.Relic(140, 31);                                              // over the gatehouse, in the teeth of the wind
+
+            m.Decor("tent", 26, 8, 1f, -2).Decor("tent", 44, 8, 1.1f, -2).Decor("banner", 70, 14, 1f, 1).Decor("banner", 140, 16, 1f, 1)
+             .Decor("castle_window", 228, 32, 1f, 1).Decor("shield_wall", 210, 31, 1f, 1).Decor("well", 160, 8, 0.9f, -1).Decor("cart", 88, 8, 1f, -1)
+             .Decor("oak_tree", 250, 22, 1.2f, -2).Decor("oak_tree", 270, 22, 1.3f, -2).Decor("grass_tuft", 52, 8).Decor("rope_coil", 38, 8).Decor("bush", 190, 15.5f);
+            m.Wildlife("crow", 140, 44, 4).Wildlife("chicken", 100, 8, 3).Wildlife("rabbit", 260, 22, 2);
+
+            m.Optional(OptKind.NoCivilianHarm).Optional(OptKind.Distance, 150);
+            return m.Build();
+        }
+
+        /// <summary>
+        /// Mission 19 — the night before. Blackthorne's battery has three catapults loaded with powder for
+        /// Pemberton's manor. Burst each charge in its cup: one in the open behind a palisade, one under a
+        /// mantlet roof behind an earth bank, one in a stone emplacement with an arrow slit. Or ring the
+        /// battery's firing gong and let them all go early.
+        /// </summary>
+        public static MissionDef EarlyRelease()
+        {
+            var m = new MissionBuilder("Early Release", MissionType.Sabotage)
+                .Summary("Blackthorne's catapults are loaded with powder and aimed at Pemberton's roof. They fire at dawn. Tonight they shouldn't.")
+                .Size(260, 60).Archer(10, 20).Quiver(6).Time(TimeOfDay.Night)
+                .Brief("client", "Blackthorne has noticed me. He has three catapults on Gibbet Ridge, loaded with powder, all pointed at my roof.")
+                .Brief("hero", "After the last few weeks I'd have done the same.")
+                .Brief("client", "That is not the kind of thing I pay you to say. Sir Tancred works the battery. He fires at dawn, on the gong.")
+                .Brief("hero", "One in the open, one in a pit under a timber roof, one behind stone with a slit for a window. And a gong that tells all three to let go.")
+                .Outro("hero", "The powder went off in the cups and the gong rang for nobody. Pemberton's roof is intact. The bow hummed so loudly the crows left.")
+                .Hint("Hit each powder keg in its catapult cup. The middle one hides under a roof behind an earth bank; the last one behind an arrow slit.");
+
+            m.Ground(-10, 20, 30, 20, 40, 12, 125, 12, 128, 8, 145, 8, 148, 12, 270, 12);
+
+            // Catapult one: in the open behind a wicker palisade.
+            m.Block(Mat.Wood, 71.6f, 12, 72.4f, 17.5f);
+            var armA = m.Catapult(84, 12, true, out var shotA);
+            m.def.pieces.Remove(shotA.def);
+            m.Prop("powder_keg", 80.8f, 14.6f).Objective();
+            m.Guard("med_guard", 76, 12).Patrol(74, 78);
+            m.Guard("med_archer", 90, 12).Bark("Who's out there? Is that Pemberton? Is that Pemberton's man?");
+
+            // Catapult two: in a pit, behind an earth bank, under a timber mantlet.
+            m.Solid(Mat.Dirt, 118, 12, 121, 15, 126, 15, 126, 12);
+            m.Block(Mat.Wood, 124, 17, 150, 17.6f);
+            var armB = m.Catapult(137, 8, true, out var shotB);
+            m.def.pieces.Remove(shotB.def);
+            m.Prop("powder_keg", 133.8f, 10.6f).Objective();
+            m.Guard("med_guard", 141.5f, 8).Patrol(139.5f, 144);
+            m.Prop("torch", 129.4f, 8);
+
+            // Catapult three: in a stone emplacement with one arrow slit facing the archer.
+            m.Block(Mat.Stone, 196, 12, 198, 17.5f);
+            m.Block(Mat.Stone, 196, 19.5f, 198, 24);
+            m.Block(Mat.Stone, 196, 24, 216, 25.5f);
+            m.Block(Mat.Stone, 214, 12, 216, 21.5f);
+            m.Backdrop(Mat.Stone, 198, 12, 198, 24, 214, 24, 214, 12);
+            var armC = m.Catapult(205, 12, true, out var shotC);
+            m.def.pieces.Remove(shotC.def);
+            m.Prop("powder_keg", 201.8f, 14.6f).Objective();
+            m.Guard("med_guard", 210, 12).Sit();
+
+            // The firing gong, and Sir Tancred beside it.
+            m.Backdrop(Mat.Wood, 166, 12, 166, 21, 166.4f, 21, 166.4f, 12);
+            m.Backdrop(Mat.Wood, 173.6f, 12, 173.6f, 21, 174, 21, 174, 12);
+            m.Block(Mat.Wood, 166, 21, 174, 21.5f);
+            m.Gong(170, 17).Does(armA, Verb.Release).Does(armB, Verb.Release, 0.6f).Does(armC, Verb.Release, 1.2f);
+            m.Guard("med_noble", 177, 12).Bark("Not yet! Dawn! It says dawn on the order!");
+            m.Guard("med_knight", 186, 12).Sentry();
+
+            // The battery's stores and the command tent beyond.
+            m.Prop("crate", 100, 12);
+            m.Prop("crate", 101.1f, 12);
+            m.Prop("crate", 100.5f, 13);
+            m.Prop("hay_bale", 156, 12);
+            m.Prop("barrel", 230, 12);
+            m.Prop("torch", 106, 12);
+            m.Prop("torch", 236, 12);
+
+            m.Focus(30, 25).Coins(50, 23, 74, 20, 4);                       // over the palisade to catapult one
+            m.Boost(92, 20).Coins(100, 18.5f, 118, 16, 4).Focus(110, 18);       // through the slot under the mantlet
+            m.Boost(150, 24).Focus(160, 26).Coins(162, 22, 168, 18.5f, 3);  // the gong
+            m.Boost(180, 22).Coins(186, 20, 195, 18.5f, 3);                 // the arrow slit
+            m.Relic(147, 13.6f);                                            // at the back of the mantlet pit
+
+            m.Decor("tent", 226, 12, 1.2f, -2).Decor("tent", 244, 12, 1f, -2).Decor("banner", 236, 15, 1f, -1).Decor("banner", 206, 20, 0.9f, -1)
+             .Decor("shield_wall", 72, 14, 0.9f, 1).Decor("cart", 96, 12, 1f, -1).Decor("rope_coil", 140, 8).Decor("oak_tree", 16, 20, 1.2f, -2)
+             .Decor("bones", 112, 12).Decor("rock_small", 50, 14.5f).Decor("bush", 154, 12).Decor("well", 252, 12, 0.9f, -1);
+            m.Wildlife("crow", 120, 30, 5).Wildlife("rabbit", 24, 20, 2).Wildlife("chicken", 240, 12, 2);
+
+            m.Optional(OptKind.ArrowsAtMost, 2).Optional(OptKind.SpareGuards);
+            return m.Build();
+        }
+
+        /// <summary>
+        /// Mission 20 — Baron Blackthorne in his great hall. Big hits: the great chandelier, the cauldron
+        /// of pitch on the hoist, the dais portcullis; at 40% his men throw the gallery powder down. Phases
+        /// slide a mantlet across the floor, light the hearth, and blow the shutters in. Finish on the limbs.
+        /// </summary>
+        public static MissionDef FiledUnderB()
+        {
+            var m = new MissionBuilder("Filed Under B", MissionType.Boss)
+                .Summary("Baron Aldous Blackthorne. Plate, sixty years of grudges and a hall full of heavy things. The last name on the list.")
+                .Size(212, 46).Archer(10, 14).Quiver(8).Time(TimeOfDay.Interior)
+                .Brief("client", "B. Baron Aldous Blackthorne. He was always under B. I have been... keeping him for last.")
+                .Brief("hero", "You were frightened of him.")
+                .Brief("client", "I was prioritising. Every name on my list answered to him. The bishop, the sheriff, most of the river. Now he answers to you.")
+                .Brief("Blackthorne", "Pemberton has sent a man with a stick. How very Pemberton.")
+                .Brief("hero", "Plate everywhere but the arms and legs. Over his floor: a chandelier, a cauldron of pitch and a portcullis. He decorates like a man who is never visited.")
+                .Outro("client", "Blackthorne, struck off. That concludes the list. I have started another. It is shorter, and you are not on it yet.")
+                .Outro("hero", "Under his own ironmongery, in his own hall. The bow has not stopped humming. If anything it has an opinion.")
+                .Hint("Ropes over his floor drop the chandelier, the pitch and the portcullis. Time each for his walk. Arms and legs take arrows.");
+
+            m.Ground(-10, 14, 22, 14, 24, 8, 220, 8);
+            m.Ceiling(-10, 40, 220, 40);
+            m.Backdrop(Mat.Stone, 24, 8, 24, 40, 206, 40, 206, 8);
+            m.Block(Mat.Stone, 206, 8, 212, 40);
+
+            // Stone arches across the hall, hanging from the roof.
+            m.Block(Mat.Stone, 70, 31, 72, 40);
+            m.Block(Mat.Stone, 134, 31, 136, 40);
+
+            // The hearth (lit in phase one) and the servants beside it.
+            m.Block(Mat.Stone, 37, 13, 47, 13.6f);
+            var hearth = m.Fire(39, 8, 45, 10.5f).Off();
+            m.Civilian("med_peasant", 50, 8).Sit().Bark("We only serve. We don't take sides. We take cover.");
+            m.Civilian("med_monk", 53, 8).Sit();
+
+            // Big hits: the great chandelier, the pitch cauldron on its hoist, the dais portcullis.
+            m.Hang("chandelier", 124, 40, 10);
+            m.Hang("cauldron", 146, 40, 12);
+            m.Hang("portcullis", 164, 40, 18);
+
+            // The dais, the fixed gallery, and the powder gallery latched on its hinge.
+            m.Block(Mat.Stone, 170, 8, 206, 10);
+            m.Platform(Mat.Stone, 176, 206, 22, 0.6f);
+            var powderGallery = m.Box(Mat.Wood, 171, 21.6f, 10, 0.4f).Unbreakable();
+            var latch = m.Hinge(powderGallery, 176, 21.8f).Limits(0, 95).Latched();
+            m.Prop("powder_keg", 168.6f, 22);
+            m.Prop("powder_keg", 169.7f, 22);
+            m.Guard("med_archer", 192, 22).Bark("For the Baron! Mostly for the wages!");
+            m.Guard("med_archer", 200, 22);
+            m.Guard("med_knight", 186, 10).Sentry();
+
+            // The mantlet his men slide across in phase one, and the guards on the floor.
+            var mantlet = m.Box(Mat.Wood, 100, 8, 0.6f, 4.2f).Unbreakable().Path(4, LoopMode.PingPong, 108, 10.1f).Stopped();
+            m.Guard("med_guard", 90, 8).Patrol(78, 98);
+            m.Guard("med_guard", 112, 8).Patrol(110, 118);
+
+            // In phase three the shutters blow in: a wind across the upper hall.
+            var draught = m.Wind(24, 22, 206, 40, -7, 0).Off();
+
+            m.Boss("med_baron", 140, 8).Patrol(114, 168)
+                .Bark("I have been shot at by better men than you.")
+                .Phase(0.7f, "Close ranks. Light the hearth. Let him see what he is about to lose.",
+                    Act.Do(mantlet, Verb.Start), Act.Do(hearth, Verb.Enable))
+                .Phase(0.4f, "Throw down the powder! Down, you fools! Not on me!",
+                    Act.Do(latch, Verb.Release))
+                .Phase(0.15f, "Open the shutters. Blackthorne does not die in the dark.",
+                    Act.Do(draught, Verb.Enable), Act.Do(mantlet, Verb.Stop));
+
+            m.Prop("torch", 62, 14);
+            m.Prop("torch", 150, 15);
+            m.Prop("barrel", 196, 10);
+            m.Prop("crate", 180, 10);
+            m.Prop("crate", 180, 11);
+
+            m.Focus(30, 22).Focus(60, 26).Focus(96, 30).Focus(150, 26).Focus(110, 14);
+            m.Boost(44, 24).Boost(88, 22).Boost(130, 18);
+            m.Coins(40, 26, 66, 29, 4);                                    // up towards the chandelier rope
+            m.Coins(78, 30, 120, 34, 4);
+            m.Coins(84, 12, 108, 13, 4);                                   // low, past the mantlet
+            m.Relic(204, 24.6f);                                           // behind the gallery crossbowmen
+
+            m.Decor("throne", 194, 10, 1.1f, -1).Decor("banner", 180, 26, 1.2f, -1).Decor("banner", 100, 26, 1.2f, -1).Decor("banner", 160, 26, 1.2f, -1)
+             .Decor("stained_glass", 120, 16, 1.2f, -2).Decor("stained_glass", 60, 16, 1.2f, -2).Decor("shield_wall", 84, 14, 1f, -1).Decor("shield_wall", 150, 18, 1f, -1)
+             .Decor("castle_window", 30, 24, 1f, -2).Decor("castle_window", 200, 30, 1f, -2).Decor("rope_coil", 172, 10).Decor("bones", 56, 8);
+            m.Wildlife("crow", 100, 36, 3).Wildlife("chicken", 46, 8, 2);
+
+            m.Optional(OptKind.NoCivilianHarm).Optional(OptKind.ArrowsAtMost, 6);
+            return m.Build();
+        }
     }
 }

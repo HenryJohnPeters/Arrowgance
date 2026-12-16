@@ -383,7 +383,7 @@ namespace ArrowDynamics.Content
         {
             var m = new MissionBuilder("Planning Permission", MissionType.Sabotage)
                 .Summary("Blackthorne's engineers are building a siege tower with Pemberton's name on it. The ram and the top deck must go.")
-                .Size(180, 52).Archer(12, 14).Quiver(4).Time(TimeOfDay.Dusk)
+                .Size(190, 52).Archer(12, 14).Quiver(4).Time(TimeOfDay.Dusk)
                 .Brief("client", "Master Nevill is building a siege tower in Nettle Bottom. He is under N. The tower, I am reliably told, is for me.")
                 .Brief("hero", "Whose money?")
                 .Brief("client", "Blackthorne's. Nevill could not afford the nails. Burn the ram and the fighting deck and the rest is firewood.")
@@ -391,7 +391,7 @@ namespace ArrowDynamics.Content
                 .Outro("hero", "Nevill's tower is a pile of warm timber. He has written to Blackthorne for more nails. I gather the reply was short.")
                 .Hint("The forge torch is under the shed roof: come over the palisade and drop in low. The powder sits beside the ram.");
 
-            m.Ground(-10, 14, 24, 14, 30, 6, 58, 6, 64, 8, 190, 8);
+            m.Ground(-10, 14, 24, 14, 30, 6, 58, 6, 64, 8, 200, 8);
 
             // Palisade and the forge shed.
             m.Block(Mat.Wood, 66.6f, 8, 67.4f, 15);

@@ -191,9 +191,10 @@ namespace ArrowDynamics.Core
             // ---------------------------------------------------------------- scenery
             Decor("", "bush", 2.0f, 1.2f); Decor("", "rock_small", 1.2f, 0.8f); Decor("", "grass_tuft", 1.0f, 0.6f);
             Decor("", "rope_coil", 0.8f, 0.5f); Decor("", "bones", 1.2f, 0.5f);
+            Decor("", "gallows", 3.0f, 4.5f); // one timber gallows serves medieval and west
 
             Decor("medieval", "banner", 1.0f, 3.0f); Decor("medieval", "oak_tree", 5.0f, 7.0f); Decor("medieval", "tent", 3.6f, 3.0f);
-            Decor("medieval", "well", 2.0f, 2.4f); Decor("medieval", "cart", 3.0f, 1.8f); Decor("medieval", "gallows", 3.0f, 4.5f);
+            Decor("medieval", "well", 2.0f, 2.4f); Decor("medieval", "cart", 3.0f, 1.8f);
             Decor("medieval", "castle_window", 1.2f, 2.0f); Decor("medieval", "shield_wall", 1.0f, 1.2f); Decor("medieval", "throne", 1.6f, 2.8f);
             Decor("medieval", "stained_glass", 2.0f, 3.6f);
 
@@ -209,7 +210,7 @@ namespace ArrowDynamics.Core
 
             Decor("west", "tumbleweed", 1.2f, 1.2f); Decor("west", "wanted_poster", 0.8f, 1.1f); Decor("west", "hitching_post", 2.4f, 1.2f);
             Decor("west", "windmill", 2.6f, 6.0f); Decor("west", "saloon_doors", 1.8f, 1.6f); Decor("west", "cow_skull", 1.0f, 0.8f);
-            Decor("west", "rail_signal", 0.8f, 3.4f); Decor("west", "barrel_cactus", 0.9f, 0.9f); Decor("west", "gallows", 3.0f, 4.5f);
+            Decor("west", "rail_signal", 0.8f, 3.4f); Decor("west", "barrel_cactus", 0.9f, 0.9f);
             Decor("west", "trough", 2.2f, 0.9f);
 
             Decor("sixties", "street_lamp", 0.8f, 4.6f); Decor("sixties", "pillar_box", 0.8f, 1.6f); Decor("sixties", "scooter", 1.8f, 1.2f);

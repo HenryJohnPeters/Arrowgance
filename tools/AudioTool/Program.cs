@@ -51,6 +51,7 @@ namespace ArrowDynamics.Tools
             string only = null;
             foreach (var a in args) if (a.StartsWith("--track=")) only = a.Substring(8);
             if (Array.IndexOf(args, "--parts") >= 0) { Parts(only); return 0; }
+            if (Array.IndexOf(args, "--profile") >= 0) { Profile(only); return 0; }
             Directory.CreateDirectory(dir);
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
@@ -164,6 +165,23 @@ namespace ArrowDynamics.Tools
             }
             Console.WriteLine();
             Console.Write(detail);
+        }
+
+        /// <summary>Render-stage timings (cumulative ms: parts, post, effects, master) for each track, three runs each.</summary>
+        private static void Profile(string only)
+        {
+            foreach (string id in MusicBank.Tracks)
+            {
+                if (only != null && only != id) continue;
+                foreach (bool intense in new[] { false, true })
+                    for (int k = 0; k < 3; k++)
+                    {
+                        var song = MusicBank.BuildSong(id, intense, 32000);
+                        song.Render();
+                        var m = song.StageMs;
+                        Console.WriteLine(string.Format("   {0,-18} parts {1,6:F0}  post {2,6:F0}  fx {3,6:F0}  master {4,6:F0}", id + (intense ? "+boss" : ""), m[0], m[1], m[2], m[3]));
+                    }
+            }
         }
 
         /// <summary>Mix diagnostics: every part of every track rendered alone (dry), with its level while playing.</summary>

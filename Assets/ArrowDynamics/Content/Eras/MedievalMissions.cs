@@ -32,6 +32,9 @@ namespace ArrowDynamics.Content
             RingingEndorsement(),
             CellDivision(),
             BargePole(),
+            HostileTakeover(),
+            EarlyRelease(),
+            FiledUnderB(),
         };
 
         /// <summary>

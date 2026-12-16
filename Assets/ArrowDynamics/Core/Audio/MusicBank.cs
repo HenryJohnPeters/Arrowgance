@@ -80,6 +80,12 @@ namespace ArrowDynamics.Core
             Release = 0.12, MaxSec = 2.2, Gain = 0.8
         };
 
+        private static Pluck Pluck2() => new Pluck
+        {
+            Bright = 0.7, Decay = 1.1, DecayKey = 0.4, Damp = 0.38, Pick = 0.17, BodyHz = 380, BodyDb = 3, Body2Hz = 3000, Body2Db = 2,
+            Release = 0.1, MaxSec = 1.6, Gain = 0.9
+        };
+
         private static Pluck Pizz() => new Pluck
         {
             Bright = 0.35, Decay = 0.45, DecayKey = 0.3, Damp = 0.5, Pick = 0.3, BodyHz = 280, BodyDb = 4, Release = 0.06, MaxSec = 0.9

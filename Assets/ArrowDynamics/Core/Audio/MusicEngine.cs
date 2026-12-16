@@ -421,8 +421,12 @@ namespace ArrowDynamics.Core
         }
 
         /// <summary>Renders to interleaved stereo.</summary>
+        /// <summary>Diagnostics: milliseconds spent in parts, post effects, echo/reverb, master+limiter on the last render.</summary>
+        internal readonly double[] StageMs = new double[4];
+
         public float[] Render()
         {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
             CheckComplete();
             int sr = Sr;
             int body = LengthSamples;
@@ -431,10 +435,28 @@ namespace ArrowDynamics.Core
             var R = new float[n];
             var E = new float[n];
             var V = new float[n];
-            var nb = new float[sr * 2];
-            var scratch = new float[n];
-            for (int p = 0; p < _parts.Count; p++) MixPart(p, scratch, L, R, E, V, n, ref nb);
+            // Parts render in small parallel batches (each worker owns a scratch buffer; instruments are per part), then mix
+            // in part order, so the result does not depend on thread timing.
+            int workers = Math.Max(1, Math.Min(Math.Min(Environment.ProcessorCount - 1, 3), _parts.Count));
+            var bufs = new float[workers][];
+            var nbs = new float[workers][];
+            for (int w = 0; w < workers; w++) { bufs[w] = new float[n]; nbs[w] = new float[sr * 2]; }
+            for (int p0 = 0; p0 < _parts.Count; p0 += workers)
+            {
+                int cnt = Math.Min(workers, _parts.Count - p0);
+                if (cnt == 1) RenderDry(p0, bufs[0], n, ref nbs[0]);
+                else
+                    System.Threading.Tasks.Parallel.For(0, cnt, w =>
+                    {
+                        float[] nb = nbs[w];
+                        RenderDry(p0 + w, bufs[w], n, ref nb);
+                        nbs[w] = nb;
+                    });
+                for (int w = 0; w < cnt; w++) MixPart(p0 + w, bufs[w], L, R, E, V, n);
+            }
+            StageMs[0] = sw.Elapsed.TotalMilliseconds;
             foreach (var fx in _post) fx(L, R, n);
+            StageMs[1] = sw.Elapsed.TotalMilliseconds;
 
             // ---- effects (pre-rolled over the end of the loop so their state at the start matches the end)
             var echo = new StereoEcho(sr, EchoStepsL * StepSec, EchoStepsR * StepSec, EchoFb, EchoTone, EchoHp);
@@ -454,6 +476,7 @@ namespace ArrowDynamics.Core
                 R[i] += er + vr;
             }
 
+            StageMs[2] = sw.Elapsed.TotalMilliseconds;
             // ---- master tone: rumble cut, a touch of warmth, softened air, gentle top
             Master(L, n, warm);
             Master(R, n, warm);
@@ -477,6 +500,7 @@ namespace ArrowDynamics.Core
                 o[2 * i] = AudioDsp.SoftLimit(L[i] * gain, knee, ceil);
                 o[2 * i + 1] = AudioDsp.SoftLimit(R[i] * gain, knee, ceil);
             }
+            StageMs[3] = sw.Elapsed.TotalMilliseconds;
             return o;
         }
 
@@ -530,10 +554,9 @@ namespace ArrowDynamics.Core
             return Math.Sqrt(sum / Math.Max(1, act));
         }
 
-        private void MixPart(int p, float[] S, float[] L, float[] R, float[] E, float[] V, int n, ref float[] nb)
+        private void MixPart(int p, float[] S, float[] L, float[] R, float[] E, float[] V, int n)
         {
             var part = _parts[p];
-            RenderDry(p, S, n, ref nb);
             double rms = ActiveRms(S, n, out _);
             if (rms < 1e-9) return;
             float g = (float)(Math.Pow(10, part.Level / 20) / rms);
