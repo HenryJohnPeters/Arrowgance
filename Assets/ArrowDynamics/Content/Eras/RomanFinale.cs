@@ -14,13 +14,10 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Thumbs Down", MissionType.Boss)
                 .Summary("Brutus Magnanimus, forty-one victories, plate from crown to knee. Fifty thousand people have paid to watch.")
                 .Size(240, 64).Archer(8, 30).Quiver(8).Time(TimeOfDay.Day).Weather(Weather.Dust)
-                .Brief("client", "The Champion has issued a challenge, publicly, by herald, with my name in it twice. I have accepted on your behalf. Publicly. It seemed safer than declining.")
-                .Brief("Brutus Magnanimus", "Forty-one victories. A barbarian with a stick will make a tidy forty-two.")
-                .Brief("hero", "He's plated from crown to knee. What's above him and what's beside him?")
-                .Brief("client", "The velarium yard on its cables. The emperor's column, on a wedge, as everything in this city seems to be. Lamp oil at the Gate of Life. And whatever the editor sends in after.")
-                .Brief("hero", "Then he can fight the building. I'll see to his knees.")
-                .Outro("hero", "The crowd turned their thumbs down before I'd lowered the bow. They're a fickle audience. I've played to worse.")
-                .Outro("client", "Officially he slipped. I have forty witnesses, a magistrate and a mosaic already commissioned. You are not in the mosaic.")
+                .Brief("client", "Fifty thousand people have come to watch the Champion kill you. Please disappoint them.")
+                .Brief("Brutus Magnanimus", "Forty-one victories. You will be forty-two.")
+                .Brief("hero", "Armoured from head to knee. I'll use the arena: the awning, the column, the oil at the gate.")
+                .Outro("client", "Officially, he slipped. I have forty witnesses.")
                 .Hint("Arrows glance off his plate; his legs are bare. Drop the yard, topple the column or fire the oil when he walks into it.");
             m.BossName("Brutus Magnanimus");
 
@@ -49,10 +46,9 @@ namespace ArrowDynamics.Content
             m.Guard("rom_lion", 28.5f, 6.15f).On(cage);
             var gust = m.Wind(26, 14, 214, 64, -6, 1).Off();
             var chariot = m.Prop("chariot", 222, 6).Path(12f, LoopMode.PingPong, 48, 6.75f).Dwell(1f).Stopped();
-            m.Guard("rom_auxiliary", 222, 7.5f).On(chariot).Bark("Make way for the Champion's chariot.");
+            m.Guard("rom_auxiliary", 222, 7.5f).On(chariot);
 
             m.Boss("rom_champion", 120, 6).Patrol(38, 182)
-                .Bark("Forty-one victories. You shall be a footnote.")
                 .Phase(0.7f, "The crowd wants beasts. Editor! Open the cage.",
                     Act.Do(cage, Verb.Release, 1f))
                 .Phase(0.45f, "Draw the awnings. Let him shoot into the wind.",
@@ -61,11 +57,11 @@ namespace ArrowDynamics.Content
                     Act.Do(chariot, Verb.Start));
 
             // The stands: spectators on the far podium, an archer of the guard among them.
-            m.Guard("rom_auxiliary", 217, 24).Bark("Is he allowed to do that?");
-            m.Civilian("rom_citizen", 224, 24).Sit().Bark("Forty-one wins and he's losing to a man in a hood.");
+            m.Guard("rom_auxiliary", 217, 24);
+            m.Civilian("rom_citizen", 224, 24).Sit();
             m.Civilian("rom_citizen", 228, 24).Sit();
             m.Civilian("rom_citizen", 235, 24).Busy();
-            m.Civilian("rom_citizen", 18, 30).Sit().Bark("I'm the editor. I simply organise things.");
+            m.Civilian("rom_citizen", 18, 30).Sit();
             m.Prop("crate", 226, 6);
             m.Prop("crate", 227.1f, 6);
 

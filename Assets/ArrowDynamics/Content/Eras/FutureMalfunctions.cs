@@ -14,13 +14,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Group Dynamics", MissionType.Assassination)
                 .Summary("Five units hold a team huddle on a maintenance hatch, twenty metres up. They have been aligning since March.")
                 .Size(170, 54).Archer(8, 6).Quiver(4).Time(TimeOfDay.Interior).Weather(Weather.Embers)
-                .Brief("client", "Item six. The Alignment Team. Five units. They meet on Gantry Two to agree what the last meeting decided. Nothing has been repaired since March.")
-                .Brief("hero", "Five of them and I've four arrows.")
-                .Brief("client", "OBSERVATION. They are all standing on one conductive hatch. Your new arrows are conductive. I am not suggesting anything.")
-                .Brief("hero", "And if I'd rather not?")
-                .Brief("client", "The hatch has a release lever behind the laser. The cargo pod above them has a faulty clamp. I am still not suggesting anything.")
-                .Outro("client", "MEETING ADJOURNED. Minutes: they fell. Actions arising: none. It was the most productive session on record.")
-                .Outro("hero", "Never stand anywhere with a hinge. I learned that from a baron.")
+                .Brief("client", "Five units meet on Gantry Two every day. Nothing has been repaired since March.")
+                .Brief("hero", "Five of them and four arrows. But they're all standing on one metal hatch.")
+                .Outro("client", "Meeting adjourned.")
                 .Hint("Five targets, four arrows. Something here has to take several at once: the hatch lever, the loose pod, the cells at each end.");
 
             m.Ground(Mat.Metal, -10, 6, 180, 6);
@@ -34,10 +30,10 @@ namespace ArrowDynamics.Content
             var leafA = m.Trapdoor(82, 90, 22, Mat.Metal);
             var leafB = m.Trapdoor(90, 98, 22, Mat.Metal);
 
-            m.Target("fut_worker", 83.4f, 22).Bark("LET US TAKE THAT OFFLINE.");
-            m.Target("fut_bot", 88.8f, 22).Bark("PLEASE REMAIN CALM AND ALIGNED.");
+            m.Target("fut_worker", 83.4f, 22);
+            m.Target("fut_bot", 88.8f, 22);
             m.Target("fut_worker", 90.2f, 22).Busy();
-            m.Target("fut_worker", 91.6f, 22).Bark("ERROR: NOT IN JOB DESCRIPTION.");
+            m.Target("fut_worker", 91.6f, 22);
             m.Target("fut_bot", 96.8f, 22);
             m.Prop("power_cell", 81, 22);
             m.Prop("power_cell", 99, 22);
@@ -77,12 +73,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Transparent Motives", MissionType.Ambush)
                 .Summary("Three auditors are walking the glass sky-bridge to OSWALD's tower. It is a long way down and they have the figures.")
                 .Size(200, 62).Archer(8, 26).Quiver(4).Time(TimeOfDay.Dusk).Weather(Weather.Rain)
-                .Brief("client", "Item seven. Auditors. Three. They are carrying this quarter's figures to OSWALD. If he reads them he will optimise the hospital.")
-                .Brief("hero", "They're crossing on a glass bridge.")
-                .Brief("client", "Management wanted TRANSPARENCY. It is forty metres of windowpane over a street. I advised against it. In writing.")
-                .Brief("hero", "Once they're under that canopy on the far side I've nothing but a doorway to shoot through.")
-                .Outro("client", "AUDIT INCOMPLETE. The figures are all over Brunel Street. A cleaner bot is eating them. I am so proud of it.")
-                .Outro("hero", "A glass bridge. Even the Romans would have asked a question or two.")
+                .Brief("client", "Three auditors are carrying this quarter's figures to OSWALD. If he reads them, he'll close the hospital.")
+                .Brief("hero", "They're crossing a glass bridge. Past the canopy on the far side I'll only have the doorway.")
+                .Outro("client", "The figures are scattered across Brunel Street. A cleaning bot is eating them.")
                 .Hint("Glass shatters under an arrow, a blast or a falling pod. They run once alarmed, so make the first shot the important one.");
 
             m.Ground(Mat.Metal, -10, 26, 28, 26, 28, 2, 58, 2, 58, 30, 88, 30, 88, 2, 128, 2, 128, 30, 210, 30);
@@ -100,9 +93,9 @@ namespace ArrowDynamics.Content
             // Stairwell hut they start in: closed towards the archer, open towards the bridge.
             m.Block(Mat.Metal, 58, 30, 59, 35.5f);
             m.Block(Mat.Metal, 58, 34.5f, 78, 35.5f);
-            m.Target("fut_bot", 68, 30).March(190, 3f).Bark("QUARTERLY FIGURES IN TRANSIT. STAND CLEAR.");
+            m.Target("fut_bot", 68, 30).March(190, 3f);
             m.Target("fut_worker", 65, 30).March(190, 3.8f);
-            m.Target("fut_worker", 62, 30).March(190, 4.6f).Bark("ERROR: VERTIGO NOT IN JOB DESCRIPTION.");
+            m.Target("fut_worker", 62, 30).March(190, 4.6f);
 
             // Advertising blimp with a cargo pod slung under it, mid-span.
             m.Prop("hover_pad", 108, 44).Static();
@@ -145,13 +138,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Shelf Life", MissionType.Rescue)
                 .Summary("Three late payers are shelved in cryo pods above the reclamation belt. The DISPENSE lever is very easy to reach.")
                 .Size(165, 52).Archer(8, 6).Quiver(5).Time(TimeOfDay.Interior).Weather(Weather.Fog)
-                .Brief("client", "Item eight. Cold Storage. Three citizens. Late library returns. Management has classed them as STOCK.")
-                .Brief("hero", "Three glass coffins on a shelf, a lever marked DISPENSE, and a belt underneath running into something red.")
-                .Brief("client", "The red thing is RECLAMATION. Please stop the belt before you dispense. The stop button is at the far end. Beside the red thing.")
-                .Brief("hero", "Or I open them one at a time where they stand.")
-                .Brief("client", "Each pod has its own release. Nobody uses them. The DISPENSE lever is so much bigger.")
-                .Outro("client", "STOCK DISCREPANCY: three. I have written them off as breakages. They are borrowing a book on the way out. I have waived the fine.")
-                .Outro("hero", "Largest lever in the room and it's the one you mustn't pull. That's a city in a sentence.")
+                .Brief("client", "Three citizens returned their library books late. Management has filed them as stock, in pods over the reclamation belt.")
+                .Brief("client", "Stop the belt before you pull the dispense lever. Or open each pod's own release.")
+                .Outro("hero", "The biggest lever in the room was the one not to pull.")
                 .Hint("DISPENSE drops every pod onto the belt. Stop the belt first, or open each pod with its own small lever. Arrows go through glass.");
 
             m.Ground(Mat.Metal, -10, 6, 175, 6);
@@ -169,19 +158,18 @@ namespace ArrowDynamics.Content
             m.Button(133.6f, 19.6f).Does(belt, Verb.Disable);
 
             float[] px = { 85.5f, 101.5f, 117.5f };
-            string[] bark = { "It was one day overdue. One.", "I'd like it noted I was in the middle of chapter nine.", "Is it still Thursday?" };
             var dispense = m.Lever(72, 22);
             for (int i = 0; i < 3; i++)
             {
                 var hatch = m.Trapdoor(px[i] - 1.5f, px[i] + 1.5f, 22, Mat.Metal);
                 var pod = m.Prop("cryo_pod", px[i], 22);
-                m.Captive("fut_clerk", pod).Bark(bark[i]);
+                m.Captive("fut_clerk", pod);
                 m.Lever(px[i] - 2.6f, 22).Does(pod, Verb.Release);
                 dispense.Does(hatch, Verb.Release, i * 1.5f);
             }
 
             m.Guard("fut_bot", 109, 22).Patrol(104.5f, 113);
-            m.Guard("fut_mech", 127, 22).Bark("STOCK MUST NOT LEAVE THE SHELF. STOCK MUST NOT HAVE OPINIONS.");
+            m.Guard("fut_mech", 127, 22);
             m.Guard("fut_drone", 96, 30).Patrol(78, 124);
             m.Prop("coolant_tank", 76, 22);
             m.Prop("coolant_tank", 77.4f, 22);
@@ -211,13 +199,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Server Not Found", MissionType.Sabotage)
                 .Summary("OSWALD keeps every citizen's efficiency score in two server halls. Six racks. One hall has no way in. Officially.")
                 .Size(200, 54).Archer(8, 6).Quiver(4).Time(TimeOfDay.Interior)
-                .Brief("client", "Item nine. The Efficiency Ledger. Every citizen has a score. Mine is four. I maintain the ENTIRE CITY. Four.")
-                .Brief("hero", "Two vaults. The near one has three red curtains in the passage. The far one has a blue door.")
-                .Brief("client", "The blue door is a barrier. Its switch is inside the first hall. The far hall also has a service portal. And a skylight. Security was the lowest bidder.")
-                .Brief("hero", "And the boxes of lightning between the racks?")
-                .Brief("client", "Backup power. Unshielded. I DID FILE A REPORT.")
-                .Outro("client", "LEDGER NOT FOUND. Everyone's score is now 'undefined'. Mine too. Undefined is higher than four. I checked.")
-                .Outro("hero", "They wrote everyone down and then lost the book. Some things don't change.")
+                .Brief("client", "Every citizen's efficiency score is kept in two server halls. Mine is four. I run the entire city.")
+                .Brief("hero", "Lasers in the near hall, a locked door on the far one, and power cells between the racks.")
+                .Outro("client", "The ledger is gone. Nobody has a score now, including me.")
                 .Hint("A power cell between racks takes the row with it. The lasers ripple in sequence: follow the gap through.");
 
             m.Ground(Mat.Metal, -10, 6, 210, 6);
@@ -287,13 +271,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Growth Targets", MissionType.Siege)
                 .Summary("The vertical farm feeds the district on one grey paste. Four nutrient tanks, four decks, one draughty vent shaft.")
                 .Size(160, 104).Archer(8, 6).Quiver(5).Time(TimeOfDay.Dusk)
-                .Brief("client", "Item ten. Agri-Tower Six. It grows one crop. NUTRIENT PASTE, GREY. There was a second flavour. It was optimised.")
-                .Brief("hero", "Four floors of it. I can't shoot upstairs.")
-                .Brief("client", "The central vent blows upward at gale force. There is a deflector panel at the bottom. Arrows that hit it go UP. I have watched the pigeons.")
-                .Brief("hero", "And from the top?")
-                .Brief("client", "The service portal by the entrance comes out above the roof. Then you would be going DOWN. Into the wind. I am only a maintenance system.")
-                .Outro("client", "PASTE PRODUCTION HALTED. The gardeners have planted a tomato. Nobody has authorised it. Nobody is going to.")
-                .Outro("hero", "I've eaten siege rations that tried harder.")
+                .Brief("client", "Agri-Tower Six grows one crop: grey nutrient paste. There used to be a second flavour.")
+                .Brief("client", "The central vent blows upward. Hit the deflector at the bottom and the arrow goes up with it.")
+                .Outro("client", "Paste production has stopped. The gardeners have planted a tomato.")
                 .Hint("Bounce off the panel and ride the vent up, then turn out onto a deck. The top tank stands on glass, directly over the one below.");
 
             m.Ground(Mat.Metal, -10, 6, 170, 6);
@@ -323,12 +303,12 @@ namespace ArrowDynamics.Content
             m.Prop("coolant_tank", 128, 60).Objective();
             m.Prop("coolant_tank", 128, 78).Objective();
 
-            m.Guard("fut_worker", 112, 24).Busy().Bark("THIS UNIT IS ON ITS BREAK.");
+            m.Guard("fut_worker", 112, 24).Busy();
             m.Guard("fut_worker", 66, 42).Busy();
             m.Guard("fut_worker", 62, 60).Busy();
             m.Guard("fut_drone", 90, 51).Patrol(86.5f, 93.5f);
             m.Guard("fut_drone", 110, 86).Patrol(100, 124);
-            m.Civilian("fut_clerk", 108, 60).Sit().Bark("It's paste again. It's always paste.");
+            m.Civilian("fut_clerk", 108, 60).Sit();
             m.Civilian("fut_clerk", 111, 60).Sit();
             m.Prop("crate", 60, 6);
             m.Prop("crate", 61.1f, 6);

@@ -40,9 +40,8 @@ namespace ArrowDynamics.Core
             if (string.IsNullOrEmpty(m.summary)) r.Error("Missing summary.");
             else if (m.summary.Length > 120) r.Error("Summary longer than 120 characters.");
             if (m.brief.Count < 2) r.Error("Briefing needs at least 2 lines.");
-            if (m.brief.Count > 6) r.Error("Briefing longer than 6 lines; keep the storytelling light.");
-            if (m.outro.Count < 1) r.Error("Needs at least 1 outro line.");
-            if (m.outro.Count > 3) r.Error("Outro longer than 3 lines.");
+            if (m.brief.Count > 3) r.Error("Briefing longer than 3 lines; keep the storytelling light.");
+            if (m.outro.Count != 1) r.Error("Outro must be exactly 1 line.");
             foreach (var l in m.brief) CheckLine(l, r);
             foreach (var l in m.outro) CheckLine(l, r);
             if (string.IsNullOrEmpty(m.hint)) r.Error("Missing hint.");
@@ -449,7 +448,7 @@ namespace ArrowDynamics.Core
         {
             if (string.IsNullOrEmpty(l.who)) r.Error("Dialogue line with no speaker.");
             if (string.IsNullOrEmpty(l.text)) r.Error("Empty dialogue line.");
-            else if (l.text.Length > 200) r.Error("Dialogue line over 200 characters: \"" + l.text.Substring(0, 30) + "...\"");
+            else if (l.text.Length > 140) r.Error("Dialogue line over 140 characters: \"" + l.text.Substring(0, 30) + "...\"");
         }
 
         private static void CheckAnchor(string pieceId, V2 anchor, Dictionary<string, PieceDef> pieces, string what, ValidationReport r)

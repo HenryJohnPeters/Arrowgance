@@ -16,12 +16,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Bad Omen", MissionType.Assassination)
                 .Summary("Grok's shaman has read the bones and declared you a bad omen. He reads them at the bottom of a lava tube.")
                 .Size(140, 56).Archer(8, 30).Quiver(4).Time(TimeOfDay.Dusk).Weather(Weather.Ash)
-                .Brief("client", "Grok's shaman threw the bones last night. They said you are a bad omen and should be eaten.")
-                .Brief("hero", "Bones say a lot of things.")
-                .Brief("client", "These ones say it to a hundred men with clubs. He lives at the bottom of the old lava tube.")
-                .Brief("hero", "Then the arrow goes down the tube. I go down nothing.")
-                .Brief("client", "There is also the smoke-hole above his fire. He keeps a fire. He has never thought to keep a lid.")
-                .Outro("hero", "The bones were right about an omen. Less so about whose.")
+                .Brief("client", "Grok's shaman says you are a bad omen and should be killed. A hundred men with clubs listen to him.")
+                .Brief("hero", "He's at the bottom of the lava tube, and there's a smoke-hole over his fire.")
+                .Outro("hero", "He was right about the omen.")
                 .Hint("Hold to slow time and steer round the bends. The smoke-hole drops straight to his fire if you turn the arrow down in time.");
 
             // Archer's ledge, then the tube floor: down a slope, down a shaft, along the bottom into the chamber.
@@ -35,12 +32,12 @@ namespace ArrowDynamics.Content
 
             // The chamber. Fire under the smoke-hole, the shaman beside it, a loose spike over his head.
             m.Prop("campfire", 92.5f, 5);
-            m.Target("pre_shaman", 97, 5).Sit().Bark("The bones say... the bones are on fire.");
+            m.Target("pre_shaman", 97, 5).Sit();
             m.Prop("stalactite", 97, 16 - 2.2f);
             m.Prop("stalactite", 107, 16 - 2.2f);
             // A gas pod in the roof: pop it and the blast shakes the spike above the shaman loose.
             m.Prop("gas_pod", 102, 16 - 1.2f);
-            m.Guard("pre_caveman", 86, 5).Sit().Bark("Ugh. Smoke in eye.");
+            m.Guard("pre_caveman", 86, 5).Sit();
             m.Guard("pre_caveman", 107, 5).Busy();
             m.Prop("hide_tent", 110.6f, 5);
 
@@ -64,11 +61,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Tribute Act", MissionType.Ambush)
                 .Summary("Grok's tribute-takers are walking Oona's winter stores home up the hill path. There are logs at the top.")
                 .Size(140, 56).Archer(8, 26).Quiver(5).Time(TimeOfDay.Day)
-                .Brief("client", "Grok's men came for tribute. They took the winter stores and the good knife, and now they are walking home.")
-                .Brief("hero", "Three of them, uphill, carrying everything you own.")
-                .Brief("client", "My nephew cut logs for the top of that path last summer. He never finished bringing them down.")
-                .Brief("hero", "Then we'll finish it for him. Before they reach the top.")
-                .Outro("client", "The stores are back. Most of them are flatter than when they left.")
+                .Brief("client", "Grok's men took our winter stores and are carrying them home up the hill path.")
+                .Brief("hero", "There are logs stacked at the top of the path. I'll send them down before the men get there.")
+                .Outro("client", "The stores are back. We'll eat this winter.")
                 .Hint("They run once alarmed. The logs' vine is past the arc's reach: fly through the Boost high on a steep shot to get there.");
 
             var g = new float[] { -10, 26, 15, 26, 18, 16, 22, 8, 26, 6, 36, 9, 40, 9, 56, 13.5f, 60, 13.5f, 76, 18, 80, 18, 94, 22, 100, 22, 124, 31, 150, 31 };
@@ -78,7 +73,7 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Stone, 41, At(g, 41), 41, 13.5f, 58, 17.8f, 58, At(g, 58));
 
             // The tribute-takers, starting at the foot of the path. Over the landing at x 97 they are home.
-            m.Target("pre_caveman", 51, At(g, 51)).March(97, 0).Bark("Heavy. Heavy is good. Heavy is ours now.");
+            m.Target("pre_caveman", 51, At(g, 51)).March(97, 0);
             m.Target("pre_caveman", 47.6f, At(g, 47.6f)).March(97, 0.5f);
             m.Target("pre_spearman", 44.2f, At(g, 44.2f)).March(97, 1f);
             m.Guard("pre_spearman", 50, 25.75f).Sentry();
@@ -112,12 +107,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Mixed Signals", MissionType.Sabotage)
                 .Summary("Grok's signal totems watch the geyser cliffs. Burn all three before they report you. Ride the steam.")
                 .Size(150, 64).Archer(8, 6).Quiver(5).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
-                .Brief("client", "Grok has carved totems on the steam cliffs. His people light fires by them and pass messages along the valley.")
-                .Brief("hero", "What sort of messages?")
-                .Brief("client", "Mostly 'Oona is weak'. Lately, 'Oona has a god'. I would like the next message to be smoke.")
-                .Brief("hero", "The shelves are well out of range.")
-                .Brief("client", "The ground breathes up there. Hot breath. It lifts things. Mostly birds. Sometimes my patience.")
-                .Outro("client", "No signal from the cliffs. Grok will assume the worst. For once he will be right.")
+                .Brief("client", "Grok's signal totems on the steam cliffs tell the whole valley where you are. Burn all three.")
+                .Brief("hero", "They're out of range, but the steam pushes everything upward.")
+                .Outro("client", "The cliffs are quiet. Grok won't know where you are.")
                 .Hint("Steer up into a geyser's column and it carries the arrow high. Pass the arrow through flame first. Gas pods burst into fire too.");
 
             m.Ground(-10, 6, 96, 6, 100, 7, 160, 7);
@@ -140,7 +132,7 @@ namespace ArrowDynamics.Content
             b[2].Objective();
             m.Prop("campfire", 101, 32);
             m.Prop("gas_pod", 103, 38 - 1.2f);
-            m.Guard("pre_caveman", 97.6f, 32).Sit().Bark("Fire say... nothing. Fire never say anything.");
+            m.Guard("pre_caveman", 97.6f, 32).Sit();
             // The summit.
             var c = m.Stack("totem", 121, 46, 3);
             c[2].Objective();
@@ -169,11 +161,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Cold Storage", MissionType.Rescue)
                 .Summary("Grok keeps his meat in the glacier. Lately he has started keeping Oona's gatherers there too.")
                 .Size(150, 56).Archer(8, 12).Quiver(5).Time(TimeOfDay.Dawn).Weather(Weather.Snow)
-                .Brief("client", "Three of my gatherers went for ice. Grok's hunters keep their larder in that glacier. Now they keep my gatherers.")
-                .Brief("hero", "Alive?")
-                .Brief("client", "For now. One is hung up with the meat. Two are tied by the fire. The hunters are discussing which is fattest.")
-                .Brief("hero", "There's a window in the ice. And a crack in the top.")
-                .Outro("client", "All three home and arguing about who was nearly eaten first. Thank you. I think.")
+                .Brief("client", "Grok's hunters keep their meat in the glacier. Now they're keeping three of my gatherers there too.")
+                .Brief("hero", "One is hung with the meat, two are tied by the fire. There's a window in the ice and a crack in the roof.")
+                .Outro("client", "All three are home. Thank you.")
                 .Hint("Clear ice shatters and lets the arrow through. Then steer up: the cage and the meat hang on short vines.");
 
             m.Ground(-10, 12, 30, 12, 40, 8, 160, 8);
@@ -185,7 +175,7 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Ice, 69, 8, 69, 22, 117, 22, 117, 8);
 
             m.Prop("campfire", 83, 8);
-            m.Target("pre_caveman", 86, 8).Sit().Bark("Fat one first. Fat one has most... potential.");
+            m.Target("pre_caveman", 86, 8).Sit();
             m.Prop("stalactite", 86, 22 - 2.2f);
             // He turns under the cage (x 91), so a dropped cage has a fair chance of meeting him.
             m.Target("pre_spearman", 94, 8).Patrol(91, 97);
@@ -193,7 +183,7 @@ namespace ArrowDynamics.Content
             m.Captive("pre_gatherer", cage);
             m.Target("pre_brute", 108, 8).Sleep();
             m.Hang("ice_block", 108, 22, 3.5f);
-            m.Hostage("pre_gatherer", 112.2f, 8).Sit().Bark("I am not fat. I am well stocked.");
+            m.Hostage("pre_gatherer", 112.2f, 8).Sit();
             m.Hostage("pre_gatherer", 114.2f, 8).Sit();
             m.Prop("ice_block", 75, 8);
             m.Prop("ice_block", 76.5f, 8);
@@ -218,11 +208,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Catnap", MissionType.Hunt)
                 .Summary("A sabre-tooth is asleep in the long den, on top of a pit Grok's hunters dug and then lost their nerve about.")
                 .Size(160, 56).Archer(8, 14).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "A sabre-tooth has taken the long den. It ate one of Grok's hunters, which I applaud, and two of mine, which I do not.")
-                .Brief("hero", "Where is it now?")
-                .Brief("client", "Asleep. On the hunters' pit. They dug it, baited it, and then nobody wanted to be the one to pull the peg.")
-                .Brief("hero", "I'll pull it from here.")
-                .Outro("hero", "One cat, in its own pit. Grok's hunters can have the credit. They did the digging.")
+                .Brief("client", "A sabre-tooth has taken the long den. It has killed two of my people.")
+                .Brief("hero", "It's asleep on a pit Grok's hunters dug. I'll pull the peg from here.")
+                .Outro("hero", "The cat's in the pit.")
                 .Hint("The peg by the pit drops the lid. Or wake the big rock behind the hill: take the Boost on a steep shot and it rolls down the den.");
 
             var g = new float[] { -10, 14, 24, 14, 30, 6, 84, 6, 84, 1.5f, 88, 1.5f, 88, 6, 110, 11, 114, 11.5f, 126, 15, 134, 15, 140, 10, 170, 10 };
@@ -244,7 +232,7 @@ namespace ArrowDynamics.Content
             // The back door: a great rock on the slope above it.
             m.Prop("boulder_large", 122, Roll(g, 122, 1.5f)).Precarious();
 
-            m.Guard("pre_spearman", 80, 32.35f).Sit().Bark("Not my turn. Was never my turn.");
+            m.Guard("pre_spearman", 80, 32.35f).Sit();
             m.Guard("pre_caveman", 132.6f, 15).Busy();
             m.Prop("hide_tent", 129, 15);
 
@@ -268,12 +256,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Stake Holders", MissionType.Siege)
                 .Summary("Grok has built a stockade on the tar pits and a war lodge under the cliff behind it. Take down both.")
                 .Size(170, 56).Archer(8, 22).Quiver(5).Time(TimeOfDay.Dusk).Weather(Weather.Embers)
-                .Brief("client", "Grok has built a wall. Of sticks. On an island in the tar. Behind it is his war lodge, where he plans things.")
-                .Brief("hero", "What things?")
-                .Brief("client", "Mostly me, on fire. He has very few ideas, but he has them over and over.")
-                .Brief("hero", "The tar bubbles. Does it do that often?")
-                .Brief("client", "It burps. Loudly. Sometimes the burps catch fire. We do not camp near it, which tells you about Grok.")
-                .Outro("client", "No wall, no lodge. Grok will have to plan in the open, where I can hear him.")
+                .Brief("client", "Grok has built a stockade on the tar pits, with his war lodge behind it. Take both down.")
+                .Brief("hero", "The tar throws up gas. Sometimes it catches fire.")
+                .Outro("client", "No wall and no lodge. Grok will have to make his plans in the open.")
                 .Hint("Tar swallows arrows. The gas bubbles burst and set the wall alight. Light the arrow at his bonfire, then fly flat under the cliff.");
 
             var g = new float[] { -10, 22, 24, 22, 30, 12, 34, 6, 38, 3, 42, 2, 86, 2, 90, 8, 190, 8 };
@@ -298,7 +283,7 @@ namespace ArrowDynamics.Content
             m.Prop("hide_tent", 100.4f, 8);
             m.Prop("meat_rack", 114, 8);
             m.Guard("pre_spearman", 104, 8).Patrol(103, 105.5f);
-            m.Guard("pre_caveman", 111, 8).Sit().Bark("Fire warm. Wall strong. Grok clever. Ugh.");
+            m.Guard("pre_caveman", 111, 8).Sit();
             m.Guard("pre_brute", 122, 8).Sentry();
             m.Prop("stalactite", 122, 17 - 2.2f);
 
@@ -326,11 +311,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Bone Idle", MissionType.Assassination)
                 .Summary("Grok's champion lounges in the mammoth graveyard on a slab over a lava pit. The slab hangs on one rope.")
                 .Size(170, 56).Archer(8, 20).Quiver(4).Time(TimeOfDay.Dusk).Weather(Weather.Embers)
-                .Brief("client", "Grok's champion has not worked since the thaw. He lies on a slab in the bone cave and has things brought to him.")
-                .Brief("hero", "What things?")
-                .Brief("client", "Meat. Women. Other people's meat. The slab hangs over the fire pit on a single rope, so he feels dangerous.")
-                .Brief("hero", "He'll feel it shortly.")
-                .Outro("hero", "He's gone in the pit. Nobody will miss the work he did.")
+                .Brief("client", "Grok's champion lies on a stone slab over the fire pit. The slab hangs from a single rope.")
+                .Brief("hero", "Then I only need one arrow.")
+                .Outro("hero", "The champion is in the pit.")
                 .Hint("Come in low under the ribs, then turn up to the rope. His head is bare, if you'd rather not trouble the slab.");
 
             var g = new float[] { -10, 20, 30, 20, 36, 10, 100, 10, 102, 4, 116, 4, 118, 10, 160, 10, 166, 16, 180, 16 };
@@ -349,12 +332,12 @@ namespace ArrowDynamics.Content
             var slab = m.Box(Mat.Stone, 110, 11, 14, 0.6f).Unbreakable().Density(2f);
             m.Hinge(slab, 116.7f, 11.3f).Limits(-95, 95);
             m.Rope(null, 103.8f, 24.9f, slab, 103.6f, 11.6f);
-            m.Target("pre_brute", 109.5f, 11.6f).Sit().Bark("Bring meat. Bring more meat. Bring... rope looks fine.");
+            m.Target("pre_brute", 109.5f, 11.6f).Sit();
             m.Prop("stalactite", 109.5f, 25.4f - 2.2f);
 
             m.Guard("pre_spearman", 82, 10).Patrol(76, 92);
             m.Guard("pre_caveman", 97, 10).Sit();
-            m.Guard("pre_shaman", 126, 10).Busy().Bark("The bones say he should get up. The bones are ignored.");
+            m.Guard("pre_shaman", 126, 10).Busy();
             m.Prop("campfire", 122, 10);
 
             m.Focus(60, 18).Focus(90, 13).Focus(100, 20);
@@ -374,13 +357,11 @@ namespace ArrowDynamics.Content
         public static MissionDef QuarryRights()
         {
             var m = new MissionBuilder("Quarry Rights", MissionType.Sabotage)
-                .Summary("Grok's spearheads come from one flint gallery, propped up by three timbers. The hill would like it back.")
+                .Summary("Grok's spearheads come from one flint gallery, propped up by three timbers. Bring it down.")
                 .Size(190, 56).Archer(8, 26).Quiver(5).Time(TimeOfDay.Day).Weather(Weather.Ash)
-                .Brief("client", "Every spear Grok owns has a point from his flint gallery. The roof is held up with three tree trunks and hope.")
-                .Brief("hero", "Take the trunks away and the hope goes with them.")
-                .Brief("client", "His diggers light the way with fire-pits. They think fire makes the hill friendly.")
-                .Brief("hero", "It'll make the timber friendly. To me.")
-                .Outro("client", "The gallery is closed. Grok will have to throw sharpened sticks, like an animal.")
+                .Brief("client", "Every spearhead Grok owns comes from his flint gallery. Three tree trunks hold up the roof.")
+                .Brief("hero", "His diggers keep fire-pits burning down there. Timber burns.")
+                .Outro("client", "The gallery has collapsed. Grok's spears will be blunt for a while.")
                 .Hint("Each prop blocks the gallery until it burns. Fly through a fire-pit's flame on the way in; arrows alone take two to a prop.");
 
             var g = new float[] { -10, 26, 22, 26, 28, 20, 44, 18, 52, 17.5f, 92, 12.5f, 132, 8.5f, 170, 5, 200, 5 };
@@ -412,9 +393,9 @@ namespace ArrowDynamics.Content
             var sledge = m.Box(Mat.Wood, 40, At(g, 40) + 0.05f, 3, 0.6f).Path(3.5f, LoopMode.PingPong, 58, At(g, 58) + 0.35f).Dwell(1.2f);
             m.Prop("stone_block", 40, sledge.Top).On(sledge);
 
-            m.Guard("pre_caveman", 90, At(g, 90)).Busy().Bark("Hit rock. Rock hit back. Fair.");
+            m.Guard("pre_caveman", 90, At(g, 90)).Busy();
             m.Guard("pre_caveman", 124, At(g, 124)).Busy();
-            m.Guard("pre_shaman", 158, At(g, 158)).Sit().Bark("The hill is angry. The hill is always angry. Dig.");
+            m.Guard("pre_shaman", 158, At(g, 158)).Sit();
             m.Prop("stalactite", 124, 15.6f - 2.2f);
 
             m.Focus(66, 19).Focus(96, 16).Focus(128, 12).Focus(140, 10.5f);

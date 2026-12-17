@@ -268,7 +268,7 @@ velvet ropes, gallery walls and the Curator's staff.
 **Wildlife:** moths, gallery pigeons, dust motes. **Quadrupeds:** the escaped exhibits (reused
 mammoth, sabre-tooth, Princess, K-9000, grizzly).
 **Cast:** attendant, warder (helmet + armour), conservator, trustee, visitor (civilian), the
-Curator (boss). Captive clients from earlier eras: Pemberton, Oona, Cautus, Thorne, Hale and MABEL,
+Curator (boss). Captive clients from earlier eras: Varley, Oona, Cautus, Thorne, Hale and MABEL,
 then Khentet, Thorunn, Benedetto and Quill in the final arena.
 
 **New idea:** *stopped moments.* Precarious pieces hang in mid-fall, frozen in time, until a clock
@@ -278,7 +278,7 @@ gong is struck. Then they all carry on falling. This uses existing `Precarious` 
 | # | Title | Type | Contract | Focus |
 |---|---|---|---|---|
 | 1 | Opening Hours | Assassination | Two attendants guard the Medieval Gallery beneath a chandelier you recognise. You dropped it once already. | Exhibits, velvet ropes |
-| 2 | Lost Property | Rescue | Lord Pemberton and Oona are on display in cases marked 'Clients, Assorted'. Pemberton has a list of complaints. | Display cases, plinths |
+| 2 | Lost Property | Rescue | Lord Varley and Oona are on display in cases marked 'Clients, Assorted'. Varley has a list of complaints. | Display cases, plinths |
 | 3 | Do Not Touch | Siege | In the Gallery of Stopped Moments things hang mid-fall until the clock strikes. Three cases sit beneath them. | Stopped moments, the gong |
 | 4 | Acquisitions Policy | Sabotage | The Curator's acquisition hooks reach into history and take what he likes. Three are fishing tonight. | Portals, cranes |
 | 5 | Natural History | Hunt | The mammoth and the sabre-tooth have left the Natural History wing. Neither has paid for a ticket. | Reused quadrupeds, big hall |

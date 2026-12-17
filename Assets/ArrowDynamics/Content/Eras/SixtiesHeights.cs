@@ -16,12 +16,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Up on the Tiles", MissionType.Assassination)
                 .Summary("Three of Marsh's men are spread over four rooftops and a fire escape. The wind is against you. Mostly.")
                 .Size(250, 72).Archer(14, 30).Quiver(4).Time(TimeOfDay.Night).Weather(Weather.Rain).Wind(-2, 0)
-                .Brief("client", "Marsh keeps his paperwork in the air. Look-out by the pigeon loft, minder on the fire escape, bookkeeper in the glasshouse at the far end.")
-                .Brief("hero", "That is the better part of two hundred yards. Into the wind.")
-                .Brief("client", "It blows the other way higher up. So the pigeon men tell me.")
-                .Brief("hero", "Then I shall take advice from the pigeons.")
-                .Outro("client", "Slipped on wet slates, all three. Shocking weather.")
-                .Outro("hero", "The pigeons were right. I do not intend to make a habit of saying so.")
+                .Brief("client", "Three of Marsh's men are on the roofs: a lookout, a minder on the fire escape, and the bookkeeper in the glasshouse.")
+                .Brief("hero", "Two hundred yards into the wind. Higher up, it blows the other way.")
+                .Outro("client", "Three men slipped on wet slates. Terrible weather.")
                 .Hint("Down among the chimneys the wind is in your face. Above the rooftops it is at your back, and the alleys blow upwards.");
 
             m.Ground(Mat.Stone, -10, 2, 260, 2);
@@ -39,7 +36,7 @@ namespace ArrowDynamics.Content
             // Roof two: pigeon loft, look-out in its lee, a chimney. He stands four metres clear of
             // the loft: hidden from a flat shot, but a lob over the loft can be steered down onto him.
             m.Block(Mat.Wood, 62, 24, 68, 28);
-            m.Target("six_goon", 72f, 24).Bark("Nobody comes up here but the birds.");
+            m.Target("six_goon", 72f, 24);
             m.Block(Mat.Stone, 84, 24, 86, 29);
             m.Prop("crate", 76, 24);
             m.Prop("barrel", 78, 24);
@@ -51,7 +48,7 @@ namespace ArrowDynamics.Content
             m.Prop("ladder", 104.9f, 16);
             m.Prop("ladder", 104.9f, 19);
             m.Hang("safe", 102.5f, 36.5f, 6.5f);
-            m.Target("six_enforcer", 102.5f, 22).Bark("Lovely night for it.");
+            m.Target("six_enforcer", 102.5f, 22);
 
             // Roof three: a sign gantry and two men who are not on the list.
             m.Block(Mat.Stone, 150, 36, 152, 41);
@@ -68,7 +65,7 @@ namespace ArrowDynamics.Content
             m.Platform(Mat.Metal, 196, 202.7f, 25, 0.4f);
             m.Platform(Mat.Metal, 205.3f, 212, 25, 0.4f);
             m.Prop("glass_pane", 204, 23.6f).Rot(90);
-            m.Target("six_driver", 204, 22).Sit().Bark("Carry the one...");
+            m.Target("six_driver", 204, 22).Sit();
             m.Box(Mat.Wood, 206.6f, 22, 2, 1).Static().Hp(20).Flammable();
             m.Prop("oil_drum", 201.5f, 22);
             m.Guard("six_goon", 186, 22).Patrol(180, 193);
@@ -103,12 +100,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Difficult Second Album", MissionType.Sabotage)
                 .Summary("Marsh launders money through a record label. The masters for its next three singles are in the building.")
                 .Size(210, 40).Archer(8, 5).Quiver(4).Time(TimeOfDay.Interior)
-                .Brief("client", "Kipper Records. Every week the firm's money goes in dirty and comes out as royalties. No tapes, no royalties.")
-                .Brief("client", "One master in the control room, one in the library upstairs, one under the press out the back.")
-                .Brief("hero", "I have heard the group through the wall. I will be doing this one for nothing.")
-                .Brief("client", "That's the spirit. Mind the musicians, Robin. Being dreadful isn't an offence. I checked.")
-                .Outro("hero", "The tapes are gone. The band, I regret to say, remember how it goes.")
-                .Outro("client", "Fire in the tape store. Tragic loss to music.")
+                .Brief("client", "Marsh launders money through a record label. Destroy the master tapes in the control room, the library and the press room.")
+                .Brief("hero", "Three tapes. And I leave the band alone.")
+                .Outro("client", "Fire in the tape store. Shame.")
                 .Hint("Tape snaps at a touch. The library reel sits on a hatch with a lever below it; the press only opens for a moment.");
 
             m.Ground(Mat.Stone, -10, 5, 220, 5);
@@ -124,7 +118,7 @@ namespace ArrowDynamics.Content
             m.Prop("speaker_stack", 42, 5);
             m.Prop("speaker_stack", 66, 5);
             m.Civilian("six_civilian", 48, 5).Busy();
-            m.Civilian("six_civilian", 54, 5).Busy().Bark("From the top. With feeling this time.");
+            m.Civilian("six_civilian", 54, 5).Busy();
             m.Civilian("six_civilian", 60, 5).Busy();
             m.Block(Mat.Stone, 84, 5, 85, 11);
             var hatch = m.Trapdoor(68, 72, 18);
@@ -149,7 +143,7 @@ namespace ArrowDynamics.Content
             m.Box(Mat.Metal, 111.5f, 7, 1, 1.3f).Explosive(3.5f).Hp(8);   // valve amplifier, running hot
             m.Box(Mat.Wood, 114.2f, 7, 4, 1).Static().Hp(40);
             m.Box(Mat.Cloth, 114.2f, 8, 1.2f, 0.8f).Hp(5).Fragile().Flammable().Objective();
-            m.Civilian("six_civilian", 118.6f, 7).Sit().Bark("Bit more treble on the tambourine.");
+            m.Civilian("six_civilian", 118.6f, 7).Sit();
             m.Guard("six_enforcer", 127, 7);
             m.Hang("neon_sign", 127, 17, 3.5f);
             m.Lever(148.5f, 7).Does("press", Verb.Toggle).Repeatable();
@@ -195,12 +189,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Breaking Even", MissionType.Rescue)
                 .Summary("Marsh's men are emptying the Golden Guinea. The cashier is locked in her own cage; a croupier is their cover.")
                 .Size(230, 46).Archer(8, 5).Quiver(5).Time(TimeOfDay.Interior)
-                .Brief("client", "The Golden Guinea, Mayfair. Marsh has decided to buy it. With the owner's own money, tonight, at gunpoint.")
-                .Brief("client", "Cashier's locked in her own cage upstairs. Croupier's on the floor with a gun in his ear. The cage release is in the manager's office.")
-                .Brief("hero", "The man with the gun is standing in front of the man without one.")
-                .Brief("client", "Then don't shoot through him, Robin. I've seen what your arrows do to a queue.")
-                .Outro("hero", "Both alive. The house, I am told, always wins. Tonight it broke even.")
-                .Outro("client", "A safe fell through a ceiling. I'm calling it woodworm.")
+                .Brief("client", "Marsh's men are robbing the Golden Guinea. The cashier is locked in her cage and they're using the croupier as cover.")
+                .Brief("hero", "The cage release is in the manager's office. I won't shoot through the croupier.")
+                .Outro("hero", "Both alive.")
                 .Hint("A level arrow passes through the gunman into the croupier. Come down on him instead. Upstairs, two ropes hang in one line.");
 
             m.Ground(Mat.Stone, -10, 5, 240, 5);
@@ -224,24 +215,24 @@ namespace ArrowDynamics.Content
             m.Civilian("six_civilian", 44.8f, 5).Sit();
             m.Civilian("six_civilian", 51.4f, 5).Sit();
             m.Civilian("six_civilian", 82, 5).Sit();
-            m.Target("six_goon", 62, 5).Bark("Nobody move. Especially you.");
-            m.Hostage("six_civilian", 65.6f, 5).Bark("No more bets, please.");
+            m.Target("six_goon", 62, 5);
+            m.Hostage("six_civilian", 65.6f, 5);
 
             // The safe, on its way out through the floor, and the man waiting for it.
             m.Hang("safe", 95, 27, 6);
-            m.Target("six_enforcer", 95, 5).Bark("Steady. Steady. That's my foot's favourite spot.");
+            m.Target("six_enforcer", 95, 5);
 
             // The cash lift and the man riding it, under the shaft's counterweight.
             m.Block(Mat.Stone, 131, 8.5f, 132, 15);
             m.Block(Mat.Stone, 138, 5, 139, 15);
             var lift = m.Box(Mat.Metal, 135, 5, 5.6f, 0.4f).Path(4, LoopMode.PingPong, 135, 16.2f).Dwell(2f);
-            m.Target("six_driver", 135, 5.4f).On(lift).Bark("Going up. Going down. Make your mind up.");
+            m.Target("six_driver", 135, 5.4f).On(lift);
             m.Hang("weight", 135, 27, 4);
 
             // Upstairs: the cashier's cage and the manager's office behind glass.
             m.Guard("six_goon", 150, 16).Patrol(144, 160);
             var cashier = m.Prop("cage", 170, 16);
-            m.Captive("six_civilian", cashier).Bark("We close at two. It's gone two.");
+            m.Captive("six_civilian", cashier);
             m.Guard("six_enforcer", 180, 16);
             m.Block(Mat.Stone, 189.5f, 18.4f, 190.5f, 27);
             m.Prop("glass_pane", 190, 16);
@@ -286,12 +277,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Streets in the Sky", MissionType.Siege)
                 .Summary("Marsh Point is half built and wholly crooked. Three things on site keep the money moving. Remove them.")
                 .Size(230, 80).Archer(12, 28).Quiver(5).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
-                .Brief("client", "Marsh Point again. The council paid for a tower. Marsh built a third of one and kept the change.")
-                .Brief("client", "Site office at the bottom, sales office on the top deck, and a generator on the first floor that runs the lot. I'd like a pause in construction.")
-                .Brief("hero", "There is a very large iron ball on a chain. Somebody has tied it back with string.")
-                .Brief("client", "Demolition contractor. Also Marsh. He does like to keep it in the family.")
-                .Outro("hero", "The ball did most of it. I merely gave it permission.")
-                .Outro("client", "High winds. In fog. Don't write that down. I'll write that down.")
+                .Brief("client", "Marsh Point again. Site office at the bottom, sales office at the top, and the generator on the first floor.")
+                .Brief("hero", "And a wrecking ball tied back with string.")
+                .Outro("client", "High winds. I'll write that down.")
                 .Hint("The chain will not cut; the tie-back will. The hopper's rope is high above the top deck. The generator hides behind a shield.");
 
             m.Ground(Mat.Dirt, -10, 5, 240, 5);
@@ -320,7 +308,7 @@ namespace ArrowDynamics.Content
 
             // First floor: the generator behind a man with a shield.
             m.Box(Mat.Metal, 165, 16, 2, 1.4f).Hp(10).Explosive(4.5f).Objective();
-            m.Guard("six_enforcer", 161, 16).Sentry().Shield().Bark("Nothing to see. Move along the sky.");
+            m.Guard("six_enforcer", 161, 16).Sentry().Shield();
             m.Stack("sack", 140, 16, 3);
             m.Stack("sack", 141.1f, 16, 2);
             m.Prop("barrel", 172, 16);

@@ -216,7 +216,10 @@ namespace ArrowDynamics.Game
             _hinge.anchor = _a.transform.InverseTransformPoint(d.anchor.V());
             if (b != null && b.rb != null) { _hinge.connectedBody = b.rb; _hinge.connectedAnchor = b.transform.InverseTransformPoint(d.anchor.V()); }
             else _hinge.connectedAnchor = d.anchor.V();
-            _hinge.enableCollision = false;
+            // Pinned to the world, the joint's other body is the static one that holds all the terrain: with collision
+            // off, the leaf swung through the floor of a lock and hung straight down, so the men crossing waited at
+            // the edge instead of walking onto it and sliding in. Only a piece it hinges on is left out.
+            _hinge.enableCollision = b == null || b.rb == null;
             if (d.useLimits)
             {
                 _hinge.limits = new JointAngleLimits2D { min = d.minAngle, max = d.maxAngle };
@@ -539,8 +542,10 @@ namespace ArrowDynamics.Game
                 var piece = c.GetComponentInParent<Piece>();
                 if (piece != null && Seen.Add(piece))
                 {
-                    if (piece.Has(PieceFlags.Precarious)) piece.Drop(cause);
-                    piece.Damage(new Hit { amount = dmg, kind = kind, cause = next, point = closest, dir = dir, impulse = shove * Mathf.Min(piece.Mass, 12f) });
+                    // Shaken loose, it falls from where it hung (see Piece.Damage).
+                    bool loosened = piece.Hanging;
+                    if (loosened) piece.Drop(cause);
+                    piece.Damage(new Hit { amount = dmg, kind = kind, cause = next, point = closest, dir = dir, impulse = loosened ? 0f : shove * Mathf.Min(piece.Mass, 12f) });
                     if (incendiary && dist < radius * 0.75f && piece.Has(PieceFlags.Flammable) && !piece.destroyed) piece.Ignite(next);
                     continue;
                 }

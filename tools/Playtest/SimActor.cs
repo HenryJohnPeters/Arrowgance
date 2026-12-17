@@ -531,6 +531,10 @@ namespace ArrowDynamics.Playtest
             if (!(other.UserData is SimPiece piece) || piece.body == null) return;
             if (piece.body == _ground || (def.on != null && piece.def.id == def.on)) return;
             if (_ground != null && _ground.BodyType == BodyType.KinematicBody && piece.body.BodyType == BodyType.KinematicBody) return;
+            // A piece carrying on past us after a hit we survived touches no hitbox, not just the one it struck.
+            if (sim.Ignoring(body, piece)) return;
+            // BeginContact runs before the solver, so this is the speed the piece arrives at. Unity
+            // reports contacts after solving, so the runtime reads it from Piece.StrikeVelocity (see Strike).
             Vector2 pv = piece.mover != null ? piece.mover.velocity : piece.body.LinearVelocity;
             HitBy(piece, pv, point);
         }

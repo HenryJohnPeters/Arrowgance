@@ -136,6 +136,17 @@ namespace ArrowDynamics.Game
             progress?.Invoke(0.95f);
             yield return null;
 
+            // Props start at rest where the level put them, as the playtest sim builds them. StartAsleep only counts
+            // when a body is created, and these have been woken since by their own setup, their ropes and the steps
+            // that ran while loading. Awake, a prop in water rides the current from the first frame: a powder barrel
+            // set beside a trestle had drifted two metres by the time the player shot it.
+            foreach (var p in pieces)
+            {
+                if (p.rb == null || p.rb.bodyType != RigidbodyType2D.Dynamic || p.mover != null) continue;
+                p.rb.linearVelocity = Vector2.zero;
+                p.rb.angularVelocity = 0f;
+                p.rb.Sleep();
+            }
             Physics2D.SyncTransforms();
             _calmSince = Time.time;
             _activeUntil = Time.time + 0.6f;
@@ -330,10 +341,13 @@ namespace ArrowDynamics.Game
             _debrisPool.Return(d);
         }
 
-        // ------------------------------------------------------------------ streaming and physics culling
+        // ------------------------------------------------------------------ streaming
+        // Only scenery and wildlife stream. Props stay in the simulation wherever the camera is:
+        // a resting body costs Box2D next to nothing, and taking one out pulls the floor from under
+        // whatever it holds up. A beam culled under a guard's platform dropped him while the player
+        // was still aiming.
         private struct Streamed { public GameObject go; public float x, half; public bool on; }
         private readonly List<Streamed> _streamed = new List<Streamed>();
-        private readonly List<Vector2> _interest = new List<Vector2>();
         private float _streamTimer;
 
         /// <summary>Registers a purely visual object to be switched off while far from the camera.</summary>
@@ -342,19 +356,8 @@ namespace ArrowDynamics.Game
             _streamed.Add(new Streamed { go = go, x = x, half = half, on = true });
         }
 
-        /// <summary>Re-evaluates streaming and culling immediately (after a teleport, say).</summary>
+        /// <summary>Re-evaluates streaming immediately (after a teleport, say).</summary>
         public void RefreshStreaming() => UpdateStreaming(true);
-
-        private bool NearActor(Vector2 pos, float extent)
-        {
-            for (int i = 0; i < actors.Count; i++)
-            {
-                var a = actors[i];
-                if (a == null || !a.Alive) continue;
-                if ((a.Position - pos).sqrMagnitude < (extent + 4f) * (extent + 4f)) return true;
-            }
-            return false;
-        }
 
         private void UpdateStreaming(bool force = false)
         {
@@ -369,30 +372,6 @@ namespace ArrowDynamics.Game
                 if (s.go == null) continue;
                 bool want = Mathf.Abs(s.x - cx) < view + s.half;
                 if (want != s.on) { s.go.SetActive(want); s.on = want; _streamed[i] = s; }
-            }
-
-            // Physics culling: resting bodies far from the camera, the arrow and anything in motion
-            // are taken out of the simulation until something interesting comes near them.
-            _interest.Clear();
-            _interest.Add(cam.Position);
-            if (Game.Session != null && Game.Session.ArrowActive) _interest.Add(Game.Session.ArrowPosition);
-            for (int i = 0; i < pieces.Count && _interest.Count < 14; i++)
-            {
-                var p = pieces[i];
-                if (p.destroyed || p.rb == null || !p.rb.simulated) continue;
-                if (p.rb.bodyType == RigidbodyType2D.Kinematic || (p.rb.IsAwake() && p.rb.linearVelocity.sqrMagnitude > 1f)) _interest.Add(p.rb.position);
-            }
-            const float near = 46f;
-            for (int i = 0; i < pieces.Count; i++)
-            {
-                var p = pieces[i];
-                if (p.destroyed || p.rb == null || p.rb.bodyType != RigidbodyType2D.Dynamic) continue;
-                bool close = false;
-                Vector2 pos = p.transform.position;
-                for (int k = 0; k < _interest.Count && !close; k++) close = (pos - _interest[k]).sqrMagnitude < near * near;
-                if (close) { if (!p.rb.simulated) p.rb.simulated = true; }
-                // Never cull anything a character might be standing on or leaning against.
-                else if (p.rb.simulated && p.rb.IsSleeping() && !p.burning && !NearActor(pos, p.Extent)) p.rb.simulated = false;
             }
         }
     }

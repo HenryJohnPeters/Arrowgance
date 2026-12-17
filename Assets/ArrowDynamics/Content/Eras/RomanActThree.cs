@@ -40,11 +40,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Conduit Unbecoming", MissionType.Sabotage)
                 .Summary("Senator Opulentus has tapped the public aqueduct for his baths. Undo his plumbing in three places.")
                 .Size(220, 64).Archer(8, 32).Quiver(5).Time(TimeOfDay.Day)
-                .Brief("client", "Senator Opulentus, who pays the Champion's wages, has tapped the public aqueduct for his private baths. The fountains are dry and the mob blames the nearest senator.")
-                .Brief("client", "Frequently me. Three things divert the water: a sluice inside the covered channel, a header tank under the arches, and a lever in the castellum at the far end.")
-                .Brief("hero", "Break all three and the water goes back to the fountains.")
-                .Brief("client", "Where the mob will drink it and be told, discreetly, whom to thank. Also the Champion has asked after my health. Twice. Nobody asks twice.")
-                .Outro("hero", "The fountains are running again. A man at the bottom of the hill thanked me for the weather.")
+                .Brief("client", "Senator Opulentus has diverted the public aqueduct into his baths. The fountains are dry and the mob blames me.")
+                .Brief("hero", "A sluice in the channel, a tank under the arches, a lever at the far end. I'll break all three.")
+                .Outro("client", "The water is back. And the Champion has started asking about me.")
                 .Hint("The covered channel is long and low: go in at the mouth and steer, or drop through the hatch. The wind over the arches carries a high shot.");
 
             m.Ground(-10, 32, 18, 32, 30, 6, 178, 6, 186, 16, 230, 16);
@@ -62,7 +60,7 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 64, 33, 86, 34.2f);
             m.Block(Mat.Stone, 90, 33, 120, 34.2f);
             m.Prop("sluice_gate", 112, 28.5f).Hp(RomanKit.Brittle).Objective();
-            m.Guard("rom_legionary", 100, 34.2f).Patrol(91.5f, 118).Shield().Bark("Nobody goes down the hatch. Nobody fits.");
+            m.Guard("rom_legionary", 100, 34.2f).Patrol(91.5f, 118).Shield();
 
             // The header tank in the arch bay, staging over it with the plumbers' brazier, lamp oil beside it.
             m.Box(Mat.Wood, 131, 6, 3.2f, 2.4f).Objective().Flammable().Hp(40);
@@ -71,7 +69,7 @@ namespace ArrowDynamics.Content
             m.Prop("oil_amphora", 134.1f, 6);
             m.Prop("oil_amphora", 134.8f, 6);
             m.Prop("torch", 123.6f, 11);
-            m.Guard("rom_gladiator", 126, 6).Patrol(124.5f, 128).Bark("It's a tank. What would anyone want with a tank?");
+            m.Guard("rom_gladiator", 126, 6).Patrol(124.5f, 128);
 
             // The castellum: the channel runs in under a parapet; the diversion lever is at the back.
             m.Block(Mat.Stone, 186, 16, 206, 27);
@@ -81,10 +79,10 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Stone, 187, 28.5f, 187, 34, 206, 34, 206, 28.5f);
             var fountain = m.Water(146, 6, 166, 6.9f).Off();
             m.Lever(203, 28.5f).Objective().Does(fountain, Verb.Enable, 2f);
-            m.Guard("rom_auxiliary", 197, 35.2f).Bark("Water's not my department. The roof is.");
+            m.Guard("rom_auxiliary", 197, 35.2f);
 
             // The public fountain, dry, and the people waiting at it.
-            m.Civilian("rom_citizen", 151, 6).Sit().Bark("Three days dry. They say it's the heat.");
+            m.Civilian("rom_citizen", 151, 6).Sit();
             m.Civilian("rom_citizen", 156, 6).Busy();
             m.Civilian("rom_citizen", 161, 6).Sit();
 
@@ -114,11 +112,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Pride Before a Fall", MissionType.Hunt)
                 .Summary("The Champion stables two arena lions in the old catacombs. Cautus would rather they never saw an arena.")
                 .Size(230, 64).Archer(8, 40).Quiver(6).Time(TimeOfDay.Dusk)
-                .Brief("client", "This morning I received a lion's tooth in a small cedar box. There was no note. The Champion does not write; he has people.")
-                .Brief("client", "Two of his lions are stabled in the old catacombs on the Via Latina, waiting for the games. I would prefer they waited indefinitely.")
-                .Brief("hero", "One upper gallery, one lower, a shaft between and two light wells from the hill.")
-                .Brief("hero", "Lions take three arrows, or one well-placed stone. The catacomb builders left plenty of stone.")
-                .Outro("hero", "Two lions, two stones. The gravediggers carried on digging. They've seen worse come through.")
+                .Brief("client", "This morning the Champion sent me a lion's tooth in a box. Two of his lions are kept in the catacombs for the games.")
+                .Brief("hero", "Lions take three arrows, or one falling stone. There's plenty of stone down there.")
+                .Outro("hero", "Two lions, two stones.")
                 .Hint("Lions shrug off body shots; heads and heavy things work. The light wells drop straight into the galleries.");
 
             m.Ground(-10, 40, 30, 40, 34, 26, 100, 26, 100, 13, 160, 13, 166, 9, 240, 9);
@@ -140,11 +136,11 @@ namespace ArrowDynamics.Content
             m.Prop("oil_amphora", 91.3f, 29);
             m.Prop("oil_amphora", 92.0f, 29);
             m.Prop("oil_amphora", 92.7f, 29);
-            m.Guard("rom_gladiator", 136, 26).Sentry().Bark("I feed them. I don't argue with them.");
+            m.Guard("rom_gladiator", 136, 26).Sentry();
             m.Guard("rom_auxiliary", 154, 26).Sleep();                // the night keeper, in the dead end past the shaft
 
             // Lower gallery: the gravediggers at the quiet end; the den, a hoisted block, lamp oil where the lion turns.
-            m.Civilian("rom_citizen", 108, 13).Sit().Bark("We dig. We don't ask what for.");
+            m.Civilian("rom_citizen", 108, 13).Sit();
             m.Civilian("rom_citizen", 113, 13).Busy();
             m.Target("rom_lion", 196, 9).Patrol(178, 212);
             m.Hang("stone_block", 196, 18, 0.6f);
@@ -152,7 +148,7 @@ namespace ArrowDynamics.Content
             m.Prop("oil_amphora", 213.6f, 9);
             m.Prop("oil_amphora", 214.3f, 9);
             m.Prop("oil_amphora", 215.0f, 9);
-            m.Guard("rom_gladiator", 220, 9).Sentry().Bark("Who let the light in?");
+            m.Guard("rom_gladiator", 220, 9).Sentry();
             m.Prop("crate", 217.2f, 9);
 
             m.Boost(52, 57);
@@ -178,28 +174,25 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Return to Sender", MissionType.Ambush)
                 .Summary("The Champion's secretary walks to Capua with eleven letters in Cautus's hand. He is not to arrive.")
                 .Size(200, 56).Archer(8, 30).Quiver(5).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
-                .Brief("client", "The Champion's secretary leaves for Capua at dawn with eleven letters in my hand. I did not write them. The hand, I concede, is mine.")
-                .Brief("hero", "On foot, down the Appian Way, between two shields.")
-                .Brief("client", "He must not arrive. The letters must not arrive. Nothing must happen that anyone could describe as an ambush.")
-                .Brief("hero", "A tomb arch, a cutting through the hill, a rope bridge, a post-house. Something on that road will happen to him.")
-                .Outro("hero", "He went into the river with his satchel. The ink will have run long before Capua.")
-                .Outro("client", "I have had my seal recut. Purely as a precaution. And my cook replaced. And my locks.")
+                .Brief("client", "The Champion's secretary leaves for Capua at dawn with eleven forged letters in my hand. He must not arrive.")
+                .Brief("hero", "A tomb arch, a cutting, a rope bridge and a post-house. Something on that road will stop him.")
+                .Outro("hero", "He went into the river with the letters. The ink won't survive.")
                 .Hint("He walks steadily and runs once alarmed. Let him reach the trap before you spring it. The cutting is roofed: steer under it.");
 
             m.Ground(-10, 30, 16, 30, 24, 8, 112, 8, 112, 1, 132, 1, 132, 8, 210, 8);
             m.Water(112, 1, 132, 3.6f);
 
             // The secretary and his escort, walking for the post-house at the far end.
-            m.Target("rom_senator", 34, 8).March(190, 4, 1.3f).Bark("I'm a secretary. I just carry things.");
+            m.Target("rom_senator", 34, 8).March(190, 4, 1.3f);
             m.Guard("rom_legionary", 29, 8).March(190, 4, 1.3f).Shield();
-            m.Guard("rom_legionary", 40, 8).March(190, 4, 1.3f).Shield().Bark("Keep up, scribbler.");
+            m.Guard("rom_legionary", 40, 8).March(190, 4, 1.3f).Shield();
 
             // A tomb arch over the road with a bronze of the deceased teetering on its cornice.
             m.Backdrop(Mat.Stone, 44, 8, 44, 13, 45.5f, 13, 45.5f, 8);
             m.Backdrop(Mat.Stone, 52.5f, 8, 52.5f, 13, 54, 13, 54, 8);
             m.Block(Mat.Stone, 44, 13, 54, 14.5f);
             RomanKit.LooseBronze(m, 54, 14.5f, 1);
-            m.Civilian("rom_citizen", 48, 14.5f).Sit().Bark("I'm visiting my uncle. He's in the wall.");
+            m.Civilian("rom_citizen", 48, 14.5f).Sit();
 
             // The cutting: a roofed stretch of road with a loose block in its ceiling.
             m.Solid(Mat.Stone, 76, 12, 76, 16, 84, 24, 92, 24, 100, 16, 100, 12);
@@ -216,8 +209,8 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 150, 12, 179, 13);
             m.Hang("oil_amphora", 158, 12, 0.6f);
             m.Hang("oil_amphora", 170, 12, 0.6f);
-            m.Guard("rom_auxiliary", 165, 13).Bark("Rider from the city! No. Walker.");
-            m.Civilian("rom_citizen", 198, 8).Sit().Bark("Horses are extra.");
+            m.Guard("rom_auxiliary", 165, 13);
+            m.Civilian("rom_citizen", 198, 8).Sit();
 
             m.Boost(51, 52.5f);
             m.Focus(70, 18);
@@ -242,23 +235,21 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("School of Hard Knocks", MissionType.Rescue)
                 .Summary("The Champion's school has taken Cautus's cook, his secretary and his nephew. Remove three instructors.")
                 .Size(200, 56).Archer(8, 30).Quiver(5).Time(TimeOfDay.Day).Weather(Weather.Dust)
-                .Brief("client", "The Champion's gladiatorial school has acquired my cook, my secretary and my nephew. Nobody sold them. They were simply acquired.")
-                .Brief("client", "It is a message. I have read it. I should now like to reply.")
-                .Brief("hero", "A drill master on a balcony, the lanista upstairs in the cell block, and a beast-master under a cage on the practice sand.")
-                .Brief("client", "The cage holds my nephew, who has always wanted to be a gladiator. Do try not to encourage him.")
-                .Outro("hero", "Drill master, lanista, beast-master. The cook asked whether I'd eaten. The nephew asked whether I was hiring.")
+                .Brief("client", "The Champion's school has taken my cook, my secretary and my nephew. It is a message.")
+                .Brief("hero", "A drill master on the balcony, the lanista upstairs, and a beast-master under a cage.")
+                .Outro("hero", "All three instructors are dead. Your people are free.")
                 .Hint("The balcony stands on rotten timber over a rack of tridents. A cage dropped onto sand breaks open. The lanista keeps to his room.");
 
             m.Ground(-10, 30, 20, 30, 20, 6, 210, 6);
 
             // The ludus wall and its lookout.
             m.Block(Mat.Stone, 30, 6, 32, 14);
-            m.Guard("rom_auxiliary", 31, 14).Bark("Visitors by appointment.");
+            m.Guard("rom_auxiliary", 31, 14);
 
             // The yard: the drill master on rotten staging over the trident rack; the pupils sparring.
             var floors = RomanKit.Staging(m, 60, 6, 3.6f, 2, true);
             m.Prop("trident_rack", 60, 6);
-            m.Target("rom_gladiator", 60.5f, floors[1]).Bark("Again! Slower! No, faster!");
+            m.Target("rom_gladiator", 60.5f, floors[1]);
             m.Guard("rom_gladiator", 74, 6).Busy();
             m.Guard("rom_gladiator", 77, 6).Busy();
             m.Box(Mat.Wood, 84, 6, 0.4f, 2f).Static().Hp(20);         // the palus, hacked half through
@@ -267,11 +258,11 @@ namespace ArrowDynamics.Content
 
             // The cell block: the hostages below, the lanista above under a hoisted block of practice stone.
             var storeys = m.Building(Mat.Stone, 100, 140, 6, 2, 6f);
-            m.Hostage("rom_citizen", 130, storeys[0]).Sit().Bark("I was told there would be a kitchen.");
+            m.Hostage("rom_citizen", 130, storeys[0]).Sit();
             m.Hostage("rom_citizen", 134, storeys[0]).Sit();
             m.Guard("rom_legionary", 96, 6).Sentry().Shield();
             m.Hang("stone_block", 118, 17.5f, 1.4f);
-            m.Target("rom_senator", 118, storeys[1]).Bark("Everything here is for sale. Except, apparently, you.");
+            m.Target("rom_senator", 118, storeys[1]);
             m.Prop("crate", 136, storeys[1]);
             m.Prop("crate", 137.1f, storeys[1]);
             m.Prop("torch", 103, 15);
@@ -282,11 +273,11 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Wood, 154, 6, 154, 19.6f, 155, 19.6f, 155, 6);
             m.Block(Mat.Wood, 154, 19, 172, 19.6f);
             var cage = m.Hang("lion_cage", 164, 19, 2.6f);
-            m.Captive("rom_citizen", cage).Bark("Uncle says I'm not to enjoy this.");
-            m.Target("rom_gladiator", 164, 6).Patrol(160, 168).Bark("Nobody touches the boy. He's booked.");
+            m.Captive("rom_citizen", cage);
+            m.Target("rom_gladiator", 164, 6).Patrol(160, 168);
             m.Block(Mat.Stone, 180, 6, 182, 10);                      // arena barrier
             m.Prop("amphora", 178.6f, 6);
-            m.Civilian("rom_citizen", 190, 6).Busy().Bark("I just rake the sand.");
+            m.Civilian("rom_citizen", 190, 6).Busy();
 
             m.Boost(51, 52);
             m.Focus(96, 22);
@@ -310,11 +301,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Arch Rivals", MissionType.Siege)
                 .Summary("The faction is raising a triumphal arch to the Champion. Burn its centring and break his statue before the unveiling.")
                 .Size(230, 60).Archer(8, 26).Quiver(5).Time(TimeOfDay.Night)
-                .Brief("client", "The faction is raising a triumphal arch in the Forum to commemorate the Champion's forty-first victory, which was over a man with a net.")
-                .Brief("client", "The stones stand on a timber centring until the mortar sets. The statue for the top is waiting in the sculptor's shed. The unveiling is at dawn.")
-                .Brief("hero", "Take the timber out and the arch comes down by itself. The statue is marble. Marble is not a problem.")
-                .Brief("client", "I have been asked to give a short speech at the unveiling. I should so much prefer to give a short speech at the clearing-up.")
-                .Outro("hero", "The arch is a heap and the Champion's face is in eleven pieces. Somebody will call it a ruin and charge admission.")
+                .Brief("client", "The faction is building a triumphal arch for the Champion. It is unveiled at dawn.")
+                .Brief("hero", "It stands on timber until the mortar sets. Burn the timber and it falls. Then the statue.")
+                .Outro("hero", "The arch is rubble and the statue is in pieces.")
                 .Hint("Centring is timber: light its end, or the oil on the far pier. The shed roof is only cloth; its door is round the back.");
 
             m.Ground(-10, 26, 18, 26, 26, 6, 240, 6);
@@ -330,7 +319,7 @@ namespace ArrowDynamics.Content
             m.Prop("brazier", 109.4f, 14);
             m.Backdrop(Mat.Wood, 73.8f, 6, 73.8f, 10, 74.2f, 10, 74.2f, 6);
             m.Prop("torch", 74, 10);                                  // the watchman's torch, low on its post
-            m.Guard("rom_legionary", 90, 6).Sentry().Shield().Bark("Nobody walks under the arch till it's dedicated.");
+            m.Guard("rom_legionary", 90, 6).Sentry().Shield();
             m.Guard("rom_legionary", 99, 6).Sentry().Shield();
 
             // An honorific column on a wedge, leaning towards the arch, with the night watch beneath.
@@ -343,7 +332,7 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 159, 9, 160, 12.3f);
             foreach (float x in new[] { 142.6f, 145.8f, 149f, 152.2f, 155.4f, 158.6f }) m.Prop("awning", x, 12);
             m.Prop("statue", 150, 6).Objective();
-            m.Civilian("rom_citizen", 145, 6).Sleep().Bark("It isn't finished. The nose is provisional.");
+            m.Civilian("rom_citizen", 145, 6).Sleep();
             m.Prop("crate", 154.5f, 6);
             m.Guard("rom_auxiliary", 175, 6).Patrol(168, 185);
 
@@ -374,12 +363,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Out of Order", MissionType.Sabotage)
                 .Summary("Tomorrow the Champion rises through the arena floor on a lift. Break the three capstans that would raise him.")
                 .Size(210, 64).Archer(8, 40).Quiver(5).Time(TimeOfDay.Dusk)
-                .Brief("client", "Tomorrow the Champion fights his forty-second bout. He enters, as he always enters, on a lift through a trapdoor in the sand, to applause.")
-                .Brief("client", "I should like him to enter on foot, through a door, to bemusement. The lifts are wound from below by three capstans.")
-                .Brief("hero", "The trapdoors are open while the lifts are down. In between, it's a lid.")
-                .Brief("client", "The men at the capstans are slaves and blameless. That is not sentiment. Blameless men make poor witnesses.")
-                .Outro("hero", "Three capstans in pieces. The lifts will go up when someone carries them up.")
-                .Outro("client", "So he will have to walk out and meet you. I have arranged a seat. Not near you.")
+                .Brief("client", "Tomorrow the Champion rises into the arena on a lift. Three capstans under the sand wind it up. Break them.")
+                .Brief("hero", "The trapdoors are only open while the lifts are down.")
+                .Outro("client", "Now he will have to walk out to meet you.")
                 .Hint("Wait for a lift to sink before you drop an arrow down its shaft, then turn under the floor. The ramp on the left goes in as well.");
 
             m.Ground(-10, 40, 18, 40, 28, 6, 220, 6);
@@ -407,13 +393,13 @@ namespace ArrowDynamics.Content
             m.Box(Mat.Wood, 70, 6, 1.6f, 1.4f).Objective().Flammable().Hp(RomanKit.Brittle);
             m.Box(Mat.Wood, 110, 6, 1.6f, 1.4f).Objective().Flammable().Hp(RomanKit.Brittle);
             m.Box(Mat.Wood, 150, 6, 1.6f, 1.4f).Objective().Flammable().Hp(RomanKit.Brittle);
-            m.Civilian("rom_citizen", 72.6f, 6).Busy().Bark("Round and round. Mind the lion.");
+            m.Civilian("rom_citizen", 72.6f, 6).Busy();
             m.Civilian("rom_citizen", 113, 6).Busy();
             m.Civilian("rom_citizen", 152.6f, 6).Busy();
             m.Civilian("rom_citizen", 154.3f, 6).Busy();
 
             // Handlers below, a weight on the hoist over one of them; gladiators drilling on the sand above.
-            m.Guard("rom_gladiator", 118, 6).Patrol(115.5f, 122).Bark("Who's down here without a lamp?");
+            m.Guard("rom_gladiator", 118, 6).Patrol(115.5f, 122);
             m.Hang("weight", 119, 28, 3);
             m.Guard("rom_legionary", 158, 6).Sentry().Shield();
             m.Guard("rom_auxiliary", 44, 30).Patrol(32, 54);
@@ -451,24 +437,21 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Closing Remarks", MissionType.Assassination)
                 .Summary("Opulentus speaks from the Rostra tonight while his treasurer counts the takings. Neither is to finish.")
                 .Size(230, 56).Archer(8, 24).Quiver(5).Time(TimeOfDay.Night)
-                .Brief("client", "Senator Opulentus addresses the people from the Rostra tonight on the subject of my character. He has notes.")
-                .Brief("client", "His treasurer meanwhile counts the faction's takings in the portico of Saturn and will leave with them when the speech ends.")
-                .Brief("hero", "Shields either side of the speaker. A crowd in front. A column behind him on a wedge.")
-                .Brief("client", "The crowd are voters. I have counted them. I should like the number to stay the same.")
-                .Outro("hero", "The speech ended early. The crowd applauded the column. The treasurer will not be leaving with anything.")
-                .Outro("client", "Which leaves only the Champion. He has sent word. He would like to meet you in person. I declined on your behalf; he accepted on his.")
+                .Brief("client", "Opulentus speaks against me tonight from the Rostra, while his treasurer counts the faction's money.")
+                .Brief("hero", "Shields either side of him, a crowd in front, a column on a wedge behind.")
+                .Outro("client", "The Champion has challenged you, in public. I accepted on your behalf.")
                 .Hint("Shields face you; come down from above. The treasurer sits deep in the portico: fly in under the roof. He leaves when the speech does.");
 
             m.Ground(-10, 24, 16, 24, 28, 6, 146, 6, 148, 9, 188, 9, 191, 6, 240, 6);
 
             // The crowd, and the Rostra with the speaker between two shields and a column on a wedge behind him.
-            m.Civilian("rom_citizen", 88, 6).Sit().Bark("He's very good. I don't believe a word.");
+            m.Civilian("rom_citizen", 88, 6).Sit();
             m.Civilian("rom_citizen", 91.5f, 6);
             m.Civilian("rom_citizen", 95, 6).Busy();
             m.Civilian("rom_citizen", 98.5f, 6);
             m.Civilian("rom_citizen", 102, 6).Sit();
             m.Block(Mat.Stone, 108, 6, 128, 11);
-            m.Target("rom_senator", 118, 11).Bark("Friends. Voters. Creditors.");
+            m.Target("rom_senator", 118, 11);
             m.Guard("rom_legionary", 114.5f, 11).Sentry().Shield();
             m.Guard("rom_legionary", 121.5f, 11).Sentry().Shield();
             float cap = RomanKit.WedgedColumn(m, 125.5f, 11, 3, -1);
@@ -479,13 +462,13 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 148, 17, 190, 18.5f);
             foreach (float x in new[] { 151f, 159f, 167f, 175f, 183f })
                 m.Backdrop(Mat.Stone, x - 0.6f, 9, x - 0.6f, 17, x + 0.6f, 17, x + 0.6f, 9);
-            m.Target("rom_senator", 171, 9).March(232, 45, 1.1f).Bark("Seven thousand and... who's that?");
+            m.Target("rom_senator", 171, 9).March(232, 45, 1.1f);
             m.Hang("oil_amphora", 171, 17, 3.5f);
             // His takings, stacked behind him (in front, he walked into them when he left).
             m.Prop("crate", 166.5f, 9);
             m.Prop("crate", 167.6f, 9);
             m.Prop("crate", 167.05f, 10);
-            m.Civilian("rom_citizen", 160, 9).Sit().Bark("I keep the temple. I don't keep count.");
+            m.Civilian("rom_citizen", 160, 9).Sit();
             m.Guard("rom_legionary", 150.5f, 9).Sentry().Shield();
             m.Guard("rom_auxiliary", 180, 18.5f).Patrol(160, 188);
 

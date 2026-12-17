@@ -425,10 +425,15 @@ namespace ArrowDynamics.Playtest
         // ------------------------------------------------------------------ queries
         private readonly List<(Fixture f, Vector2 point, Vector2 normal, float frac)> _hits = new List<(Fixture, Vector2, Vector2, float)>();
         private ushort _rayMask;
+        private V2 _rayFrom;
 
         public float RayCastCallback(Fixture fixture, in Vector2 point, in Vector2 normal, float fraction)
         {
             if ((fixture.Filter.CategoryBits & _rayMask) == 0) return -1f;
+            // The runtime has one collider per terrain polygon and queriesStartInColliders off, so a ray
+            // that starts inside a block of terrain ignores it. Here the block is triangles: without this,
+            // the ray hits the seams inside it (a rider passing a stone pier found ground on its diagonal).
+            if (fixture.UserData is TerrainDef t && Geometry.PointInPoly(_rayFrom, t.pts)) return -1f;
             _hits.Add((fixture, point, normal, fraction));
             return 1f;
         }
@@ -438,6 +443,7 @@ namespace ArrowDynamics.Playtest
         {
             _hits.Clear();
             _rayMask = mask;
+            _rayFrom = C(a);
             if (Vector2.DistanceSquared(a, b) < 1e-8f) return _hits;
             world.RayCast(this, a, b);
             _hits.Sort((x, y) => x.frac.CompareTo(y.frac));
@@ -525,6 +531,13 @@ namespace ArrowDynamics.Playtest
         private readonly List<(Body body, SimPiece piece, float until)> _ignore = new List<(Body, SimPiece, float)>();
 
         /// <summary>Lets a piece carry on past a character it has just hit (Actor.OnCollisionEnter2D).</summary>
+        /// <summary>Whether a piece is carrying on past this character (Physics2D.IgnoreCollision in the runtime).</summary>
+        public bool Ignoring(Body body, SimPiece piece)
+        {
+            foreach (var (b, p, until) in _ignore) if (b == body && p == piece && time <= until) return true;
+            return false;
+        }
+
         public void IgnorePair(Body body, SimPiece piece, float seconds)
         {
             _ignore.RemoveAll(x => x.until < time);
@@ -722,7 +735,7 @@ namespace ArrowDynamics.Playtest
                 if (!z.active) continue;
                 foreach (var p in pieces)
                 {
-                    // Unity sends no trigger-stay events for sleeping bodies (Zone.OnTriggerStay2D).
+                    // A sleeping prop is left alone, and a prop is in the zone when its centre is (Zone.OnTriggerStay2D).
                     if (p.destroyed || !p.Dynamic || !p.body.IsAwake) continue;
                     var pos = p.body.GetWorldCenter();
                     if (!z.Contains(pos)) continue;

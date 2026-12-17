@@ -14,16 +14,15 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("A Modest Proposal", MissionType.Assassination)
                 .Summary("Two of Lord Ashby's toll collectors have been collecting from the wrong lord.")
                 .Size(90, 40).Archer(8, 6).Quiver(4).Time(TimeOfDay.Day).Tutorial("aim")
-                .Brief("client", "Ashby's men are taxing my road. I'd like the road to stop having them on it.")
-                .Brief("hero", "Two men, open ground, no wind. I've had harder breakfasts.")
-                .Brief("client", "Then you won't mind that I'm paying accordingly.")
-                .Outro("hero", "Road's clear. The bow hummed the whole time. I'm choosing not to think about it.")
+                .Brief("client", "Lord Ashby's men are collecting tolls on my road. There are two of them. I want them gone.")
+                .Brief("hero", "Open ground, no wind. This won't take long.")
+                .Outro("hero", "Road's clear. The bow hummed the whole time.")
                 .Hint("Drag back anywhere on the screen to draw. Longer drag, faster arrow.");
 
             m.Ground(-10, 6, 20, 6, 30, 7, 44, 7, 52, 9, 70, 9, 78, 8, 100, 8);
 
             // Toll post: a little stall with a crate pile for the second man to stand beside.
-            m.Target("med_guard", 38, 7).Bark("Toll's tuppence. Fourpence if you argue.");
+            m.Target("med_guard", 38, 7);
             m.Target("med_guard", 62, 9).Busy();
             m.Prop("market_stall", 58, 9);
             m.Prop("crate", 65, 9);
@@ -48,12 +47,11 @@ namespace ArrowDynamics.Content
         public static MissionDef SteeringCommittee()
         {
             var m = new MissionBuilder("Steering Committee", MissionType.Assassination)
-                .Summary("A tax assessor is hiding behind a curtain wall. Walls are, it turns out, negotiable.")
+                .Summary("A tax assessor is hiding behind a curtain wall. Steer your arrow over it.")
                 .Size(100, 46).Archer(8, 6).Quiver(4).Time(TimeOfDay.Dawn).Tutorial("focus")
-                .Brief("client", "The assessor has shut himself in the old bailey. Nine feet of stone between you and him.")
-                .Brief("hero", "The bow does a thing when I hold my breath. Everything slows. The arrow... listens.")
-                .Brief("client", "I don't need to understand it. I need it pointed at an accountant.")
-                .Outro("hero", "Over the wall and down. I steered an arrow. I'm going to need a sit-down.")
+                .Brief("client", "The tax assessor has shut himself in the old bailey. There are nine feet of stone between you and him.")
+                .Brief("hero", "When I hold my breath, the bow slows everything down. The arrow goes where I look.")
+                .Outro("hero", "Over the wall and down. I steered an arrow. I don't know how.")
                 .Hint("In flight, hold to slow time and drag towards where you want the arrow to go. Focus drains while you hold.");
 
             m.Ground(-10, 6, 36, 6, 40, 7, 110, 7);
@@ -62,7 +60,7 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 45.5f, 19, 49.5f, 20);
             m.Block(Mat.Stone, 78, 7, 80, 13);
 
-            m.Target("med_noble", 60, 7).Bark("You can't shoot me, I'm doing the accounts!");
+            m.Target("med_noble", 60, 7);
             m.Guard("med_guard", 47.5f, 20).Sentry();
             m.Guard("med_guard", 70, 7).Patrol(64, 76);
 
@@ -90,10 +88,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("The Chandelier Clause", MissionType.Assassination)
                 .Summary("Sir Garrick dines in full plate. Your arrows will bounce. The ironmongery overhead will not.")
                 .Size(100, 44).Archer(8, 6).Quiver(4).Time(TimeOfDay.Dusk).Tutorial("ropes")
-                .Brief("client", "Sir Garrick wears his armour to dinner. To bed, they say. Arrows simply ring off him.")
-                .Brief("hero", "Then I shan't shoot him. I'll shoot the thing holding up the thing above him.")
-                .Brief("client", "Is that covered under the same fee?")
-                .Outro("hero", "Dropped a chandelier on a knight. My old fencing master would be appalled. He's also dead, so.")
+                .Brief("client", "Sir Garrick wears his armour even at dinner. Arrows bounce off him.")
+                .Brief("hero", "Then I won't shoot him. I'll shoot the rope holding the chandelier over his head.")
+                .Outro("hero", "The chandelier did what my arrows couldn't.")
                 .Hint("Ropes can be cut. Look for what is hanging over your target.");
 
             m.Ground(-10, 6, 34, 6, 38, 7, 110, 7);
@@ -106,7 +103,7 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Stone, 46, 7, 46, 25, 84, 25, 84, 7);
 
             var chandelier = m.Hang("chandelier", 62, 25, 9);
-            m.Target("med_knight", 62, 7).Bark("Who ordered the draught?");
+            m.Target("med_knight", 62, 7);
             m.Guard("med_guard", 76, 8.5f);
             m.Civilian("med_monk", 80, 8.5f).Sit();
 

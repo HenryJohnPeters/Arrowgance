@@ -15,12 +15,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Dock Leave", MissionType.Ambush)
                 .Summary("Three of Marsh's men walk the shipping papers from the boat to the van. The quay has a lifting bridge.")
                 .Size(230, 50).Archer(10, 20).Quiver(4).Time(TimeOfDay.Dusk).Weather(Weather.Fog)
-                .Brief("client", "Marsh has a boat in from Rotterdam. Three of his lot walk the papers from the ship to the van. Every Tuesday, regular as rent.")
-                .Brief("hero", "Along the quay, over the lock, past the sheds. Walking away from me.")
-                .Brief("client", "The lock has a lifting bridge. Lever's in the keeper's hut, and the keeper's in the pub. There's also a crane with a brand-new motor on the hook.")
-                .Brief("hero", "A great deal of this river is held up by rope.")
-                .Outro("client", "Fell in the lock. Happens to dockers all the time. The sober ones, mostly.")
-                .Outro("hero", "The bridge went back down by itself. Nobody on the quay noticed it had been up.")
+                .Brief("client", "Every Tuesday, three of Marsh's men walk the shipping papers from the boat to a van.")
+                .Brief("hero", "Along the quay and over the lock. The bridge lifts, and there's a motor on the crane hook.")
+                .Outro("hero", "The bridge went back down. Nobody on the quay noticed it had moved.")
                 .Hint("The bridge lever is in the hut on stilts. Its window is low and far off: fly flat. They walk away from you, so the first shot matters.");
 
             m.Ground(Mat.Stone, -10, 6, 108, 6, 108, 0, 126, 0, 126, 6, 240, 6);
@@ -64,22 +61,22 @@ namespace ArrowDynamics.Content
             m.Prop("oil_drum", 150.5f, 9.2f);
             m.Prop("oil_drum", 151.6f, 9.2f);
             m.Prop("oil_drum", 155.4f, 9.2f);
-            m.Guard("six_goon", 160, 17).Patrol(144, 172).Bark("Fog's so thick you could stand a spoon in it.");
+            m.Guard("six_goon", 160, 17).Patrol(144, 172);
 
             // The Anchor: its sign hangs from a bracket over the pavement.
             m.Backdrop(Mat.Stone, 182, 6, 182, 19, 202, 19, 202, 6);
             m.Block(Mat.Metal, 176, 15.4f, 186, 16);
             m.Hang("neon_sign", 180, 15.4f, 3.6f);
-            m.Civilian("six_civilian", 193, 6).Sit().Bark("Is that the lock keeper's bridge doing that?");
+            m.Civilian("six_civilian", 193, 6).Sit();
             m.Civilian("six_civilian", 196.5f, 6).Sit();
 
             // The van, its driver, and the walkers. Marsh's men leave the gangway in single file.
             m.Prop("car", 214, 6);
-            m.Guard("six_driver", 218.5f, 6).Busy().Bark("Get a move on, I'm on a meter.");
-            m.Target("six_enforcer", 67, 6).March(209, 4f).Bark("Nobody stops on the bridge. Nobody.");
-            m.Target("six_goon", 64.5f, 6).March(209, 4f).Bark("Was that a splash?");
+            m.Guard("six_driver", 218.5f, 6).Busy();
+            m.Target("six_enforcer", 67, 6).March(209, 4f);
+            m.Target("six_goon", 64.5f, 6).March(209, 4f);
             m.Target("six_goon", 62, 6).March(209, 4f);
-            m.Guard("six_goon", 28, 6).Sentry().Bark("Customs? At this hour?");
+            m.Guard("six_goon", 28, 6).Sentry();
 
             m.Prop("crate", 40, 6);
             m.Prop("crate", 41.1f, 6);
@@ -112,12 +109,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Dead Air", MissionType.Sabotage)
                 .Summary("Marsh fixes races through a pirate radio station on an old sea fort. Breaker, valves, aerial. Off the air.")
                 .Size(220, 60).Archer(10, 22).Quiver(5).Time(TimeOfDay.Night).Weather(Weather.Rain).Wind(-2, 0)
-                .Brief("client", "Radio Kipper. Pop records from an old army fort in the estuary, and between records, the racing results.")
-                .Brief("client", "The wrong results. Marsh's bookmakers know which horse to back by which song comes after. I want it off the air.")
+                .Brief("client", "Marsh fixes races through a pirate radio station on a sea fort. Take it off the air, and leave the DJ alone.")
                 .Brief("hero", "Three towers on stilts, in a gale, in the dark.")
-                .Brief("client", "Breaker in the generator tower, valves in the studio, aerial on the third. And Robin: the disc jockey is a civilian. However he sounds.")
-                .Outro("client", "Storm damage. The Post Office sends its condolences.")
-                .Outro("hero", "It went very quiet out there. I could hear the sea. I had not missed it.")
+                .Outro("hero", "It's quiet out there now. Just the sea.")
                 .Hint("The generator has a fuel hatch underneath, the studio a skylight. High up, the gale is against you; beside the mast the air goes up.");
 
             m.Ground(Mat.Stone, -10, 0, 230, 0);
@@ -140,7 +134,7 @@ namespace ArrowDynamics.Content
             m.Prop("oil_drum", 64.6f, 16);
             m.Box(Mat.Metal, 70, 16, 2.6f, 1.6f).Static();   // the generator
             m.Lever(77, 16).Objective();
-            m.Guard("six_hardhat", 70, 27).Busy().Bark("Aerial's fine. It's the weather that's wrong.");
+            m.Guard("six_hardhat", 70, 27).Busy();
 
             // Walkway A–B.
             m.RopeBridge(80, 110, 16, 7);
@@ -159,9 +153,9 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 127, 26, 130.5f, 27);
             m.Backdrop(Mat.Stone, 110.6f, 16, 110.6f, 26, 129.4f, 26, 129.4f, 16);
             m.Box(Mat.Wood, 115.5f, 16, 2.4f, 1).Static().Hp(30); // turntable desk
-            m.Civilian("six_civilian", 113.2f, 16).Sit().Bark("And that was the weather. Which is, frankly, on fire.");
+            m.Civilian("six_civilian", 113.2f, 16).Sit();
             m.Civilian("six_civilian", 117.7f, 16).Sit();
-            m.Guard("six_enforcer", 120.5f, 16).Bark("Request line's closed.");
+            m.Guard("six_enforcer", 120.5f, 16);
             m.Box(Mat.Glass, 125.5f, 16, 1.4f, 2.4f).Hp(5).Fragile().Objective();   // transmitter valves
             m.Prop("oil_drum", 128.3f, 16);
 
@@ -207,14 +201,11 @@ namespace ArrowDynamics.Content
         public static MissionDef PayAndDisplay()
         {
             var m = new MissionBuilder("Pay and Display", MissionType.Sabotage)
-                .Summary("Ronnie Marsh keeps three getaway cars in his own car park. See to it that he has to take the bus.")
+                .Summary("Ronnie Marsh keeps three getaway cars in his own car park. Destroy all three.")
                 .Size(250, 62).Archer(12, 33).Quiver(4).Time(TimeOfDay.Night).Weather(Weather.Rain)
-                .Brief("client", "Marsh Point car park. Ronnie keeps three motors there for when he has to leave in a hurry. I'd like him to have to, and not be able.")
-                .Brief("client", "One at the back of the first deck. One on the roof under the guv'nor's carport. One going up and down in the car lift like a yo-yo.")
-                .Brief("hero", "They burst when shot.")
-                .Brief("client", "They're full of petrol, sunshine. Mind the courting couple on the second deck. They've nowhere else to go, poor things.")
-                .Outro("client", "Three cars in one night. Joyriders. Very joyful ones.")
-                .Outro("hero", "Tomorrow he will have nowhere to run to. I expect he'll make a speech about it.")
+                .Brief("client", "Ronnie keeps three getaway cars in his car park. I want him to need one and not have one.")
+                .Brief("hero", "One on the first deck, one on the roof, one in the car lift. And a couple on the second deck to keep clear of.")
+                .Outro("hero", "No cars, no books, no radio. He has nowhere left to run.")
                 .Hint("Each deck is a long, flat corridor. The lift stops beside two of the cars, and a car that goes up takes its neighbours with it.");
 
             m.Ground(Mat.Stone, -10, 5, 260, 5);
@@ -245,24 +236,24 @@ namespace ArrowDynamics.Content
 
             // Car A at the back of the first deck, beside the lift door.
             m.Prop("car", 197.4f, 13).Objective();
-            m.Guard("six_goon", 168, 13).Patrol(150, 186).Bark("Nobody parks here. That's the point of here.");
+            m.Guard("six_goon", 168, 13).Patrol(150, 186);
 
             // Second deck: the couple and somebody else's car. Do not shoot somebody else's car.
             m.Prop("car", 118, 21);
-            m.Civilian("six_civilian", 122, 21).Bark("Did you hear something?");
-            m.Civilian("six_civilian", 123.2f, 21).Bark("Only my heart.");
+            m.Civilian("six_civilian", 122, 21);
+            m.Civilian("six_civilian", 123.2f, 21);
             m.Guard("six_goon", 96, 29).Patrol(80, 128);
 
             // Roof: the guv'nor's carport and its minder.
             m.Block(Mat.Stone, 186, 41.5f, 200, 42.3f);
             m.Backdrop(Mat.Stone, 186, 37, 186.6f, 37, 186.6f, 41.5f, 186, 41.5f);
             m.Prop("car", 197.4f, 37).Objective();
-            m.Guard("six_enforcer", 190, 37).Sentry().Bark("He said wash it. I've washed it twice.");
+            m.Guard("six_enforcer", 190, 37).Sentry();
             m.Wind(60, 40, 200, 60, 7, 0);                    // the wind off the river, over the roof
 
             // Ground floor: the attendant's kiosk and the firm's driver, waiting for the lift.
             m.Backdrop(Mat.Wood, 68, 5, 68, 8.4f, 74, 8.4f, 74, 5);
-            m.Civilian("six_civilian", 71, 5).Sit().Bark("No change given.");
+            m.Civilian("six_civilian", 71, 5).Sit();
             m.Guard("six_driver", 193, 5).Busy();
             m.Prop("oil_drum", 186, 5);
             m.Stack("crate", 110, 5, 2);
@@ -301,12 +292,10 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Closing the Books", MissionType.Boss)
                 .Summary("Ronnie 'The Ledger' Marsh, in the penthouse club on top of his own tower. No cars, no paper, no exits.")
                 .Size(240, 72).Archer(12, 40).Quiver(6).Time(TimeOfDay.Night).Weather(Weather.Rain)
-                .Brief("client", "That's the lot, Robin. No books, no cars, no radio. Ronnie's in the penthouse club on Marsh Point, with the shutters up and the bar open.")
-                .Brief("RONNIE", "I know you're out there, sunshine. I've got your name written down. In pencil, for now.")
-                .Brief("hero", "He wears the same vest as his doormen. What's in the room?")
-                .Brief("client", "A mirror ball. His ledger safe on the hoist. A dance floor he had wired to the mains for the lights. And a crane outside the skylight, because he never pays a builder to leave.")
-                .Outro("client", "Ronnie Marsh. Natural causes. Everything in that club was trying to kill him; I'm calling that natural.")
-                .Outro("hero", "He kept his accounts very neatly. Somebody else can read them.")
+                .Brief("client", "That's everything he had. Ronnie's in his penthouse club with the shutters down.")
+                .Brief("Ronnie Marsh", "I know you're out there. I've got your name written down.")
+                .Brief("hero", "A mirror ball, a safe on a hoist, a dance floor wired to the mains, and a crane outside the skylight.")
+                .Outro("client", "Ronnie Marsh. Natural causes, as far as I'm concerned.")
                 .Hint("His head is not armoured. The floor lever is in the DJ booth. When the front shutters close, come in through the skylight or round the back.");
             m.BossName("Ronnie 'The Ledger' Marsh");
 
@@ -333,7 +322,7 @@ namespace ArrowDynamics.Content
             m.Platform(Mat.Wood, 77, 83, 34.5f, 0.3f);
             var shelf = m.Prop("bar_shelf", 80, 34.5f).Static();
             var barFire = m.Fire(72, 30, 90, 33.5f).Off();
-            m.Guard("six_goon", 75, 30).Busy().Bark("Last orders. For you, anyway.");
+            m.Guard("six_goon", 75, 30).Busy();
             m.Hang("neon_sign", 89, 44, 1);
 
             // The dance floor, the mirror ball, the safe on the hoist.
@@ -346,10 +335,10 @@ namespace ArrowDynamics.Content
             // The DJ booth on the mezzanine, with the floor switch. It throws the mains for a moment.
             m.Platform(Mat.Metal, 150, 166, 36, 0.5f);
             m.Lever(163, 36).Does(floor, Verb.Enable).Does(floor, Verb.Disable, 1.5f);
-            m.Guard("six_enforcer", 156, 36).Bark("Requests are a pound. For you, three.");
+            m.Guard("six_enforcer", 156, 36);
             m.Box(Mat.Wood, 158, 30, 3, 1).Static().Hp(30).Flammable();
             m.Guard("six_goon", 154, 30).Sit();
-            m.Civilian("six_civilian", 170, 30).Busy().Bark("We're the band. We're only the band.");
+            m.Civilian("six_civilian", 170, 30).Busy();
             m.Civilian("six_civilian", 173, 30).Busy();
 
             // His office: desk, minder, and a dog called Princess, the third of the name.
@@ -363,13 +352,12 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Metal, 100, 66, 212, 67);
             m.Block(Mat.Metal, 202, 61, 210, 66);             // crane cab
             m.Hang("girder", 120, 66, 10);
-            m.Guard("six_hardhat", 170, 45).Patrol(150, 196).Bark("Overtime's double after midnight. Arrows are extra.");
+            m.Guard("six_hardhat", 170, 45).Patrol(150, 196);
 
             m.Boss("six_boss", 112, 30).Patrol(102, 140)
-                .Bark("Nobody audits me, sunshine.")
                 .Phase(0.7f, "Shutters. Nobody leaves till I've had my say.",
                     Act.Do(shutter, Verb.Start))
-                .Phase(0.4f, "Torch the bar. It's insured. Princess! Walkies!",
+                .Phase(0.4f, "Torch the bar. It's insured. And let the dog out.",
                     Act.Do(barFire, Verb.Enable), Act.Do(shelf, Verb.Ignite), Act.Do(counter, Verb.Ignite), Act.Do(princess, Verb.Alert));
 
             m.Prop("oil_drum", 230, 30);

@@ -14,13 +14,10 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Final Resting Place", MissionType.Boss)
                 .Summary("Vizier Merenkau is dedicating his own pyramid today, under a gilded capstone he charged to Khentet.")
                 .Size(150, 56).Archer(9, 30).Quiver(8).Time(TimeOfDay.Dusk).Weather(Weather.Dust)
-                .Brief("client", "The Vizier's pyramid is finished. Mine is not. He is dedicating his tomb this evening, from the top of it, and the Treasury is invited.")
+                .Brief("client", "The Vizier dedicates his pyramid tonight, from the top. He has hung my gilded capstone over his own door.")
                 .Brief("Vizier Merenkau", "An archer, at my dedication. Khentet always did cut corners.")
-                .Brief("hero", "He's in bronze from the neck down. What's above him?")
-                .Brief("client", "Two hoppers of sand on the cranes, a cistern over the causeway, and my capstone. He had it gilded. It hangs over his own front door.")
-                .Brief("hero", "Then he can be buried under his own budget.")
-                .Outro("hero", "The Vizier has been interred, slightly ahead of schedule, under a capstone somebody else paid for.")
-                .Outro("client", "The Treasury has approved my pyramid. They said it would be a shame to waste the capstone.")
+                .Brief("hero", "Bronze from the neck down. Two hoppers, a cistern and a capstone above him.")
+                .Outro("client", "The Vizier is buried under a capstone he never paid for.")
                 .Hint("Arrows glance off his bronze; his legs are bare. Drop a hopper, flood the causeway or cut the capstone loose as he walks under.");
             m.BossName("Vizier Merenkau");
 
@@ -60,7 +57,6 @@ namespace ArrowDynamics.Content
             var statue = m.Prop("pharaoh_statue", 80, 6).Unflag(PieceFlags.Fragile).Path(2.5f, LoopMode.PingPong, 62, 7.6f).Stopped();
 
             m.Boss("egy_vizier", 64, 6).Patrol(22, 90)
-                .Bark("I have built a pyramid. You have built a grudge.")
                 .Phase(0.7f, "Open the sand chutes. I want him buried by sundown.",
                     Act.Do(sand, Verb.Enable))
                 .Phase(0.45f, "Bring my statue. I shall stand behind myself.",
@@ -70,9 +66,9 @@ namespace ArrowDynamics.Content
 
             // The summit: the Vizier's people, and the Treasury come to watch.
             m.Guard("egy_bodyguard", 98, 12).Sentry();
-            m.Guard("egy_priest", 106, 18).Sit().Bark("We embalm at sunset. Whoever is ready.");
+            m.Guard("egy_priest", 106, 18).Sit();
             m.Guard("egy_medjay", 120, 24).Patrol(116, 124);
-            m.Civilian("egy_scribe", 146, 24).Sit().Bark("The Treasury notes the capstone is gilded. The Treasury notes who paid.");
+            m.Civilian("egy_scribe", 146, 24).Sit();
             m.Civilian("egy_scribe", 150, 24).Sit();
             m.Civilian("egy_labourer", 4, 30).Sit();
 

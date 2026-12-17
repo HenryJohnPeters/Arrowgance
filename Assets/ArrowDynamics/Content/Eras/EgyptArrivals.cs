@@ -15,11 +15,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Site Visit", MissionType.Assassination)
                 .Summary("Two Treasury overseers have taken Khentet's best quarry face. A block on the lip above is held by one rope.")
                 .Size(100, 40).Archer(8, 9).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Two overseers from the Treasury have taken my best quarry face. They have a papyrus that says they may. I have nineteen years that say otherwise.")
-                .Brief("hero", "And you'd like them to stop quarrying.")
-                .Brief("client", "There is a casing block on the lip above them, held by one rope, and another on the crane. Both ropes are old. I have reported them twice.")
-                .Brief("hero", "Third time lucky.")
-                .Outro("hero", "Two ropes, two blocks, no Treasury. The blocks are unharmed. They make them to last here.")
+                .Brief("client", "Two Treasury overseers have taken my best quarry face. They have a papyrus that says they may.")
+                .Brief("hero", "There's a block on the lip above them on one old rope, and another on the crane.")
+                .Outro("hero", "Two ropes, two blocks. The quarry is yours again.")
                 .Hint("Ropes part to any arrow. Whatever they were holding up finds its own way down.");
 
             // Dune for the archer, the quarry floor, the worked face and the plateau above it.
@@ -29,15 +27,15 @@ namespace ArrowDynamics.Content
             var block = m.Prop("casing_block", 57.5f, 14);
             m.Rope(null, 63, 15.1f, block, 58.4f, 15.1f);
             m.Box(Mat.Wood, 63.2f, 14, 0.3f, 1.4f).Static().Unbreakable();
-            m.Target("egy_overseer", 56.6f, 3).Busy().Bark("Cut deeper. The Treasury pays by the cubit.");
+            m.Target("egy_overseer", 56.6f, 3).Busy();
 
             // The quarry crane, and the second overseer having his lunch under its load.
             EgyptKit.Crane(m, 32, 38.5f, 3, 11.4f);
             m.Hang("casing_block", 36.5f, 11.4f, 1.5f);
-            m.Target("egy_overseer", 36.5f, 3).Sit().Bark("Nobody lifts anything until I've finished this fig.");
+            m.Target("egy_overseer", 36.5f, 3).Sit();
 
             m.Guard("egy_medjay", 45, 3).Patrol(41, 50);
-            m.Civilian("egy_labourer", 27, 3).Patrol(25, 29).Bark("Nineteen years. Same pyramid.");
+            m.Civilian("egy_labourer", 27, 3).Patrol(25, 29);
             m.Civilian("egy_labourer", 74, 14).Busy();
             m.Prop("log_roller", 68, 14);
             m.Prop("log_roller", 69, 14);
@@ -64,11 +62,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Counterweight", MissionType.Rescue)
                 .Summary("Khentet's surveyor hangs in a cage on a shaduf over the Nile. Land him on the ferry or the bank, not in the river.")
                 .Size(110, 40).Archer(8, 9).Quiver(4).Time(TimeOfDay.Dawn)
-                .Brief("client", "My surveyor, Ankhu, measured the flood marks honestly. The Treasury has put him in a cage on the end of a shaduf, over the river, to reconsider.")
-                .Brief("hero", "Cut him down and he goes in the Nile.")
-                .Brief("client", "The ferry passes under him. Also, a shaduf is only a long stick and a heavy stone. Take away the stone and the stick puts its end down.")
-                .Brief("hero", "Ferry or stone. Either way he lands on something that isn't river.")
-                .Outro("hero", "He came out of the cage measuring. Apparently the bank is a cubit lower than the Treasury says.")
+                .Brief("client", "My surveyor, Ankhu, measured the flood honestly. The Treasury has hung him in a cage over the river.")
+                .Brief("hero", "Cut the rope and he's in the Nile. I'll land him on the ferry, or take the stone off the shaduf.")
+                .Outro("hero", "He came out of the cage and started measuring the bank.")
                 .Hint("A cage bursts open if it drops three metres onto something solid. The river keeps anything that falls into it.");
 
             m.Ground(-10, 9, 38, 9, 42, 1, 82.5f, 1, 82.5f, 8, 120, 8);
@@ -84,7 +80,7 @@ namespace ArrowDynamics.Content
             m.Rope(arm, 88.9f, 16.85f, stone, 88.9f, stone.Top);
             var cage = m.Prop("cage", 80.6f, 14.05f).Dynamic();
             m.Rope(arm, 80.6f, 16.85f, cage, 80.6f, cage.Top);
-            m.Captive("egy_scribe", cage).Bark("I measured the flood. Now it is measuring me.");
+            m.Captive("egy_scribe", cage);
 
             // The ferry, back and forth beneath him, with a guard on deck.
             var ferry = m.Prop("nile_barge", 60, 4.9f).Path(2.5f, LoopMode.PingPong, 78.5f, 5.5f).Dwell(2f);
@@ -93,7 +89,7 @@ namespace ArrowDynamics.Content
 
             m.Guard("egy_medjay", 95, 8).Patrol(92, 99);
             m.Guard("egy_overseer", 104, 8).Sit();
-            m.Civilian("egy_labourer", 30, 9).Sit().Bark("Twenty years I've fished here. First time I've seen a scribe go up.");
+            m.Civilian("egy_labourer", 30, 9).Sit();
             m.Prop("reed_bundle", 33, 9);
             m.Prop("grain_jar", 100, 8);
             m.Prop("grain_jar", 100.7f, 8);
@@ -117,11 +113,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Mirror Image", MissionType.Assassination)
                 .Summary("Two priests are auditing Khentet's offerings in a sealed temple. The sun gets in by mirror. So can an arrow.")
                 .Size(100, 44).Archer(8, 12).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Two priests of the Treasury are auditing my temple offerings. One works in the sealed hall, by mirror light. The other prays in the court behind.")
-                .Brief("hero", "No doors, no windows.")
-                .Brief("client", "The hall is lit through a well in the roof. A bronze mirror above it turns the sun down the shaft, and a second at the bottom turns it along the floor.")
-                .Brief("hero", "So anything the sun can do, I can do with a pointed stick.")
-                .Outro("hero", "Down the well, along the floor, into the audit. The light was very good for it.")
+                .Brief("client", "Two Treasury priests are auditing my temple offerings in a sealed hall. It has no doors or windows.")
+                .Brief("hero", "Sunlight gets in by two mirrors down a shaft. So can an arrow.")
+                .Outro("hero", "Down the shaft and along the floor. The audit is over.")
                 .Hint("Bronze mirrors always turn an arrow away. Two mirrors at the same tilt send it on in the direction it started.");
 
             m.Ground(-10, 12, 16, 12, 22, 6, 110, 6);
@@ -138,14 +132,14 @@ namespace ArrowDynamics.Content
             EgyptKit.Mirror(m, 50, 18.3f, 40);
             m.Backdrop(Mat.Wood, 50.15f, 6, 50.15f, 6.6f, 50.45f, 6.6f, 50.45f, 6);
             EgyptKit.Mirror(m, 50.3f, 7.3f, 45);
-            m.Target("egy_priest", 56, 6).Busy().Bark("Seven geese short. Write that down.");
+            m.Target("egy_priest", 56, 6).Busy();
             m.Guard("egy_medjay", 67, 6).Patrol(63, 73);
-            m.Civilian("egy_scribe", 72, 6).Sit().Bark("Seven geese. Yes.");
+            m.Civilian("egy_scribe", 72, 6).Sit();
 
             // The court behind, with the sun mast over the offering table.
             m.Backdrop(Mat.Wood, 83.3f, 6, 83.3f, 16.6f, 83.6f, 16.6f, 83.6f, 6);
             EgyptKit.Mirror(m, 83, 17.5f, 45);
-            m.Target("egy_priest", 83.4f, 6).Busy().Bark("The gods see everything. I see the receipts.");
+            m.Target("egy_priest", 83.4f, 6).Busy();
             m.Block(Mat.Stone, 98, 6, 99.5f, 11);
             m.Prop("fire_bowl", 88, 6);
             m.Prop("grain_jar", 91, 6);
@@ -174,12 +168,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Building Regulations", MissionType.Siege)
                 .Summary("The Treasury has built three granaries out of Khentet's bread allowance. None of them has planning permission.")
                 .Size(110, 42).Archer(8, 8).Quiver(5).Time(TimeOfDay.Day)
-                .Brief("client", "The Treasury has built three granaries with the money for my workers' bread. One stands on scaffolding, one on two piers, one under a hopper of sand.")
-                .Brief("hero", "That sounds like three planning objections.")
-                .Brief("client", "I have raised them in writing. Writing has a long turnaround. Granaries that fall over have a short one.")
-                .Brief("hero", "Rotten uprights, soft brick, old rope. Your builders could have done better.")
-                .Brief("client", "My builders did not build them. That is rather the point.")
-                .Outro("hero", "Three granaries, three heaps of grain. The workers have started a queue. That's efficient, for a Treasury project.")
+                .Brief("client", "The Treasury built three granaries with the money for my workers' bread. They were built badly.")
+                .Brief("hero", "One on scaffolding, one on two piers, one under a hopper of sand.")
+                .Outro("hero", "Three granaries down. The workers are queuing for the grain.")
                 .Hint("Rotten uprights go to one arrow. Mudbrick needs two. A rope needs one, and whatever it holds needs none.");
 
             m.Ground(-10, 8, 20, 8, 24, 5, 120, 5);
@@ -203,9 +194,9 @@ namespace ArrowDynamics.Content
             m.Hang("sand_hopper", 75, 13.5f, 1.4f);
             m.Prop("granary", 75, 5).Objective().Hp(20);
             m.Guard("egy_medjay", 88, 5).Sentry();
-            m.Guard("egy_overseer", 98.5f, 5).Sit().Bark("Every grain is counted. Twice, for safety.");
+            m.Guard("egy_overseer", 98.5f, 5).Sit();
 
-            m.Civilian("egy_labourer", 30, 5).Sit().Bark("Bread's late again.");
+            m.Civilian("egy_labourer", 30, 5).Sit();
             m.Prop("sack", 95, 5);
             m.Prop("sack", 96.1f, 5);
             m.Prop("sack", 95.5f, 5.8f);
@@ -231,12 +222,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Feeding Time", MissionType.Hunt)
                 .Summary("Sobek's Darling has eaten four tax collectors, only one of them the Vizier's. An obelisk leans over its sunbathing spot.")
                 .Size(110, 44).Archer(8, 10).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "The Vizier keeps a sacred crocodile in the temple pool. Sobek's Darling. It has eaten four tax collectors, only one of them the Vizier's.")
-                .Brief("hero", "You'd like it to eat a fifth?")
-                .Brief("client", "I would like it to eat nothing further. It has developed a taste for administrators, and I am, on paper, an administrator.")
-                .Brief("hero", "There's an obelisk leaning over where it suns itself. Somebody should have a word about that.")
-                .Outro("hero", "One obelisk, laid flat. Sobek's Darling is now Sobek's Memory. The ibises seem pleased. Ibises always seem pleased.")
-                .Outro("client", "The temple sends feathers dyed the colour of the khamsin, in thanks. They leave a trail like a sandstorm. I am told that is a compliment.")
+                .Brief("client", "The Vizier's sacred crocodile has eaten four tax collectors. It likes administrators, and I am one.")
+                .Brief("hero", "There's an obelisk leaning over the spot where it suns itself.")
+                .Outro("client", "The temple sent these feathers in thanks. They leave a trail like a sandstorm.")
                 .Hint("Big animals shrug off a single arrow. Aim for the head, or find something tall and loose.");
 
             // Archer's knoll, the temple pool, the basking court and the plinth beyond.
@@ -250,8 +238,8 @@ namespace ArrowDynamics.Content
             // The keeper's balcony: he feeds it from up there, and intends to keep doing so.
             m.Block(Mat.Stone, 88, 6, 89, 11);
             m.Platform(Mat.Stone, 88, 94, 11.5f, 0.5f);
-            m.Civilian("egy_labourer", 91, 11.5f).Busy().Bark("Only the Vizier's men. That's the rule. It can't read.");
-            m.Civilian("egy_labourer", 34, 6).Patrol(30, 38).Bark("I don't go near the water. Nobody goes near the water.");
+            m.Civilian("egy_labourer", 91, 11.5f).Busy();
+            m.Civilian("egy_labourer", 34, 6).Patrol(30, 38);
 
             m.Prop("fire_bowl", 67, 6);
             m.Prop("reed_bundle", 85, 6);

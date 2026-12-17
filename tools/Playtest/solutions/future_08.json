@@ -1,9 +1,10 @@
 {
   "mission": "future_08",
-  "stars": 3,
-  "arrows": 2,
+  "stars": 2,
+  "arrows": 3,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
@@ -20,21 +21,52 @@
     },
     {
       "wait": 1.5,
-      "angle": 18.547039,
+      "angle": 48.5,
       "draw": 1,
       "steerGoal": null,
-      "steerStart": 0.05,
+      "steerStart": 2.38,
       "route": [
         {
-          "X": 8.15,
-          "Y": 7.3
+          "X": 57.383736,
+          "Y": 26.894703
         },
         {
-          "X": 79.25,
-          "Y": 25.75
+          "X": 65.675,
+          "Y": 22.7875
+        },
+        {
+          "X": 82.25,
+          "Y": 27.25
         },
         {
           "X": 101.5,
+          "Y": 23.3
+        }
+      ],
+      "why": "cage (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 50,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.4791667,
+      "route": [
+        {
+          "X": 57.79273,
+          "Y": 27.342272
+        },
+        {
+          "X": 66.32722,
+          "Y": 22.831646
+        },
+        {
+          "X": 84.75,
+          "Y": 27.75
+        },
+        {
+          "X": 117.5,
           "Y": 23.3
         }
       ],

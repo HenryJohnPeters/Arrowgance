@@ -98,6 +98,8 @@ namespace ArrowDynamics.Game
 
         private float _phaseTime;
         private Vector2 _steerOrigin;
+        /// <summary>Steer input after smoothing out thumb tremor (see Balance.SteerSmoothing).</summary>
+        private Vector2 _steerSmooth;
         private bool _steering;
         private Vector2 _poi;
         private float _poiUntil;
@@ -351,13 +353,23 @@ namespace ArrowDynamics.Game
             var input = new FlightInput();
             var settings = Game.Profile.data.settings;
 
-            if (Pointer.Down && !Pointer.StartedOnUi) { _steerOrigin = Pointer.Pos; _steering = true; }
+            if (Pointer.Down && !Pointer.StartedOnUi) { _steerOrigin = Pointer.Pos; _steering = true; _steerSmooth = Vector2.zero; }
             if (_steering && Pointer.Held)
             {
                 input.hold = true;
-                Vector2 d = (Pointer.Pos - _steerOrigin) / SteerRadius * settings.steerSensitivity;
+                float reach = SteerRadius / Mathf.Max(0.25f, settings.steerSensitivity);
+                Vector2 off = Pointer.Pos - _steerOrigin;
+                // The stick floats: dragged past its ring, the centre follows the thumb, so reversing
+                // a turn answers at once instead of after the thumb has come all the way back.
+                if (off.magnitude > reach)
+                {
+                    _steerOrigin = Pointer.Pos - off.normalized * reach;
+                    off = Pointer.Pos - _steerOrigin;
+                }
+                Vector2 d = Vector2.ClampMagnitude(off / reach, 1f);
                 if (settings.invertSteer) d.y = -d.y;
-                input.steer = Vector2.ClampMagnitude(d, 1f).C();
+                _steerSmooth = Vector2.Lerp(_steerSmooth, d, 1f - Mathf.Exp(-real / Balance.SteerSmoothing));
+                input.steer = _steerSmooth.C();
             }
             if (Pointer.Up && _steering)
             {

@@ -14,11 +14,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("A Stick to a Gunfight", MissionType.Assassination)
                 .Summary("Three Pruitt Brothers hands are scaring custom off Main Street. Clear the porch.")
                 .Size(120, 44).Archer(8, 6).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Pruitt Brothers Feed & Grain keep three men on their porch to discourage my customers. I want them off the shelf.")
-                .Brief("hero", "They all have pistols.")
-                .Brief("client", "And you have brought a stick. They have also left a crate of dynamite by the door. Call it a discount.")
-                .Brief("hero", "Where I come from we burn things down by hand. This feels like cheating. I'll allow it.")
-                .Outro("hero", "Porch is clear. One of them asked what the bow was for. It was explained to him.")
+                .Brief("client", "The Pruitt brothers keep three men on their porch to scare off my customers. Remove them.")
+                .Brief("hero", "Three pistols. And a crate of dynamite by the door.")
+                .Outro("hero", "The porch is clear.")
                 .Hint("Dynamite goes off when struck. The awning stops a lobbed arrow: come in flat over the wagon, or steer under it.");
 
             m.Ground(-10, 6, 30, 6, 36, 7, 130, 7);
@@ -32,7 +30,7 @@ namespace ArrowDynamics.Content
 
             // Under the awning: two hands and the crate they should not be leaning on.
             m.Prop("wagon", 43, 7);
-            m.Target("west_outlaw", 51.5f, 7).Bark("Who brings a bow to a gunfight?");
+            m.Target("west_outlaw", 51.5f, 7);
             m.Prop("crate", 53.5f, 7);
             m.Prop("dynamite", 53.5f, 8);
             m.Target("west_outlaw", 55.5f, 7).Busy();
@@ -40,7 +38,7 @@ namespace ArrowDynamics.Content
 
             // On the balcony: the foreman, behind crates, under the sign.
             m.Stack("crate", 50.5f, 11.5f, 2);
-            m.Target("west_gunslinger", 56, 11.5f).Bark("Mister, the circus is two towns over.");
+            m.Target("west_gunslinger", 56, 11.5f);
             m.Hang("saloon_sign", 56, 20, 2.5f);
 
             m.Civilian("west_miner", 92, 7).Patrol(88, 98);
@@ -64,11 +62,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Proof Positive", MissionType.Sabotage)
                 .Summary("The Pruitts keep their whiskey in a barn with two oil lamps. Write off all three lots.")
                 .Size(120, 44).Archer(8, 6).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "The Pruitts undercut me on whiskey. Three lots, bonded, in that barn. I'd like their stock to depreciate.")
-                .Brief("hero", "You want it stolen?")
-                .Brief("client", "I want it on fire. There's a lamp by the door and another in the loft. An arrow that goes through a flame keeps it.")
-                .Brief("hero", "A barn full of spirits, lit by naked flame. I begin to see how this country got so empty.")
-                .Outro("hero", "All three lots written off. The smell is extraordinary. Several vultures have sat down.")
+                .Brief("client", "The Pruitts are undercutting me on whiskey. Three lots in that barn. Burn them.")
+                .Brief("hero", "There's a lamp by the door and another in the loft. An arrow through the flame will carry it.")
+                .Outro("hero", "All three lots burned. You'll smell it for miles.")
                 .Hint("Fly an arrow through a lamp flame and it burns. Whiskey barrels set each other off: start the row at one end.");
 
             m.Ground(-10, 6, 34, 6, 40, 7, 130, 7);
@@ -100,7 +96,7 @@ namespace ArrowDynamics.Content
             m.Prop("sack", 62, 15);
             m.Prop("sack", 63.1f, 15);
 
-            m.Guard("west_outlaw", 48, 7).Patrol(43, 52).Bark("That an arrow? Ain't seen one of them since Pa's time.");
+            m.Guard("west_outlaw", 48, 7).Patrol(43, 52);
             m.Guard("west_outlaw", 86, 15).Sit();
 
             m.Coins(38, 13.5f, 52, 11.5f, 4);
@@ -120,14 +116,11 @@ namespace ArrowDynamics.Content
         public static MissionDef TallDrinkOfWater()
         {
             var m = new MissionBuilder("Tall Drink of Water", MissionType.Assassination)
-                .Summary("Two water-rights enforcers are charging by the cup beneath the town tank. Refresh them.")
+                .Summary("Two water-rights enforcers are charging by the cup beneath the town tank. Stop them.")
                 .Size(125, 48).Archer(8, 11).Quiver(4).Time(TimeOfDay.Day).Weather(Weather.Dust)
-                .Brief("client", "Two gentlemen have fenced off the town water and are selling it back by the cup. I sell cups. I resent the competition.")
-                .Brief("hero", "The large one is wearing a boiler.")
-                .Brief("client", "Stove plate. Arrows won't trouble him. Four tons of water might. The tank stands on two legs and one of them faces you.")
-                .Brief("hero", "The bank is in the way.")
-                .Brief("client", "The bank is always in the way. Go over it.")
-                .Outro("hero", "Water is free again. Briefly it was also everywhere.")
+                .Brief("client", "Two men have fenced off the town water and sell it by the cup. The big one wears stove plate.")
+                .Brief("hero", "Arrows won't hurt him. The water tank above him might. One of its legs faces me.")
+                .Outro("hero", "The water's free again.")
                 .Hint("Clear the bank roof, then dive: one arrow through the near leg tips the tank off its plinth.");
 
             m.FlatGround(6);
@@ -140,7 +133,7 @@ namespace ArrowDynamics.Content
             // Town tank on a stone plinth; the enforcers keep to its shade on the low side.
             m.Block(Mat.Stone, 72, 6, 86, 13);
             WestKit.Tower(m, 74.2f, 13);
-            m.Target("west_heavy", 70.7f, 6).Bark("Nickel a cup. Dime if you stare.");
+            m.Target("west_heavy", 70.7f, 6);
             m.Target("west_gunslinger", 69.2f, 6);
             m.Guard("west_outlaw", 81, 13).Patrol(79, 85);
             m.Prop("tnt_barrel", 77.3f, 13);                      // blasting powder left by the far leg
@@ -149,7 +142,7 @@ namespace ArrowDynamics.Content
             m.Prop("barrel", 66.5f, 6);
             m.Prop("crate", 64.8f, 6);
 
-            m.Civilian("west_miner", 57, 6).Bark("He's got a bow. A bow, Martha.");
+            m.Civilian("west_miner", 57, 6);
             m.Civilian("west_miner", 59, 6).Busy();
 
             m.Coins(30, 27, 52, 27, 5);
@@ -171,10 +164,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Grin and Bear It", MissionType.Hunt)
                 .Summary("A grizzly has moved into the pass the mule trains use. The mesa above it is loose.")
                 .Size(120, 52).Archer(8, 10).Quiver(5).Time(TimeOfDay.Dawn)
-                .Brief("client", "Something in Dead Mule Pass has eaten two of my mules and frightened a third into Mexico. Deliveries are late.")
-                .Brief("hero", "A bear. We have those. Had those. Ours were smaller and belonged to the King.")
-                .Brief("client", "This one belongs to nobody and is the size of a privy. The rock over its den is rotten. I'd start there.")
-                .Outro("hero", "The pass is open. The prospector on the rock says he was never worried. He has not come down yet.")
+                .Brief("client", "A grizzly in Dead Mule Pass has killed two of my mules. My deliveries are late.")
+                .Brief("hero", "The rock over its den is rotten. I'll start there.")
+                .Outro("hero", "The pass is open.")
                 .Hint("Arrows only annoy a grizzly unless they find its head. Loose rocks fall when struck: time one over its path.");
 
             m.Ground(-10, 10, 14, 10, 24, 6, 84, 6, 84, 36, 130, 36);
@@ -182,7 +174,7 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 38, 6, 42, 17.5f);                 // rock spire with a treed prospector
 
             m.Target("west_bear", 60, 6).Patrol(44, 80);
-            m.Civilian("west_miner", 40.6f, 17.5f).Bark("Shoot it! No, wait till it ain't lookin' at me!");
+            m.Civilian("west_miner", 40.6f, 17.5f);
 
             // Loose rock: one wedged on the spire, one on the lip of the overhang, two slabs in the den roof.
             WestKit.LooseRock(m, 43.1f, 14);
@@ -213,11 +205,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("The Fuse Is Mightier", MissionType.Rescue)
                 .Summary("A prospector hangs in an ore cage over the Pruitt mine head. The man pacing beneath it is mostly dynamite.")
                 .Size(112, 50).Archer(8, 13).Quiver(4).Time(TimeOfDay.Night)
-                .Brief("client", "Old Zeke found silver and would not sell to the Pruitts, so they have hung him up like a ham. He owes me for a shovel.")
-                .Brief("hero", "Cut the rope, catch the man. Simple.")
-                .Brief("client", "The fellow walking under the cage is Dynamite Dan. He wears his stock. Drop anything on him and you will be collecting Zeke with a rake.")
-                .Brief("hero", "A man dressed as an explosion. And they looked at me oddly.")
-                .Outro("hero", "Zeke is down and largely intact. Dan is over a wide area. The Pruitts, it turns out, bank with a Mr Calloway.")
+                .Brief("client", "Old Zeke wouldn't sell his claim to the Pruitts, so they've hung him in a cage. The man pacing below is carrying dynamite.")
+                .Brief("hero", "Then nothing heavy lands on the man with the dynamite.")
+                .Outro("hero", "Zeke is down and safe. The Pruitts, it turns out, bank with a Mr Calloway.")
                 .Hint("Dan explodes when he dies, taking his neighbours with him. Deal with him first, then cut the cage rope or hit the brake on top of the frame.");
 
             m.Ground(-10, 13, 16, 13, 28, 7, 80, 7, 80, 1.5f, 84, 1.5f, 84, 7, 122, 7);
@@ -227,11 +217,11 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Wood, 76.5f, 7, 77.5f, 26);
             m.Block(Mat.Wood, 63, 25, 78, 26);
             var cage = m.Hang("cage", 70.5f, 25, 6.5f);
-            m.Captive("west_miner", cage).Bark("Mind the feller underneath! He's delicate!");
+            m.Captive("west_miner", cage);
 
-            m.Guard("west_bomber", 70, 7).Patrol(66, 75).Bark("Nobody light nothin'.");
+            m.Guard("west_bomber", 70, 7).Patrol(66, 75);
             m.Guard("west_outlaw", 64.9f, 7).Sit();
-            m.Guard("west_outlaw", 67.1f, 7).Bark("Is that... is he fixin' to throw that?");
+            m.Guard("west_outlaw", 67.1f, 7);
             m.Prop("crate", 62.6f, 7);
             m.Prop("barrel", 61.4f, 7);
 

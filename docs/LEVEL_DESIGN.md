@@ -48,9 +48,9 @@ two reference arcs from the archer (20° and 45° at base full draw, unsteered).
 * Launches from about `(archer.x + 0.5, archer.y + 1.4)`. Base full draw is 34 m/s; gravity 13.5 m/s².
   Unsteered, a 45° shot carries roughly 80–90 m on flat ground.
 * Steering only works while the player holds to focus (slow motion, 0.2× time). In focus the arrow
-  turns hard (a U-turn in about 4 m) but turning bleeds speed and focus is limited: about 2.4 s of
+  turns hard (a U-turn in about 3 m) but turning bleeds speed and focus is limited: about 4.8 s of
   real time at base, regenerating slowly in normal flight. A base-stats player can make roughly
-  one U-turn or two right-angle turns per full bar.
+  three U-turns or six right-angle turns per full bar.
 * Climbing costs speed, diving regains it. Below ~7 m/s the arrow can barely be steered.
 * One arrow at a time. The mission's `Quiver(n)` is the base issue; upgrades add up to +4 (and a
   bow may add 1–2).
@@ -88,7 +88,8 @@ Terrain can never be passed through. A ricochet keeps roughly 60–85% of speed.
   more kills ordinary characters; dropped 4 m or more it kills armoured ones and badly hurts bosses.
 * **Blast.** Explosives kill ordinary characters within about 60% of their blast radius and hurt
   to the edge. Blasts set off other explosives, ignite flammables, cut ropes, shatter fragile
-  pieces, shove everything and shake `Precarious` pieces loose within 1.5× the radius.
+  pieces, shove everything else and shake `Precarious` pieces loose within 1.5× the radius (those
+  drop from where they hung, so they land on whoever is underneath).
 * **Fire.** `Flammable` pieces burn down over a few seconds and spread to flammables within about
   1.2 m. Characters touching flame panic and are out after a second. Ropes tied to burning pieces
   burn through. Water puts fire out.
@@ -127,9 +128,11 @@ make plain shapes (dynamic unless `.Static()`). Useful modifiers: `.Static()`, `
 `.Unbreakable()`, `.Rot(deg)`, `.Flammable()`, `.Explosive(radius)`, `.Fragile()`, `.Heavy()`,
 `.Hazard()`, `.Precarious()`, `.Objective()`, `.Protected()`, `.Layer(-1|0|1)`, `.Id("name")`.
 
-* Dynamic pieces settle under gravity at level start: stack them sensibly (the validator warns
-  about pieces with nothing under them). Keep stacks to six or fewer.
-* `Precarious` pieces hang in place (static) until hit by an arrow or shaken by a blast, then fall.
+* Dynamic pieces start asleep exactly where they are placed and stay put until something disturbs
+  them: a hit, a blast, a support giving way, someone walking into them. Rest them on something
+  (the validator warns about pieces with nothing under them). Keep stacks to six or fewer.
+* `Precarious` pieces hang in place (static) until hit by an arrow or shaken by a blast, then fall
+  straight down from where they hung.
 * `Objective` pieces must be destroyed (give them hit points). `Protected` pieces must survive.
 * `Igniter` pieces (torch, campfire, brazier, chandelier, oil lamp): an arrow flying through the
   flame becomes a fire arrow for the rest of its flight. This is how fire reaches a player who
@@ -167,6 +170,10 @@ along. Trains, chariots, hover pads, flying cars and lifts are all movers.
 | `Portal(ax, ay, bx, by)` | Linked pair; arrows entering one leave the other with the same velocity. |
 
 Any zone can start `.Off()` and be switched with `Enable` / `Disable` / `Toggle`.
+
+Zones act on loose props whose centre is inside, and only once they are moving: a barrel placed
+in water or at the edge of a wind stays where you put it until something disturbs it. Movers
+(barges, lifts, trains) keep their course through zones, and water does not put out a burning boat.
 
 ### Switches and wiring
 `Lever` (arrow hit), `Button` (arrow or bump), `Gong` (arrow), `Plate` (weight lands on it),
@@ -234,7 +241,8 @@ deliberately rather than relying on the settle pass.
 
 ## What every mission must have
 
-1. `Summary` (≤ 120 chars), 2–5 `Brief` lines, 1–2 `Outro` lines, a `Hint` (≤ 140 chars).
+1. `Summary` (≤ 120 chars), 2–3 `Brief` lines, exactly 1 `Outro` line, a `Hint` (≤ 140 chars).
+   Every dialogue line is ≤ 140 chars.
 2. `Size`, `Archer`, `Quiver` (usually 3–5), `Time`, optionally `Weather`, `Wind`, `TimeLimit`.
 3. A primary objective that matches its `MissionType` (the validator enforces this).
 4. Exactly two `Optional` objectives of different kinds, both achievable in the level as built.
@@ -263,12 +271,19 @@ Sabotage, Boss (mission 20). A good spread is 5 / 3 / 2 / 3 / 2 / 4 / 1.
 ## Writing
 
 The hero is a medieval mercenary, unnamed, tired, professional, and dragged through history by a
-bow he does not understand. Dry British understatement. He is never surprised for long and never
-tells jokes; the humour is in what he chooses to remark on. Clients are sharply drawn, slightly
-awful and funnier than him.
+bow he does not understand. He says little, and what he says is practical: what he can see and
+what he will shoot. He is never surprised for long and never tells jokes. Clients are distinct and
+slightly awful, but they talk like adults with a job to hand out, not like comedians.
+
+The player wants to get to the shooting. A briefing is the job and the one thing worth noticing;
+an outro is the result. Most lines should carry no joke at all. Dry wit is allowed when it is rare.
 
 * Speakers: `"hero"`, `"client"`, `"narrator"`, or a character's name for one-off voices.
 * Short lines. One idea each. No exclamation marks from the hero.
+* No catchphrases or running gags repeated mission after mission. No all-caps speech, no pidgin,
+  no punchline in every outro.
+* Barks are what a guard would actually shout when alarmed ("Archer! Up there!"). They live in
+  `ActorCatalog`; do not add per-mission `.Bark()` lines.
 * No pop-culture quotes, no memes, no "random" humour, no fourth-wall breaks, no toilet jokes.
 * No real people, no film or television characters, no modern brand names.
 * Light storytelling: a thread through the era is welcome (a rival, a running complaint, a client

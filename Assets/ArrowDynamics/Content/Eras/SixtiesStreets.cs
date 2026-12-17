@@ -14,11 +14,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Door Policy", MissionType.Assassination)
                 .Summary("Two Marsh collectors work the door of the Velvet Kipper. One of them wears a steel vest to do it.")
                 .Size(120, 44).Archer(8, 5).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "Marsh takes a cut of every door in Soho. Those two collect it. The big one wears a steel vest under the dinner jacket.")
-                .Brief("hero", "Then I shan't trouble the vest. That sign over his head hangs by one rope.")
-                .Brief("client", "It's also live, sunshine. And mind the queue. Their only crime is the dancing.")
-                .Outro("hero", "He lit up like a saint's day. The music carried on. Nobody inside could tell the difference.")
-                .Outro("client", "Electrical fault. I'll have the form typed up.")
+                .Brief("client", "Marsh takes a cut from every club door in Soho. Those two collect it. The big one wears a steel vest.")
+                .Brief("hero", "The sign over his head hangs on one rope, and it's live.")
+                .Outro("client", "Electrical fault. I'll write it up.")
                 .Hint("The neon sign is live. Slip in under the canopy's fascia, then climb to cut the rope behind it.");
 
             m.Ground(Mat.Stone, -10, 5, 130, 5);
@@ -29,7 +27,7 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Metal, 56, 9.6f, 56.8f, 13);
 
             var sign = m.Hang("neon_sign", 64, 13, 2.2f);
-            m.Target("six_enforcer", 64, 5).Bark("Members only. And you're not dressed for it.");
+            m.Target("six_enforcer", 64, 5);
             m.Prop("oil_drum", 65.6f, 5);                     // paraffin for the heaters, tucked behind him
 
             // The second collector leans on the firm's motor, with the queue right behind him.
@@ -64,12 +62,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("A Safe Pair of Hands", MissionType.Assassination)
                 .Summary("Marsh's loan book lives above a pawnshop. Its keeper is upstairs; his minder is under the safe.")
                 .Size(130, 48).Archer(8, 5).Quiver(3).Time(TimeOfDay.Night).Weather(Weather.Rain)
-                .Brief("client", "Lenny Pike keeps Marsh's loan book over the pawnshop on Cutler Row. His minder's downstairs, watching a new safe go up.")
-                .Brief("hero", "On a rope. Over his own head.")
-                .Brief("client", "They're villains, Robin, not engineers.")
-                .Brief("hero", "And the window is behind the safe. Remove one and the view improves.")
-                .Outro("client", "Pavement subsidence. Happens all the time. Don't look at me like that.")
-                .Outro("hero", "One rope, two debts settled. The tea afterwards was adequate.")
+                .Brief("client", "Lenny Pike keeps Marsh's loan book above a pawnshop. His minder is downstairs, watching a safe being hoisted.")
+                .Brief("hero", "The safe is hanging right over his head, and the window is behind it.")
+                .Outro("hero", "One rope, two men.")
                 .Hint("Duck under the hanging signboard, then climb. A rope cut high enough leaves the arrow level with the window.");
 
             m.Ground(Mat.Stone, -10, 5, 140, 5);
@@ -87,12 +82,12 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Stone, 78.6f, 12, 78.6f, 19, 105.4f, 19, 105.4f, 12);
 
             m.Hang("safe", 72, 23, 8);
-            m.Target("six_enforcer", 72, 5).Bark("Left a bit. Your other left.");
+            m.Target("six_enforcer", 72, 5);
             m.Prop("glass_pane", 78.3f, 13);
             m.Prop("glass_pane", 91.5f, 18.3f).Rot(90);       // skylight
 
             m.Box(Mat.Wood, 85, 12, 2.4f, 1f).Static().Hp(20).Flammable(); // desk
-            m.Target("six_goon", 87.5f, 12).Busy().Bark("That's coming out of somebody's interest.");
+            m.Target("six_goon", 87.5f, 12).Busy();
             m.Stack("crate", 102.5f, 12, 2);
             m.Prop("crate", 101.3f, 12);
             m.Prop("barrel", 97, 12);
@@ -124,11 +119,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Goods Inwards", MissionType.Siege)
                 .Summary("Three crates of Marsh's untaxed cigarettes sit in a shed on Gallions Wharf, among his fuel drums.")
                 .Size(140, 46).Archer(8, 5).Quiver(4).Time(TimeOfDay.Night).Weather(Weather.Fog)
-                .Brief("client", "Shed nine. Three crates of cigarettes that never met a customs man. I want them gone before they become evidence I have to count.")
-                .Brief("hero", "He stores them beside his fuel.")
-                .Brief("client", "Marsh hates paying for two sheds. Two on the floor, one up on the mezzanine. The watchman's fire is still lit, if you want it.")
-                .Outro("hero", "The shed has a skylight now. Most of the roof, in fact.")
-                .Outro("client", "Spontaneous combustion. Tobacco's a filthy habit.")
+                .Brief("client", "Marsh has three crates of smuggled cigarettes in shed nine. Burn them before I have to log them as evidence.")
+                .Brief("hero", "He keeps them next to his fuel, and the watchman's fire is still lit.")
+                .Outro("client", "Shed fire. These things happen.")
                 .Hint("One drum sets off its neighbours. The mezzanine crate needs an arrow that comes in low and climbs.");
 
             m.Ground(Mat.Stone, -10, 5, 126, 5, 126, 1, 150, 1);
@@ -158,7 +151,7 @@ namespace ArrowDynamics.Content
             m.Prop("oil_drum", 100.3f, 13);
             m.Prop("crate_large", 102, 13).Objective();
             m.Prop("oil_drum", 103.7f, 13);
-            m.Guard("six_goon", 110, 13).Patrol(106, 115).Bark("Who left the door open?");
+            m.Guard("six_goon", 110, 13).Patrol(106, 115);
             m.Guard("six_goon", 88, 5).Patrol(83, 96);
 
             // Ordinary stock.
@@ -195,13 +188,11 @@ namespace ArrowDynamics.Content
         public static MissionDef BewareOfThePrincess()
         {
             var m = new MissionBuilder("Beware of the Princess", MissionType.Hunt)
-                .Summary("Marsh's scrapyard is guarded by a dog called Princess. Hale's last three constables call her other things.")
+                .Summary("Marsh's scrapyard is guarded by a dog called Princess. She has seen off three of Hale's constables.")
                 .Size(150, 46).Archer(8, 5).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "Marsh's ledgers go into that yard and come out as cubes. I can't get a man past the dog. Her name is Princess.")
-                .Brief("hero", "I have faced boars, lions and a bear. I should still like to do this from here.")
-                .Brief("client", "Sensible. She runs the crusher shed end to end. There's a saloon car on the crane rope she passes under.")
-                .Outro("hero", "I am not proud of it. I am, however, intact.")
-                .Outro("client", "Crushed by falling scrap. In a scrapyard. Even I believe that one.")
+                .Brief("client", "Marsh's ledgers go into that scrapyard to be crushed. I can't get a man past the dog.")
+                .Brief("hero", "She runs under the car hanging from the crane. I'd rather do this from here.")
+                .Outro("hero", "The dog's dead. I'm not proud of it.")
                 .Hint("She is fast, so lead her. Come in under the shed roof and cut the rope a moment before she arrives.");
 
             m.Ground(Mat.Dirt, -10, 5, 160, 5);
@@ -218,7 +209,7 @@ namespace ArrowDynamics.Content
             m.Hang("weight", 88, 17, 6);
             m.Target("six_dog", 76, 5).Patrol(58, 96);
             m.Prop("oil_drum", 57, 5);                        // where she turns
-            m.Guard("six_goon", 93.5f, 5).Sleep().Bark("Princess? Who's a good... oh.");
+            m.Guard("six_goon", 93.5f, 5).Sleep();
 
             m.Stack("crate", 44, 5, 2);
             m.Prop("barrel", 46, 5);
@@ -250,12 +241,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Current Affairs", MissionType.Assassination)
                 .Summary("Marsh's couriers cross a disused tube station on a plank slung over rails that are still live.")
                 .Size(124, 34).Archer(8, 8).Quiver(3).Time(TimeOfDay.Interior)
-                .Brief("client", "Fenner Street. Closed since the war, officially. Marsh's couriers use it nightly. Nobody ever switched the current off.")
+                .Brief("client", "Marsh's couriers cross a closed tube station every night. Nobody switched off the current.")
                 .Brief("hero", "They cross the rails on a plank hung from the roof.")
-                .Brief("client", "With the week's takings and a man in a steel vest. I'd call that poor planning.")
-                .Brief("hero", "I'd call it an opening.")
-                .Outro("client", "Trespassers on the line. The posters do warn you.")
-                .Outro("hero", "There was a man with a guitar by the stairs. I left him alone. It was a near thing.")
+                .Outro("client", "Trespassers on the line. The signs do warn you.")
                 .Hint("Nothing unsteered clears the arch and stays level. Fly under it, flatten out, and part either rope.");
 
             m.Ground(Mat.Stone, -10, 8, 60, 8, 60, 2, 70, 2, 70, 8, 134, 8);
@@ -267,8 +255,8 @@ namespace ArrowDynamics.Content
             var deck = m.Box(Mat.Wood, 65, 7.7f, 9.6f, 0.3f);
             m.Rope(null, 65, 20.8f, deck, 62, 8);
             m.Rope(null, 65, 20.8f, deck, 68, 8);
-            m.Target("six_enforcer", 65.6f, 8).Bark("Don't look down. Don't look at me either.");
-            m.Target("six_goon", 67.7f, 8).Bark("It hums. Why does it hum?");
+            m.Target("six_enforcer", 65.6f, 8);
+            m.Target("six_goon", 67.7f, 8);
 
             // Far platform: a look-out, a leak, and the old traction switch on the signal cabin.
             m.Block(Mat.Stone, 96, 8, 99, 12);
@@ -276,7 +264,7 @@ namespace ArrowDynamics.Content
             var puddle = m.Electric(77, 8, 87, 8.5f).Off();
             m.Lever(97.5f, 12).Does(puddle, Verb.Enable);
 
-            m.Civilian("six_civilian", 27, 8).Busy().Bark("Any requests?");
+            m.Civilian("six_civilian", 27, 8).Busy();
             m.Prop("crate", 52, 8);
             m.Prop("crate", 53.1f, 8);
             m.Prop("crate", 52.5f, 9);

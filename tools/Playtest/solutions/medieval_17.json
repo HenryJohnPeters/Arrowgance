@@ -1,44 +1,40 @@
 {
   "mission": "medieval_17",
   "stars": 3,
-  "arrows": 2,
+  "arrows": 1,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
-      "wait": 1.5,
-      "angle": 51.5,
-      "draw": 1,
-      "steerGoal": {
-        "X": 70.5,
-        "Y": 30.6
-      },
-      "steerStart": 2.8060002,
-      "route": null,
-      "why": "switch Lever (steered)",
-      "lever": true
-    },
-    {
-      "wait": 1.5,
-      "angle": 17,
-      "draw": 0.9,
+      "wait": 23,
+      "angle": 18.5,
+      "draw": 0.8,
       "steerGoal": null,
-      "steerStart": 1.7708335,
+      "steerStart": 1.9125,
       "route": [
         {
-          "X": 63.60124,
-          "Y": 13.49279
+          "X": 65.88128,
+          "Y": 12.715376
         },
         {
-          "X": 72.246475,
-          "Y": 9.370422
+          "X": 75.29762,
+          "Y": 7.654762
         },
         {
-          "X": 142,
-          "Y": 17.8
+          "X": 76.25,
+          "Y": 7.25
+        },
+        {
+          "X": 250.75,
+          "Y": 9.75
+        },
+        {
+          "X": 250.62987,
+          "Y": 7.146251
         }
       ],
-      "why": "rope r12 (routed)",
+      "why": "powder_keg (routed) (timed)",
       "lever": true
     }
   ]

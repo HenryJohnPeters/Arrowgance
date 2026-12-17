@@ -1,33 +1,82 @@
 {
   "mission": "egypt_14",
-  "stars": 3,
-  "arrows": 1,
+  "stars": 1,
+  "arrows": 3,
   "by": "bot",
   "note": null,
   "kit": "base",
   "shots": [
     {
-      "wait": 11,
-      "angle": 68,
-      "draw": 0.9,
+      "wait": 10,
+      "angle": -2.5,
+      "draw": 1,
       "steerGoal": null,
-      "steerStart": 4.0091667,
+      "steerStart": 0,
+      "route": null,
+      "why": "egy_overseer head",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 63.5,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 3.7683334,
       "route": [
         {
-          "X": 53.486927,
-          "Y": 33.76798
+          "X": 56.052334,
+          "Y": 28.986917
         },
         {
-          "X": 60.897728,
-          "Y": 14.047728
+          "X": 64,
+          "Y": 11.25
         },
         {
-          "X": 70,
-          "Y": 14.6
+          "X": 80.25,
+          "Y": 9.25
+        },
+        {
+          "X": 93.75,
+          "Y": 15.25
+        },
+        {
+          "X": 98.958755,
+          "Y": 7.6715
         }
       ],
-      "why": "rope r9 (routed) (timed)",
-      "lever": true
+      "why": "egy_overseer body (routed)",
+      "lever": false
+    },
+    {
+      "wait": 10,
+      "angle": 63.5,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 3.7683334,
+      "route": [
+        {
+          "X": 56.052334,
+          "Y": 28.986917
+        },
+        {
+          "X": 64,
+          "Y": 11.25
+        },
+        {
+          "X": 80.25,
+          "Y": 9.25
+        },
+        {
+          "X": 96.25,
+          "Y": 15.75
+        },
+        {
+          "X": 144.59045,
+          "Y": 7.6715
+        }
+      ],
+      "why": "egy_overseer body (routed)",
+      "lever": false
     }
   ]
 }

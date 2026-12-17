@@ -91,8 +91,8 @@ next arrow is handed over only then, so chain reactions get to finish.
   bolts and debris come from pools. Debris is capped per quality tier.
 - **Continuous collision** only where it matters: heavy and round props, ragdoll torsos. Arrows
   use their own swept tests.
-- **Physics culling:** resting dynamic bodies more than about 46 m from the camera, the arrow and
-  anything moving are removed from the simulation until something comes near.
+- **No physics culling:** every prop stays in the simulation. Resting bodies sleep and cost almost
+  nothing, and taking one out removes the support from whatever rests on it.
 - **Level streaming:** scenery and wildlife are switched off outside a margin around the camera.
   Levels build over several frames behind the loading screen.
 - **Sprite atlases:** each era's props, cast, gear and effects are packed into runtime atlases

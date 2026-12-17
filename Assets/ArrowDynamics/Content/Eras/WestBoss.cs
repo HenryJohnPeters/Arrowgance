@@ -18,13 +18,10 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("End of the Line", MissionType.Boss)
                 .Summary("'Gentleman' Jeb Calloway is leaving the Territory by private train. He has not settled his account.")
                 .Size(250, 60).Archer(10, 26).Quiver(8).Time(TimeOfDay.Day).Weather(Weather.Dust)
-                .Brief("client", "Calloway is selling up. His private train runs the cut-off between my water stop and Hangman's Cutting while his luggage is loaded.")
-                .Brief("hero", "He is standing on the roof.")
-                .Brief("client", "He always rides on the roof. A gentleman should be seen to own the view. The car is plated, and so is he, below the hat.")
-                .Brief("Calloway", "Madam, your man appears to be pointing a stick at my railroad.")
-                .Brief("hero", "It stops under the water tank and under that rock. Trains are creatures of habit. So am I.")
-                .Outro("hero", "Calloway kept to his timetable to the last. The train went on without him and has made no complaint.")
-                .Outro("client", "I have bought his railroad from the receivers for a dollar. I offered fifty cents. They were in no position to argue.")
+                .Brief("client", "Calloway is leaving the Territory on his private train. He rides on the roof, and he's plated under that coat.")
+                .Brief("Jeb Calloway", "Madam, your man is pointing a stick at my railroad.")
+                .Brief("hero", "It stops under the water tank and under that rock.")
+                .Outro("client", "I bought his railroad from the receivers for a dollar.")
                 .Hint("The train halts under the water tank and under the cutting's loose rock. Drop both on him, mind the powder car, then aim high.");
             m.BossName("'Gentleman' Jeb Calloway");
 
@@ -56,7 +53,7 @@ namespace ArrowDynamics.Content
             WestKit.Roll(7, LoopMode.PingPong, 120, van, saloon, flat, engine);
             foreach (var car in new[] { van, saloon, flat, engine }) car.Dwell(3);
 
-            m.Guard("west_outlaw", 47.6f, 11).On(van).Bark("Mr Calloway don't hold with arrows.");
+            m.Guard("west_outlaw", 47.6f, 11).On(van);
             m.Guard("west_gunslinger", 52, 11).On(van).Sit();
 
             // Big hit three: the powder flat coupled right behind his car.
@@ -65,14 +62,14 @@ namespace ArrowDynamics.Content
             m.Prop("crate", 70, 9).On(flat);
             m.Prop("crate", 71.1f, 9).On(flat);
 
-            m.Civilian("west_miner", 78, 11).On(engine).Sit().Bark("I just drive her, mister. I don't own a single wheel.");
+            m.Civilian("west_miner", 78, 11).On(engine).Sit();
 
             // Phase one: the handcar on the high siding, with two guns and a barrel of powder.
             m.Platform(Mat.Wood, 94, 158, 21, 0.6f);
             m.Backdrop(Mat.Wood, 95, 8, 95, 20.4f, 96, 20.4f, 96, 8);
             m.Backdrop(Mat.Wood, 156, 8, 156, 20.4f, 157, 20.4f, 157, 8);
             var handcar = m.Box(Mat.Wood, 100, 21, 4, 0.8f).Unbreakable().Path(6, LoopMode.PingPong, 152, 21.4f).Dwell(1).Stopped();
-            m.Guard("west_gunslinger", 98.6f, 21.8f).On(handcar).Bark("Pump, Earl. Pump like you're paid.");
+            m.Guard("west_gunslinger", 98.6f, 21.8f).On(handcar);
             m.Prop("tnt_barrel", 100.3f, 21.8f).Hp(5).On(handcar);
             m.Guard("west_outlaw", 101.6f, 21.8f).On(handcar);
 
@@ -81,14 +78,13 @@ namespace ArrowDynamics.Content
             var steamEast = m.Wind(174, 13.6f, 184, 18.8f, 0, 14).Off();
 
             m.Boss("west_baron", 60.4f, 11).On(saloon)
-                .Bark("Fine morning for it. Mine, naturally.")
                 .Phase(0.7f, "Mr Pike. The handcar, if you please, and look lively.",
                     Act.Do(handcar, Verb.Start))
                 .Phase(0.4f, "Blow her down, boys. Let the gentleman shoot through steam.",
                     Act.Do(steamWest, Verb.Enable), Act.Do(steamEast, Verb.Enable));
 
             // The water stop platform.
-            m.Civilian("west_miner", 40.6f, 8).Sit().Bark("Next train ain't till Tuesday. Maybe longer now.");
+            m.Civilian("west_miner", 40.6f, 8).Sit();
             m.Prop("crate", 43, 8);
             m.Prop("barrel", 44.2f, 8);
             m.Prop("cactus", 230, 46);

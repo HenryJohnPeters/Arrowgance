@@ -15,19 +15,16 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Running Hot", MissionType.Rescue)
                 .Summary("Marsh's torch crew has a witness in a burning lock-up and a driver who will not sit still.")
                 .Size(170, 48).Archer(10, 5).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "Tanner's Mews. Marsh's torch crew is burning out a lock-up, and my only witness is tied to a chair at the back of it.")
-                .Brief("client", "Their driver is doing lengths of the mews to keep the engine warm. He stops at each end. Briefly.")
-                .Brief("hero", "The door is on fire. The floor, I take it, is next.")
-                .Brief("client", "Soaked in paraffin. So use the window. Or that box I sent round from the cold-store raid. 'Arrows, frozen, assorted.'")
-                .Outro("hero", "The witness is singed, but talking. The driver stopped in the end.")
-                .Outro("client", "Faulty heater. And an engine fell on a man. Separate incidents.")
+                .Brief("client", "Marsh's men are burning a lock-up with my only witness tied up inside. I've sent you arrows that freeze what they hit.")
+                .Brief("hero", "The door's on fire and the floor's soaked in paraffin. I'll use the window.")
+                .Outro("hero", "The witness is singed, but talking.")
                 .Hint("An arrow through the burning door comes out alight, and the floor is soaked. The window is cleaner. Cold is cleaner still.");
 
             m.Ground(Mat.Stone, -10, 5, 180, 5);
 
             // The getaway car shuttles the mews. Far end is under the garage's engine hoist.
             var car = m.Prop("car", 50, 5).Path(12, LoopMode.PingPong, 90, 5.7f).Dwell(1.2f);
-            m.Target("six_driver", 50, 6.4f).On(car).Bark("Come on, come on, come on.");
+            m.Target("six_driver", 50, 6.4f).On(car);
             m.Block(Mat.Metal, 84, 15, 100, 15.8f);           // forecourt canopy
             m.Hang("weight", 90, 15, 3.4f);
 
@@ -47,9 +44,9 @@ namespace ArrowDynamics.Content
             m.Box(Mat.Wood, 121, 5, 11.2f, 0.2f).Static().Flammable().Hp(30);
             m.Box(Mat.Wood, 132.4f, 5, 11.2f, 0.2f).Static().Flammable().Hp(30);
 
-            m.Target("six_goon", 106, 5.2f).Busy().Bark("Smells like a chip shop in here.");
+            m.Target("six_goon", 106, 5.2f).Busy();
             m.Target("six_goon", 122, 5.2f).Patrol(117, 126);
-            m.Hostage("six_civilian", 136, 5.2f).Sit().Bark("I never saw nothing. I'll say so twice.");
+            m.Hostage("six_civilian", 136, 5.2f).Sit();
             m.Prop("oil_drum", 108.4f, 5.2f);                 // the paraffin. Tempting. Don't.
             m.Prop("crate", 111.5f, 5.2f);
             m.Prop("sack", 129, 5.2f);
@@ -85,12 +82,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Topping Out", MissionType.Assassination)
                 .Summary("Marsh's site foreman signs for concrete that never arrives. He and his two minders are on the frame.")
                 .Size(190, 64).Archer(10, 6).Quiver(4).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
-                .Brief("client", "Marsh Point. Twenty storeys, when it's done. The foreman bills the council for ten times the concrete and Marsh pockets nine.")
-                .Brief("hero", "Hard hat on the upper floor. Steel vest on the lower. One idler on the scaffold.")
-                .Brief("client", "That girder's on a chain, before you get ideas.")
-                .Brief("hero", "One end is. The other end is on rope.")
-                .Outro("hero", "I have seen cathedrals go up with more care. And come down with less noise.")
-                .Outro("client", "Three industrial accidents before breakfast. The union will be livid.")
+                .Brief("client", "Marsh's site foreman bills the council for concrete that never arrives. He's on the frame with two minders.")
+                .Brief("hero", "That girder is on a chain at one end, and a rope at the other.")
+                .Outro("client", "Three industrial accidents before breakfast.")
                 .Hint("Chains shrug off plain arrows; ropes do not. Cut the girder's rope end and it swings. The hopper's rope is a long way up.");
 
             m.Ground(Mat.Dirt, -10, 6, 200, 6);
@@ -105,7 +99,7 @@ namespace ArrowDynamics.Content
             m.Prop("beam", 64.5f, 9.3f);
             m.Prop("beam", 67.5f, 9.3f);
             m.Prop("scaffold_board", 66, 12.3f).Hp(30);
-            m.Target("six_goon", 66, 12.6f).Bark("Tea break's whenever I say it is.");
+            m.Target("six_goon", 66, 12.6f);
             m.Prop("oil_drum", 65.4f, 6);
 
             // The frame: two steel floors, open at the near side, a core wall at the back.
@@ -117,7 +111,7 @@ namespace ArrowDynamics.Content
             var girder = m.Prop("girder", 91, 18).Dynamic();
             m.Rope(null, 89, 21, girder, 89, 18.4f).Chain();
             m.Rope(null, 93, 21, girder, 93, 18.4f);
-            m.Target("six_enforcer", 91.2f, 14).Bark("Nothing falls on this site unless I say.");
+            m.Target("six_enforcer", 91.2f, 14);
             m.Prop("oil_drum", 92.8f, 14);
 
             // Tower crane with a full hopper over the foreman.
@@ -125,7 +119,7 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Metal, 124, 6, 126, 40);
             m.Block(Mat.Stone, 130, 38, 134, 40);
             m.Hang("cement_hopper", 98, 40, 10);
-            m.Target("six_hardhat", 98, 22).Busy().Bark("It's all in the paperwork.");
+            m.Target("six_hardhat", 98, 22).Busy();
             m.Guard("six_goon", 87, 22).Patrol(83.5f, 93);
 
             // Yard.
@@ -164,12 +158,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Last Orders", MissionType.Sabotage)
                 .Summary("The Velvet Kipper sells Marsh's bathtub gin at champagne prices. Three shelves of it. Smash the lot.")
                 .Size(160, 30).Archer(8, 5).Quiver(4).Time(TimeOfDay.Interior)
-                .Brief("client", "Marsh brews his gin in a bath in Deptford and pours it as French. Three shelves: the bar, the balcony, backstage.")
-                .Brief("hero", "You want me to shoot bottles.")
-                .Brief("client", "I want his margins shot, sunshine. The dancers are civilians. So, regrettably, is the band.")
-                .Brief("hero", "I have heard the band.")
-                .Outro("hero", "The band played through all of it. I could not say whether they noticed.")
-                .Outro("client", "Breakages. Clubs have breakages.")
+                .Brief("client", "Marsh brews gin in a bath and sells it as French. Smash all three shelves. The dancers and the band are civilians.")
+                .Brief("hero", "Bar, balcony, backstage.")
+                .Outro("hero", "The band kept playing through all of it.")
                 .Hint("Glass does not stop an arrow. Line up a shelf with whatever is behind it, and leave the mirror ball where it is.");
 
             m.Ground(Mat.Stone, -10, 5, 170, 5);
@@ -190,7 +181,7 @@ namespace ArrowDynamics.Content
             m.Prop("glass_pane", 84, 13);
             m.Guard("six_goon", 72, 13).Patrol(64, 82);
             m.Prop("bar_shelf", 89, 13).Objective();
-            m.Guard("six_enforcer", 91.6f, 13).Bark("Private party.");
+            m.Guard("six_enforcer", 91.6f, 13);
             m.Hang("neon_sign", 90.5f, 19, 2.2f);
 
             // Dance floor under the balcony, and the mirror ball over the one man not dancing.
@@ -206,7 +197,7 @@ namespace ArrowDynamics.Content
             m.Prop("speaker_stack", 106.5f, 7.5f);
             m.Prop("speaker_stack", 122, 7.5f);
             m.Civilian("six_civilian", 112, 7.5f).Busy();
-            m.Civilian("six_civilian", 116, 7.5f).Busy().Bark("This next one's a slow one.");
+            m.Civilian("six_civilian", 116, 7.5f).Busy();
             m.Hang("neon_sign", 116, 19, 5);
             m.Block(Mat.Stone, 128, 5, 170, 7.5f);
             m.Block(Mat.Stone, 130, 11.5f, 131, 19);
@@ -242,11 +233,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Mirror, Signal, Manoeuvre", MissionType.Ambush)
                 .Summary("Friday's takings leave the East End in two cars. They pass under a crane, a girder and a bridge. Once.")
                 .Size(220, 56).Archer(12, 20).Quiver(5).Time(TimeOfDay.Dusk).Weather(Weather.Rain).TimeLimit(33)
-                .Brief("client", "Friday's takings, two cars, down the Ferry Road at roadworks pace. Half a minute from the gate, then they're in traffic and gone.")
-                .Brief("hero", "They are driving towards me. Most people have the sense to go the other way.")
-                .Brief("client", "There's roadworks. A crane with a full hopper, a girder on a rope and a railway bridge to hide under. Whatever happens, it was the weather.")
-                .Outro("client", "Freak weather. Very localised.")
-                .Outro("hero", "That is two horseless carriages now. It does not become more natural.")
+                .Brief("client", "Friday's takings leave in two cars down the Ferry Road. You'll have half a minute before they reach traffic.")
+                .Brief("hero", "A crane with a full hopper, a girder on a rope and a railway bridge.")
+                .Outro("client", "Two cars written off at the roadworks. I'll blame the roadworks.")
                 .Hint("Things take a second to fall and the cars do not wait. Cut early. The men in the second car stand in a line.");
 
             m.Ground(Mat.Stone, -10, 5, 230, 5);
@@ -257,9 +246,9 @@ namespace ArrowDynamics.Content
             // Roadworks pace: 5 m/s, bumper to bumper.
             var lead = m.Prop("car", 200, 5).Path(5, LoopMode.Once, 36, 5.7f);
             var tail = m.Prop("car", 212, 5).Path(5, LoopMode.Once, 48, 5.7f);
-            m.Target("six_enforcer", 200, 6.4f).On(lead).Bark("Put your foot down.");
+            m.Target("six_enforcer", 200, 6.4f).On(lead);
             m.Target("six_driver", 211.2f, 6.4f).On(tail);
-            m.Target("six_goon", 212.8f, 6.4f).On(tail).Bark("Is that a bloke with a bow?");
+            m.Target("six_goon", 212.8f, 6.4f).On(tail);
 
             // Crane jib with a full hopper, then a girder on a single sling. (The masts are
             // scenery: nothing solid may stand on the road the cars drive along.)
@@ -303,12 +292,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Going to the Dogs", MissionType.Hunt)
                 .Summary("Marsh has replaced his dog. Twice. Both are called Princess and both are loose on the track.")
                 .Size(170, 44).Archer(8, 5).Quiver(4).Time(TimeOfDay.Night).Weather(Weather.Fog)
-                .Brief("client", "Marsh fixes the eight-fifteen at Plaistow Park. His new dogs see to anyone who looks in the kennels. Both called Princess. No imagination.")
-                .Brief("hero", "There are two of her.")
-                .Brief("client", "Steady, Robin. The tote board's cable has been lying in a puddle for a month. The switch is in the booth at the back of the stand.")
-                .Brief("hero", "Then I shall throw it from here. A long way from here.")
-                .Outro("client", "Two dogs struck by lightning. In fog. I'll think of something.")
-                .Outro("hero", "Let the record show I did not go within a furlong of either.")
+                .Brief("client", "Marsh fixes races at Plaistow Park. Two new dogs guard the kennels.")
+                .Brief("hero", "The tote board cable is lying in a puddle, and the switch is in the booth at the back.")
+                .Outro("hero", "I didn't go within a hundred yards of either dog.")
                 .Hint("The switch in the tote booth makes the puddle live. It is a long, level flight under the stand roof, through the glass.");
 
             m.Ground(Mat.Dirt, -10, 5, 180, 5);
@@ -338,7 +324,7 @@ namespace ArrowDynamics.Content
             m.Civilian("six_civilian", 125, 9);
             m.Civilian("six_civilian", 135, 13).Busy();
             m.Civilian("six_civilian", 139, 13);
-            m.Guard("six_goon", 129, 9).Bark("Evens on the one with the teeth.");
+            m.Guard("six_goon", 129, 9);
 
             m.Stack("crate", 39, 5, 2);
             m.Prop("crate_large", 41.2f, 5);
@@ -369,12 +355,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Hook, Line and Informer", MissionType.Rescue)
                 .Summary("Hale's informant hangs in a cage from a dock crane, over the Thames, above a barge that will not keep still.")
                 .Size(190, 60).Archer(10, 10).Quiver(5).Time(TimeOfDay.Night).Weather(Weather.Fog)
-                .Brief("client", "Pelican Stairs. My informant, Dennis, is in a cage on that crane. Marsh calls it 'having a word'.")
-                .Brief("client", "There's a lighter swinging about underneath on a tug line. Drop him on that and he walks. Drop him in the river and I'm short one Dennis.")
-                .Brief("hero", "Can he swim?")
-                .Brief("client", "In a cage, sunshine, nobody can. The tug's telegraph is on the quay, if you want the barge to hold still.")
-                .Outro("hero", "Dennis says thank you. At length. He has not yet stopped.")
-                .Outro("client", "Crane malfunction. They're very old cranes.")
+                .Brief("client", "My informant, Dennis, is in a cage hanging from a crane over the river. If he goes in the water, I lose him.")
+                .Brief("hero", "There's a barge under him on a tug line. I'll drop him on that.")
+                .Outro("hero", "Dennis is safe. He hasn't stopped thanking me.")
                 .Hint("The rope is only reachable through the crane's legs. Cut it when the barge is under the cage, or stop the barge first.");
 
             m.Ground(Mat.Stone, -10, 10, 96, 10, 96, 2, 200, 2);
@@ -385,12 +368,12 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Metal, 70, 17, 74, 34);
             m.Block(Mat.Metal, 62, 34, 132, 35.5f);
             var cage = m.Hang("cage", 112, 34, 14);
-            m.Captive("six_civilian", cage).Bark("I can explain. Not to them. To you.");
+            m.Captive("six_civilian", cage);
 
             // The lighter, on a slow tug line. Under the cage roughly half the time.
             var barge = m.Box(Mat.Wood, 103.2f, 7.2f, 14, 1.6f).Unbreakable().Path(4, LoopMode.PingPong, 131, 8f).Dwell(1f);
             m.Guard("six_goon", 99.5f, 8.8f).On(barge);
-            m.Guard("six_enforcer", 107, 8.8f).On(barge).Bark("Mind the paintwork.");
+            m.Guard("six_enforcer", 107, 8.8f).On(barge);
             m.Prop("crate", 101.5f, 8.8f).On(barge);
             m.Lever(91, 10).Does(barge, Verb.Toggle).Repeatable();
 
@@ -427,12 +410,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Tunnel Vision", MissionType.Siege)
                 .Summary("Marsh's crew has dug from a baker's cellar to a bank vault. Three pit props hold the tunnel up.")
                 .Size(200, 44).Archer(8, 24).Quiver(4).Time(TimeOfDay.Interior)
-                .Brief("client", "The baker's on Threadgate Lane has been 'closed for refurbishment' since March. The bank next door has started to hear scraping.")
-                .Brief("client", "They've propped the tunnel in three places. Take the props and London clay does the rest. I'd like the vault to stay a vault.")
-                .Brief("hero", "They have stacked the generator fuel beside each prop.")
-                .Brief("client", "It's a long tunnel. Nobody wanted to carry it far.")
-                .Outro("client", "Subsidence. I'm running out of ways to spell it.")
-                .Outro("hero", "The bank is untouched. I gather that is the remarkable part.")
+                .Brief("client", "Marsh's crew is tunnelling from a bakery into a bank vault. Three props hold the tunnel up.")
+                .Brief("hero", "And generator fuel stacked beside each one.")
+                .Outro("client", "Subsidence. The vault's untouched.")
                 .Hint("Stay off the floor and take the bends early. The diggers' brazier at the tunnel mouth will light an arrow that passes through it.");
 
             // Cellar, then the tunnel: down to a landing, down again, a long level, then up in two
@@ -451,7 +431,7 @@ namespace ArrowDynamics.Content
             m.Prop("beam", 104, 12).Static().Objective();
             m.Prop("oil_drum", 104.7f, 12);
             m.Prop("stone_block", 107.5f, 15.8f).Precarious();
-            m.Guard("six_goon", 107.5f, 12).Busy().Bark("Did you hear a whistle?");
+            m.Guard("six_goon", 107.5f, 12).Busy();
             m.Guard("six_hardhat", 94, 12).Patrol(88, 99);
             // Prop three, on the upper landing.
             m.Prop("oil_drum", 134.3f, 15);
@@ -463,7 +443,7 @@ namespace ArrowDynamics.Content
             // The vault: a safe halfway to the winch, a man with a stethoscope, a man with a shield.
             m.Hang("safe", 164, 32, 3);
             m.Guard("six_enforcer", 164, 18).Sentry().Shield();
-            m.Guard("six_driver", 172, 18).Busy().Bark("Nearly. Nearly. Shut up, nearly.");
+            m.Guard("six_driver", 172, 18).Busy();
             m.Stack("safe", 178, 18, 2);
             m.Prop("safe", 180, 18);
             m.Stack("crate", 158, 18, 2);

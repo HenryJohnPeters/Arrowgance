@@ -4,21 +4,22 @@
   "arrows": 1,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
-      "angle": 20.399017,
+      "angle": 45.5,
       "draw": 1,
       "steerGoal": null,
-      "steerStart": 0.05,
+      "steerStart": 2.5075002,
       "route": [
         {
-          "X": 8.15,
-          "Y": 31.3
+          "X": 62.802044,
+          "Y": 46.870613
         },
         {
-          "X": 57.25,
-          "Y": 45.75
+          "X": 71.8446,
+          "Y": 41.290543
         },
         {
           "X": 93.25,
@@ -30,10 +31,10 @@
         },
         {
           "X": 97,
-          "Y": 6.55
+          "Y": 6.05
         }
       ],
-      "why": "pre_shaman head (routed)",
+      "why": "pre_shaman body (routed)",
       "lever": false
     }
   ]

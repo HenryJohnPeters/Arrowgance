@@ -4,7 +4,7 @@ namespace ArrowDynamics.Content
 {
     /// <summary>
     /// Medieval missions 8–14: two mechanics at a time, moving parts, the first proper steering.
-    /// Pemberton's list runs I to O; every name on it turns out to answer to Blackthorne.
+    /// Varley's list runs I to O; every name on it turns out to answer to Blackthorne.
     /// </summary>
     public static partial class MedievalMissions
     {
@@ -16,13 +16,11 @@ namespace ArrowDynamics.Content
         public static MissionDef MoatPoint()
         {
             var m = new MissionBuilder("Moat Point", MissionType.Ambush)
-                .Summary("Sir Ingram's collectors leave his castle at dusk with Pemberton's rents. They are not to reach the market road.")
+                .Summary("Sir Ingram's collectors leave his castle at dusk with Varley's rents. They are not to reach the market road.")
                 .Size(150, 46).Archer(10, 12).Quiver(5).Time(TimeOfDay.Dusk)
-                .Brief("client", "Sir Ingram collects rents in my villages and calls it protection. Three of his men walk the takings to market tonight.")
-                .Brief("hero", "Walk?")
-                .Brief("client", "He sold the horses. Blackthorne's advice, I'm told. Everyone round here seems to take Blackthorne's advice.")
-                .Brief("hero", "A drawbridge on a chain, a lever on the gatehouse, a portcullis on a rope. It's less an ambush than a choice.")
-                .Outro("hero", "Sir Ingram's rents never reached the road. Pemberton asked whether a moat can be dragged. It can. Not by me.")
+                .Brief("client", "Sir Ingram's men walk my rents to market tonight. He takes his orders from Baron Blackthorne now.")
+                .Brief("hero", "A drawbridge, a portcullis and a lever on the gatehouse. One of them will do.")
+                .Outro("hero", "Sir Ingram's rents are at the bottom of the moat.")
                 .Hint("They run once alarmed. The gatehouse lever drops the drawbridge; the portcullis inside the gate hangs on plain rope.");
 
             m.Ground(-10, 12, 24, 12, 30, 8, 66, 8, 66, 2, 80.3f, 2, 80.3f, 8, 160, 8);
@@ -45,9 +43,9 @@ namespace ArrowDynamics.Content
             m.Hang("portcullis", 57.8f, 19.6f, 3.2f);
 
             // The party: they wait for the gate, then walk to the market road.
-            m.Target("med_noble", 50, 8).March(146, 4).Bark("Nobody said anything about archers. It was a walk.");
+            m.Target("med_noble", 50, 8).March(146, 4);
             m.Target("med_guard", 53, 8).March(146, 4);
-            m.Target("med_guard", 47, 8).March(146, 4).Bark("Run! Mind the rents!");
+            m.Target("med_guard", 47, 8).March(146, 4);
             m.Guard("med_archer", 36, 19);
             m.Guard("med_guard", 64.2f, 20).Sentry();
 
@@ -60,7 +58,7 @@ namespace ArrowDynamics.Content
             m.Prop("powder_keg", 102.6f, 11).Explosive(5.5f);
             m.Prop("powder_keg", 103.6f, 11).Explosive(5.5f);
             m.Prop("powder_keg", 104.6f, 11).Explosive(5.5f);
-            m.Guard("med_guard", 106.2f, 11).Sit().Bark("Toll's closed. Toll's very closed.");
+            m.Guard("med_guard", 106.2f, 11).Sit();
             m.Prop("torch", 100.25f, 11.6f);
 
             // The road arch, with one stone the mason never quite finished.
@@ -70,7 +68,7 @@ namespace ArrowDynamics.Content
             m.Prop("stone_block", 121, 10.8f).Precarious();
 
             m.Civilian("med_peasant", 90, 8).Busy();
-            m.Civilian("med_monk", 138, 8).Patrol(132, 144).Bark("I'm only going to vespers.");
+            m.Civilian("med_monk", 138, 8).Patrol(132, 144);
 
             m.Prop("hay_bale", 41, 8);
             m.Prop("barrel", 43, 8);
@@ -99,13 +97,11 @@ namespace ArrowDynamics.Content
         public static MissionDef RunOfTheMill()
         {
             var m = new MissionBuilder("Run of the Mill", MissionType.Sabotage)
-                .Summary("Lord Jessop's mill grinds the whole valley's corn at a penny a sack. Pemberton charges tuppence. The wheel must stop.")
+                .Summary("Lord Jessop's mill grinds the whole valley's corn at a penny a sack. Varley charges tuppence. The wheel must stop.")
                 .Size(160, 46).Archer(10, 10).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Jessop's mill grinds for a penny a sack. Mine charges tuppence and has done since my grandfather.")
-                .Brief("hero", "So yours is the worse mill.")
-                .Brief("client", "Mine is the traditional mill. Stop his wheel. Do not touch the miller; he is the only one in the valley who can mend mine.")
-                .Brief("hero", "The wheel sits behind the mill house, out of sight. The house has a door at each end. That will do.")
-                .Outro("hero", "Jessop's wheel has stopped, in several places. The miller watched it go and asked whether Pemberton was hiring.")
+                .Brief("client", "Jessop's mill undercuts mine. Stop his wheel, and leave the miller alone. He's the only one who can mend mine.")
+                .Brief("hero", "The wheel is behind the mill house, with a door at each end. I'll shoot through.")
+                .Outro("hero", "Jessop's wheel is in pieces. The miller asked whether you were hiring.")
                 .Hint("Fly through the torch inside the front door and keep going out of the back. The sluice lever upstream also ends the wheel.");
 
             m.Ground(-10, 10, 24, 10, 30, 6, 89, 6, 89, 1, 103, 1, 103, 6, 146, 6, 152, 10, 170, 10);
@@ -135,11 +131,11 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Wood, 134.6f, 6, 134.6f, 10.2f, 141.4f, 10.2f, 141.4f, 6);
             m.Lever(139.5f, 6).Does(wheel, Verb.Break).Does(flume, Verb.Disable);
 
-            // Jessop's men, and the miller Pemberton wants kept.
-            m.Guard("med_guard", 81, floors[0]).Patrol(76.5f, 85.5f).Bark("Nobody touches the wheel. Lord's orders. Blackthorne's orders, really.");
+            // Jessop's men, and the miller Varley wants kept.
+            m.Guard("med_guard", 81, floors[0]).Patrol(76.5f, 85.5f);
             m.Guard("med_guard", 52, 6).Patrol(40, 62);
             m.Guard("med_archer", 80, 14);
-            m.Civilian("med_peasant", 82, floors[1]).Busy().Bark("Not the wheel! It's only just been greased!");
+            m.Civilian("med_peasant", 82, floors[1]).Busy();
 
             m.Prop("sack", 78.2f, floors[1]);
             m.Prop("sack", 78.2f, floors[1] + 0.8f);
@@ -171,13 +167,11 @@ namespace ArrowDynamics.Content
         public static MissionDef GallowsHumour()
         {
             var m = new MissionBuilder("Gallows Humour", MissionType.Rescue)
-                .Summary("Three of Pemberton's poachers hang at the bell in Kettering square. Their captors must go before it rings.")
+                .Summary("Three of Varley's poachers hang at the bell in Kettering square. Their captors must go before it rings.")
                 .Size(150, 46).Archer(10, 14).Quiver(5).Time(TimeOfDay.Dawn).TimeLimit(55)
-                .Brief("client", "Sheriff Kettle means to hang three of my tenants for poaching. In my woods. Which is my privilege, not his.")
-                .Brief("hero", "So they were poaching for you.")
-                .Brief("client", "They were poaching near me. The hanging is at the bell. Kettle, his hangman and that tin knight of his.")
-                .Brief("hero", "The hangman stands on his own trapdoor. Some men simply ask for it.")
-                .Outro("hero", "Three poachers walked off the scaffold and straight back to Pemberton's woods. The sheriff's post is vacant.")
+                .Brief("client", "Sheriff Kettle is hanging three of my tenants for poaching. Stop it before the bell rings.")
+                .Brief("hero", "The sheriff, his hangman and a knight. The hangman is standing on his own trapdoor.")
+                .Outro("hero", "Your tenants are free. The sheriff's post is vacant.")
                 .Hint("The poachers are freed when all three captors are down. The hangman's lever is at the foot of the scaffold. Mind the poachers.");
 
             m.Ground(-10, 14, 22, 14, 28, 7, 160, 7);
@@ -188,7 +182,7 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 39.6f, 21.5f, 46.4f, 22.4f);
             m.Solid(Mat.Stone, 39.6f, 22.4f, 43, 25.6f, 46.4f, 22.4f);
             m.Prop("torch", 41.6f, 18.4f);
-            m.Guard("med_archer", 44.6f, 18).Bark("Bell's not for an hour. Who's shooting at the bell?");
+            m.Guard("med_archer", 44.6f, 18);
 
             // The scaffold: three poachers, the hangman on a latched drop over a spike pit.
             m.Block(Mat.Wood, 66, 7, 76.6f, 10.5f);
@@ -196,18 +190,18 @@ namespace ArrowDynamics.Content
             m.Prop("spikes", 78.1f, 7);
             var drop = m.Trapdoor(76.6f, 79.6f, 10.5f);
             m.Lever(81.6f, 7).Does(drop, Verb.Release);
-            m.Hostage("med_peasant", 68.4f, 10.5f).Bark("I only took the one rabbit. Two. A brace.");
+            m.Hostage("med_peasant", 68.4f, 10.5f);
             m.Hostage("med_peasant", 70.6f, 10.5f);
             m.Hostage("med_peasant", 72.8f, 10.5f);
-            m.Target("med_guard", 78.1f, 10.5f).Bark("Rope's paid for. Somebody's hanging.");
+            m.Target("med_guard", 78.1f, 10.5f);
 
             // The crowd, at a respectful distance from everything.
             m.Civilian("med_peasant", 84, 7);
             m.Civilian("med_monk", 86.2f, 7).Sit();
-            m.Civilian("med_peasant", 88.2f, 7).Bark("Is this the hanging? It's very lively for a hanging.");
+            m.Civilian("med_peasant", 88.2f, 7);
 
             // Knight beside the hay cart, under the merchants' hoist.
-            m.Target("med_knight", 95.4f, 7).Sentry().Bark("A sheriff's man fears nothing. Except perhaps that.");
+            m.Target("med_knight", 95.4f, 7).Sentry();
             m.Prop("hay_bale", 93.4f, 7);
             m.Prop("hay_bale", 93.4f, 8);
             m.Block(Mat.Wood, 94.4f, 15.4f, 100, 16);
@@ -215,7 +209,7 @@ namespace ArrowDynamics.Content
 
             // Town hall: the sheriff upstairs, a man-at-arms at the door.
             var hall = m.Building(Mat.Stone, 100, 114, 7, 2, 4.5f);
-            m.Target("med_noble", 107.5f, hall[1]).Bark("Ring the bell! Ring it early!");
+            m.Target("med_noble", 107.5f, hall[1]);
             m.Guard("med_guard", 104, hall[0]).Patrol(101.5f, 112);
             m.Prop("barrel", 112.6f, hall[1]);
             m.Prop("crate", 111.4f, hall[0]);
@@ -248,11 +242,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Lists and Grievances", MissionType.Assassination)
                 .Summary("Sir Lucan presides over Lacey Tourney in full plate, beneath a canopy, above the armourers' racks.")
                 .Size(150, 46).Archer(10, 12).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Sir Lucan unhorsed my nephew at Lacey last spring and kept the horse. It is the principle. It was also a good horse.")
-                .Brief("hero", "He'll be in armour.")
-                .Brief("client", "He is always in armour. He sits in the judges' stand all day and scores other men's misfortunes.")
-                .Brief("hero", "The stand is two floors of timber on four posts, with the polearm racks parked underneath. Somebody should have a word.")
-                .Outro("hero", "The judges' stand came down on the judging. Sir Lucan has been scored. The horse is on its way to Pemberton.")
+                .Brief("client", "Sir Lucan beat my nephew at the tourney and kept his horse. He's in the judges' stand today.")
+                .Brief("hero", "Full armour, but the stand is timber on four posts. I'll aim at the posts.")
+                .Outro("hero", "The stand came down on the judges. Your nephew's horse is on its way home.")
                 .Hint("Arrows glance off plate. The canopy stops lobs: come in low over the palisade and take a post, or light an arrow at the herald's torch.");
 
             m.Ground(-10, 12, 22, 12, 28, 8, 160, 8);
@@ -268,7 +260,7 @@ namespace ArrowDynamics.Content
 
             // The crowd, packed behind the palisade.
             m.Block(Mat.Wood, 71.6f, 8, 72.4f, 13.6f);
-            m.Civilian("med_peasant", 67.5f, 8).Bark("Is that part of it? Is that a new event?");
+            m.Civilian("med_peasant", 67.5f, 8);
             m.Civilian("med_monk", 69.4f, 8).Sit();
 
             // The judges' stand: two floors on uprights, canopy over the top, racks beneath.
@@ -277,8 +269,8 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Wood, 87, stand[1], 87, 18.2f, 87.6f, 18.2f, 87.6f, stand[1]);
             m.Prop("weapon_rack", 80.4f, 8);
             m.Prop("weapon_rack", 83.6f, 8);
-            m.Target("med_knight", 82, stand[1]).Bark("Point deducted for that. Several points.");
-            m.Guard("med_noble", 80, stand[0]).Bark("Points to the archer! No! Guards!");
+            m.Target("med_knight", 82, stand[1]);
+            m.Guard("med_noble", 80, stand[0]);
             m.Prop("hay_bale", 84.6f, stand[1]);
 
             // The armourers' lines and the pavilions beyond.
@@ -311,20 +303,18 @@ namespace ArrowDynamics.Content
         public static MissionDef SiegeMentality()
         {
             var m = new MissionBuilder("Siege Mentality", MissionType.Siege)
-                .Summary("Pemberton's levies have sat outside Castle Mortlake for a month. Burn its hoardings and its gate so they can go home.")
+                .Summary("Varley's levies have sat outside Castle Mortlake for a month. Burn its hoardings and its gate so they can go home.")
                 .Size(150, 50).Archer(14, 10).Quiver(5).Time(TimeOfDay.Day)
-                .Brief("client", "My levies have been outside Mortlake since Lady Day. They have eaten the siege rations and most of the siege engine.")
-                .Brief("hero", "The engine's still there. Nobody to work it.")
-                .Brief("client", "The engineer went home. Lady Mortlake has hung timber galleries on her towers and dropped her portcullis. She calls it a lock-in.")
-                .Brief("hero", "Two hoardings and a gate. The wind comes off the battlements and the gate is behind iron. There is a hole in the gatehouse roof for pouring things on visitors.")
-                .Outro("hero", "The hoardings went up and the gate came down. Lady Mortlake has surrendered to Pemberton and asked who Blackthorne should send the bill to.")
+                .Brief("client", "My levies have sat outside Castle Mortlake for a month. Burn her timber galleries and break the gate.")
+                .Brief("hero", "The gate is behind iron, but there's a hole in the gatehouse roof.")
+                .Outro("hero", "Mortlake has surrendered. Your levies can go home.")
                 .Hint("Light arrows at the camp torch. The wind over the walls pushes back. The gate: down the murder hole, or round through the bailey.");
 
             m.Ground(-10, 10, 34, 10, 40, 6, 62, 6, 62, 1, 73.6f, 1, 73.6f, 6, 160, 6);
             m.Water(62, 1, 73.6f, 4.5f);
             m.Platform(Mat.Wood, 61.6f, 74, 6, 0.5f);                      // the bridge over the moat
 
-            // Pemberton's camp: a torch on a pole, and the abandoned catapult.
+            // Varley's camp: a torch on a pole, and the abandoned catapult.
             m.Block(Mat.Wood, 19.8f, 10, 20.2f, 12.6f);
             m.Prop("torch", 20, 12.6f);
             var arm = m.Catapult(30, 10, true, out var shot);
@@ -339,12 +329,12 @@ namespace ArrowDynamics.Content
             m.Prop("gate", 81.4f, 6).Hp(60);
             m.Box(Mat.Wood, 81.7f, 22, 4.6f, 2.6f).Static().Flammable().Hp(45).Objective();
             m.Prop("powder_keg", 82.6f, 24.6f);
-            m.Guard("med_archer", 76, 22).Bark("Lady says it's a lock-in. Nobody in, nobody out, nobody paid.");
+            m.Guard("med_archer", 76, 22);
 
             // The bailey.
             m.Guard("med_guard", 96, 6).Patrol(88, 104);
             m.Guard("med_knight", 106.5f, 6).Sentry();
-            m.Civilian("med_peasant", 100, 6).Busy().Bark("I just do the stables. Nobody besieges the stables.");
+            m.Civilian("med_peasant", 100, 6).Busy();
             m.Prop("hay_bale", 91.6f, 6);
             m.Prop("hay_bale", 91.6f, 7);
             m.Prop("barrel", 93.4f, 6);
@@ -375,20 +365,18 @@ namespace ArrowDynamics.Content
         }
 
         /// <summary>
-        /// Mission 13 — Blackthorne's engineers are building a siege tower for Pemberton's walls.
+        /// Mission 13 — Blackthorne's engineers are building a siege tower for Varley's walls.
         /// Destroy the ram underneath and the fighting deck on top: light the hay off the forge, or
         /// blow the powder by the ram and drop the crane's stone on the deck.
         /// </summary>
         public static MissionDef PlanningPermission()
         {
             var m = new MissionBuilder("Planning Permission", MissionType.Sabotage)
-                .Summary("Blackthorne's engineers are building a siege tower with Pemberton's name on it. The ram and the top deck must go.")
+                .Summary("Blackthorne's engineers are building a siege tower with Varley's name on it. The ram and the top deck must go.")
                 .Size(190, 52).Archer(12, 14).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "Master Nevill is building a siege tower in Nettle Bottom. He is under N. The tower, I am reliably told, is for me.")
-                .Brief("hero", "Whose money?")
-                .Brief("client", "Blackthorne's. Nevill could not afford the nails. Burn the ram and the fighting deck and the rest is firewood.")
-                .Brief("hero", "A palisade, a forge under a shed, hay at the foot of the tower and a crane with a stone on it. They've done half my work.")
-                .Outro("hero", "Nevill's tower is a pile of warm timber. He has written to Blackthorne for more nails. I gather the reply was short.")
+                .Brief("client", "Master Nevill is building a siege tower to use against me, with Blackthorne's money. Burn the ram and the top deck.")
+                .Brief("hero", "A forge, hay at the foot of the tower and a stone on a crane. Plenty to work with.")
+                .Outro("hero", "Nevill's tower is firewood.")
                 .Hint("The forge torch is under the shed roof: come over the palisade and drop in low. The powder sits beside the ram.");
 
             m.Ground(-10, 14, 24, 14, 30, 6, 58, 6, 64, 8, 200, 8);
@@ -399,7 +387,7 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Wood, 72, 8, 72, 12, 72.4f, 12, 72.4f, 8);
             m.Backdrop(Mat.Wood, 81.6f, 8, 81.6f, 12, 82, 12, 82, 8);
             m.Prop("torch", 77, 8);
-            m.Guard("med_noble", 79.5f, 8).Bark("Mind the tower! It's on account!");
+            m.Guard("med_noble", 79.5f, 8);
 
             // The tower: three floors on uprights, the ram beneath, hay at its foot.
             var deck = Tower(m, 100, 8, 6, 3);
@@ -410,7 +398,7 @@ namespace ArrowDynamics.Content
             m.Prop("hay_bale", 95.4f, 8);
             m.Prop("powder_keg", 103.8f, 8);
             m.Prop("powder_keg", 104.8f, 8);
-            m.Guard("med_archer", 101, deck[2]).Bark("It's not finished! You can't attack it if it's not finished!");
+            m.Guard("med_archer", 101, deck[2]);
 
             // The crane, with a block of ashlar slung over the fighting deck.
             m.Block(Mat.Wood, 109.6f, 8, 110.4f, 30);
@@ -418,7 +406,7 @@ namespace ArrowDynamics.Content
             m.Hang("stone_block", 97.8f, 30, 2);
 
             // The carpenters, a safe distance down the yard.
-            m.Civilian("med_peasant", 118, 8).Busy().Bark("We're on day rates. We don't care whose tower it is.");
+            m.Civilian("med_peasant", 118, 8).Busy();
             m.Civilian("med_peasant", 124, 8).Busy();
             m.Guard("med_guard", 136, 8).Patrol(128, 146);
             m.Prop("plank", 119.5f, 8);
@@ -450,13 +438,11 @@ namespace ArrowDynamics.Content
         public static MissionDef GoingWholeHog()
         {
             var m = new MissionBuilder("Going Whole Hog", MissionType.Hunt)
-                .Summary("Lord Oxley hunts his two prize boars at dawn. Pemberton would like them dead by midnight, and not by Oxley.")
+                .Summary("Lord Oxley hunts his two prize boars at dawn. Varley would like them dead by midnight, and not by Oxley.")
                 .Size(210, 52).Archer(10, 16).Quiver(6).Time(TimeOfDay.Night)
-                .Brief("client", "Oxley is under O. He is hunting tomorrow with Blackthorne as his guest. His two prize boars are the entertainment.")
-                .Brief("hero", "And you'd like the entertainment cancelled.")
-                .Brief("client", "I would like Oxley to spend a long morning making conversation with Blackthorne. That will do more damage than you could.")
-                .Brief("hero", "His foresters have dug a pit, slung a log and stacked timber on the ravine side. It's a well-kept chase. Pity.")
-                .Outro("hero", "Two boars, no hunt. Oxley's beaters were very decent about it. One asked if I'd seen his pig. I said I had.")
+                .Brief("client", "Lord Oxley hunts with Blackthorne tomorrow. His two prize boars are the sport. Kill them tonight.")
+                .Brief("hero", "His foresters have dug a pit and slung a log. I'll use their traps.")
+                .Outro("hero", "Two boars, no hunt. Oxley and Blackthorne will have a long morning.")
                 .Hint("The pit lever hides under the stone shelf by the far oak. The log pile on the ravine slope stands on a single stake.");
 
             m.Ground(-10, 16, 24, 16, 30, 10, 57, 10, 57, 5, 62, 5, 62, 10, 92, 10, 96, 14, 100, 14, 120, 4, 150, 4, 158, 12, 220, 12);
@@ -476,7 +462,7 @@ namespace ArrowDynamics.Content
             // The slung log under the first oak.
             m.HangBox(Mat.Wood, 52, 21, 4.6f, 4, 0.9f).Heavy().Density(3f).Flammable();
 
-            m.Target("med_boar", 68, 10).Patrol(50, 78).Bark("HRRNNK.");
+            m.Target("med_boar", 68, 10).Patrol(50, 78);
 
             // The ravine: a log pile on a stake up the near slope, a footbridge shedding stones over the floor.
             m.Box(Mat.Wood, 106, 10.6f, 0.4f, 2.4f).Static().Hp(10).Flammable();
@@ -491,13 +477,13 @@ namespace ArrowDynamics.Content
             m.Prop("stone_block", 138, 11.8f).Precarious();
             m.Prop("torch", 127.7f, 14);
 
-            m.Target("med_boar", 134, 4).Patrol(122, 146).Bark("SNRRK.");
+            m.Target("med_boar", 134, 4).Patrol(122, 146);
 
             // Oxley's beaters, watching from the far rim, and his huntsman.
-            m.Guard("med_archer", 162, 12).Bark("That's his lordship's pig! That's his lordship's other pig!");
+            m.Guard("med_archer", 162, 12);
             m.Civilian("med_peasant", 167, 12).Busy();
             m.Civilian("med_peasant", 170.5f, 12);
-            m.Civilian("med_monk", 174, 12).Sit().Bark("I'm only here for the blessing of the hounds.");
+            m.Civilian("med_monk", 174, 12).Sit();
             m.Prop("torch", 165, 12);
 
             m.Focus(34, 20).Coins(38, 17, 54, 14.5f, 4);                   // under the first crown

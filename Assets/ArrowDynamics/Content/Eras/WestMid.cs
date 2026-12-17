@@ -14,13 +14,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("A Persuasive Argument", MissionType.Siege)
                 .Summary("Calloway's bank keeps half the county's deeds behind a braced strongroom door. Make a withdrawal.")
                 .Size(160, 50).Archer(8, 9).Quiver(5).Time(TimeOfDay.Day)
-                .Brief("client", "The Pruitts' paper is held at the Calloway Territorial Bank. I want the strongroom open and the deed box in splinters.")
-                .Brief("hero", "The door is braced with timber. Three men in stove plate are playing cards in front of it.")
-                .Brief("client", "Hence the new stock. I call it the Persuader. It is an arrow with opinions.")
-                .Brief("hero", "And if I prefer the plain sort?")
-                .Brief("client", "Then there is dynamite on the clerk's desk and more under the card table. Mr Calloway's people are careless with inventory.")
-                .Outro("hero", "The strongroom is open to the public. So, for a moment, was the roof.")
-                .Outro("client", "Every deed in that box had Calloway's name on it. Every one. I shall need more arrows.")
+                .Brief("client", "The Pruitts' deeds are in the Calloway bank's strongroom. Break the deed box. I've had arrows made that explode.")
+                .Brief("hero", "Three armoured men are playing cards in front of the door. There's dynamite under their table.")
+                .Outro("client", "Every deed in that box had Calloway's name on it.")
                 .Hint("The door takes several plain arrows or one explosion. The desk dynamite hides behind the counter: drop on it from the window.");
 
             m.Ground(-10, 9, 14, 9, 22, 6, 170, 6);
@@ -46,14 +42,14 @@ namespace ArrowDynamics.Content
 
             // Banking hall: the card school round a dynamite crate, the counter, the clerk's desk.
             m.Prop("dynamite", 79, 7);
-            m.Guard("west_heavy", 77.7f, 7).Sit().Bark("Boss said nobody gets past. Didn't mention arrows.");
+            m.Guard("west_heavy", 77.7f, 7).Sit();
             m.Guard("west_heavy", 81.9f, 7);                   // kibitzing, standing
             m.Guard("west_heavy", 80.3f, 7).Sit();
             m.Block(Mat.Wood, 85, 7, 85.6f, 8.4f);                // counter
             m.Prop("crate", 88.6f, 7);
             m.Prop("dynamite", 88.6f, 8);
 
-            m.Guard("west_outlaw", 88, 20.5f).Patrol(74, 102).Bark("Hey! Robin Hood's robbin' the bank!");
+            m.Guard("west_outlaw", 88, 20.5f).Patrol(74, 102);
             m.Block(Mat.Wood, 63, 16, 70, 16.5f);                 // sign bracket
             m.Hang("saloon_sign", 66, 16, 2);
             m.Civilian("west_miner", 120, 6).Patrol(114, 128);
@@ -77,11 +73,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Mind the Gap", MissionType.Sabotage)
                 .Summary("Calloway's new trestle crosses Rattlesnake Gulch on three timber bents. Three is too many.")
                 .Size(190, 56).Archer(8, 30).Quiver(5).Time(TimeOfDay.Day).Weather(Weather.Dust)
-                .Brief("client", "Calloway's railroad reaches my freight customers on Friday. It crosses Rattlesnake Gulch on a bridge his engineers describe as temporary.")
-                .Brief("hero", "I can make it more temporary.")
-                .Brief("client", "The first span is not laid, so you can get under it. The crew left dynamite on each bent. The gulch has winds: down, sideways, sideways and up.")
-                .Brief("hero", "At home a bridge has a troll under it and that is the end of the engineering.")
-                .Outro("hero", "The bridge is now two short piers and a view. The wind took my hat. I did not have a hat. Somebody's hat.")
+                .Brief("client", "Calloway's railroad crosses Rattlesnake Gulch on Friday, on a timber trestle. I want it gone first.")
+                .Brief("hero", "His crew left dynamite on each support. The wind in the gulch changes direction twice.")
+                .Outro("hero", "The bridge is gone.")
                 .Hint("Dive through the unfinished span. Each bent has dynamite on a shelf halfway up, and each stretch of gulch has its own wind.");
 
             m.Ground(-10, 30, 52, 30, 52, 6, 148, 6, 148, 29.4f, 152, 29.4f, 152, 30, 200, 30);
@@ -113,10 +107,10 @@ namespace ArrowDynamics.Content
             m.Wind(124, 7.2f, 148, 29, 0, 12);
             m.Water(52, 5.2f, 148, 7.2f, 2);
 
-            m.Guard("west_outlaw", 88, 30).Patrol(80, 98).Bark("Bridge is closed, friend. Bridge is real closed.");
+            m.Guard("west_outlaw", 88, 30).Patrol(80, 98);
             m.Guard("west_gunslinger", 112, 30).Patrol(103, 120);
             m.Guard("west_heavy", 162, 30);
-            m.Civilian("west_miner", 30, 30).Sit().Bark("Thirty years prospectin' and I never seen a feller fish with a bow.");
+            m.Civilian("west_miner", 30, 30).Sit();
 
             m.Coins(52, 27, 70, 19, 5);
             m.Boost(64, 21).Focus(92, 20).Focus(112, 14);
@@ -137,12 +131,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Night Mail", MissionType.Ambush)
                 .Summary("Calloway's payroll train passes beneath you once. The paymaster and his strongman ride the roofs.")
                 .Size(220, 48).Archer(10, 20).Quiver(5).Time(TimeOfDay.Night).TimeLimit(36)
-                .Brief("client", "The Calloway payroll comes through Mule Tunnel tonight. The paymaster rides the roof because he does not trust his own guards. Sensible man.")
-                .Brief("hero", "It is a house on wheels, pulled by a kettle. Coming this way. Quickly.")
-                .Brief("client", "Walking pace, on that grade. There is blasting powder on the flat wagon, a signal weight, a road bridge and the tunnel tank. Pick one.")
-                .Brief("hero", "And when it reaches the tunnel?")
-                .Brief("client", "Then I have paid for a man to watch a train.")
-                .Outro("hero", "The payroll is late and the paymaster is later. The kettle went on without them. I am told this is normal.")
+                .Brief("client", "Calloway's payroll comes through Mule Tunnel tonight. The paymaster rides on the roof.")
+                .Brief("hero", "Powder on a flat wagon, a signal weight, a road bridge and a water tank. I have until the tunnel.")
+                .Outro("hero", "The train went on without its paymaster.")
                 .Hint("The train comes to you: let it. Dynamite on the flat wagon clears the roofs beside it; ropes and loose rocks wait along the line.");
 
             m.FlatGround(6);
@@ -157,14 +148,14 @@ namespace ArrowDynamics.Content
             WestKit.Roll(5, LoopMode.Once, -164, c1, flat, c2, c3);
 
             m.Guard("west_outlaw", 147.5f, 9).On(c1);
-            m.Target("west_gunslinger", 153.4f, 9).On(c1).Bark("Sir, you are aiming a vegetable at a locomotive.");
+            m.Target("west_gunslinger", 153.4f, 9).On(c1);
             m.Prop("crate", 155.8f, 7).On(flat);
             m.Prop("dynamite", 155.8f, 8).On(flat);
             m.Prop("tnt_barrel", 159, 7).Hp(5).On(flat);
             m.Prop("crate", 162.2f, 7).On(flat);
             m.Prop("dynamite", 162.2f, 8).On(flat);
             m.Target("west_heavy", 164.7f, 9).On(c2);
-            m.Guard("west_bomber", 166.3f, 9).On(c2).Bark("Easy on the brakes! I'm delicate!");
+            m.Guard("west_bomber", 166.3f, 9).On(c2);
             m.Guard("west_outlaw", 175, 9).On(c3);
             m.Guard("west_outlaw", 179.5f, 9).On(c3).Sit();
 
@@ -178,7 +169,7 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Stone, 98, 6, 98, 15.5f, 100, 15.5f, 100, 6);
             WestKit.LooseRock(m, 83, 15.6f);
             WestKit.LooseRock(m, 101, 15.6f);
-            m.Civilian("west_miner", 92, 16.5f).Bark("I'm just here for the trains.");
+            m.Civilian("west_miner", 92, 16.5f);
 
             // The tunnel tank, on the lip of the bluff: last chance.
             WestKit.Tower(m, 20, 20);
@@ -202,11 +193,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Bar Tab", MissionType.Assassination)
                 .Summary("The Silver Spur fronts for Calloway's cards, muscle and book-keeping. Close all three accounts.")
                 .Size(160, 48).Archer(8, 10).Quiver(4).Time(TimeOfDay.Night)
-                .Brief("client", "The Silver Spur sells my whiskey at Calloway's prices. His card sharp, his chucker-out and his book-keeper are all in tonight.")
-                .Brief("hero", "There is a piano hanging from the ceiling.")
-                .Brief("client", "They are hoisting it to the gallery. They have been hoisting it since Tuesday. The card sharp sits beneath it because he believes in luck.")
-                .Brief("hero", "I believe in rope. It is the same thing with the optimism taken out.")
-                .Outro("hero", "All three accounts closed. The piano landed in tune, which is more than it managed on Tuesday.")
+                .Brief("client", "The Silver Spur sells my whiskey at Calloway's prices. His card sharp, his bouncer and his book-keeper are in tonight.")
+                .Brief("hero", "There's a piano hanging from the ceiling over the card table.")
+                .Outro("hero", "All three are dead. The Spur will need new management.")
                 .Hint("Go in by the window and fly high across the bar room: the piano rope is in your way, which is the idea.");
 
             m.Ground(-10, 6, 84, 6, 84, 2.4f, 92, 2.4f, 92, 6, 170, 6);
@@ -227,7 +216,7 @@ namespace ArrowDynamics.Content
             // Outside: a man under the sign.
             m.Block(Mat.Wood, 63, 15, 70, 15.5f);
             m.Hang("saloon_sign", 67, 15, 2.2f);
-            m.Guard("west_outlaw", 67, 7).Bark("We're full. 'Specially for archers.");
+            m.Guard("west_outlaw", 67, 7);
 
             // The bar: three barrels and a plank, a lamp over it, the chucker-out leaning on the end.
             m.Prop("whiskey_barrel", 78.6f, 7);
@@ -235,20 +224,20 @@ namespace ArrowDynamics.Content
             m.Prop("whiskey_barrel", 80.6f, 7);
             m.Prop("plank", 79.6f, 8.2f);
             m.Hang("oil_lamp", 79.6f, 20.5f, 9.5f);
-            m.Target("west_heavy", 77.5f, 7).Bark("You'll want to leave that at the door. And yourself.");
+            m.Target("west_heavy", 77.5f, 7);
 
             // The card table, under the piano.
             m.Hang("piano", 91, 20.5f, 4);
-            m.Target("west_gunslinger", 91, 7).Sit().Bark("Pair of arrows beats nothing, stranger.");
+            m.Target("west_gunslinger", 91, 7).Sit();
             m.Box(Mat.Wood, 93.2f, 7, 1.4f, 0.9f).Static().Hp(15);
             m.Civilian("west_miner", 103, 7).Sit();
-            m.Civilian("west_miner", 105.5f, 7).Sit().Bark("Don't shoot the piano player. Oh. There ain't one.");
+            m.Civilian("west_miner", 105.5f, 7).Sit();
             m.Prop("barrel", 117, 7);
             m.Prop("crate", 118.4f, 7);
 
             // Upstairs: Dan on the gallery, the book-keeper in the office.
             m.Guard("west_bomber", 103, 14).Patrol(100, 110.5f);
-            m.Target("west_outlaw", 112, 14).Sit().Bark("This is a place of business!");
+            m.Target("west_outlaw", 112, 14).Sit();
             m.Prop("crate", 114.5f, 14);
             m.Prop("oil_lamp", 114.5f, 15);
             m.Prop("sack", 118, 14);
@@ -276,11 +265,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Deep Pockets", MissionType.Rescue)
                 .Summary("Three prospectors are held at the bottom of the Calloway No. 3. Their guards trust the roof. Don't.")
                 .Size(200, 48).Archer(8, 20).Quiver(5).Time(TimeOfDay.Interior)
-                .Brief("client", "Calloway has three independent prospectors down his Number Three, signing over their claims with a pistol for a pen. They are customers.")
-                .Brief("hero", "It is a hole in a hill with men in it. I have besieged worse.")
-                .Brief("client", "The roof is held up by pit props and habit. There is an ore cart tied at the top of the incline. And somebody has left dynamite beside the hostages, so do be tidy.")
-                .Brief("hero", "Tidy. In a mine. With a man down there who is himself a bomb.")
-                .Outro("hero", "Three prospectors, upright. They wanted to know if the bow was for sale. It is not. It will not even leave.")
+                .Brief("client", "Calloway's men are holding three prospectors at the bottom of his mine until they sign over their claims.")
+                .Brief("hero", "Pit props, an ore cart at the top of the incline, and dynamite beside the hostages. Carefully, then.")
+                .Outro("hero", "All three prospectors are out alive.")
                 .Hint("Follow the incline down. One arrow knocks out a pit prop and the slab above follows; the cart rope and the lamps are worth a look.");
 
             // Hillside on the left, then the adit, the incline, and a long gallery. Tunnels are six metres high.
@@ -291,7 +278,7 @@ namespace ArrowDynamics.Content
             // Top of the incline: lamp, and the ore cart on its rope.
             m.Hang("oil_lamp", 58, 24.08f, 1);
             WestKit.CartOnSlope(m, 78, 13.28f, -13.5f, 75, 19.9f);
-            m.Target("west_outlaw", 104, 8).Bark("Somethin' comin' down the shaft. Sounds like... whistlin'?");
+            m.Target("west_outlaw", 104, 8);
 
             // First set: the foreman under a slab.
             WestKit.TallProp(m, 125.25f, 8);
@@ -304,14 +291,14 @@ namespace ArrowDynamics.Content
             WestKit.TallProp(m, 155.25f, 8);
             WestKit.TallProp(m, 160.75f, 8);
             m.Box(Mat.Stone, 158, 13.5f, 6, 1.2f).Heavy();
-            m.Target("west_gunslinger", 158, 8).Bark("Sign the paper, old-timer. The roof ain't gettin' any younger.");
+            m.Target("west_gunslinger", 158, 8);
             m.Guard("west_bomber", 150, 8).Patrol(146, 154);
 
             // The hostages, and the dynamite nobody should touch.
             m.Prop("dynamite", 168.4f, 8);
             m.Hostage("west_miner", 172, 8).Sit();
             m.Hostage("west_miner", 174.2f, 8).Sit();
-            m.Hostage("west_miner", 176.4f, 8).Sit().Bark("Mind the dynamite, son! Mind it!");
+            m.Hostage("west_miner", 176.4f, 8).Sit();
             m.Prop("crate", 180, 8);
             m.Prop("barrel", 181.2f, 8);
 
@@ -339,12 +326,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Beef With the Management", MissionType.Siege)
                 .Summary("Calloway's stockyard holds two thousand head behind three gates. Open the gates. All the way.")
                 .Size(190, 52).Archer(8, 12).Quiver(5).Time(TimeOfDay.Dusk)
-                .Brief("client", "Calloway has cornered the beef. Two thousand head at the railhead, behind three gates, waiting for a price I cannot match.")
-                .Brief("hero", "You want the cattle shot.")
-                .Brief("client", "I want the cattle everywhere. A steer in every street from here to Tucson. Break the gates and the herd will see to the market.")
-                .Brief("hero", "The wagons going up and down have barrels on them.")
-                .Brief("client", "Blasting powder, for stumps. They stop at the gates to turn round. I thought you'd like that.")
-                .Outro("hero", "Three gates open. The price of beef has fallen and is currently running down Main Street.")
+                .Brief("client", "Calloway has cornered the beef market. Two thousand head behind three gates. Open them.")
+                .Brief("hero", "The wagons stop at each gate to turn, and they're carrying blasting powder.")
+                .Outro("hero", "The gates are open and the cattle are running through town.")
                 .Hint("Each gate has something heavy or explosive near it. The powder wagons pause at the gates: that is the moment.");
 
             m.Ground(-10, 12, 16, 12, 26, 6, 200, 6);
@@ -353,7 +337,7 @@ namespace ArrowDynamics.Content
             m.Box(Mat.Wood, 66, 6, 0.8f, 3.6f).Static().Hp(30).Flammable().Objective();
             var w1 = m.Prop("wagon", 46, 6).Path(3, LoopMode.PingPong, 63.6f, 6.8f).Dwell(1.5f);
             m.Prop("tnt_barrel", 47.1f, 7.6f).Hp(5).On(w1);
-            m.Guard("west_outlaw", 45.2f, 7.6f).On(w1).Sit().Bark("Whoa, mule. Feller's got a bow.");
+            m.Guard("west_outlaw", 45.2f, 7.6f).On(w1).Sit();
 
             // Gate two, under the feed hopper on the loading gantry.
             m.Box(Mat.Wood, 104, 6, 0.8f, 3.6f).Static().Hp(30).Flammable().Objective();
@@ -374,7 +358,7 @@ namespace ArrowDynamics.Content
             m.Prop("dynamite", 121.1f, 7.6f).On(w2);
             m.Prop("crate", 119.4f, 7.6f).On(w2);
 
-            m.Civilian("west_miner", 84, 6).Busy().Bark("Beans is beans. Don't shoot the cook.");
+            m.Civilian("west_miner", 84, 6).Busy();
             m.Prop("wagon", 87.5f, 6);
             m.Prop("barrel", 81.6f, 6);
             m.Prop("cactus", 32, 6);
@@ -398,11 +382,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Cross Purposes", MissionType.Assassination)
                 .Summary("Calloway's land agents are crossing the Gila by rope ferry. The river is deep. Arrange a swim.")
                 .Size(220, 54).Archer(8, 16).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Two of Calloway's land agents are taking the ferry to serve notice on every homestead on the far bank. The notices are in the big one's coat.")
-                .Brief("hero", "The big one is in plate again. He will sink beautifully.")
-                .Brief("client", "The ferryman is Mr Delgado and he owes me nothing, so leave him dry. There is powder on the deck and an ore bucket over the far landing.")
-                .Brief("hero", "A boat that goes back and forth on a rope. We had those. Ours were not explosive.")
-                .Outro("hero", "The notices went down with the coat. Mr Delgado says I owe him for a deck. I have referred him to Mrs Thorne.")
+                .Brief("client", "Two of Calloway's land agents are taking the ferry to evict the homesteaders across the river. Keep the ferryman dry.")
+                .Brief("hero", "Powder on the deck, and an ore bucket over the far landing.")
+                .Outro("hero", "The eviction notices went into the river with the agents.")
                 .Hint("Anyone knocked into deep water is gone. The ferry waits three seconds at each bank; the bucket hangs over the far one.");
 
             m.Ground(-10, 16, 26, 16, 34, 7, 58, 7, 58, 1, 152, 1, 152, 7, 188, 7, 188, 42, 230, 42);
@@ -412,11 +394,11 @@ namespace ArrowDynamics.Content
 
             // The ferry: twelve metres of deck, four metres a second, three seconds at each landing.
             var ferry = m.Box(Mat.Wood, 64.5f, 5.3f, 12, 1).Unbreakable().Path(4, LoopMode.PingPong, 145.5f, 5.8f).Dwell(3);
-            m.Civilian("west_miner", 59.3f, 6.3f).On(ferry).Bark("River don't care who you work for.");
+            m.Civilian("west_miner", 59.3f, 6.3f).On(ferry);
             m.Prop("crate", 61, 6.3f).On(ferry);
             m.Guard("west_outlaw", 62.6f, 6.3f).On(ferry);
             m.Prop("tnt_barrel", 65.5f, 6.3f).Hp(5).On(ferry);
-            m.Target("west_gunslinger", 67.1f, 6.3f).On(ferry).Bark("Is that a bow? On a boat? In this century?");
+            m.Target("west_gunslinger", 67.1f, 6.3f).On(ferry);
             m.Target("west_heavy", 69.2f, 6.3f).On(ferry);
 
             // Far landing: the ore boom and its bucket, hanging where the big man will be standing.

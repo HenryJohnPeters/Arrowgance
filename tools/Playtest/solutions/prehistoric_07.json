@@ -1,9 +1,9 @@
 {
   "mission": "prehistoric_07",
-  "stars": 2,
-  "arrows": 4,
-  "by": "bot",
-  "note": "Blackthorne\u0027s Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 1, Composure 2, Arrowheads 2",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Blackthorne's Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 1, Composure 2, Arrowheads 2. Shot 3 is hand-routed through the campfire: the totems must burn.",
   "kit": "fair",
   "shots": [
     {
@@ -49,38 +49,19 @@
           "Y": 49.75
         },
         {
-          "X": 121,
-          "Y": 49.500004
+          "X": 110.0,
+          "Y": 49.0
+        },
+        {
+          "X": 117.0,
+          "Y": 45.6
+        },
+        {
+          "X": 121.0,
+          "Y": 47.4
         }
       ],
-      "why": "objective totem (routed)",
-      "lever": false
-    },
-    {
-      "wait": 1.5,
-      "angle": 45.5,
-      "draw": 1,
-      "steerGoal": null,
-      "steerStart": 2.3658335,
-      "route": [
-        {
-          "X": 72.948296,
-          "Y": 42.41495
-        },
-        {
-          "X": 83.262,
-          "Y": 42.108997
-        },
-        {
-          "X": 99.75,
-          "Y": 49.75
-        },
-        {
-          "X": 121.059425,
-          "Y": 49.49777
-        }
-      ],
-      "why": "objective totem (routed)",
+      "why": "objective totem (routed): over the ridge, down through the campfire to light the arrow, into the third totem",
       "lever": false
     }
   ]

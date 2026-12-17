@@ -1,7 +1,7 @@
 {
   "mission": "roman_20",
   "stars": 2,
-  "arrows": 9,
+  "arrows": 8,
   "by": "bot",
   "note": "Mammoth-Rib Recurve; Fletching 4, Focus 4, Draw Weight 4, Quiver 2, Composure 4, Arrowheads 3",
   "kit": "fair",
@@ -67,17 +67,7 @@
       "lever": true
     },
     {
-      "wait": 1.5,
-      "angle": 72.5,
-      "draw": 0.35,
-      "steerGoal": null,
-      "steerStart": 0,
-      "route": null,
-      "why": "rom_champion head",
-      "lever": false
-    },
-    {
-      "wait": 42.5,
+      "wait": 41,
       "angle": 44,
       "draw": 1,
       "steerGoal": {
@@ -90,7 +80,7 @@
       "lever": true
     },
     {
-      "wait": 1.5,
+      "wait": 20,
       "angle": 84.5,
       "draw": 0.65,
       "steerGoal": null,
@@ -105,7 +95,7 @@
           "Y": 6.45
         }
       ],
-      "why": "oil_amphora (lit)",
+      "why": "oil_amphora (lit) (timed)",
       "lever": true
     }
   ]

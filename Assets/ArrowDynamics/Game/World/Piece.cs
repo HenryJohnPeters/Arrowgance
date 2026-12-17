@@ -31,6 +31,44 @@ namespace ArrowDynamics.Game
     }
 
     /// <summary>
+    /// How hard two bodies met, for the collision callbacks that deal damage. Unity reports a
+    /// contact after the solver has resolved it, so it cannot be judged from the bodies' velocities
+    /// then. Collision2D.relativeVelocity is the closing velocity for most contacts, but between two
+    /// continuous bodies it can come back already resolved too: a 7 m/s chandelier landing on a keg
+    /// or a fallen body reads under 1 m/s. What each body carried into the step is always the blow,
+    /// so this takes whichever of the two is harder. The headless playtest reads Box2D's
+    /// BeginContact, before the solver, so both agree.
+    /// </summary>
+    public static class Strike
+    {
+        /// <summary>Velocity a body carried into the physics step just taken.</summary>
+        public static Vector2 Carried(Rigidbody2D rb)
+        {
+            if (rb == null) return Vector2.zero;
+            if (rb.TryGetComponent<Piece>(out var p)) return p.StrikeVelocity;
+            if (rb.TryGetComponent<RagdollRelay>(out var r)) return r.StepVelocity;
+            return rb.linearVelocity;
+        }
+
+        /// <summary>The other body's velocity relative to this one as they met (theirs minus ours).</summary>
+        public static Vector2 Relative(Collision2D c)
+        {
+            // In a callback c.rigidbody is the other body and c.otherRigidbody is this one.
+            Vector2 carried = Carried(c.rigidbody) - Carried(c.otherRigidbody);
+            return carried.sqrMagnitude > c.relativeVelocity.sqrMagnitude ? carried : c.relativeVelocity;
+        }
+
+        /// <summary>Closing speed along the contact normal: sliding past is not an impact.</summary>
+        public static float NormalSpeed(Collision2D c)
+        {
+            if (c.contactCount == 0) return Relative(c).magnitude;
+            Vector2 n = c.GetContact(0).normal;
+            Vector2 carried = Carried(c.rigidbody) - Carried(c.otherRigidbody);
+            return Mathf.Max(Mathf.Abs(Vector2.Dot(c.relativeVelocity, n)), Mathf.Abs(Vector2.Dot(carried, n)));
+        }
+    }
+
+    /// <summary>
     /// A physical prop: crate, chandelier, powder keg, train carriage. Handles its own hit points,
     /// burning, detonation, breaking, crush hand-offs and the "why did this happen" bookkeeping
     /// that turns a falling object into a scored chain reaction.
@@ -61,6 +99,7 @@ namespace ArrowDynamics.Game
         private GameObject _flame, _glow;
         private Color _baseColour = Color.white;
         private float _frozenUntil;
+        private Vector2 _stepVelocity;
         private readonly List<Actor> _occupants = new List<Actor>();
 
         public bool Alive => !destroyed;
@@ -74,12 +113,28 @@ namespace ArrowDynamics.Game
         /// <summary>The player-attributable reason this piece last did anything, if recent enough to matter.</summary>
         public Cause CurrentCause => Time.time - _causeTime < CauseWindow.For(Loose) ? _cause : Cause.None;
         private bool Loose => rb != null && rb.bodyType == RigidbodyType2D.Dynamic;
+        /// <summary>Precarious and still where the level put it.</summary>
+        public bool Hanging => Has(PieceFlags.Precarious) && !_dropped;
 
         public void NoteCause(Cause c)
         {
             if (!c.IsPlayer) return;
             _cause = Time.time - _causeTime < CauseWindow.For(Loose) ? Cause.Prefer(_cause, c) : c;
             _causeTime = Time.time;
+        }
+
+        /// <summary>
+        /// The velocity this piece strikes with: a vehicle's own, otherwise what it carried into the
+        /// physics step. Read in a collision callback, rb.linearVelocity is already the rebound,
+        /// because the solver has stopped the piece against what it hit. A chandelier landing on a
+        /// guard reads as resting on their head. See <see cref="Strike"/>.
+        /// </summary>
+        public Vector2 StrikeVelocity => mover != null ? mover.Velocity : Loose ? _stepVelocity : rb != null ? rb.linearVelocity : Vector2.zero;
+
+        // Runs before each physics step.
+        private void FixedUpdate()
+        {
+            if (rb != null) _stepVelocity = rb.linearVelocity;
         }
 
         // ------------------------------------------------------------------ construction
@@ -187,8 +242,11 @@ namespace ArrowDynamics.Game
             NoteCause(hit.cause);
             Wake();
 
-            if (Has(PieceFlags.Precarious) && !_dropped && (hit.kind == DamageKind.Arrow || hit.kind == DamageKind.Blast || hit.kind == DamageKind.Crush))
-                Drop(hit.cause);
+            // A hit that knocks a precarious piece loose drops it from where it hangs, as in the playtest sim: its
+            // force went into breaking it free. Thrown along with the blast that freed it, a stalactite landed nine
+            // metres past the shaman standing under it.
+            bool loosened = Hanging && (hit.kind == DamageKind.Arrow || hit.kind == DamageKind.Blast || hit.kind == DamageKind.Crush);
+            if (loosened) Drop(hit.cause);
 
             if (hit.kind == DamageKind.Frost) { Freeze(6f); if (Has(PieceFlags.Explosive)) return; }
 
@@ -202,7 +260,7 @@ namespace ArrowDynamics.Game
 
             if (Has(PieceFlags.Fragile) && hit.amount > 0.5f && hit.kind != DamageKind.Fire) { Break(hit.cause, hit.dir); return; }
 
-            if (rb != null && rb.bodyType == RigidbodyType2D.Dynamic && hit.impulse > 0f)
+            if (!loosened && rb != null && rb.bodyType == RigidbodyType2D.Dynamic && hit.impulse > 0f)
                 rb.AddForceAtPosition(hit.dir.normalized * hit.impulse, hit.point, ForceMode2D.Impulse);
 
             if (maxHp <= 0f) return;
@@ -247,6 +305,10 @@ namespace ArrowDynamics.Game
             _dropped = true;
             NoteCause(cause.IsPlayer ? cause.Next() : cause);
             rb.bodyType = RigidbodyType2D.Dynamic;
+            // A static or kinematic body ignores the density Create gave its collider: set it again now that it can
+            // fall, or a large stone boulder drops at the weight of water and only bruises whoever it rolls into.
+            rb.useAutoMass = true;
+            if (col != null) col.density = Density;
             rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             rb.WakeUp();
             Game.Fx.Play(FxType.Dust, transform.position + Vector3.up * def.size.y * 0.5f, 1.2f);
@@ -453,7 +515,7 @@ namespace ArrowDynamics.Game
             if (destroyed) return;
             // Closing speed along the contact normal: sliding along something (a crate on a moving
             // flatcar, a barrel on a slope) is not an impact.
-            float speed = c.contactCount > 0 ? Mathf.Abs(Vector2.Dot(c.relativeVelocity, c.GetContact(0).normal)) : c.relativeVelocity.magnitude;
+            float speed = Strike.NormalSpeed(c);
             if (speed < 1.2f) return;
 
             var other = c.collider.GetComponentInParent<Piece>();

@@ -1,6 +1,6 @@
 {
   "mission": "future_17",
-  "stars": 1,
+  "stars": 2,
   "arrows": 3,
   "by": "bot",
   "note": "The Carnaby; Fletching 6, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4",
@@ -28,7 +28,7 @@
           "Y": 44.948853
         },
         {
-          "X": 119.16791,
+          "X": 119.1679,
           "Y": 31.24693
         },
         {
@@ -41,21 +41,21 @@
     },
     {
       "wait": 10,
-      "angle": 42.5,
+      "angle": 39.5,
       "draw": 1,
       "steerGoal": null,
-      "steerStart": 3.499167,
+      "steerStart": 3.315,
       "route": [
         {
-          "X": 104.22755,
-          "Y": 44.948853
+          "X": 103.87459,
+          "Y": 43.320377
         },
         {
-          "X": 119.20111,
-          "Y": 31.256706
+          "X": 118.51625,
+          "Y": 31.256607
         },
         {
-          "X": 274.2725,
+          "X": 272.02567,
           "Y": 31.19625
         }
       ],

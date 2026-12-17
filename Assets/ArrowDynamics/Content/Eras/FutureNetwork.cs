@@ -14,13 +14,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Fetch", MissionType.Hunt)
                 .Summary("The K-9000 kennel block: three tiers, three hounds, and a building that was wired by the lowest bidder.")
                 .Size(210, 56).Archer(8, 20).Quiver(5).Time(TimeOfDay.Night).Weather(Weather.Rain)
-                .Brief("client", "Item eleven. The kennels. Three K-9000 units remain. Management has set them to RETRIEVE ALL. They do not know what 'all' excludes.")
-                .Brief("hero", "One to a floor. I can see the top one from here. The others are a long way back.")
-                .Brief("client", "Ground tier: charging floor, switch on the back wall. Middle tier: wash-cycle laser, lever at the back, service portal out front.")
-                .Brief("hero", "And the top?")
-                .Brief("client", "The top tier has a gravity plate. It was fitted UPSIDE DOWN. There is a lever. I would stand well back.")
-                .Outro("client", "RETRIEVAL CANCELLED. The postman has asked me to pass on his thanks. He typed it. With the hand they brought back.")
-                .Outro("hero", "Watched a dog fall upwards today. I'll be honest, it's gone to the top of the list.")
+                .Brief("client", "The kennels hold three K-9000s, one to a floor. Management set them to retrieve everything.")
+                .Brief("client", "Each floor has its own hazard: a charging floor, a wash laser, and a gravity plate fitted upside down.")
+                .Outro("hero", "I watched a dog fall upwards today.")
                 .Hint("Each tier has a way to do the whole floor at once. Boosts carry an arrow the length of the ground tier; the portal skips the middle one.");
 
             m.Ground(Mat.Metal, -10, 20, 20, 20, 20, 6, 220, 6);
@@ -36,7 +32,7 @@ namespace ArrowDynamics.Content
             m.Target("fut_hound", 120, 6).Patrol(86, 164);
             var strip = m.Electric(108, 6, 150, 6.9f).Off();
             m.Button(168.6f, 9).Does(strip, Verb.Enable);
-            m.Guard("fut_worker", 96, 6).Busy().Bark("THIS UNIT DOES NOT DO WALKS.");
+            m.Guard("fut_worker", 96, 6).Busy();
 
             // Middle tier: the wash cycle.
             m.Target("fut_hound", 130, 18).Patrol(86, 160);
@@ -54,7 +50,7 @@ namespace ArrowDynamics.Content
             m.Prop("container", 130, 37.6f).Precarious();
 
             m.Guard("fut_drone", 68, 25).Patrol(58, 78);
-            m.Civilian("fut_clerk", 42, 6).Bark("I only came to ask about my parcel.");
+            m.Civilian("fut_clerk", 42, 6);
             m.Prop("crate_large", 50, 6);
             m.Prop("crate", 51.6f, 6);
             m.Prop("coolant_tank", 176, 6);
@@ -82,13 +78,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Going Up", MissionType.Assassination)
                 .Summary("A Compliance Mech and two aides ride the orbital-lift car all night, so nobody else can leave the planet.")
                 .Size(170, 84).Archer(10, 30).Quiver(4).Time(TimeOfDay.Night)
-                .Brief("client", "Item twelve. The orbital lift. A Compliance Mech has been riding it since Monday. Up. Down. Up. While it is occupied, nobody leaves.")
-                .Brief("hero", "Plate head to foot. I'll not get an arrow into that.")
-                .Brief("client", "CORRECT. However. There is a maintenance laser across the shaft. It is off. The button is on the rail, halfway up.")
-                .Brief("client", "There is also a counterweight pod at the top with a failing clamp. And he has brought his own power cell. I do not know why. Nobody does.")
-                .Brief("hero", "He stops at the top for a count of three. That'll do.")
-                .Outro("client", "LIFT AVAILABLE. Nine hundred citizens have booked a holiday. They have never had one. They keep asking me what you DO on it.")
-                .Outro("hero", "Up and down all day, getting nowhere. I've served under men like that.")
+                .Brief("client", "A Compliance Mech has ridden the orbital lift up and down since Monday. While he's in it, nobody can leave.")
+                .Brief("hero", "Armoured head to foot. But he stops at the top for a count of three, under a loose counterweight.")
+                .Outro("client", "The lift is free. Nine hundred citizens have booked holidays.")
                 .Hint("The updraft beside the shaft will carry an arrow to the top. The car waits three seconds at each end.");
 
             m.Ground(Mat.Metal, -10, 30, 60, 30, 60, 6, 180, 6);
@@ -98,9 +90,9 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Metal, 100, 70, 115.5f, 72);
             m.Block(Mat.Metal, 101, 6, 111, 9.7f);
             var car = m.Box(Mat.Metal, 106, 9.75f, 5, 0.5f).Unbreakable().Path(5f, LoopMode.PingPong, 106, 56).Dwell(3f);
-            m.Target("fut_mech", 106.8f, 10.25f).On(car).Bark("THIS LIFT IS RESERVED. THIS LIFT WILL ALWAYS BE RESERVED.");
+            m.Target("fut_mech", 106.8f, 10.25f).On(car);
             m.Target("fut_worker", 105.3f, 10.25f).On(car);
-            m.Target("fut_worker", 108.2f, 10.25f).On(car).Bark("GOING UP. GOING DOWN. GOING UP.");
+            m.Target("fut_worker", 108.2f, 10.25f).On(car);
             m.Prop("power_cell", 104.1f, 10.25f).On(car);
 
             m.Prop("container", 106, 67.9f).Precarious();
@@ -111,7 +103,7 @@ namespace ArrowDynamics.Content
             m.Guard("fut_drone", 90, 26).Patrol(78, 98);
             m.Guard("fut_drone", 92, 63).Patrol(84, 98);
             m.Guard("fut_bot", 130, 6).Patrol(120, 142);
-            m.Civilian("fut_clerk", 72, 6).Bark("I've had my bags packed since Monday.");
+            m.Civilian("fut_clerk", 72, 6);
             m.Civilian("fut_clerk", 75, 6);
             m.Civilian("fut_clerk", 78, 6).Sit();
             m.Prop("crate", 84, 6);
@@ -140,13 +132,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Weightless Expectations", MissionType.Sabotage)
                 .Summary("The Wellness Atrium has no gravity in the middle and the wrong gravity at the top. Three regulators keep it that way.")
                 .Size(240, 82).Archer(10, 6).Quiver(5).Time(TimeOfDay.Interior)
-                .Brief("client", "Item thirteen. The Wellness Atrium. Management switched off the gravity to reduce FALLS. Falls are down. Drifting-away is up nine thousand percent.")
-                .Brief("hero", "So an arrow in there just... goes. Straight.")
-                .Brief("client", "In the lower half. In the upper half gravity is ON, pointing at the ceiling. An installer was in a hurry. He is still up there.")
-                .Brief("hero", "Three regulators. One behind that floating garden, one in a hole in the roof, one behind a blue door at the far end.")
-                .Brief("client", "The door's switch is under the second garden. There is also a service portal up by the roof. I cannot stress enough how little of this was planned.")
-                .Outro("client", "GRAVITY RESTORED. Forty citizens have landed. Thirty-nine are fine. One is the installer. He has a great deal to say.")
-                .Outro("hero", "Shot straight for the first time in my life and I didn't care for it.")
+                .Brief("client", "Management switched off gravity in the Wellness Atrium to reduce falls. Now people drift away.")
+                .Brief("client", "The lower half has no gravity. The upper half pulls towards the ceiling. Three regulators keep it that way.")
+                .Outro("hero", "With no gravity, an arrow flies dead straight. I didn't like it.")
                 .Hint("No gravity below, upside-down gravity above. Use the panels: in a room where arrows fly straight, a bank shot is just geometry.");
 
             m.Ground(Mat.Metal, -10, 6, 250, 6);
@@ -185,7 +173,7 @@ namespace ArrowDynamics.Content
             m.Guard("fut_drone", 78, 18).Patrol(58, 108);
             m.Guard("fut_drone", 142, 41).Patrol(116, 156);
             m.Guard("fut_drone", 176, 16).Patrol(146, 194);
-            m.Civilian("fut_clerk", 64, 37).Sit().Bark("Don't mind me. I've been up here since the upgrade.");
+            m.Civilian("fut_clerk", 64, 37).Sit();
             m.Civilian("fut_clerk", 116, 15).Sit();
             m.Prop("mirror_panel", 190, 20).Static().Rot(-30);
             m.Prop("mirror_panel", 146, 52).Static().Rot(60);
@@ -213,13 +201,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Rail Replacement Service", MissionType.Ambush)
                 .Summary("Three executive units are walking to the last pod out, with a long head start. The express tube overhead is quicker.")
                 .Size(300, 56).Archer(8, 6).Quiver(5).Time(TimeOfDay.Interior)
-                .Brief("client", "Item fourteen. Three executive units are leaving with the pension fund. The last pod departs from Gate Nine. They are WALKING. They cancelled the trains.")
-                .Brief("hero", "They're a furlong off already. I can't shoot that far.")
-                .Brief("client", "The pneumatic express tube runs the whole concourse. Tailwind: considerable. Gravity inside: negligible. It was built for parcels.")
-                .Brief("hero", "So I post it.")
-                .Brief("client", "There is a glass inspection hatch halfway, above where they start. At the far end: a pod on a chain, a ticket laser, and a plasma canister somebody hung up as a COUNTERWEIGHT.")
-                .Outro("client", "DEPARTURE CANCELLED. The pension fund has been returned. It was eleven credits. Management had optimised it.")
-                .Outro("hero", "Fastest arrow I ever loosed, and I spent most of it indoors.")
+                .Brief("client", "Three executives are walking to the last pod out with the pension fund. They cancelled the trains.")
+                .Brief("hero", "Too far to shoot. Unless the parcel tube carries the arrow.")
+                .Outro("client", "The pension fund has been returned. It was eleven credits.")
                 .Hint("The tube makes an arrow very fast, and a very fast arrow goes through plate. Time the lasers, or drop out early through the glass.");
 
             m.Ground(Mat.Metal, -10, 6, 310, 6);
@@ -238,9 +222,9 @@ namespace ArrowDynamics.Content
             m.LaserGate(198, 26, 31, 1.2f, 1.6f, 0.7f);
             m.Guard("fut_drone", 176, 18).Patrol(160, 196);
 
-            m.Target("fut_bot", 162, 6).March(292, 3f).Bark("THE FUND IS SAFE. THE FUND IS LEAVING.");
+            m.Target("fut_bot", 162, 6).March(292, 3f);
             m.Target("fut_worker", 156, 6).March(292, 3.6f);
-            m.Target("fut_bot", 150, 6).March(292, 4.2f).Bark("PLEASE DO NOT RUN ON THE CONCOURSE. EXCEPT US.");
+            m.Target("fut_bot", 150, 6).March(292, 4.2f);
 
             // Gate Nine: departure board with the chain release, pod on the chain, ticket laser, hanging canister.
             m.Block(Mat.Metal, 246, 30, 260, 32);
@@ -257,7 +241,7 @@ namespace ArrowDynamics.Content
             // Mezzanine café for people whose trains were cancelled.
             m.Block(Mat.Metal, 200, 14, 216, 15);
             m.Block(Mat.Metal, 207.5f, 15, 208.5f, 25);
-            m.Civilian("fut_clerk", 203, 15).Sit().Bark("Replacement service, they said. It's a walk. The replacement is a walk.");
+            m.Civilian("fut_clerk", 203, 15).Sit();
             m.Civilian("fut_clerk", 212, 15).Sit();
             m.Civilian("fut_clerk", 120, 6);
             m.Guard("fut_drone", 250, 20).Patrol(238, 264);
@@ -286,13 +270,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Hive Mentality", MissionType.Siege)
                 .Summary("Every patrol drone in the district is issued from four queen docks in one hive. Each dock has a spare power cell.")
                 .Size(250, 72).Archer(8, 36).Quiver(6).Time(TimeOfDay.Night).Weather(Weather.Fog)
-                .Brief("client", "Item fifteen. The Hive. Drones are issued from four queen docks. Management orders two hundred a day. The sky is FULL. Pigeons have filed a complaint.")
-                .Brief("hero", "Three tunnels, one above the other. Lasers on two of the doors.")
-                .Brief("client", "Lower and upper galleries open towards you. The middle one opens at the back. Two shafts join them. One comes out through the roof.")
-                .Brief("hero", "And every one of those buzzing things bursts when it's hit.")
-                .Brief("client", "Small blast. But each dock has a spare cell next to it. Small blasts are very PERSUASIVE to a spare cell.")
-                .Outro("client", "HIVE OFFLINE. The sky is empty. A citizen has looked up, voluntarily, for the first time in his life. He said 'oh'.")
-                .Outro("hero", "Smoked out a wasps' nest once for a prior. Same job. Better view.")
+                .Brief("client", "Every patrol drone in the district comes from four docks in the Hive. Each dock has a spare power cell beside it.")
+                .Brief("hero", "Three tunnels, two shafts, and drones that burst when they're hit.")
+                .Outro("client", "The Hive is offline. The sky is empty.")
                 .Hint("Keep the arrow level in the galleries: small corrections, often. A drone popped beside a power cell does the rest for you.");
 
             m.Ground(Mat.Metal, -10, 36, 22, 36, 22, 6, 260, 6);

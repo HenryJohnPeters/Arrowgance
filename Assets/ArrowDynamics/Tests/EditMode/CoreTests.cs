@@ -82,6 +82,36 @@ namespace ArrowDynamics.Tests
         }
 
         [Test]
+        public void AShortDragSteersAlmostAsHardAsAFullOne()
+        {
+            var full = Launched(0f, 30f);
+            var half = Launched(0f, 30f);
+            var fullIn = new FlightInput { hold = true, steer = new V2(0f, 1f) };
+            var halfIn = new FlightInput { hold = true, steer = new V2(0f, 0.3f) };
+            for (int i = 0; i < 12; i++)
+            {
+                full.Step(Balance.FocusTimeScale / 60f, 1f / 60f, fullIn);
+                half.Step(Balance.FocusTimeScale / 60f, 1f / 60f, halfIn);
+            }
+            Assert.Greater(half.HeadingDeg, full.HeadingDeg * 0.8f, "a thumb a third of the way to the ring should turn nearly as fast as a full drag");
+        }
+
+        [Test]
+        public void SteeringSettlesOnTheDragHeadingWithoutOvershoot()
+        {
+            var f = Launched(0f, 30f);
+            var input = new FlightInput { hold = true, steer = V2.FromAngle(50f, 1f) };
+            float peak = 0f;
+            for (int i = 0; i < 90; i++)
+            {
+                f.Step(Balance.FocusTimeScale / 60f, 1f / 60f, input);
+                peak = Math.Max(peak, f.HeadingDeg);
+            }
+            Assert.LessOrEqual(peak, 50.01f, "the arrow should never swing past where the thumb points");
+            Assert.AreEqual(50f, f.HeadingDeg, 1f, "after a second and a half it should be flying where the thumb points");
+        }
+
+        [Test]
         public void NoSteeringWithoutFocus()
         {
             var a = Launched(10f, 30f);

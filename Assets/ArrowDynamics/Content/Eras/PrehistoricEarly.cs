@@ -15,11 +15,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Overhead Costs", MissionType.Assassination)
                 .Summary("Grok's fire-wardens are squatting in Oona's best cave. The roof is in poor repair. Encourage it.")
                 .Size(110, 44).Archer(8, 6).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "Grok's fire-wardens have taken the dry cave. My people are sleeping in the wet one.")
-                .Brief("hero", "Three men under a roof of loose rock. Someone should have a word with the landlord.")
-                .Brief("client", "The large one wears a mammoth's kneecaps on his chest. Your twigs will not trouble him.")
-                .Brief("hero", "Then I'll trouble the ceiling.")
-                .Outro("hero", "The cave is vacant. Structurally, it was always going to be somebody's problem.")
+                .Brief("client", "Grok's fire-wardens have taken our dry cave. My people are sleeping in the wet one.")
+                .Brief("hero", "Three men under a roof of loose rock. I'll bring the roof down.")
+                .Outro("hero", "The cave is yours again, once you clear the rocks.")
                 .Hint("Stalactites fall when struck. Arrows glance off hide armour; a tonne of rock does not.");
 
             var g = new float[] { -10, 6, 28, 6, 38, 8, 97, 8, 97, 31, 120, 33 };
@@ -33,8 +31,8 @@ namespace ArrowDynamics.Content
             m.Stalactites(60, 88, 20, 5); // x = 60, 67, 74, 81, 88
 
             m.Prop("campfire", 64.6f, 8);
-            m.Target("pre_caveman", 67, 8).Sit().Bark("Ugh. Roof make noise.");
-            m.Target("pre_brute", 74, 8).Bark("ROCK NOT SCARE ME. Rock is friend.");
+            m.Target("pre_caveman", 67, 8).Sit();
+            m.Target("pre_brute", 74, 8);
             m.Target("pre_spearman", 84, 8).Patrol(79, 89);
 
             m.Prop("crate", 57, 8);
@@ -61,11 +59,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Well Done", MissionType.Sabotage)
                 .Summary("Grok's hunters dry their meat on Oona's ridge. Arrows do not burn. Arrows that have been through a fire do.")
                 .Size(120, 46).Archer(8, 6).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Grok's hunters are drying a winter of meat on my ridge. I would like it to be a hungry winter.")
-                .Brief("hero", "Three racks. I'm an archer, not a cook.")
-                .Brief("client", "There is a bonfire on the spur. Put the stick through the fire, then put the fire on the meat.")
-                .Brief("hero", "You've thought about this more than I'm comfortable with.")
-                .Outro("hero", "Supper's ruined. Nobody thanked me, but then nobody here has a word for it.")
+                .Brief("client", "Grok's hunters are drying their winter meat on my ridge. Burn it.")
+                .Brief("hero", "There's a bonfire on the spur. An arrow through the flames will carry the fire.")
+                .Outro("hero", "Three racks burned. Grok's people will be hungry this winter.")
                 .Hint("An arrow flown through open flame stays alight. Burning racks set fire to close neighbours.");
 
             var g = new float[] { -10, 6, 24, 6, 32, 8, 36, 8, 36, 14, 44, 14, 44, 9, 56, 9, 60, 11, 77, 11, 77, 17, 106, 17, 118, 25, 130, 26 };
@@ -79,7 +75,7 @@ namespace ArrowDynamics.Content
             m.Solid(Mat.Stone, 63, 11, 63.4f, 15.2f, 65.4f, 15.4f, 66, 11);
             m.Prop("meat_rack", 75.4f, 11).Objective();
             m.Prop("boulder", 75.5f, 16.6f).Precarious();
-            m.Guard("pre_caveman", 69.5f, 11).Busy().Bark("Meat mine. Smoke... not mine?");
+            m.Guard("pre_caveman", 69.5f, 11).Busy();
 
             // Racks B and C stand shoulder to shoulder on the upper terrace: one fire does for both.
             m.Prop("meat_rack", 90, 17).Objective();
@@ -109,11 +105,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("A Mammoth Undertaking", MissionType.Hunt)
                 .Summary("A bull mammoth has moved into the tribe's only gully. It is not open to persuasion.")
                 .Size(130, 50).Archer(8, 16).Quiver(5).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
-                .Brief("client", "There is a mammoth in the gully. The gully is where we keep the water.")
-                .Brief("hero", "I've brought down boar. That is a boar the size of a chapel.")
-                .Brief("client", "Arrows annoy it. I have watched. But there is a great rock on the far hill, and very little holding it there.")
-                .Brief("hero", "I'm beginning to see how your people have lasted this long.")
-                .Outro("hero", "One mammoth, flattened. Feeds the tribe for a month. I'd have settled for a pie.")
+                .Brief("client", "A mammoth has moved into the gully where we get our water. Arrows only anger it.")
+                .Brief("hero", "There's a boulder on the far hill with very little holding it there.")
+                .Outro("hero", "The mammoth's dead. It will feed the tribe for a month.")
                 .Hint("Big animals shrug off arrows. Find something heavy uphill of them. Head shots count triple, if you insist.");
 
             var g = new float[] { -10, 16, 16, 16, 22, 14, 30, 6, 36, 4, 74, 4, 80, 7, 92, 19, 96, 21, 128, 21, 140, 22 };
@@ -151,13 +145,11 @@ namespace ArrowDynamics.Content
         public static MissionDef BranchOffice()
         {
             var m = new MissionBuilder("Branch Office", MissionType.Rescue)
-                .Summary("Two of Oona's gatherers hang in bone cages from the tall trees. Cut them down. Gently is optional.")
+                .Summary("Two of Oona's gatherers hang in bone cages from the tall trees. Cut them down.")
                 .Size(135, 56).Archer(8, 6).Quiver(4).Time(TimeOfDay.Day).Weather(Weather.Rain)
-                .Brief("client", "Grok's people took two of my gatherers and hung them in the tall trees. To ripen, I assume.")
-                .Brief("hero", "Cages on vines. Cut the vine, the cage comes down, the cage breaks.")
-                .Brief("client", "And the gatherer?")
-                .Brief("hero", "Lands on the cage. Broadly.")
-                .Outro("client", "Both alive. One is complaining about the landing. That is how I know he is well.")
+                .Brief("client", "Grok's men have hung two of my gatherers in cages from the tall trees.")
+                .Brief("hero", "Cut the vines and the cages break when they land. They'll be bruised, but alive.")
+                .Outro("client", "Both alive. One is complaining about the fall, so he is well.")
                 .Hint("Any arrow that crosses a vine cuts it. A cage dropped three metres or more breaks open. Mind who is underneath.");
 
             m.Ground(-10, 6, 30, 6, 40, 7, 145, 7);
@@ -176,7 +168,7 @@ namespace ArrowDynamics.Content
             var cageB = m.Hang("bone_cage", 84, 31, 4.5f);
             m.Captive("pre_gatherer", cageB);
 
-            m.Guard("pre_caveman", 57, 7).Patrol(52, 62).Bark("Ugh. Sky drip.");
+            m.Guard("pre_caveman", 57, 7).Patrol(52, 62);
             m.Guard("pre_spearman", 72, 14.2f).Sentry();
             m.Guard("pre_brute", 84, 7).Sleep();
 

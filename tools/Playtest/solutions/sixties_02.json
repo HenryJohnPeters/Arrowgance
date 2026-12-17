@@ -4,6 +4,7 @@
   "arrows": 2,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
@@ -17,14 +18,18 @@
     },
     {
       "wait": 1.5,
-      "angle": 21.968056,
+      "angle": 50,
       "draw": 1,
       "steerGoal": null,
-      "steerStart": 0.05,
+      "steerStart": 2.3375003,
       "route": [
         {
-          "X": 8.15,
-          "Y": 6.3
+          "X": 55.330837,
+          "Y": 27.429382
+        },
+        {
+          "X": 63.10821,
+          "Y": 24.123135
         },
         {
           "X": 72.75,

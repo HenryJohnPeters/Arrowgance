@@ -13,13 +13,11 @@ namespace ArrowDynamics.Content
         public static MissionDef MonumentalError()
         {
             var m = new MissionBuilder("Monumental Error", MissionType.Sabotage)
-                .Summary("The Vizier has carved his own name on three obelisks meant for the Pharaoh. They need taking down a peg.")
+                .Summary("The Vizier has carved his own name on three obelisks meant for the Pharaoh. Bring them down.")
                 .Size(120, 44).Archer(8, 10).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Three obelisks, meant for the Pharaoh, paid for out of my budget. The Vizier has had his own name carved on all three.")
-                .Brief("hero", "Granite. Arrows won't do much.")
-                .Brief("client", "Granite breaks when it falls far enough. One stands too near its ledge. One is propped on a timber shore. One is still going up the ramp, on a rope.")
-                .Brief("hero", "Then they all fall the same way. Down.")
-                .Outro("hero", "Three obelisks, nine pieces, no names left on any of them. The masons say they can reuse the stone. They're very keen.")
+                .Brief("client", "The Vizier has carved his name on three obelisks I paid for. Bring them down.")
+                .Brief("hero", "One near a ledge, one on a timber prop, one still on a rope going up the ramp.")
+                .Outro("hero", "Three obelisks in pieces. The masons will reuse the stone.")
                 .Hint("Obelisks break when they fall off something. Strike the loose one, break the shore under the second, cut the rope holding the third.");
 
             m.Ground(-10, 10, 20, 10, 24, 6, 130, 6);
@@ -40,9 +38,9 @@ namespace ArrowDynamics.Content
             m.Rope(null, 80, 10, three, 86.8f, 14.7f);
 
             m.Guard("egy_medjay", 53, 6).Patrol(51, 56);
-            m.Guard("egy_overseer", 73, 6).Sit().Bark("Raise it, then. Raise it like you mean it.");
+            m.Guard("egy_overseer", 73, 6).Sit();
             m.Guard("egy_bodyguard", 101, 6).Sentry();
-            m.Civilian("egy_labourer", 108, 6).Busy().Bark("I carved all three. He spelled his own name wrong on the second.");
+            m.Civilian("egy_labourer", 108, 6).Busy();
             m.Civilian("egy_labourer", 30, 6).Sit();
             m.Prop("log_roller", 69.6f, 6);
             m.Prop("log_roller", 70.5f, 6);
@@ -66,17 +64,15 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Lap of Honour", MissionType.Assassination)
                 .Summary("The Vizier's master of chariots is taking a lap of honour. He has never been beaten. He has never been aimed at, either.")
                 .Size(140, 44).Archer(8, 14).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "The Vizier's master of chariots drives the course every evening. It was laid on my stoneyard. My stone is the course.")
-                .Brief("hero", "Moving target, and armoured.")
-                .Brief("client", "He passes under a gantry with a hopper of sand on it, under a gateway with a Pharaoh on top, and turns at a post where the lamp oil is kept.")
-                .Brief("hero", "So I don't need to hit him. I need to be early for him.")
-                .Outro("hero", "He took the lap of honour at speed. He's still lying where it finished. The horses have gone home on their own.")
+                .Brief("client", "The Vizier's master of chariots drives a lap of honour every evening, in armour.")
+                .Brief("hero", "A hopper on the gantry, a statue on the gateway, lamp oil at the turn. I don't need to hit him, only be early.")
+                .Outro("hero", "His last lap ended early.")
                 .Hint("Lead a moving target. A hopper takes a second to land; the statue less. At the turn he stops beside the lamp oil.");
 
             m.Ground(-10, 14, 20, 14, 26, 6, 150, 6);
 
             var chariot = m.Prop("war_chariot", 36, 6).Path(8f, LoopMode.PingPong, 119, 6.75f).Dwell(1.5f);
-            m.Target("egy_bodyguard", 36.4f, chariot.Top).On(chariot).Bark("Clear the course. Clear it again.");
+            m.Target("egy_bodyguard", 36.4f, chariot.Top).On(chariot);
 
             // The gantry and its hopper.
             EgyptKit.Crane(m, 52, 58, 6, 17);
@@ -98,7 +94,7 @@ namespace ArrowDynamics.Content
             m.Backdrop(Mat.Stone, 96, 6, 96, 11, 97, 11, 97, 6);
             m.Backdrop(Mat.Stone, 109, 6, 109, 11, 110, 11, 110, 6);
             m.Platform(Mat.Stone, 96, 110, 12, 1f);
-            m.Civilian("egy_scribe", 100, 12).Sit().Bark("He's never lost. He's never let anyone else race, but he's never lost.");
+            m.Civilian("egy_scribe", 100, 12).Sit();
             m.Civilian("egy_labourer", 104, 12).Sit();
             m.Guard("egy_medjay", 108, 12).Sentry();
             m.Guard("egy_medjay", 30, 6).Patrol(28, 33);
@@ -122,11 +118,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Smoke and Mirrors", MissionType.Sabotage)
                 .Summary("The Vizier's oracle has three miracles: a statue that speaks, an altar that lights itself and a god who weeps.")
                 .Size(110, 46).Archer(8, 10).Quiver(4).Time(TimeOfDay.Night)
-                .Brief("client", "The Vizier's oracle has announced that the gods disapprove of me. The gods speak through a statue. The statue speaks through a priest with a jar.")
-                .Brief("hero", "And the altar that lights itself?")
-                .Brief("client", "A jar of lamp oil under it and a boy with a taper. The weeping god has a water jar in his head and a hole in each eye.")
-                .Brief("hero", "So three jars. Through the statue's mouth, off the oracle's own mirror, and into the god's head from above.")
-                .Outro("hero", "The statue fell silent, the altar went out and the god stopped crying. The worshippers have decided that's a miracle. It's hard to argue.")
+                .Brief("client", "The Vizier's oracle says the gods disapprove of me. His miracles are three jars: oil, water and a priest's voice.")
+                .Brief("hero", "Through the statue's mouth, off the oracle's mirror, and into the god's head from above.")
+                .Outro("hero", "The statue is silent and the god has stopped weeping. The crowd is calling it a miracle.")
                 .Hint("The speaking jar sits level with the statue's mouth. The mirror over the altar turns an arrow down. The god's jar is open to the sky.");
 
             m.Ground(-10, 10, 20, 10, 24, 6, 120, 6);
@@ -155,10 +149,10 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 75.5f, 13, 76, 14.4f);
             m.Prop("grain_jar", 74, 13).Objective();
 
-            m.Guard("egy_priest", 57, 6).Sit().Bark("The gods have spoken. They sound a lot like me, which is a coincidence.");
+            m.Guard("egy_priest", 57, 6).Sit();
             m.Guard("egy_medjay", 80, 6).Patrol(78, 83);
             m.Guard("egy_medjay", 90, 6).Sentry();
-            m.Civilian("egy_labourer", 32, 6).Sit().Bark("Every night it cries. Every morning the offerings are gone. Very sad.");
+            m.Civilian("egy_labourer", 32, 6).Sit();
             m.Civilian("egy_scribe", 36, 6).Sit();
             m.Civilian("egy_labourer", 98, 6).Busy();
 
@@ -181,11 +175,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Inspection Day", MissionType.Siege)
                 .Summary("The Vizier's tomb is being inspected before he moves in. Its false casing, false door and real gate should fail.")
                 .Size(120, 46).Archer(8, 18).Quiver(5).Time(TimeOfDay.Day)
-                .Brief("client", "The Vizier's tomb is finished. Today the priests inspect it, and tomorrow they sign it off, and then it is his for eternity.")
-                .Brief("hero", "Unless it fails inspection.")
-                .Brief("client", "A false casing stone by the causeway, with lamp oil stacked against it. A false door in the chapel, which is cedar painted to look like granite. And the real gate.")
-                .Brief("hero", "With my capstone hung on the crane over it. You did say you wanted it back.")
-                .Outro("hero", "Casing cracked, door burnt, gate flattened by a capstone. The inspectors have written a report. It's mostly adjectives.")
+                .Brief("client", "The Vizier's tomb is inspected today. If it passes, it's his forever. I would like it to fail.")
+                .Brief("hero", "Lamp oil by the false casing, a cedar door painted as granite, and your capstone over the gate.")
+                .Outro("hero", "Casing cracked, door burned, gate crushed. It failed.")
                 .Hint("Lamp oil cracks stone. Cedar burns. The capstone on the crane will go through anything beneath it.");
 
             m.Ground(-10, 18, 10, 18, 17, 6, 130, 6);
@@ -212,8 +204,8 @@ namespace ArrowDynamics.Content
 
             m.Guard("egy_bodyguard", 69, 6).Sentry();
             m.Guard("egy_medjay", 47, 6).Patrol(44, 51);
-            m.Guard("egy_priest", 92, 18).Sit().Bark("Item: one gate. Satisfactory. Item: one capstone. Overhead.");
-            m.Guard("egy_priest", 64, 6).Busy().Bark("The door is granite. I have tapped it. It sounded like granite.");
+            m.Guard("egy_priest", 92, 18).Sit();
+            m.Guard("egy_priest", 64, 6).Busy();
             m.Civilian("egy_labourer", 100, 18).Busy();
 
             m.Focus(50, 22);

@@ -14,11 +14,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Pillar of the Community", MissionType.Assassination)
                 .Summary("A moneylender keeps office under a portico held up by one tired column and one timber wedge.")
                 .Size(110, 40).Archer(8, 6).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Ponderus the moneylender holds certain notes of mine, the existence of which I dispute, in a portico I have never visited.")
-                .Brief("hero", "You want him shot.")
-                .Brief("client", "I want nothing. Were a column to fail, however, as columns here regrettably do, I should be saddened at a considerable distance.")
-                .Brief("hero", "There's a timber wedge under the near one. That isn't a repair. That's a suggestion.")
-                .Outro("hero", "Wedge out, column over, roof down. They build beautifully here. Not deeply, but beautifully.")
+                .Brief("client", "Ponderus the moneylender holds certain debts of mine. If a column in his portico were to fail, I would not grieve.")
+                .Brief("hero", "There's a timber wedge under the near column.")
+                .Outro("hero", "Wedge out, column down, roof in.")
                 .Hint("Tired columns are propped with a timber wedge. Break the wedge and the column topples that way.");
 
             m.Ground(Mat.Stone, -10, 6, 30, 6, 34, 7, 120, 7);
@@ -40,7 +38,7 @@ namespace ArrowDynamics.Content
             m.Prop("oil_amphora", 46f, 7);
             m.Prop("oil_amphora", 46.7f, 7);
 
-            m.Target("rom_senator", 64f, 7).Patrol(63f, 64.4f).Bark("Interest is compounding as we speak.");   // pacing his counter
+            m.Target("rom_senator", 64f, 7).Patrol(63f, 64.4f);   // pacing his counter
             m.Guard("rom_legionary", 53, 7).Patrol(47, 59).Shield();
             m.Guard("rom_gladiator", 80, 7).Sentry();
             m.Civilian("rom_citizen", 39, 7).Patrol(36, 42);
@@ -71,10 +69,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Midnight Oil", MissionType.Sabotage)
                 .Summary("Unctus holds the lamp-oil contract Cautus wanted. Three stores of it are about to become one large lamp.")
                 .Size(110, 46).Archer(8, 20).Quiver(4).Time(TimeOfDay.Night)
-                .Brief("client", "Aulus Unctus supplies lamp oil to half the city, under a contract awarded by a process in which I took no part and lost.")
-                .Brief("client", "Should his press, his vat and his cart each meet a naked flame tonight, the market would, I imagine, reopen.")
-                .Brief("hero", "Oil in clay jars, beside a brazier, under a cloth awning. Somebody has done most of this for me.")
-                .Outro("hero", "Three fires in one street. The public fountains had them out before I'd finished admiring the fountains.")
+                .Brief("client", "Aulus Unctus holds the city's lamp-oil contract. I would like his press, his vat and his cart to catch fire tonight.")
+                .Brief("hero", "Oil jars beside a brazier, under a cloth awning. It won't take much.")
+                .Outro("hero", "Three fires. Unctus is out of business.")
                 .Hint("Oil amphorae burst into flame when struck. An arrow that flies through a torch carries the fire with it.");
 
             m.Ground(-10, 6, 120, 6);
@@ -92,7 +89,7 @@ namespace ArrowDynamics.Content
             m.Prop("awning", 42, 9.4f);
             m.Prop("awning", 45.4f, 9.4f);
             m.Prop("brazier", 47.4f, 6);
-            m.Civilian("rom_citizen", 53, 6).Patrol(51, 56).Bark("I only stir it. I don't own it.");
+            m.Civilian("rom_citizen", 53, 6).Patrol(51, 56);
 
             // Store two: the vat shed. Sealed front, smoke hole in the roof with torches under it.
             m.Block(Mat.Stone, 58, 6, 59, 13);
@@ -137,11 +134,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Taking the Waters", MissionType.Assassination)
                 .Summary("Praetor Avaricius bathes beneath a bronze Neptune that the builders never quite finished fixing.")
                 .Size(110, 40).Archer(8, 6).Quiver(4).Time(TimeOfDay.Interior)
-                .Brief("client", "The Praetor Avaricius has opened an inquiry into my accounts, which is to say he reads them in the bath.")
-                .Brief("hero", "Heated floors. A cold pool and a hot one. Water that arrives by itself. I'm sorry, you were describing a man.")
-                .Brief("client", "I merely observe that the bronze above his couch was hung by the lowest bidder, a firm in which I hold no traceable interest.")
-                .Brief("hero", "In at the door and over the pool, or in at the window. Neptune does the rest.")
-                .Outro("hero", "Neptune came down on him from fourteen feet. The water stayed warm throughout. Remarkable people.")
+                .Brief("client", "Praetor Avaricius is investigating my accounts. He reads them in the bath, under a badly hung bronze Neptune.")
+                .Brief("hero", "In through the door and over the pool, or through the window.")
+                .Outro("hero", "Neptune came down on him. The inquiry is closed.")
                 .Hint("Loose statues fall when struck. The pool swallows arrows, so keep yours out of it.");
 
             m.Ground(Mat.Stone, -10, 6, 36, 6, 36, 2.5f, 56, 2.5f, 56, 6, 120, 6);
@@ -159,13 +154,13 @@ namespace ArrowDynamics.Content
             // Neptune on his bracket, half over the edge, directly above the Praetor's couch.
             m.Block(Mat.Stone, 70.4f, 11.4f, 72, 12);
             RomanKit.LooseBronze(m, 70.4f, 12, -1);
-            m.Target("rom_senator", 69.9f, 6).Sit().Bark("Put it on the public account.");
+            m.Target("rom_senator", 69.9f, 6).Sit();
 
             // A second bronze still on its hoist over the bodyguard's beat.
             var hoisted = RomanKit.Bronze(m, 61, 15);
             m.Rope(61, 26, hoisted);
             m.Guard("rom_gladiator", 60, 6).Patrol(57.5f, 63);
-            m.Civilian("rom_citizen", 65, 6).Busy().Bark("Towels are extra.");
+            m.Civilian("rom_citizen", 65, 6).Busy();
             m.Guard("rom_auxiliary", 82, 6).Sit();
 
             m.Prop("brazier", 75.5f, 6);
@@ -194,10 +189,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Cat Among the Doves", MissionType.Hunt)
                 .Summary("An arena lion is loose in a colleague's vineyard. Nobody is to ask whose key opened the cage.")
                 .Size(104, 44).Archer(8, 10).Quiver(4).Time(TimeOfDay.Dusk)
-                .Brief("client", "A lion, the property of the games, has by some oversight been mislaid in the vineyard of Senator Mollis.")
-                .Brief("client", "It has eaten his steward. It was meant, that is, one gathers it was likely, to be more selective. Remove it before the keeper is asked questions.")
-                .Brief("hero", "A lion takes three arrows or one millstone. There's a millstone at the top of that slope.")
-                .Outro("hero", "Flattened among the vines. The doves were back before it stopped rolling. Nothing surprises a dove.")
+                .Brief("client", "A lion from the games is loose in Senator Mollis's vineyard. It has killed his steward. Deal with it quietly.")
+                .Brief("hero", "Lions take three arrows, or one millstone. There's one at the top of that slope.")
+                .Outro("hero", "The lion is under the millstone.")
                 .Hint("Big animals shrug off a single arrow. Aim for the head, or find something heavy and uphill.");
 
             // Knoll, a gully (the relic's in it), the terrace, the press-house slope, the villa lawn.
@@ -216,7 +210,7 @@ namespace ArrowDynamics.Content
 
             // The vintner has gone up the pergola and intends to stay there.
             m.Platform(Mat.Wood, 43.5f, 47.5f, 11.5f, 0.6f);
-            m.Civilian("rom_citizen", 45.5f, 11.5f).Bark("It's had the steward. I'm staying up here.");
+            m.Civilian("rom_citizen", 45.5f, 11.5f);
 
             // Villa garden wall and a gate pier on the lawn.
             m.Block(Mat.Stone, 84, 15, 85.2f, 20);
@@ -244,12 +238,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("Hung Jury", MissionType.Rescue)
                 .Summary("Cautus's alibi is locked in a cage over the harbour. Land him on the barge or the quay, not in the sea.")
                 .Size(120, 46).Archer(8, 8).Quiver(4).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
-                .Brief("client", "My clerk Minutius, who can swear that I was elsewhere on eleven separate occasions, has been caged by the Champion's dockers and hung over the water.")
-                .Brief("hero", "Cut the rope and he drowns.")
-                .Brief("client", "A tragedy, chiefly evidential. A grain barge passes beneath, I am told, and a windlass lever on the quay runs the cage back inland.")
-                .Brief("hero", "Barge or windlass. Either way he lands on something that isn't sea.")
-                .Outro("hero", "The cage burst, he stood up and swore I was never here either. He's very good.")
-                .Outro("client", "A smith owes me a favour. Try his heavier points: they pass through a breastplate and, I am assured, the breastplate behind it.")
+                .Brief("client", "My clerk Minutius, who is also my alibi, is in a cage hanging over the harbour. Get him down alive.")
+                .Brief("hero", "Cut the rope and he drowns. I'll drop him on the grain barge, or wind him back to the quay.")
+                .Outro("client", "Minutius is safe. A smith owes me a favour. His new arrowheads go through armour.")
                 .Hint("A cage breaks open if it drops three metres onto something solid. Deep water keeps whatever falls in.");
 
             m.Ground(Mat.Stone, -10, 8, 46, 8, 46, 1, 100, 1, 100, 8, 130, 8);
@@ -263,7 +254,7 @@ namespace ArrowDynamics.Content
             var trolley = m.Box(Mat.Metal, 66, 23.2f, 2f, 0.8f).Path(3f, LoopMode.Once, 40, 23.6f).Stopped();
             var cage = m.Prop("cage", 66, 14);
             m.Rope(trolley, 66, 23.2f, cage, 66, cage.Top);
-            m.Captive("rom_citizen", cage).Bark("I have it all in writing. Somewhere dry.");
+            m.Captive("rom_citizen", cage);
             m.Lever(44, 8).Does(trolley, Verb.Start);
 
             // The grain barge, back and forth beneath the cage.

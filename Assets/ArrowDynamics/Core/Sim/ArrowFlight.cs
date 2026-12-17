@@ -93,10 +93,12 @@ namespace ArrowDynamics.Core
             if (focusing && speed > 0.01f)
             {
                 float mag = input.steer.Length;
-                if (mag > 0.08f)
+                if (mag > Balance.SteerDeadZone)
                 {
                     float authority = MathX.InverseLerp(Balance.StallSpeed * 0.5f, Balance.StallSpeed, speed);
-                    float deflection = MathX.Clamp01((mag - 0.08f) / 0.6f);
+                    // Ease-out: most of the turn rate arrives early in the drag.
+                    float deflection = MathX.Clamp01((mag - Balance.SteerDeadZone) / (Balance.SteerFullDeflection - Balance.SteerDeadZone));
+                    deflection = 1f - (1f - deflection) * (1f - deflection);
                     float want = input.steer.AngleDeg;
                     float have = vel.AngleDeg;
                     float delta = MathX.DeltaAngle(have, want);

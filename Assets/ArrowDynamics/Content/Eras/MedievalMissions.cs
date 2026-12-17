@@ -3,7 +3,7 @@ using ArrowDynamics.Core;
 namespace ArrowDynamics.Content
 {
     /// <summary>
-    /// The medieval era: Lord Pemberton's alphabetical list, from two toll collectors to Baron
+    /// The medieval era: Lord Varley's alphabetical list, from two toll collectors to Baron
     /// Blackthorne. Missions 1–3 are the onboarding (MedievalOnboarding.cs); 4–7 live here,
     /// 8–14 in MedievalMissionsMid.cs and 15–20 in MedievalMissionsLate.cs.
     ///
@@ -64,13 +64,11 @@ namespace ArrowDynamics.Content
         public static MissionDef LiquidAssets()
         {
             var m = new MissionBuilder("Liquid Assets", MissionType.Sabotage)
-                .Summary("Lord Dunmore brews with Pemberton's stream. Three casks of his best are not to reach market.")
+                .Summary("Lord Dunmore brews with Varley's stream. Three casks of his best are not to reach market.")
                 .Size(110, 44).Archer(10, 6).Quiver(4).Time(TimeOfDay.Day)
-                .Brief("client", "Dunmore draws his ale from my stream. My water, his profit. He is next on the list.")
-                .Brief("hero", "You want the brewer shot.")
-                .Brief("client", "Heavens, no. He owes me rent. I want the ale shot. Three casks, before market day.")
-                .Brief("hero", "He keeps his blasting powder in with the beer. That saves me some arithmetic.")
-                .Outro("hero", "Three casks, one arrow, and a brewhouse with rather more skylight. It smelled quite good, actually.")
+                .Brief("client", "Dunmore brews his ale with water from my stream. Destroy his three casks before market day.")
+                .Brief("hero", "He keeps his blasting powder next to the beer. That helps.")
+                .Outro("hero", "Three casks gone, and most of the brewhouse roof.")
                 .Hint("Powder kegs go off when struck, and take their neighbours with them.");
 
             m.Ground(-10, 6, 36, 6, 42, 8, 120, 8);
@@ -90,7 +88,7 @@ namespace ArrowDynamics.Content
             m.Prop("powder_keg", 74.6f, 8);
 
             // The taster wanders between the door and the casks: he is in the way of the door route.
-            m.Guard("med_guard", 64, 8).Patrol(59, 70).Bark("That's the good batch! Was the good batch.");
+            m.Guard("med_guard", 64, 8).Patrol(59, 70);
             m.Civilian("med_peasant", 51.5f, 8).Busy();
 
             m.Prop("torch", 57.5f, 9.6f);
@@ -122,13 +120,11 @@ namespace ArrowDynamics.Content
         public static MissionDef SuspendedSentence()
         {
             var m = new MissionBuilder("Suspended Sentence", MissionType.Rescue)
-                .Summary("Brother Anselm hangs in a cage under Hobb's Bridge. He owes Pemberton nine shillings. Fetch him down.")
+                .Summary("Brother Anselm hangs in a cage under Hobb's Bridge. He owes Varley nine shillings. Fetch him down.")
                 .Size(120, 46).Archer(10, 6).Quiver(4).Time(TimeOfDay.Dawn).Weather(Weather.Fog)
-                .Brief("client", "Brother Anselm owes me nine shillings. Lord Egbert has hung him under the old bridge, where he cannot earn it.")
-                .Brief("hero", "A rescue, then.")
-                .Brief("client", "Debt recovery. If the friar happens to survive, so much the better for the debt.")
-                .Brief("hero", "Cage, rope, long drop. The cage will break. Friars, in my experience, bounce.")
-                .Outro("hero", "Rope cut, cage broken, friar intact. He blessed me, then asked whether I could lend him nine shillings.")
+                .Brief("client", "Brother Anselm owes me nine shillings. Lord Egbert has hung him in a cage under the old bridge.")
+                .Brief("hero", "Cut the rope and the cage breaks on the bank. He should survive the fall.")
+                .Outro("hero", "The friar's free. He thanked me, then asked to borrow nine shillings.")
                 .Hint("A cage breaks open if it falls three metres or more. Whoever is inside walks away.");
 
             m.Ground(-10, 6, 26, 6, 38, 16, 42, 16, 42, 5, 80, 5, 80, 16, 130, 16);
@@ -138,11 +134,11 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Stone, 72, 5, 74, 9.5f);         // stump of the fallen pier
 
             var cage = m.Hang("cage", 66, 16, 3.5f);
-            m.Captive("med_monk", cage).Bark("I can see my priory from here. It is not a comfort.");
+            m.Captive("med_monk", cage);
             // The winch brake, for those who would rather not thread a rope.
             m.Lever(61.5f, 5).Does(cage.rope, Verb.Release);
 
-            m.Guard("med_guard", 64, 5).Patrol(58, 70).Bark("He's been singing psalms since Tuesday.");
+            m.Guard("med_guard", 64, 5).Patrol(58, 70);
             m.Guard("med_archer", 61, 17.5f);
 
             m.Prop("crate", 76, 5);
@@ -173,11 +169,9 @@ namespace ArrowDynamics.Content
             var m = new MissionBuilder("A Crashing Boar", MissionType.Hunt)
                 .Summary("The Beast of Little Dribbling has eaten a fence, a turnip crop and most of a bailiff.")
                 .Size(130, 46).Archer(10, 8).Quiver(5).Time(TimeOfDay.Dusk)
-                .Brief("client", "The Beast of Little Dribbling. Nine hundredweight of pig. It has eaten my fence, my turnips and one of my bailiffs.")
-                .Brief("hero", "It's on the list?")
-                .Brief("client", "Under B. It has never once paid rent.")
-                .Brief("hero", "Arrows will only annoy it. The foresters have slung a rock from the old oak. I'll see it lands somewhere useful.")
-                .Outro("hero", "One boar, considerably flatter. The village wants to roast it. The bow hummed all through supper.")
+                .Brief("client", "A boar the size of a cart has broken my fences and killed one of my bailiffs.")
+                .Brief("hero", "Arrows will only anger it. The foresters have a rock slung in the old oak.")
+                .Outro("hero", "The boar's dead. The village is roasting it tonight.")
                 .Hint("Big animals shrug off arrows. Find the rope with something heavy on the end, and mind your timing.");
 
             // Sunken lane between the archer's bank and a rocky hillside.
@@ -194,12 +188,12 @@ namespace ArrowDynamics.Content
             m.Hang("boulder_large", 63, 19, 4);
             m.Prop("boulder_large", 74.6f, 11.7f).Precarious();
 
-            m.Target("med_boar", 56, 4).Patrol(36, 66).Bark("SKREEEEE.");
+            m.Target("med_boar", 56, 4).Patrol(36, 66);
 
             // Up on the hill: the foresters who rigged the deadfall, keeping well out of it.
             m.Building(Mat.Wood, 97, 105, 20, 1, 4f);
             m.Civilian("med_peasant", 88, 20).Busy();
-            m.Civilian("med_peasant", 92.5f, 20).Bark("We just do the ropes. Pig's your department.");
+            m.Civilian("med_peasant", 92.5f, 20);
             m.Prop("barrel", 103.5f, 20);
             m.Prop("sack", 94.5f, 20);
 
@@ -228,13 +222,11 @@ namespace ArrowDynamics.Content
         public static MissionDef FireSale()
         {
             var m = new MissionBuilder("Fire Sale", MissionType.Siege)
-                .Summary("Sir Hubert's new fort stands on Pemberton's meadow. It is entirely timber. The gate must go.")
+                .Summary("Sir Hubert's new fort stands on Varley's meadow. It is entirely timber. The gate must go.")
                 .Size(140, 48).Archer(10, 6).Quiver(5).Time(TimeOfDay.Night)
-                .Brief("client", "Sir Hubert has built a fort on my lower meadow. Timber, all of it. He says the stone is 'on order'.")
-                .Brief("hero", "The bow has taken to fire lately. Pass a shaft through anything burning and it stays lit.")
-                .Brief("client", "Then burn his gate. Only the gate. I mean to seize the rest and I shan't pay for repairs.")
-                .Brief("hero", "Fire isn't known for its restraint. I'll mention your wishes to it.")
-                .Outro("hero", "The gate burned. So did the gatehouse, the hay and a fair amount of Sir Hubert's dignity. Only the gate is on the invoice.")
+                .Brief("client", "Sir Hubert has built a timber fort on my lower meadow. Burn the gate. Only the gate.")
+                .Brief("hero", "An arrow passed through a flame stays lit. Fire won't stop at the gate, though.")
+                .Outro("hero", "The gate burned. So did most of the fort.")
                 .Hint("Fly an arrow through an open flame and it catches. Burning arrows light hay, timber and powder.");
 
             m.Ground(-10, 6, 30, 6, 36, 8, 44, 8, 47, 6.5f, 50, 6.5f, 53, 8, 150, 8);
@@ -249,7 +241,7 @@ namespace ArrowDynamics.Content
             m.Box(Mat.Wood, 58, 12, 8, 0.6f).Static().Flammable().Hp(40);
             m.Prop("siege_tower_wall", 54.4f, 12.6f);
             m.Prop("cauldron", 56.6f, 12.6f).Hp(9);
-            m.Guard("med_archer", 59.6f, 12.6f).Bark("Fire drill's Thursday. Is it Thursday?");
+            m.Guard("med_archer", 59.6f, 12.6f);
             m.Prop("hay_bale", 56.6f, 8);
             m.Prop("hay_bale", 56.6f, 9);
             m.Prop("powder_keg", 59.4f, 8);
@@ -261,7 +253,7 @@ namespace ArrowDynamics.Content
             m.Prop("hay_bale", 72, 8);
             m.Guard("med_guard", 66, 8).Patrol(63.5f, 69);
             var hall = m.Building(Mat.Wood, 86, 100, 8, 2, 4.5f);
-            m.Guard("med_noble", 95, hall[1]).Bark("It was the cheaper quote! The cheaper quote!");
+            m.Guard("med_noble", 95, hall[1]);
             m.Prop("hay_bale", 90, hall[0]);
             m.Prop("hay_bale", 91.5f, hall[0]);
             m.Prop("barrel", 97, hall[0]);

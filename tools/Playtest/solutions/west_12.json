@@ -1,32 +1,63 @@
 {
   "mission": "west_12",
-  "stars": 3,
-  "arrows": 1,
+  "stars": 2,
+  "arrows": 3,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
-      "wait": 17,
-      "angle": 3.1590717,
+      "wait": 5,
+      "angle": 45.5,
       "draw": 1,
       "steerGoal": null,
-      "steerStart": 0.05,
+      "steerStart": 2.9750004,
       "route": [
         {
-          "X": 8.15,
-          "Y": 17.3
+          "X": 71.26376,
+          "Y": 26.385143
         },
         {
-          "X": 113.75,
-          "Y": 15.75
+          "X": 80.2473,
+          "Y": 16.278378
         },
         {
-          "X": 131.79906,
-          "Y": 7.3610005
+          "X": 82.25,
+          "Y": 16.25
+        },
+        {
+          "X": 102.266045,
+          "Y": 6.898375
         }
       ],
-      "why": "west_gunslinger body (routed)",
-      "lever": false
+      "why": "tnt_barrel (routed) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 14,
+      "angle": 38,
+      "draw": 1,
+      "steerGoal": {
+        "X": 90.933975,
+        "Y": 6.898375
+      },
+      "steerStart": 2.0500002,
+      "route": null,
+      "why": "tnt_barrel (steered) (timed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 33.5,
+      "draw": 1,
+      "steerGoal": {
+        "X": 93.06549,
+        "Y": 6.898375
+      },
+      "steerStart": 2.0300002,
+      "route": null,
+      "why": "tnt_barrel (steered) (timed)",
+      "lever": true
     }
   ]
 }

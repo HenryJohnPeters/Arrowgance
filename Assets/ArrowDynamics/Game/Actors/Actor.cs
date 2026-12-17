@@ -271,8 +271,8 @@ namespace ArrowDynamics.Game
                 Vector2 probe = pos + new Vector2(0f, 0.5f * Info.scale);
                 var wall = Physics2D.Raycast(probe, new Vector2(_dir, 0f), 0.6f * Info.scale + 0.2f, Layers.WorldMask);
                 // Two probes 0.4 m apart, so a seam (a trapdoor's gap, a rope bridge's end) isn't a cliff.
-                bool ledge = !Physics2D.Raycast(pos + new Vector2(_dir * 0.7f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask)
-                          && !Physics2D.Raycast(pos + new Vector2(_dir * 0.3f, 0.6f), Vector2.down, 2.2f, Layers.GroundMask);
+                bool ledge = !GroundBelow(pos + new Vector2(_dir * 0.7f, 0.6f), 2.2f)
+                          && !GroundBelow(pos + new Vector2(_dir * 0.3f, 0.6f), 2.2f);
                 // Patrols turn at props too, rather than bulldozing barrels and walking into live
                 // power cells. Marchers and the freed keep going: their route is the objective.
                 bool roaming = _state != State.March && _state != State.Freed;
@@ -342,6 +342,20 @@ namespace ArrowDynamics.Game
         }
 
         private static readonly RaycastHit2D[] PropHits = new RaycastHit2D[4];
+
+        // Ground is solid. Ghost props (a campfire, a wall torch, the hare on a dog track) are triggers, and queries
+        // see triggers: standing on them, guards walked over campfires and two greyhounds rode the hare round the
+        // track, half a metre up, clean over the live puddle meant for them.
+        private static readonly ContactFilter2D GroundFilter = new ContactFilter2D { useLayerMask = true, layerMask = Layers.GroundMask, useTriggers = false };
+        private static readonly RaycastHit2D[] GroundHits = new RaycastHit2D[8];
+
+        private static RaycastHit2D GroundBelow(Vector2 from, float distance)
+        {
+            int n = Physics2D.Raycast(from, Vector2.down, GroundFilter, GroundHits, distance);
+            RaycastHit2D best = default;
+            for (int i = 0; i < n; i++) if (best.collider == null || GroundHits[i].distance < best.distance) best = GroundHits[i];
+            return best;
+        }
         private static readonly float[] PropProbeHeights = { 0.3f, 0.8f };
         private static readonly ContactFilter2D PropFilter = new ContactFilter2D { useLayerMask = true, layerMask = Layers.PieceMask, useTriggers = false };
 
@@ -591,9 +605,10 @@ namespace ArrowDynamics.Game
         {
             var vehicle = def.on != null && level != null ? level.FindPiece(def.on) : null;
             if (vehicle == null || vehicle.destroyed || vehicle.mover == null)
-                return Physics2D.Raycast(from, Vector2.down, 2.4f, Layers.GroundMask);
+                return GroundBelow(from, 2.4f);
             foreach (var h in Physics2D.RaycastAll(from, Vector2.down, 2.4f, Layers.GroundMask))
             {
+                if (h.collider.isTrigger) continue;
                 var p = h.collider.GetComponentInParent<Piece>();
                 if (p != null && p != vehicle && p.mover != null) continue;
                 return h;
@@ -676,7 +691,10 @@ namespace ArrowDynamics.Game
         /// <summary>Collision report from the ragdoll's torso.</summary>
         internal void RagdollHit(Collision2D c)
         {
-            float speed = c.relativeVelocity.magnitude;
+            // How the other body came at us. Read the blow, not the rebound: see Strike.
+            Vector2 rel = Strike.Relative(c);
+            float speed = rel.magnitude;
+            Vector2 dir = speed > 0.01f ? rel / speed : Vector2.down;
             var piece = c.collider.GetComponentInParent<Piece>();
             if (speed > 4f && Time.time - _lastThud > 0.2f)
             {
@@ -698,7 +716,7 @@ namespace ArrowDynamics.Game
                 if (crush > 0f)
                 {
                     Cause pc = piece.CurrentCause;
-                    Damage(new Hit { amount = crush, kind = DamageKind.Crush, cause = pc.IsPlayer ? pc.Next() : LastCause, point = c.GetContact(0).point, dir = -c.relativeVelocity.normalized });
+                    Damage(new Hit { amount = crush, kind = DamageKind.Crush, cause = pc.IsPlayer ? pc.Next() : LastCause, point = c.GetContact(0).point, dir = dir });
                 }
                 return;
             }
@@ -728,7 +746,7 @@ namespace ArrowDynamics.Game
         private void GetUp()
         {
             Vector2 p = _ragTorso.position;
-            var hit = Physics2D.Raycast(p + Vector2.up * 0.6f, Vector2.down, 4f, Layers.GroundMask);
+            var hit = GroundBelow(p + Vector2.up * 0.6f, 4f);
             if (hit.collider == null) { _restTime = 0f; return; }
 
             foreach (var b in rig.bones)
@@ -770,14 +788,15 @@ namespace ArrowDynamics.Game
             if (piece.rb == _ground || (def.on != null && piece.def.id == def.on)) return;
             // Riding a vehicle on rails: other vehicles pass in their own lane, as they do on screen.
             if (_ground != null && _ground.bodyType == RigidbodyType2D.Kinematic && piece.rb.bodyType == RigidbodyType2D.Kinematic) return;
-            float speed = c.relativeVelocity.magnitude;
+            Vector2 rel = Strike.Relative(c);
+            float speed = rel.magnitude;
             Vector2 point = c.contactCount > 0 ? c.GetContact(0).point : (Vector2)Centre;
             Cause pc = piece.CurrentCause;
             Cause cause = pc.IsPlayer ? pc.Next() : LastCause;
 
             if (piece.Has(PieceFlags.Hazard) && speed > 1.5f)
             {
-                Damage(new Hit { amount = 999f, kind = DamageKind.Hazard, cause = cause, point = point, dir = -c.relativeVelocity.normalized, impulse = 4f });
+                Damage(new Hit { amount = 999f, kind = DamageKind.Hazard, cause = cause, point = point, dir = rel.normalized, impulse = 4f });
                 return;
             }
             if (piece.Has(PieceFlags.Electrified) && speed > 2f)
@@ -785,8 +804,10 @@ namespace ArrowDynamics.Game
                 Damage(new Hit { amount = Info.machine ? 45f : 20f, kind = DamageKind.Shock, cause = cause, point = point, dir = Vector2.up });
                 if (!Alive) return;
             }
-            // Only things coming at us count: brushing past a resting crate is not an attack.
-            Vector2 pv = piece.mover != null ? piece.mover.Velocity : piece.rb.linearVelocity;
+            // Only things coming at us count: brushing past a resting crate is not an attack. We are
+            // kinematic, so the solver has already stopped the piece dead against us by now: judge
+            // it by the speed it arrived at, not what is left of it.
+            Vector2 pv = piece.StrikeVelocity;
             if (pv.magnitude < 2.2f) return;
             float crush = Impact.CrushDamage(pv.magnitude, piece.Mass, piece.Has(PieceFlags.Heavy));
             if (crush <= 0f) return;
@@ -812,6 +833,17 @@ namespace ArrowDynamics.Game
     public sealed class RagdollRelay : MonoBehaviour
     {
         public Actor actor;
+        private Rigidbody2D _rb;
+
+        /// <summary>The torso's velocity going into the physics step just taken (see <see cref="Strike"/>).</summary>
+        public Vector2 StepVelocity { get; private set; }
+
+        private void FixedUpdate()
+        {
+            if (_rb == null) _rb = GetComponent<Rigidbody2D>();
+            if (_rb != null) StepVelocity = _rb.linearVelocity;
+        }
+
         private void OnCollisionEnter2D(Collision2D c) { if (actor != null && c.contactCount > 0) actor.RagdollHit(c); }
     }
 }

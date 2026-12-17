@@ -116,6 +116,12 @@ namespace ArrowDynamics.Core
         /// <summary>Seconds of real time for the time scale to ease in and out.</summary>
         public const float FocusEaseIn = 0.12f;
         public const float FocusEaseOut = 0.22f;
+        /// <summary>Steer input (1 = the edge of the thumb ring) below which the drag is ignored as a resting thumb.</summary>
+        public const float SteerDeadZone = 0.08f;
+        /// <summary>Steer input that gives the full turn rate. Well inside the ring, so a short drag steers firmly.</summary>
+        public const float SteerFullDeflection = 0.45f;
+        /// <summary>Real seconds over which the thumb's steer input is smoothed, so a wavering thumb does not wobble the arrow.</summary>
+        public const float SteerSmoothing = 0.05f;
         /// <summary>Hard cap on one arrow's flight, in game seconds, so nothing circles forever.</summary>
         public const float MaxFlightTime = 40f;
         /// <summary>Full draw distance in screen-height fractions.</summary>
@@ -186,11 +192,12 @@ namespace ArrowDynamics.Core
             new UpgradeInfo { track = UpgradeTrack.Penetration, name = "Arrowheads", unit = "", desc = "Punch through more armour, timber and bystanders before stopping.",
                 values = new[] { 1f, 1.3f, 1.6f, 1.9f, 2.2f, 2.5f }, costs = new[] { 350, 750, 1400, 2400, 4000 } },
             new UpgradeInfo { track = UpgradeTrack.Steering, name = "Fletching", unit = " deg/s", desc = "Tighter turns in flight. The feathers know things.",
-                values = new[] { 95f, 108f, 121f, 134f, 147f, 160f, 172f }, costs = new[] { 250, 500, 900, 1500, 2400, 3800 } },
+                values = new[] { 120f, 135f, 150f, 165f, 180f, 195f, 210f }, costs = new[] { 250, 500, 900, 1500, 2400, 3800 } },
             new UpgradeInfo { track = UpgradeTrack.FocusCapacity, name = "Focus", unit = " s", desc = "How long the bow will hold time's attention.",
-                values = new[] { 2.4f, 2.9f, 3.5f, 4.1f, 4.8f, 5.5f, 6.2f }, costs = new[] { 300, 600, 1100, 1800, 2800, 4200 } },
+                values = new[] { 4.8f, 5.8f, 7.0f, 8.2f, 9.6f, 11.0f, 12.4f }, costs = new[] { 300, 600, 1100, 1800, 2800, 4200 } },
+            // Regeneration scales with capacity, so the bar refills at the same pace as a share of itself.
             new UpgradeInfo { track = UpgradeTrack.FocusRegen, name = "Composure", unit = " /s", desc = "How quickly focus returns during normal flight.",
-                values = new[] { 0.22f, 0.28f, 0.34f, 0.41f, 0.48f, 0.56f, 0.64f }, costs = new[] { 300, 600, 1100, 1800, 2800, 4200 } },
+                values = new[] { 0.44f, 0.56f, 0.68f, 0.82f, 0.96f, 1.12f, 1.28f }, costs = new[] { 300, 600, 1100, 1800, 2800, 4200 } },
             new UpgradeInfo { track = UpgradeTrack.SpecialSlots, name = "Bandolier", unit = " special", desc = "How many special arrows you may pack per contract.",
                 values = new[] { 1f, 2f, 3f, 4f }, costs = new[] { 900, 2400, 5500 } },
         };

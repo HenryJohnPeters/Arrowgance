@@ -4,6 +4,7 @@
   "arrows": 3,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
@@ -30,30 +31,26 @@
     },
     {
       "wait": 1.5,
-      "angle": 42.5,
+      "angle": 45.5,
       "draw": 1,
       "steerGoal": null,
-      "steerStart": 2.8758335,
+      "steerStart": 2.89,
       "route": [
         {
-          "X": 80.273605,
-          "Y": 22.628681
+          "X": 77.65999,
+          "Y": 25.686325
         },
         {
-          "X": 93.21159,
-          "Y": 13.421377
+          "X": 90.611595,
+          "Y": 16.630463
         },
         {
-          "X": 146.25,
-          "Y": 12.25
-        },
-        {
-          "X": 156.3,
-          "Y": 7.5
+          "X": 160,
+          "Y": 17.75
         }
       ],
-      "why": "weak support beam (routed)",
-      "lever": true
+      "why": "west_heavy head (routed)",
+      "lever": false
     }
   ]
 }

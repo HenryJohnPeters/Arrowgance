@@ -281,6 +281,11 @@ namespace ArrowDynamics.Game
             // A knocked-down actor's bones live under the ragdoll root, not the actor: find it through the relay.
             if (actor == null) { var relay = other.GetComponent<RagdollRelay>(); if (relay != null) actor = relay.actor; }
             var piece = actor == null ? other.GetComponentInParent<Piece>() : null;
+            // Zones act on loose props only, once their centre is inside, and leave a sleeping one where the level put it
+            // (as in the playtest sim). A barge or a lift keeps its own course: the river put out a burning barge every
+            // step. And a zone's own body is awake for its first second, so it would wake and push every prop resting
+            // against its edge: a powder barrel at a trestle's foot, its lid touching the gulch wind, slid two metres away.
+            if (piece != null && (!dynamic || !rb.IsAwake() || !_rect.Contains(rb.worldCenterOfMass))) return;
             // Every hitbox and every bone reports its own stay: hurt each actor once per physics step.
             bool hurt = false;
             if (actor != null && (!_touched.TryGetValue(actor, out float last) || last != Time.fixedTime)) { _touched[actor] = Time.fixedTime; hurt = true; }

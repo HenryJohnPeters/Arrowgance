@@ -4,6 +4,7 @@
   "arrows": 3,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
@@ -26,16 +27,13 @@
       "lever": false
     },
     {
-      "wait": 1.5,
-      "angle": 35,
+      "wait": 8,
+      "angle": 59,
       "draw": 1,
-      "steerGoal": {
-        "X": 116.94937,
-        "Y": 9.046251
-      },
-      "steerStart": 0.6733335,
+      "steerGoal": null,
+      "steerStart": 0,
       "route": null,
-      "why": "oil_amphora (lit)",
+      "why": "oil_amphora (timed)",
       "lever": true
     }
   ]
