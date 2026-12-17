@@ -1,0 +1,10 @@
+egypt_12 "Head of State" [Assassination] quiver 4
+SOLVED in 2 arrows, 20.8s game time, score 2401, 2 stars (opt1 False, opt2 True)
+  shot 1: 66.5° draw 1.00 [precarious colossus_head]
+  shot 2: 42.5° draw 1.00 steer→(86.8,14.1)@2.00s [egy_priest head (steered)]
+events:
+  5.4s precarious colossus_head drops
+  7.2s Wood destroyed (shot 1 +2)
+  7.9s fire_bowl destroyed (shot 1 +4)
+  8.1s Target egy_priest down (Crush, shot 1 +6)
+  18.8s Target egy_priest down (Arrow, shot 2 +0)

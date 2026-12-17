@@ -1,0 +1,136 @@
+{
+  "mission": "west_18",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "First arrow weaves across the wire: drops through the first span under the boost, climbs over relay 1 and dives through the second span (two clean cuts); the second rides the wire through every boost, shattering all four relays and severing two more spans on the way.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 29.5,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.35,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 41.0
+        },
+        {
+          "X": 44.0,
+          "Y": 42.6
+        },
+        {
+          "X": 50.0,
+          "Y": 39.0
+        },
+        {
+          "X": 56.0,
+          "Y": 38.3
+        },
+        {
+          "X": 64.0,
+          "Y": 38.5
+        },
+        {
+          "X": 71.0,
+          "Y": 42.5
+        },
+        {
+          "X": 76.0,
+          "Y": 43.3
+        },
+        {
+          "X": 81.0,
+          "Y": 42.5
+        },
+        {
+          "X": 86.0,
+          "Y": 38.0
+        },
+        {
+          "X": 89.0,
+          "Y": 30.0
+        },
+        {
+          "X": 90.0,
+          "Y": 20.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 29.5,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.35,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 40.1
+        },
+        {
+          "X": 58.0,
+          "Y": 42.8
+        },
+        {
+          "X": 75.0,
+          "Y": 40.2
+        },
+        {
+          "X": 96.0,
+          "Y": 41.5
+        },
+        {
+          "X": 115.0,
+          "Y": 41.5
+        },
+        {
+          "X": 132.0,
+          "Y": 41.7
+        },
+        {
+          "X": 150.0,
+          "Y": 40.8
+        },
+        {
+          "X": 168.0,
+          "Y": 43.0
+        },
+        {
+          "X": 185.0,
+          "Y": 44.5
+        },
+        {
+          "X": 201.0,
+          "Y": 44.5
+        },
+        {
+          "X": 218.0,
+          "Y": 44.8
+        },
+        {
+          "X": 224.0,
+          "Y": 45.0
+        },
+        {
+          "X": 240.0,
+          "Y": 47.5
+        },
+        {
+          "X": 255.0,
+          "Y": 47.3
+        },
+        {
+          "X": 270.0,
+          "Y": 46.8
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

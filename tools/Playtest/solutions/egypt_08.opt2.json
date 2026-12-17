@@ -1,0 +1,30 @@
+{
+  "mission": "egypt_08",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Two plain shots: cut the hopper rope over plate one, then knock the loose sphinx head down onto plate two; no guard touched.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 10.25,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 99.0,
+      "route": null,
+      "why": "cut the hopper rope: the sand lands on plate one",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 21.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 99.0,
+      "route": null,
+      "why": "knock the loose sphinx head off its plinth onto plate two",
+      "lever": false
+    }
+  ]
+}

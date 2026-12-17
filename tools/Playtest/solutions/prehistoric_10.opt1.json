@@ -1,0 +1,90 @@
+{
+  "mission": "prehistoric_10",
+  "stars": 3,
+  "arrows": 4,
+  "by": "hand",
+  "note": "Lit at the bonfire and flat under the cliff into the war lodge (a 100 m flight); two plain arrows soften the stockade wall; then a lit arrow through the burning seep pierces the first gas bubble and sets the wall alight as the bubbles chain into it, so it burns down credited to a 3-link chain.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 15.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 1.5,
+      "route": [
+        {
+          "X": 90.0,
+          "Y": 16.0
+        },
+        {
+          "X": 100.0,
+          "Y": 13.0
+        },
+        {
+          "X": 108.0,
+          "Y": 11.5
+        },
+        {
+          "X": 120.0,
+          "Y": 11.5
+        },
+        {
+          "X": 133.0,
+          "Y": 10.5
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 8.0,
+      "draw": 1.0,
+      "steerGoal": {
+        "X": 92.3,
+        "Y": 11.0
+      },
+      "steerStart": 1.0,
+      "route": null,
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 8.0,
+      "draw": 1.0,
+      "steerGoal": {
+        "X": 92.3,
+        "Y": 10.5
+      },
+      "steerStart": 1.0,
+      "route": null,
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 5.0,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.2,
+      "route": [
+        {
+          "X": 56.0,
+          "Y": 9.5
+        },
+        {
+          "X": 82.2,
+          "Y": 7.6
+        },
+        {
+          "X": 92.3,
+          "Y": 10.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

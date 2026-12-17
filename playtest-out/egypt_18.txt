@@ -1,0 +1,11 @@
+egypt_18 "Smoke and Mirrors" [Sabotage] quiver 4
+SOLVED in 3 arrows, 23.3s game time, score 1280, 3 stars (opt1 True, opt2 True)
+  shot 1: 41.0° draw 0.50 [oil_jar]
+  shot 2: 23.0° draw 0.80 [objective grain_jar]
+  shot 3: 54.5° draw 0.90 [objective grain_jar]
+events:
+  4.4s OBJECTIVE oil_jar destroyed (shot 1 +0)
+  4.4s EXPLOSION r2.8 at (66,8) shot 1 +0
+  4.8s fire_bowl destroyed (shot 1 +1)
+  13.6s OBJECTIVE grain_jar destroyed (shot 2 +0)
+  21.3s OBJECTIVE grain_jar destroyed (shot 3 +0)

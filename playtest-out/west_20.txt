@@ -1,0 +1,18 @@
+west_20 "End of the Line" [Boss] quiver 8
+SOLVED in 2 arrows, 85.9s game time, score 4230, 2 stars (opt1 True, opt2 False)
+  shot 1: 65.0° draw 0.90 steer→(69.4,9.6)@4.49s after 33.5s [tnt_barrel (steered) (timed)]
+  shot 2: 6.5° draw 0.90 route 4 legs@1.22s via (50,22) (56,20) (58,21) (59,22) after 30.5s [rope r2 (routed) (timed)]
+events:
+  23.3s dynamite destroyed
+  23.3s EXPLOSION r5.5 at (184,9)
+  23.3s crate destroyed
+  23.3s crate destroyed
+  23.5s tnt_barrel destroyed
+  23.5s EXPLOSION r4.5 at (184,10)
+  38.2s boss: Mr Pike. The handcar, if you please, and look lively.
+  38.2s boss phase 1 (0.70)
+  38.2s boss: Blow her down, boys. Let the gentleman shoot through steam.
+  38.2s boss phase 2 (0.40)
+  81.9s rope r2 cut (shot 2)
+  82.8s Boss west_baron down (Crush, shot 2 +2)
+  83.9s water_tank destroyed (shot 2 +3)

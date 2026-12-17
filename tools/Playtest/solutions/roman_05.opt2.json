@@ -1,0 +1,97 @@
+{
+  "mission": "roman_05",
+  "stars": 2,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Headshot the barge auxiliary, pull the lever to run the cage over the sentry, then loop an arrow right and back to cut the cage rope and dive into the oil amphorae as the patroller passes.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 7.0,
+      "angle": 22.0,
+      "draw": 1.0,
+      "steerGoal": {
+        "X": 64.5,
+        "Y": 8.15
+      },
+      "steerStart": 0.8,
+      "route": null,
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 4.0,
+      "angle": 22.0,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 32.0,
+          "Y": 15.5
+        },
+        {
+          "X": 40.0,
+          "Y": 15.0
+        },
+        {
+          "X": 43.5,
+          "Y": 11.0
+        },
+        {
+          "X": 44.3,
+          "Y": 8.5
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 5.25,
+      "angle": 12.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.6,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 12.0
+        },
+        {
+          "X": 44.0,
+          "Y": 12.3
+        },
+        {
+          "X": 50.0,
+          "Y": 14.5
+        },
+        {
+          "X": 52.5,
+          "Y": 18.0
+        },
+        {
+          "X": 52.0,
+          "Y": 21.0
+        },
+        {
+          "X": 47.0,
+          "Y": 21.3
+        },
+        {
+          "X": 41.0,
+          "Y": 21.0
+        },
+        {
+          "X": 38.5,
+          "Y": 15.0
+        },
+        {
+          "X": 36.4,
+          "Y": 8.6
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

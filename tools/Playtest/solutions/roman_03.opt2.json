@@ -1,0 +1,80 @@
+{
+  "mission": "roman_03",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Arrow 1 through the door and under the arch into the seated auxiliary's head; arrow 2 climbs to cut the bronze's hoist rope as the gladiator walks under it, then dives into the senator's head.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 9.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.55,
+      "route": [
+        {
+          "X": 32.0,
+          "Y": 8.4
+        },
+        {
+          "X": 39.0,
+          "Y": 8.5
+        },
+        {
+          "X": 66.0,
+          "Y": 8.7
+        },
+        {
+          "X": 74.0,
+          "Y": 8.5
+        },
+        {
+          "X": 82.0,
+          "Y": 7.6
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 2.85,
+      "angle": 9.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.55,
+      "route": [
+        {
+          "X": 32.0,
+          "Y": 8.4
+        },
+        {
+          "X": 39.0,
+          "Y": 8.5
+        },
+        {
+          "X": 50.0,
+          "Y": 13.0
+        },
+        {
+          "X": 58.0,
+          "Y": 19.5
+        },
+        {
+          "X": 61.0,
+          "Y": 21.0
+        },
+        {
+          "X": 65.0,
+          "Y": 14.0
+        },
+        {
+          "X": 69.9,
+          "Y": 7.6
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

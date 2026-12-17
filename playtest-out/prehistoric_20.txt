@@ -1,0 +1,21 @@
+prehistoric_20 "Unreasonable Demands" [Boss] quiver 8
+SOLVED in 7 arrows, 61.5s game time, score 3461, 2 stars (opt1 False, opt2 True)
+  shot 1: 54.5° draw 0.65 after 7.5s [pre_chief head]
+  shot 2: 15.5° draw 1.00 [pre_chief head]
+  shot 3: 24.5° draw 1.00 [pre_chief head]
+  shot 4: 17.0° draw 1.00 [pre_chief body]
+  shot 5: 17.0° draw 0.65 [pre_chief head]
+  shot 6: 21.5° draw 0.90 steer→(99.0,37.0)@0.93s after 7.0s [rope r3 (over target) (steered) (timed)]
+  shot 7: 23.0° draw 0.90 after 5.0s [pre_chief head]
+events:
+  22.4s boss: Open the lava. Let him find somewhere to stand.
+  22.4s boss phase 1 (0.70)
+  22.4s Guard pre_shaman down (Fire, shot 3 +1)
+  34.4s boss: Wake the mountain.
+  34.4s boss phase 2 (0.45)
+  34.5s Guard pre_spearman down (Fire, shot 5 +1)
+  34.5s Guard pre_brute down (Fire, shot 5 +1)
+  47.1s rope r3 cut (shot 6)
+  48.6s boss: I am not finished.
+  48.6s boss phase 3 (0.20)
+  59.5s Boss pre_chief down (Arrow, shot 7 +0)

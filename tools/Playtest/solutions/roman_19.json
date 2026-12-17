@@ -1,35 +1,25 @@
 {
   "mission": "roman_19",
-  "stars": 2,
-  "arrows": 2,
+  "stars": 3,
+  "arrows": 3,
   "by": "bot",
-  "note": "Mammoth-Rib Recurve; Fletching 4, Focus 4, Draw Weight 4, Quiver 2, Composure 4, Arrowheads 3",
-  "kit": "fair",
+  "note": null,
+  "kit": "base",
   "shots": [
-    {
-      "wait": 1.5,
-      "angle": 32,
-      "draw": 1,
-      "steerGoal": null,
-      "steerStart": 0,
-      "route": null,
-      "why": "rom_senator head",
-      "lever": false
-    },
     {
       "wait": 1.5,
       "angle": 39.5,
       "draw": 1,
       "steerGoal": null,
-      "steerStart": 2.3200002,
+      "steerStart": 2.7341669,
       "route": [
         {
-          "X": 75.621826,
-          "Y": 46.946457
+          "X": 73.09011,
+          "Y": 31.426111
         },
         {
-          "X": 113.64219,
-          "Y": 21.977734
+          "X": 83.501564,
+          "Y": 22.926952
         },
         {
           "X": 136.75,
@@ -41,10 +31,36 @@
         },
         {
           "X": 171,
-          "Y": 10.55
+          "Y": 15.25
         }
       ],
-      "why": "rom_senator head (routed)",
+      "why": "rope r18 (over target) (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 38,
+      "draw": 1,
+      "steerGoal": {
+        "X": 114.5,
+        "Y": 12.55
+      },
+      "steerStart": 1.3066667,
+      "route": null,
+      "why": "rom_legionary head (steered)",
+      "lever": false
+    },
+    {
+      "wait": 10,
+      "angle": 38,
+      "draw": 1,
+      "steerGoal": {
+        "X": 115.90261,
+        "Y": 12.55
+      },
+      "steerStart": 1.3066667,
+      "route": null,
+      "why": "rom_legionary head (steered)",
       "lever": false
     }
   ]

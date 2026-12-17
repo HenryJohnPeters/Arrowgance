@@ -1,0 +1,76 @@
+{
+  "mission": "west_05",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Fly level at head height under the head frame as Dan reaches the left end of his beat: the arrow pierces the seated guard's head and Dan's, and Dan's blast takes the third man; a second routed arrow cuts the cage rope.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.0,
+      "angle": 12.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 1.1,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 11.0
+        },
+        {
+          "X": 56.0,
+          "Y": 9.2
+        },
+        {
+          "X": 59.0,
+          "Y": 8.7
+        },
+        {
+          "X": 62.0,
+          "Y": 8.6
+        },
+        {
+          "X": 66.0,
+          "Y": 8.55
+        },
+        {
+          "X": 72.0,
+          "Y": 8.55
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 23.0,
+      "draw": 0.8,
+      "steerGoal": null,
+      "steerStart": 1.7425002,
+      "route": [
+        {
+          "X": 57.99434,
+          "Y": 15.986612
+        },
+        {
+          "X": 66.24831,
+          "Y": 12.776272
+        },
+        {
+          "X": 67.25,
+          "Y": 12.75
+        },
+        {
+          "X": 68.75,
+          "Y": 21.75
+        },
+        {
+          "X": 70.5,
+          "Y": 21.75
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

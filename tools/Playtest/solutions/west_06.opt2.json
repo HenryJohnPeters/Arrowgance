@@ -1,0 +1,126 @@
+{
+  "mission": "west_06",
+  "stars": 2,
+  "arrows": 3,
+  "by": "hand",
+  "note": "In through the door, climb over the card school and drop onto the table dynamite (the chain kills all three heavies and blows the strongroom door), skim the roof at head height for the patrolling outlaw, then fly in again and dive onto the deed box over the blown crate. If the blast leaves a heavy standing, take him before the deed box: the box ends the mission.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 3.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 9.6
+        },
+        {
+          "X": 72.5,
+          "Y": 9.3
+        },
+        {
+          "X": 75.5,
+          "Y": 14.0
+        },
+        {
+          "X": 77.8,
+          "Y": 14.5
+        },
+        {
+          "X": 79.0,
+          "Y": 7.4
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 16.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 55.0,
+          "Y": 21.9
+        },
+        {
+          "X": 69.0,
+          "Y": 22.05
+        },
+        {
+          "X": 106.0,
+          "Y": 22.05
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 3.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 9.6
+        },
+        {
+          "X": 72.0,
+          "Y": 9.1
+        },
+        {
+          "X": 88.0,
+          "Y": 9.0
+        },
+        {
+          "X": 93.0,
+          "Y": 9.0
+        }
+      ],
+      "why": "whoever the dynamite left standing, at head height over the counter",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 3.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 9.6
+        },
+        {
+          "X": 72.0,
+          "Y": 9.5
+        },
+        {
+          "X": 88.0,
+          "Y": 9.5
+        },
+        {
+          "X": 92.5,
+          "Y": 9.6
+        },
+        {
+          "X": 95.5,
+          "Y": 12.5
+        },
+        {
+          "X": 98.0,
+          "Y": 8.1
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

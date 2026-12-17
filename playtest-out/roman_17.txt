@@ -1,0 +1,23 @@
+roman_17 "Arch Rivals" [Siege] quiver 5
+SOLVED in 2 arrows, 23.1s game time, score 3960, 3 stars (opt1 True, opt2 True)
+  shot 1: 46.5° draw 1.00 route 7 legs@1.90s via (50,48) (60,52) (80,57) (100,53) (120,41) (135,24) (150,9) [boost at (51,47.5), lift into a long arc, through the shed's cloth roof onto the statue]
+  shot 2: 39.5° draw 1.00 route 4 legs@2.73s via (73,33) (84,25) (107,17) (107,15) [over the arch onto the oil amphorae by the brazier: the fire takes the centring]
+events:
+  7.4s awning destroyed (shot 1 +0)
+  7.6s OBJECTIVE statue destroyed (shot 1 +0)
+  7.9s awning destroyed (shot 1 +0)
+  8.0s awning destroyed (shot 1 +0)
+  16.0s oil_amphora destroyed (shot 2 +0)
+  16.0s EXPLOSION r2.8 at (106,14) shot 2 +0
+  16.1s oil_amphora destroyed (shot 2 +1)
+  16.1s EXPLOSION r2.8 at (107,14) shot 2 +1
+  16.1s oil_amphora destroyed (shot 2 +2)
+  16.1s EXPLOSION r2.8 at (108,14) shot 2 +2
+  16.5s OBJECTIVE Wood destroyed (shot 2 +3)
+  17.5s Guard rom_legionary down (Crush, shot 2 +5)
+  17.5s Guard rom_legionary down (Crush, shot 2 +5)
+  17.6s brazier destroyed (shot 2 +3)
+  17.7s stone_block destroyed (shot 2 +5)
+  17.7s stone_block destroyed (shot 2 +7)
+  17.7s stone_block destroyed (shot 2 +8)
+  17.7s stone_block destroyed (shot 2 +9)

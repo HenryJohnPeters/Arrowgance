@@ -1,6 +1,6 @@
 {
   "mission": "egypt_12",
-  "stars": 2,
+  "stars": 3,
   "arrows": 2,
   "by": "bot",
   "note": null,
@@ -17,17 +17,17 @@
       "lever": true
     },
     {
-      "wait": 1.5,
+      "wait": 3.5,
       "angle": 42.5,
       "draw": 1,
       "steerGoal": {
-        "X": 86.84003,
-        "Y": 14.05
+        "X": 84,
+        "Y": 12.95
       },
-      "steerStart": 2.0000002,
+      "steerStart": 1.9800001,
       "route": null,
-      "why": "egy_priest head (steered)",
-      "lever": false
+      "why": "oil_jar (steered) (timed)",
+      "lever": true
     }
   ]
 }

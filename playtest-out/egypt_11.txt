@@ -1,0 +1,15 @@
+egypt_11 "Seasonal Adjustment" [Sabotage] quiver 4
+SOLVED in 3 arrows, 21.5s game time, score 2460, 3 stars (opt1 True, opt2 True)
+  shot 1: 78.5° draw 0.65 [switch Button]
+  shot 2: 2.0° draw 1.00 [switch Button]
+  shot 3: 23.0° draw 0.65 [switch Button]
+events:
+  6.2s switch Button s4
+  6.2s dyke_sluice destroyed (shot 1 +1)
+  6.3s Guard egy_medjay down (Drown, shot 1 +2)
+  12.1s switch Button s8
+  12.1s dyke_sluice destroyed (shot 2 +1)
+  12.1s Guard egy_overseer down (Drown, shot 2 +2)
+  19.0s switch Button s12
+  19.0s dyke_sluice destroyed (shot 3 +1)
+  19.0s Guard egy_medjay down (Drown, shot 3 +2)

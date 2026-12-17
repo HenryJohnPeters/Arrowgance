@@ -1,0 +1,182 @@
+{
+  "mission": "future_15",
+  "stars": 2,
+  "arrows": 5,
+  "by": "bot",
+  "note": "multisol run 3 Chosen because it also meets the optional in the Unity runtime.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 35,
+      "angle": 36.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 2.3658335,
+      "route": [
+        {
+          "X": 66.79888,
+          "Y": 45.36591
+        },
+        {
+          "X": 76.538574,
+          "Y": 39.534286
+        },
+        {
+          "X": 113.75,
+          "Y": 40.75
+        },
+        {
+          "X": 117.75,
+          "Y": 39.25
+        },
+        {
+          "X": 120.75,
+          "Y": 37.25
+        },
+        {
+          "X": 123.25,
+          "Y": 13.25
+        },
+        {
+          "X": 137.75,
+          "Y": 14.75
+        },
+        {
+          "X": 178.2,
+          "Y": 10.6
+        }
+      ],
+      "why": "power_cell (routed) (timed)",
+      "lever": true,
+      "skip": 0
+    },
+    {
+      "wait": 17,
+      "angle": 36.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 2.351667,
+      "route": [
+        {
+          "X": 66.79888,
+          "Y": 45.36591
+        },
+        {
+          "X": 76.21126,
+          "Y": 39.413513
+        },
+        {
+          "X": 119.25,
+          "Y": 40.75
+        },
+        {
+          "X": 119.25,
+          "Y": 27.25
+        },
+        {
+          "X": 81.8,
+          "Y": 24.6
+        }
+      ],
+      "why": "power_cell (routed) (timed)",
+      "lever": true,
+      "skip": 0
+    },
+    {
+      "wait": 0.9932104,
+      "angle": 5.8083515,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 37.3
+        },
+        {
+          "X": 85.75,
+          "Y": 39.75
+        },
+        {
+          "X": 89.25,
+          "Y": 39.75
+        },
+        {
+          "X": 120.75,
+          "Y": 39.25
+        },
+        {
+          "X": 123.25,
+          "Y": 27.25
+        },
+        {
+          "X": 151.24947,
+          "Y": 27.33
+        }
+      ],
+      "why": "fut_drone (routed)",
+      "lever": false,
+      "skip": 0
+    },
+    {
+      "wait": 15.5,
+      "angle": 36.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.3658335,
+      "route": [
+        {
+          "X": 67.10921,
+          "Y": 45.606804
+        },
+        {
+          "X": 77.19451,
+          "Y": 39.726128
+        },
+        {
+          "X": 163.25,
+          "Y": 42.75
+        },
+        {
+          "X": 178.2,
+          "Y": 38.6
+        }
+      ],
+      "why": "power_cell (routed) (timed)",
+      "lever": true,
+      "skip": 0
+    },
+    {
+      "wait": 5.891587,
+      "angle": 5.5988607,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0.05,
+      "route": [
+        {
+          "X": 8.15,
+          "Y": 37.3
+        },
+        {
+          "X": 131.75,
+          "Y": 40.75
+        },
+        {
+          "X": 158.75,
+          "Y": 39.25
+        },
+        {
+          "X": 161.25,
+          "Y": 28.75
+        },
+        {
+          "X": 174.2,
+          "Y": 24.6
+        }
+      ],
+      "why": "power_cell (routed)",
+      "lever": true,
+      "skip": 0
+    }
+  ]
+}

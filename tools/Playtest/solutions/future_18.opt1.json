@@ -1,0 +1,197 @@
+{
+  "mission": "future_18",
+  "stars": 2,
+  "arrows": 5,
+  "by": "hand",
+  "note": "All seven hostiles in five arrows: crusher timed so its head rolls onto the first security unit; one assembly unit direct; a glance off the hanging container drops it on the belt mech and carries on into the other assembly unit; the plasma canister when the last security unit walks past; the end-wall button for the smelter mech.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.75,
+      "angle": 4.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 28.0
+        },
+        {
+          "X": 70.0,
+          "Y": 21.0
+        },
+        {
+          "X": 100.0,
+          "Y": 17.2
+        },
+        {
+          "X": 110.3,
+          "Y": 16.8
+        }
+      ],
+      "why": "crusher lever through the booth glass, loosed at 1.75 s: the head crushes the mech, rolls left and flattens the patrolling security unit",
+      "lever": false
+    },
+    {
+      "wait": 0.5,
+      "angle": 12.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 30.0
+        },
+        {
+          "X": 54.0,
+          "Y": 32.0
+        },
+        {
+          "X": 96.0,
+          "Y": 34.0
+        },
+        {
+          "X": 140.0,
+          "Y": 28.0
+        },
+        {
+          "X": 160.0,
+          "Y": 11.4
+        }
+      ],
+      "why": "boosts at 54/96/140, then dive onto the first assembly unit on the belt (x 160)",
+      "lever": false
+    },
+    {
+      "wait": 0.5,
+      "angle": 12.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 30.0
+        },
+        {
+          "X": 54.0,
+          "Y": 32.0
+        },
+        {
+          "X": 96.0,
+          "Y": 34.0
+        },
+        {
+          "X": 140.0,
+          "Y": 30.0
+        },
+        {
+          "X": 150.0,
+          "Y": 28.3
+        },
+        {
+          "X": 180.0,
+          "Y": 33.6
+        },
+        {
+          "X": 186.0,
+          "Y": 11.4
+        }
+      ],
+      "why": "boosts, then skim up under the hanging container (it drops on the belt mech), glance off it and dive onto the second assembly unit (x 186)",
+      "lever": false
+    },
+    {
+      "wait": 15.0,
+      "angle": 8.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 30.0
+        },
+        {
+          "X": 54.0,
+          "Y": 32.0
+        },
+        {
+          "X": 96.0,
+          "Y": 34.0
+        },
+        {
+          "X": 140.0,
+          "Y": 30.0
+        },
+        {
+          "X": 180.0,
+          "Y": 24.0
+        },
+        {
+          "X": 226.0,
+          "Y": 26.0
+        },
+        {
+          "X": 254.0,
+          "Y": 22.0
+        },
+        {
+          "X": 262.6,
+          "Y": 7.0
+        }
+      ],
+      "why": "wait 15 s for the end security unit to walk up to the plasma canister at 262.6, then boost-chain onto the canister",
+      "lever": false
+    },
+    {
+      "wait": 0.5,
+      "angle": 8.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 30.0
+        },
+        {
+          "X": 54.0,
+          "Y": 32.0
+        },
+        {
+          "X": 96.0,
+          "Y": 34.0
+        },
+        {
+          "X": 140.0,
+          "Y": 30.0
+        },
+        {
+          "X": 180.0,
+          "Y": 24.0
+        },
+        {
+          "X": 226.0,
+          "Y": 26.0
+        },
+        {
+          "X": 254.0,
+          "Y": 22.0
+        },
+        {
+          "X": 290.0,
+          "Y": 17.0
+        },
+        {
+          "X": 305.6,
+          "Y": 15.0
+        }
+      ],
+      "why": "boost-chain the length of the plant onto the end-wall button: the lift pad sinks into the smelter",
+      "lever": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+prehistoric_14 "Hot Under the Collar" [Rescue] quiver 6
+SOLVED in 3 arrows, 28.3s game time, score 4150, 3 stars (opt1 True, opt2 True)
+  shot 1: 24.5° draw 0.80 steer→(60.0,36.0)@0.63s [steered onto the first cage's vine]
+  shot 2: 11.4° draw 0.93 route 10 legs@0.00s via (30,33) (61,26) (69,24) (82,21) (88,21) (97,19) (99,24) (102,30) (104,31) (107,29) [through the fire-pit (lit), up over the end of the timber and down onto it: it burns, the second cage drops]
+  shot 3: 9.8° draw 0.86 route 16 legs@0.24s via (30,34) (56,30) (70,25) (76,23) (85,20) (90,24) (96,26) (102,30) (112,33) (127,34) (137,27) (146,18) (163,10) (171,16) (178,22) (192,29) [down the caves via the Boost at x146, up into the altar cave under the priest's stalactite onto the gas pod between both stalactites]
+events:
+  3.3s rope r4 cut (shot 1)
+  4.5s bone_cage destroyed (shot 1 +1)
+  4.5s captive pre_gatherer freed
+  13.5s rope r10 cut (shot 2)
+  13.9s Wood destroyed (shot 2 +2)
+  14.4s bone_cage destroyed (shot 2 +2)
+  14.4s captive pre_gatherer freed
+  24.6s gas_pod destroyed (shot 3 +0)
+  24.6s EXPLOSION r3.8 at (192,29) shot 3 +0
+  24.6s precarious stalactite drops
+  24.6s precarious stalactite drops
+  26.2s stalactite destroyed (shot 3 +1)
+  26.2s Target pre_brute down (Hazard, shot 3 +2)
+  26.3s stalactite destroyed (shot 3 +1)
+  26.3s Target pre_shaman down (Hazard, shot 3 +2)
+  26.3s captive pre_gatherer freed

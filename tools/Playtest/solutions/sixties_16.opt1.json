@@ -1,0 +1,103 @@
+{
+  "mission": "sixties_16",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Cut the wrecking ball's tie-back over the hoarding, ride both boosts along the top floor to cut the hopper rope over the sales office, then drop an arrow over the shield man onto the generator.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 15.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 40.0,
+          "Y": 27.0
+        },
+        {
+          "X": 46.0,
+          "Y": 25.5
+        },
+        {
+          "X": 55.0,
+          "Y": 12.0
+        },
+        {
+          "X": 58.0,
+          "Y": 8.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 25.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 40.0,
+          "Y": 33.0
+        },
+        {
+          "X": 60.0,
+          "Y": 36.0
+        },
+        {
+          "X": 90.0,
+          "Y": 46.0
+        },
+        {
+          "X": 112.0,
+          "Y": 52.0
+        },
+        {
+          "X": 135.0,
+          "Y": 53.0
+        },
+        {
+          "X": 150.0,
+          "Y": 53.5
+        },
+        {
+          "X": 170.0,
+          "Y": 52.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 6.0,
+      "angle": 38.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 2.32,
+      "route": [
+        {
+          "X": 80.08,
+          "Y": 48.39
+        },
+        {
+          "X": 118.27,
+          "Y": 22.12
+        },
+        {
+          "X": 163.75,
+          "Y": 19.25
+        },
+        {
+          "X": 165.0,
+          "Y": 16.7
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

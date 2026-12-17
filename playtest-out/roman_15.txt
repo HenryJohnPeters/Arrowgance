@@ -1,0 +1,5 @@
+roman_15 "Return to Sender" [Ambush] quiver 5
+SOLVED in 1 arrows, 20.5s game time, score 2003, 2 stars (opt1 False, opt2 True)
+  shot 1: 3.8° draw 1.00 route 4 legs@0.05s via (8,31) (21,31) (45,11) (51,10) after 17.0s [rom_senator head (routed)]
+events:
+  18.5s Target rom_senator down (Arrow, shot 1 +0)

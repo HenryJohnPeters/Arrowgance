@@ -1,0 +1,33 @@
+{
+  "mission": "future_08",
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "One arrow: lob over the floor and level out along the shelf just above the security unit, shattering all three glass pods in a row; no lever, no guard touched.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 48.5,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 2.0,
+      "route": [
+        {
+          "X": 60.0,
+          "Y": 27.0
+        },
+        {
+          "X": 80.0,
+          "Y": 24.2
+        },
+        {
+          "X": 125.0,
+          "Y": 24.2
+        }
+      ],
+      "why": "high over the floor, then level along the shelf at y 24.2: through all three glass pods, over the security unit's head",
+      "lever": false
+    }
+  ]
+}

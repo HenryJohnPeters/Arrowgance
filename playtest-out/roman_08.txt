@@ -1,0 +1,9 @@
+roman_08 "First Past the Post" [Ambush] quiver 5
+SOLVED in 1 arrows, 19.9s game time, score 2130, 2 stars (opt1 False, opt2 True)
+  shot 1: -10.0° draw 1.00 after 12.5s [flammable chariot (timed)]
+events:
+  13.4s Target rom_auxiliary down (Arrow, shot 1 +0)
+  15.5s chariot destroyed (shot 1 +1)
+  15.8s Civilian rom_citizen down (Fall, shot 1 +2)
+  17.0s chariot destroyed (shot 1 +1)
+  17.3s Target rom_gladiator down (Fall, shot 1 +2)

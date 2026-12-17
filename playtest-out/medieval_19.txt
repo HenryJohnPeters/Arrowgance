@@ -1,0 +1,12 @@
+medieval_19 "Early Release" [Sabotage] quiver 6 (+1), kit fair: The Old Yew; Fletching 2, Focus 2, Draw Weight 2, Quiver 1, Composure 2, Arrowheads 2
+SOLVED in 3 arrows, 33.3s game time, score 2680, 2 stars (opt1 False, opt2 True)
+  shot 1: 63.5° draw 1.00 [powder_keg]
+  shot 2: 42.5° draw 1.00 route 5 legs@3.12s via (87,31) (99,20) (114,20) (126,16) (134,11) [powder_keg (routed)]
+  shot 3: 39.5° draw 1.00 route 4 legs@2.96s via (87,30) (99,20) (198,18) (202,15) [powder_keg (routed)]
+events:
+  6.4s OBJECTIVE powder_keg destroyed (shot 1 +0)
+  6.4s EXPLOSION r4.5 at (81,15) shot 1 +0
+  16.7s OBJECTIVE powder_keg destroyed (shot 2 +0)
+  16.7s EXPLOSION r4.5 at (134,11) shot 2 +0
+  29.8s OBJECTIVE powder_keg destroyed (shot 3 +0)
+  29.8s EXPLOSION r4.5 at (202,15) shot 3 +0

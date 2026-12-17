@@ -1,24 +1,39 @@
 {
   "mission": "sixties_11",
-  "stars": 2,
-  "arrows": 1,
+  "stars": 3,
+  "arrows": 2,
   "by": "bot",
-  "note": null,
+  "note": "multisol run 4 Chosen because it also wins with both optionals in the Unity runtime.",
+  "kit": "base",
   "shots": [
     {
-      "wait": 1.5,
-      "angle": 8.137815,
-      "draw": 1,
+      "wait": 1.7582026,
+      "angle": 33.5,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 81.2002,
+        "Y": 11.05
+      },
+      "steerStart": 0.9625001,
+      "route": null,
+      "why": "six_goon body (steered)",
+      "lever": false,
+      "skip": 0
+    },
+    {
+      "wait": 8,
+      "angle": 33.5,
+      "draw": 0.9,
       "steerGoal": null,
-      "steerStart": 0.05,
+      "steerStart": 2.0683334,
       "route": [
         {
-          "X": 10.15,
-          "Y": 11.3
+          "X": 64.22652,
+          "Y": 19.600111
         },
         {
-          "X": 64.75,
-          "Y": 15.25
+          "X": 72.75,
+          "Y": 15.73
         },
         {
           "X": 89.75,
@@ -29,8 +44,9 @@
           "Y": 27
         }
       ],
-      "why": "rope r3 (cage) (routed)",
-      "lever": true
+      "why": "rope r3 (cage) (routed) (timed)",
+      "lever": true,
+      "skip": 0
     }
   ]
 }

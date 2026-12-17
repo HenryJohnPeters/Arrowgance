@@ -1,0 +1,11 @@
+prehistoric_06 "Tribute Act" [Ambush] quiver 5
+SOLVED in 2 arrows, 24.5s game time, score 3096, 3 stars (opt1 True, opt2 True)
+  shot 1: 0.0° draw 0.80 route 5 legs@0.20s via (16,26) (34,14) (40,13) (48,13) (56,15) [routed into the knoll tunnel: the Spear-Thrower at the back]
+  shot 2: 41.0° draw 1.00 steer→(113.5,29.4)@1.23s [through the Boost onto both vines (log, then boulder)]
+events:
+  2.9s Target pre_caveman down (Arrow, shot 1 +0)
+  9.7s rope r7 cut (shot 2)
+  9.7s rope r8 cut (shot 2)
+  14.0s Target pre_caveman down (Crush, shot 2 +2)
+  14.2s log destroyed (shot 2 +2)
+  15.0s Target pre_spearman down (Crush, shot 2 +4)

@@ -41,6 +41,8 @@ namespace ArrowDynamics.Game
         private float _emberTimer;
         private readonly HashSet<Collider2D> _ignored = new HashSet<Collider2D>();
         private static readonly RaycastHit2D[] Hits = new RaycastHit2D[16];
+        /// <summary>How far back along its path the arrow looks for someone who walked into it.</summary>
+        private const float WalkInReach = 0.25f;
         private static Material _trailMat;
 
         public bool Flying => end == ArrowEnd.Flying;
@@ -194,6 +196,19 @@ namespace ArrowDynamics.Game
                     if (h.collider == null || _ignored.Contains(h.collider)) continue;
                     float t = h.distance / len;
                     if (t < bestT) { bestT = t; bestHit = h; }
+                }
+                // Someone walking into the arrow can step over the point this step starts from, and a
+                // ray that starts inside a collider does not see it (queriesStartInColliders is off).
+                // The last stretch behind the arrow was clear a frame ago: whoever is in it now walked in.
+                if (iter == 0)
+                {
+                    int walkIn = Physics2D.Raycast(from - dir * WalkInReach, dir, new ContactFilter2D { useLayerMask = true, layerMask = Layers.ActorMask }, Hits, WalkInReach);
+                    for (int i = 0; i < walkIn; i++)
+                    {
+                        var h = Hits[i];
+                        if (h.collider == null || _ignored.Contains(h.collider)) continue;
+                        bestT = 0f; bestHit = h; break;
+                    }
                 }
 
                 // Nearest rope.

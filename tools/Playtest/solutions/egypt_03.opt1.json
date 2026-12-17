@@ -1,0 +1,36 @@
+{
+  "mission": "egypt_03",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Both priests off ricochets: an arc onto the well mirror, steered onto the first priest once inside the hall; a flatter arc skipping off the hall roof onto the court mirror, steered down onto the second priest after the bounce.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 23.25,
+      "draw": 0.85,
+      "steerGoal": {
+        "X": 56.0,
+        "Y": 7.4
+      },
+      "steerStart": 1.7,
+      "route": null,
+      "why": "off the top mirror, down the light well; once inside the hall steer onto the first priest",
+      "lever": false
+    },
+    {
+      "wait": 1.0,
+      "angle": 30.0,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 83.4,
+        "Y": 7.3
+      },
+      "steerStart": 2.9,
+      "route": null,
+      "why": "skip off the hall roof onto the court mirror; after the bounce steer down onto the second priest",
+      "lever": false
+    }
+  ]
+}

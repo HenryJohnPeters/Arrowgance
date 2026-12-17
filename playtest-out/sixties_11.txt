@@ -1,0 +1,7 @@
+sixties_11 "Hook, Line and Informer" [Rescue] quiver 5
+SOLVED in 1 arrows, 9.4s game time, score 2560, 2 stars (opt1 False, opt2 True)
+  shot 1: 8.1° draw 1.00 route 4 legs@0.05s via (10,11) (65,15) (90,17) (112,27) [rope r3 (cage) (routed)]
+events:
+  5.8s rope r3 cut (shot 1)
+  7.4s cage destroyed (shot 1 +1)
+  7.4s captive six_civilian freed

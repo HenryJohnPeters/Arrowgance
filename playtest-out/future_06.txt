@@ -1,0 +1,10 @@
+future_06 "Group Dynamics" [Assassination] quiver 4
+NOT SOLVED: the recorded shots no longer win; left targets 1, objectives 0, captives 0
+  shot 1: 47.0° draw 1.00 steer→(90.2,32.0)@1.10s [precarious container (steered)]
+  shot 2: 47.0° draw 1.00 steer→(83.8,23.5)@1.11s [fut_worker head (steered)]
+events:
+  5.8s precarious container drops
+  6.8s Target fut_worker down (Crush, shot 1 +2)
+  6.8s Target fut_bot down (Crush, shot 1 +2)
+  6.8s Target fut_worker down (Crush, shot 1 +2)
+  6.9s Target fut_bot down (Crush, shot 1 +5)

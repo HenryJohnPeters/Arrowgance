@@ -1,0 +1,9 @@
+sixties_05 "Current Affairs" [Assassination] quiver 3
+SOLVED in 1 arrows, 7.0s game time, score 2310, 2 stars (opt1 True, opt2 False)
+  shot 1: 15.5° draw 1.00 steer→(63.5,14.4)@1.12s [rope r3 (steered)]
+events:
+  3.3s rope r3 cut (shot 1)
+  4.0s Wood destroyed (shot 1 +2)
+  4.0s rope r4 cut (shot 1)
+  4.6s Target six_enforcer down (Shock, shot 1 +4)
+  5.0s Target six_goon down (Shock, shot 1 +3)

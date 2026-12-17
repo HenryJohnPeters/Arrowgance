@@ -1,0 +1,140 @@
+{
+  "mission": "sixties_14",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "One arrow skims through the boost, the control-room glass and reel A, ducks under the back wall and drops into the open press for reel C; the second punches up through the library hatch into reel B.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 3.0,
+      "angle": 9.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 40.0,
+          "Y": 12.0
+        },
+        {
+          "X": 80.0,
+          "Y": 13.5
+        },
+        {
+          "X": 89.0,
+          "Y": 13.5
+        },
+        {
+          "X": 95.0,
+          "Y": 8.4
+        },
+        {
+          "X": 100.0,
+          "Y": 8.7
+        },
+        {
+          "X": 104.5,
+          "Y": 8.9
+        },
+        {
+          "X": 110.0,
+          "Y": 8.9
+        },
+        {
+          "X": 114.0,
+          "Y": 8.6
+        },
+        {
+          "X": 120.0,
+          "Y": 9.2
+        },
+        {
+          "X": 127.0,
+          "Y": 9.55
+        },
+        {
+          "X": 131.5,
+          "Y": 9.4
+        },
+        {
+          "X": 138.0,
+          "Y": 10.8
+        },
+        {
+          "X": 150.0,
+          "Y": 10.5
+        },
+        {
+          "X": 165.0,
+          "Y": 10.8
+        },
+        {
+          "X": 169.5,
+          "Y": 10.6
+        },
+        {
+          "X": 172.3,
+          "Y": 7.6
+        },
+        {
+          "X": 173.0,
+          "Y": 6.45
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 7.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 8.5
+        },
+        {
+          "X": 55.0,
+          "Y": 10.5
+        },
+        {
+          "X": 62.0,
+          "Y": 11.5
+        },
+        {
+          "X": 67.5,
+          "Y": 13.0
+        },
+        {
+          "X": 70.3,
+          "Y": 15.5
+        },
+        {
+          "X": 70.8,
+          "Y": 17.6
+        },
+        {
+          "X": 70.5,
+          "Y": 19.5
+        },
+        {
+          "X": 68.5,
+          "Y": 21.5
+        },
+        {
+          "X": 64.0,
+          "Y": 22.5
+        },
+        {
+          "X": 58.0,
+          "Y": 22.5
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

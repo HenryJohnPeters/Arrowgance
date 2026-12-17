@@ -109,7 +109,9 @@ namespace ArrowDynamics.Content
             m.Ceiling(Mat.Stone, -10, 28, 220, 28);
             m.Block(Mat.Stone, 26, 10, 27, 28);               // loading-bay wall, door below
             // Upper floor (the library) over the live room and control room; open gallery edge at 150.
-            m.Block(Mat.Stone, 27, 17, 68, 18);
+            // A hand's width open beside the hatch's hinge: the leaf's lower corner swings back as it
+            // opens, and against the floor it would bounce a third of the way open with the reel on it.
+            m.Block(Mat.Stone, 27, 17, 67.6f, 18);
             m.Block(Mat.Stone, 72, 17, 96, 18);
             m.Block(Mat.Stone, 100, 17, 150, 18);
             m.Block(Mat.Stone, 205, 5, 220, 28);

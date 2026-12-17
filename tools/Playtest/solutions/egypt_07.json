@@ -1,7 +1,7 @@
 {
   "mission": "egypt_07",
-  "stars": 2,
-  "arrows": 2,
+  "stars": 3,
+  "arrows": 3,
   "by": "bot",
   "note": null,
   "kit": "base",
@@ -17,14 +17,24 @@
       "lever": false
     },
     {
-      "wait": 1.5,
-      "angle": 0.5,
+      "wait": 3,
+      "angle": 12.5,
       "draw": 1,
       "steerGoal": null,
       "steerStart": 0,
       "route": null,
-      "why": "egy_overseer head",
-      "lever": false
+      "why": "precarious sphinx_head",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 24.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "oil_jar",
+      "lever": true
     }
   ]
 }

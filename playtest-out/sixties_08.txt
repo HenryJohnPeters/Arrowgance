@@ -1,0 +1,13 @@
+sixties_08 "Last Orders" [Sabotage] quiver 4
+SOLVED in 2 arrows, 18.1s game time, score 2730, 3 stars (opt1 True, opt2 True)
+  shot 1: 11.0° draw 1.00 route 5 legs@0.30s via (30,8) (43,10) (52,16) (82,16) (89,14) [through the bar shelf, up over the goon, down into the balcony shelf]
+  shot 2: 8.0° draw 1.00 route 6 legs@0.30s via (30,8) (96,9) (110,11) (132,11) (137,10) (142,8) [under the balcony and mirror ball, over the band, through the stock-room gap into the oil drum]
+events:
+  2.5s OBJECTIVE bar_shelf destroyed (shot 1 +0)
+  4.8s OBJECTIVE bar_shelf destroyed (shot 1 +0)
+  14.6s oil_drum destroyed (shot 2 +0)
+  14.6s EXPLOSION r4.2 at (142,8) shot 2 +0
+  14.6s OBJECTIVE bar_shelf destroyed (shot 2 +1)
+  14.9s crate destroyed (shot 2 +1)
+  15.1s Guard six_goon down (Crush, shot 2 +4)
+  15.7s crate destroyed (shot 2 +3)

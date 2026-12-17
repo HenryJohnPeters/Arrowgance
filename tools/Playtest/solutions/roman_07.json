@@ -4,26 +4,29 @@
   "arrows": 2,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
-      "angle": 15.5,
+      "angle": 59,
       "draw": 1,
       "steerGoal": null,
       "steerStart": 0,
       "route": null,
-      "why": "rope r6 (over target)",
-      "lever": true
+      "why": "rom_auxiliary head",
+      "lever": false,
+      "skip": 0
     },
     {
       "wait": 1.5,
-      "angle": 69.5,
-      "draw": 0.65,
+      "angle": 72.5,
+      "draw": 0.9,
       "steerGoal": null,
       "steerStart": 0,
       "route": null,
-      "why": "objective Wood",
-      "lever": false
+      "why": "oil_amphora",
+      "lever": true,
+      "skip": 0
     }
   ]
 }

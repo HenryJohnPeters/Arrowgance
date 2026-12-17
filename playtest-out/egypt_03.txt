@@ -1,0 +1,7 @@
+egypt_03 "Mirror Image" [Assassination] quiver 4
+SOLVED in 2 arrows, 13.8s game time, score 1982, 2 stars (opt1 False, opt2 True)
+  shot 1: 50.0° draw 1.00 [egy_priest head]
+  shot 2: 36.5° draw 0.35 steer→(56.0,7.6)@2.33s [egy_priest head (steered)]
+events:
+  5.4s Target egy_priest down (Arrow, shot 1 +0)
+  11.8s Target egy_priest down (Arrow, shot 2 +0)

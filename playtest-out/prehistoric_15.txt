@@ -1,0 +1,19 @@
+prehistoric_15 "Burning Bridges" [Ambush] quiver 5
+SOLVED in 2 arrows, 56.4s game time, score 4634, 2 stars (opt1 False, opt2 True)
+  shot 1: 2.9° draw 1.00 route 4 legs@0.05s via (8,45) (90,44) (89,33) (84,32) after 39.5s [rope r20 (routed) (timed)]
+  shot 2: 39.5° draw 1.00 route 4 legs@2.69s via (72,52) (83,44) (92,44) (116,32) [pre_spearman head (routed)]
+events:
+  42.7s rope r20 cut (shot 1)
+  44.1s Wood destroyed (shot 1 +6)
+  44.1s Target pre_shaman down (Crush, shot 1 +7)
+  44.2s Wood destroyed (shot 1 +7)
+  44.2s rope r21 cut (shot 1)
+  44.3s Wood destroyed (shot 1 +1)
+  44.5s Wood destroyed (shot 1 +2)
+  44.6s Wood destroyed (shot 1 +3)
+  44.8s Wood destroyed (shot 1 +4)
+  44.9s Wood destroyed (shot 1 +5)
+  45.10s pre_spearman halts at a drop (116.2,30.0)
+  45.9s Target pre_brute down (Drown, shot 1 +9)
+  46.0s Wood destroyed (shot 1 +6)
+  54.3s Target pre_spearman down (Arrow, shot 2 +0)

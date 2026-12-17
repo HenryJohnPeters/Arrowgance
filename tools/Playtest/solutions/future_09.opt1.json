@@ -1,0 +1,112 @@
+{
+  "mission": "future_09",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Two arrows: down through Hall A's skylight onto a power cell; then ride the three boosts past Hall B, through the relic behind it, loop back over the end wall and down through Hall B's skylight onto its power cell.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 0.5,
+      "angle": 45.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 1.5,
+      "route": [
+        {
+          "X": 90.0,
+          "Y": 30.0
+        },
+        {
+          "X": 97.5,
+          "Y": 24.0
+        },
+        {
+          "X": 97.5,
+          "Y": 20.5
+        },
+        {
+          "X": 91.0,
+          "Y": 9.0
+        },
+        {
+          "X": 90.5,
+          "Y": 6.8
+        }
+      ],
+      "why": "over Hall A and down through its glass skylight onto the power cell between the racks (no laser timing)",
+      "lever": false
+    },
+    {
+      "wait": 0.5,
+      "angle": 23.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 64.0,
+          "Y": 29.0
+        },
+        {
+          "X": 108.0,
+          "Y": 27.0
+        },
+        {
+          "X": 140.0,
+          "Y": 27.0
+        },
+        {
+          "X": 166.0,
+          "Y": 25.0
+        },
+        {
+          "X": 170.0,
+          "Y": 14.0
+        },
+        {
+          "X": 172.0,
+          "Y": 9.5
+        },
+        {
+          "X": 176.0,
+          "Y": 9.0
+        },
+        {
+          "X": 183.0,
+          "Y": 11.0
+        },
+        {
+          "X": 186.0,
+          "Y": 18.0
+        },
+        {
+          "X": 178.0,
+          "Y": 26.0
+        },
+        {
+          "X": 165.0,
+          "Y": 26.0
+        },
+        {
+          "X": 158.5,
+          "Y": 24.0
+        },
+        {
+          "X": 157.0,
+          "Y": 19.0
+        },
+        {
+          "X": 151.0,
+          "Y": 9.0
+        },
+        {
+          "X": 150.5,
+          "Y": 6.5
+        }
+      ],
+      "why": "boosts at 64/108/140, drop past Hall B's end wall through the relic at (174,9), loop back up over the wall and down through Hall B's skylight onto its power cell",
+      "lever": false
+    }
+  ]
+}

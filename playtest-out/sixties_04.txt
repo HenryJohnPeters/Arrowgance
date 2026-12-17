@@ -1,0 +1,8 @@
+sixties_04 "Beware of the Princess" [Hunt] quiver 4
+SOLVED in 1 arrows, 11.8s game time, score 2240, 3 stars (opt1 True, opt2 True)
+  shot 1: 35.0° draw 1.00 steer→(72.0,14.5)@0.86s after 5.0s [rope r2 (steered)]
+events:
+  7.4s rope r2 cut (shot 1)
+  8.3s Target six_dog down (Crush, shot 1 +2)
+  8.3s car destroyed (shot 1 +1)
+  8.3s EXPLOSION r4.2 at (72,7) shot 1 +1

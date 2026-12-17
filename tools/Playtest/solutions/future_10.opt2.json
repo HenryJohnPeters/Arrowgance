@@ -1,0 +1,143 @@
+{
+  "mission": "future_10",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Base kit, three arrows: each rides the vent up and turns out onto a deck (deck 1 east, deck 2 west); the last turns along the top deck and dives through the glass, so the top tank falls while the arrow carries on into the tank below.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 15.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 14.0
+        },
+        {
+          "X": 84.0,
+          "Y": 14.0
+        },
+        {
+          "X": 90.0,
+          "Y": 22.0
+        },
+        {
+          "X": 91.0,
+          "Y": 28.0
+        },
+        {
+          "X": 100.0,
+          "Y": 28.0
+        },
+        {
+          "X": 120.0,
+          "Y": 27.5
+        },
+        {
+          "X": 128.0,
+          "Y": 25.0
+        }
+      ],
+      "why": "in at ground level, up the vent, right along deck 1 over the worker onto the tank",
+      "lever": false
+    },
+    {
+      "wait": 0.5,
+      "angle": 15.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 14.0
+        },
+        {
+          "X": 84.0,
+          "Y": 14.0
+        },
+        {
+          "X": 90.0,
+          "Y": 22.0
+        },
+        {
+          "X": 90.0,
+          "Y": 40.0
+        },
+        {
+          "X": 87.0,
+          "Y": 46.0
+        },
+        {
+          "X": 75.0,
+          "Y": 46.0
+        },
+        {
+          "X": 58.0,
+          "Y": 45.0
+        },
+        {
+          "X": 52.0,
+          "Y": 43.0
+        }
+      ],
+      "why": "up the vent to deck 2, left over the worker onto the west tank",
+      "lever": false
+    },
+    {
+      "wait": 0.5,
+      "angle": 15.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 14.0
+        },
+        {
+          "X": 84.0,
+          "Y": 14.0
+        },
+        {
+          "X": 90.0,
+          "Y": 22.0
+        },
+        {
+          "X": 90.0,
+          "Y": 50.0
+        },
+        {
+          "X": 90.0,
+          "Y": 78.0
+        },
+        {
+          "X": 100.0,
+          "Y": 83.0
+        },
+        {
+          "X": 123.0,
+          "Y": 83.0
+        },
+        {
+          "X": 128.0,
+          "Y": 80.0
+        },
+        {
+          "X": 128.0,
+          "Y": 70.0
+        },
+        {
+          "X": 128.0,
+          "Y": 60.5
+        }
+      ],
+      "why": "up the vent to the top deck, right under the drone, then straight down through the glass (top tank drops) onto the deck-3 tank; the top tank shatters on the floor",
+      "lever": false
+    }
+  ]
+}

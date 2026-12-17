@@ -1,0 +1,12 @@
+future_10 "Growth Targets" [Siege] quiver 5 (+3), kit fair: The Carnaby; Fletching 5, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4
+SOLVED in 4 arrows, 31.0s game time, score 3170, 2 stars (opt1 False, opt2 True)
+  shot 1: 32.0° draw 0.65 route 5 legs@1.87s via (67,22) (76,20) (89,22) (99,28) (128,25) [objective coolant_tank (routed)]
+  shot 2: 32.0° draw 0.65 route 5 legs@1.86s via (66,22) (76,20) (89,22) (86,46) (52,43) [objective coolant_tank (routed)]
+  shot 3: 24.5° draw 0.90 route 4 legs@0.62s via (70,100) (90,95) (94,73) (128,61) [objective coolant_tank (portal)]
+  shot 4: 24.5° draw 0.90 steer→(128.0,78.9)@0.75s [objective coolant_tank (portal)]
+events:
+  5.4s OBJECTIVE coolant_tank destroyed (shot 1 +0)
+  14.0s OBJECTIVE coolant_tank destroyed (shot 2 +0)
+  21.7s OBJECTIVE coolant_tank destroyed (shot 3 +0)
+  28.4s OBJECTIVE coolant_tank destroyed (shot 4 +0)
+  28.8s Glass destroyed (shot 4 +0)

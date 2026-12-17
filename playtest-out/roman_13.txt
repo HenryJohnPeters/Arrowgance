@@ -1,0 +1,17 @@
+roman_13 "Conduit Unbecoming" [Sabotage] quiver 5
+SOLVED in 3 arrows, 31.9s game time, score 2860, 3 stars (opt1 True, opt2 True)
+  shot 1: 50.0° draw 1.00 route 5 legs@5.30s via (150,40) (170,35) (180,32) (186,31) (203,29) [high through the boost, carried by the valley wind, skip off the covered run and in under the castellum parapet onto the lever]
+  shot 2: 36.5° draw 0.80 route 4 legs@2.65s via (79,38) (93,31) (111,31) (112,30) [down the inspection hatch and along the covered channel into the sluice]
+  shot 3: 2.6° draw 1.00 route 3 legs@0.05s via (8,33) (130,30) (134,6) [through the gap in the channel deck onto the lamp oil by the header tank]
+events:
+  8.5s switch Lever s15
+  18.6s OBJECTIVE sluice_gate destroyed (shot 2 +0)
+  28.0s oil_amphora destroyed (shot 3 +0)
+  28.0s EXPLOSION r2.8 at (134,6) shot 3 +0
+  28.0s beam destroyed (shot 3 +1)
+  28.1s beam destroyed (shot 3 +3)
+  28.2s oil_amphora destroyed (shot 3 +1)
+  28.2s EXPLOSION r2.8 at (135,6) shot 3 +1
+  28.4s OBJECTIVE Wood destroyed (shot 3 +4)
+  28.4s Guard rom_gladiator down (Crush, shot 3 +5)
+  28.9s scaffold destroyed (shot 3 +6)

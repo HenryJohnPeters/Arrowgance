@@ -1,0 +1,11 @@
+future_07 "Transparent Motives" [Ambush] quiver 4
+SOLVED in 2 arrows, 34.7s game time, score 2455, 2 stars (opt1 True, opt2 False)
+  shot 1: 48.5° draw 1.00 steer→(89.0,31.0)@2.57s after 17.0s [fut_bot body (steered)]
+  shot 2: 45.5° draw 1.00 steer→(92.7,31.5)@1.82s [fut_worker head (steered)]
+events:
+  20.8s Target fut_worker down (Arrow, shot 1 +0)
+  21.5s Glass destroyed (shot 1 +1)
+  21.48s fut_bot halts at a drop (96.5,30.0)
+  23.7s Target fut_bot down (Fall, shot 1 +2)
+  24.00s fut_worker halts at a drop (92.7,30.0)
+  31.4s Target fut_worker down (Arrow, shot 2 +0)

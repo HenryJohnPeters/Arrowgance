@@ -1,0 +1,8 @@
+future_05 "Walkies" [Hunt] quiver 5
+SOLVED in 2 arrows, 25.2s game time, score 2745, 2 stars (opt1 False, opt2 True)
+  shot 1: 41.0° draw 1.00 steer→(72.0,20.0)@0.93s [rope r2 (steered)]
+  shot 2: 41.0° draw 1.00 route 3 legs@2.44s via (65,19) (75,13) (117,7) after 10.0s [fut_hound (routed)]
+events:
+  4.1s rope r2 cut (shot 1)
+  5.2s Target fut_hound down (Crush, shot 1 +2)
+  23.1s Target fut_hound down (Arrow, shot 2 +0)

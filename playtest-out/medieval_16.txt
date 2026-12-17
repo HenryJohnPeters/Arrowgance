@@ -1,0 +1,13 @@
+medieval_16 "Cell Division" [Rescue] quiver 5
+SOLVED in 1 arrows, 17.8s game time, score 3310, 3 stars (opt1 True, opt2 True)
+  shot 1: 53.5° draw 1.00 route 9 legs@1.20s via (36,38) (44,41) (60,45) (80,44) (110,40) (124,36) (130,33) (131,30) (131,17) [boost at (44,40), over the wall, down the air shaft onto the lever]
+events:
+  7.3s switch Lever s15
+  7.3s rope r6 cut (shot 1)
+  7.3s rope r9 cut (shot 1)
+  8.2s cage destroyed (shot 1 +2)
+  8.2s captive med_peasant freed
+  8.2s cage destroyed (shot 1 +2)
+  8.2s captive med_peasant freed
+  8.4s cage destroyed (shot 1 +2)
+  8.4s captive med_peasant freed

@@ -1,0 +1,23 @@
+{
+  "mission": "prehistoric_11",
+  "stars": 2,
+  "arrows": 1,
+  "by": "bot",
+  "note": "meets optional 2",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 3,
+      "angle": 20,
+      "draw": 1,
+      "steerGoal": {
+        "X": 103.7,
+        "Y": 18.25
+      },
+      "steerStart": 2.1773336,
+      "route": null,
+      "why": "rope r7 (steered)",
+      "lever": true
+    }
+  ]
+}

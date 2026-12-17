@@ -1,0 +1,74 @@
+{
+  "mission": "west_03",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Lob through the near leg so the tank tips onto the plinth edge, then dive onto the powder barrel: the blast kills the patrolling guard and shoves the tank down onto the big man; finish the gunslinger with a low steered arrow.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 55.0,
+      "draw": 0.86,
+      "steerGoal": null,
+      "steerStart": 0.0,
+      "route": null,
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 50.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 1.4,
+      "route": [
+        {
+          "X": 66.0,
+          "Y": 25.0
+        },
+        {
+          "X": 76.0,
+          "Y": 19.0
+        },
+        {
+          "X": 77.5,
+          "Y": 14.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 45.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 1.2,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 27.0
+        },
+        {
+          "X": 57.0,
+          "Y": 22.5
+        },
+        {
+          "X": 60.5,
+          "Y": 14.0
+        },
+        {
+          "X": 63.5,
+          "Y": 8.0
+        },
+        {
+          "X": 73.0,
+          "Y": 7.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+sixties_12 "Tunnel Vision" [Siege] quiver 4
+SOLVED in 3 arrows, 24.6s game time, score 2970, 3 stars (opt1 True, opt2 True)
+  shot 1: 9.5° draw 1.00 [oil_drum]
+  shot 2: 12.5° draw 0.90 route 6 legs@1.16s via (45,25) (52,24) (56,24) (84,15) (96,15) (103,13) [oil_drum (routed)]
+  shot 3: 12.5° draw 1.00 route 5 legs@1.16s via (45,25) (52,24) (55,24) (85,15) (134,16) [oil_drum (routed)]
+events:
+  2.8s oil_drum destroyed (shot 1 +0)
+  2.8s EXPLOSION r4.2 at (50,21) shot 1 +0
+  2.8s OBJECTIVE beam destroyed (shot 1 +1)
+  2.9s oil_drum destroyed (shot 1 +1)
+  2.9s EXPLOSION r4.2 at (52,21) shot 1 +1
+  11.2s oil_drum destroyed (shot 2 +0)
+  11.2s EXPLOSION r4.2 at (103,13) shot 2 +0
+  11.2s OBJECTIVE beam destroyed (shot 2 +1)
+  11.2s precarious stone_block drops
+  11.3s oil_drum destroyed (shot 2 +1)
+  11.3s EXPLOSION r4.2 at (105,13) shot 2 +1
+  11.3s Guard six_goon down (Blast, shot 2 +2)
+  20.9s oil_drum destroyed (shot 3 +0)
+  20.9s EXPLOSION r4.2 at (134,16) shot 3 +0
+  20.9s OBJECTIVE beam destroyed (shot 3 +1)
+  20.9s precarious stone_block drops
+  21.1s oil_drum destroyed (shot 3 +1)
+  21.1s EXPLOSION r4.2 at (136,16) shot 3 +1
+  21.1s Guard six_enforcer down (Blast, shot 3 +2)

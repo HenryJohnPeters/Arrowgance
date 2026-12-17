@@ -1,9 +1,10 @@
 {
   "mission": "west_01",
-  "stars": 2,
+  "stars": 3,
   "arrows": 2,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
@@ -16,14 +17,14 @@
       "lever": false
     },
     {
-      "wait": 26,
-      "angle": 29,
-      "draw": 1,
+      "wait": 3,
+      "angle": 36.5,
+      "draw": 0.8,
       "steerGoal": null,
       "steerStart": 0,
       "route": null,
-      "why": "west_gunslinger head",
-      "lever": false
+      "why": "rope r11 (over target)",
+      "lever": true
     }
   ]
 }

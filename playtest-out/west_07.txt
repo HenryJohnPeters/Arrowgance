@@ -1,0 +1,16 @@
+west_07 "Mind the Gap" [Sabotage] quiver 5
+SOLVED in 2 arrows, 19.6s game time, score 3775, 3 stars (opt1 True, opt2 True)
+  shot 1: 17.0° draw 1.00 [dynamite]
+  shot 2: 41.0° draw 1.00 route 4 legs@2.76s via (72,39) (83,30) (122,30) (123,18) [objective Wood (routed)]
+events:
+  3.8s dynamite destroyed (shot 1 +0)
+  3.8s EXPLOSION r5.5 at (75,18) shot 1 +0
+  3.8s OBJECTIVE Wood destroyed (shot 1 +1)
+  5.6s Guard west_outlaw down (Fall, shot 1 +3)
+  5.8s OBJECTIVE Wood destroyed (shot 1 +3)
+  6.7s dynamite destroyed (shot 1 +5)
+  6.7s EXPLOSION r5.5 at (102,18) shot 1 +5
+  7.0s tnt_barrel destroyed (shot 1 +4)
+  7.0s EXPLOSION r4.5 at (79,7) shot 1 +4
+  7.1s Guard west_gunslinger down (Fall, shot 1 +7)
+  17.3s OBJECTIVE Wood destroyed (shot 2 +0)

@@ -1,0 +1,12 @@
+egypt_16 "Monumental Error" [Sabotage] quiver 4
+SOLVED in 3 arrows, 23.9s game time, score 1260, 3 stars (opt1 True, opt2 True)
+  shot 1: 18.0° draw 1.00 [the loose obelisk on the plinth edge: it topples off and breaks]
+  shot 2: 20.0° draw 1.00 [the timber shore under the second obelisk's heavy side]
+  shot 3: 38.0° draw 1.00 [the rope holding the third obelisk at the top of the ramp]
+events:
+  2.6s precarious obelisk drops
+  4.8s OBJECTIVE obelisk destroyed (shot 1 +1)
+  10.5s Wood destroyed (shot 2 +0)
+  13.2s OBJECTIVE obelisk destroyed (shot 2 +1)
+  20.1s rope r6 cut (shot 3)
+  21.8s OBJECTIVE obelisk destroyed (shot 3 +1)

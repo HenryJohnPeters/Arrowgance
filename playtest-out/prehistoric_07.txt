@@ -1,0 +1,15 @@
+prehistoric_07 "Mixed Signals" [Sabotage] quiver 5 (+1), kit fair: Blackthorne's Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 1, Composure 2, Arrowheads 2
+SOLVED in 3 arrows, 36.3s game time, score 2260, 3 stars (opt1 True, opt2 True)
+  shot 1: 33.5° draw 0.80 steer→(102.0,22.9)@1.06s [gas_pod (steered)]
+  shot 2: 44.0° draw 1.00 after 2.0s [flammable totem (timed)]
+  shot 3: 45.5° draw 0.90 route 6 legs@2.34s via (72,42) (82,42) (100,50) (110,49) (117,46) (121,47) [objective totem (routed): over the ridge, down through the campfire to light the arrow, into the third totem]
+events:
+  4.5s gas_pod destroyed (shot 1 +0)
+  4.5s EXPLOSION r3.8 at (102,23) shot 1 +0
+  4.9s OBJECTIVE totem destroyed (shot 1 +1)
+  18.6s totem destroyed (shot 2 +0)
+  20.5s OBJECTIVE totem destroyed (shot 2 +1)
+  20.5s totem destroyed (shot 2 +1)
+  33.7s totem destroyed (shot 3 +0)
+  34.0s totem destroyed (shot 3 +1)
+  34.3s OBJECTIVE totem destroyed (shot 3 +2)

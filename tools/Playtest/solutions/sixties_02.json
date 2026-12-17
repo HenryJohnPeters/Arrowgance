@@ -1,50 +1,52 @@
 {
   "mission": "sixties_02",
-  "stars": 2,
-  "arrows": 2,
-  "by": "bot",
-  "note": null,
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "Under the signboard, up through the safe rope, through the window into the man upstairs (the hint).",
   "kit": "base",
   "shots": [
     {
       "wait": 1.5,
-      "angle": 30.5,
-      "draw": 0.9,
+      "angle": 4.0,
+      "draw": 1.0,
       "steerGoal": null,
-      "steerStart": 0,
-      "route": null,
-      "why": "six_enforcer head",
-      "lever": false
-    },
-    {
-      "wait": 1.5,
-      "angle": 50,
-      "draw": 1,
-      "steerGoal": null,
-      "steerStart": 2.3375003,
+      "steerStart": 0.3,
       "route": [
         {
-          "X": 55.330837,
-          "Y": 27.429382
+          "X": 60.0,
+          "Y": 9.8
         },
         {
-          "X": 63.10821,
-          "Y": 24.123135
+          "X": 67.0,
+          "Y": 10.0
         },
         {
-          "X": 72.75,
-          "Y": 27.25
+          "X": 67.8,
+          "Y": 12.2
         },
         {
-          "X": 91.25,
-          "Y": 20.25
+          "X": 69.0,
+          "Y": 15.0
+        },
+        {
+          "X": 70.5,
+          "Y": 16.5
+        },
+        {
+          "X": 72.5,
+          "Y": 16.3
+        },
+        {
+          "X": 78.3,
+          "Y": 14.8
         },
         {
           "X": 87.5,
-          "Y": 13.55
+          "Y": 13.6
         }
       ],
-      "why": "six_goon head (routed)",
+      "why": "hand",
       "lever": false
     }
   ]

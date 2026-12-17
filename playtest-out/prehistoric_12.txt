@@ -1,0 +1,9 @@
+prehistoric_12 "Quarry Rights" [Sabotage] quiver 5 (+2), kit fair: Blackthorne's Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 2
+SOLVED in 3 arrows, 37.5s game time, score 2350, 2 stars (opt1 True, opt2 False)
+  shot 1: 3.5° draw 1.00 steer→(80.0,15.5)@0.53s [objective beam (steered)]
+  shot 2: 3.5° draw 1.00 route 6 legs@1.19s via (57,21) (66,19) (76,17) (80,16) (104,15) (112,12) [objective beam (routed)]
+  shot 3: 3.5° draw 1.00 route 8 legs@1.19s via (57,21) (66,19) (76,17) (80,16) (104,15) (112,12) (140,11) (146,9) [objective beam (routed)]
+events:
+  4.2s OBJECTIVE beam destroyed (shot 1 +0)
+  13.4s OBJECTIVE beam destroyed (shot 2 +0)
+  30.2s OBJECTIVE beam destroyed (shot 3 +0)

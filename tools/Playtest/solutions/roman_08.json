@@ -1,18 +1,32 @@
 {
   "mission": "roman_08",
-  "stars": 2,
-  "arrows": 1,
+  "stars": 3,
+  "arrows": 2,
   "by": "bot",
-  "note": null,
+  "note": "multisol run 4 Chosen because it also wins with both optionals in the Unity runtime.",
+  "kit": "base",
   "shots": [
     {
-      "wait": 12.5,
-      "angle": -10,
+      "wait": 27.52968,
+      "angle": 9.5,
       "draw": 1,
       "steerGoal": null,
       "steerStart": 0,
       "route": null,
-      "why": "flammable chariot (timed)",
+      "why": "rom_auxiliary head",
+      "lever": false
+    },
+    {
+      "wait": 2.1939945,
+      "angle": 20,
+      "draw": 1,
+      "steerGoal": {
+        "X": 68,
+        "Y": 15.9
+      },
+      "steerStart": 0.7058334,
+      "route": null,
+      "why": "rope r15 (steered)",
       "lever": true
     }
   ]

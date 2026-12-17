@@ -1,0 +1,12 @@
+prehistoric_19 "Council of War" [Assassination] quiver 5 (+2), kit fair: Blackthorne's Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 3
+SOLVED in 3 arrows, 31.8s game time, score 3873, 3 stars (opt1 True, opt2 True)
+  shot 1: 9.5° draw 1.00 [pre_brute head]
+  shot 2: 36.5° draw 1.00 steer→(165.2,17.6)@1.58s [pre_shaman head (steered)]
+  shot 3: 39.5° draw 1.00 route 3 legs@3.51s via (109,49) (124,35) (247,29) [precarious boulder_large (routed)]
+events:
+  3.6s Target pre_brute down (Arrow, shot 1 +0)
+  12.2s Target pre_shaman down (Arrow, shot 2 +0)
+  12.5s gas_pod destroyed (shot 2 +1)
+  12.5s EXPLOSION r3.8 at (169,17) shot 2 +1
+  26.3s precarious boulder_large drops
+  27.8s Target pre_spearman down (Crush, shot 3 +2)

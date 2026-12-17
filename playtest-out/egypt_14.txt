@@ -1,0 +1,9 @@
+egypt_14 "Cash Flow" [Ambush] quiver 4
+SOLVED in 3 arrows, 58.1s game time, score 1836, 1 stars (opt1 False, opt2 False)
+  shot 1: -2.5° draw 1.00 after 10.0s [egy_overseer head]
+  shot 2: 63.5° draw 0.65 route 5 legs@3.77s via (56,29) (64,11) (80,9) (94,15) (99,8) [egy_overseer body (routed)]
+  shot 3: 63.5° draw 0.65 route 5 legs@3.77s via (56,29) (64,11) (80,9) (96,16) (145,8) after 10.0s [egy_overseer body (routed)]
+events:
+  11.4s Target egy_scribe down (Arrow, shot 1 +0)
+  27.0s grain_jar destroyed
+  52.6s Target egy_overseer down (Arrow, shot 3 +0)

@@ -1,0 +1,66 @@
+{
+  "mission": "west_20",
+  "stars": 3,
+  "arrows": 4,
+  "by": "hand",
+  "note": "Optional 2 (three headshots): both van guards at the first stop, then Calloway twice in the head at the second.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 39.6,
+      "angle": 12,
+      "draw": 1,
+      "steerGoal": {
+        "X": 53.5,
+        "Y": 12.3
+      },
+      "steerStart": 0.3,
+      "route": null,
+      "why": "the seated gunslinger on the van, head, while the train stands at the water stop",
+      "lever": false,
+      "skip": 0.6
+    },
+    {
+      "wait": 0.1,
+      "angle": 12,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 49.9,
+        "Y": 12.6
+      },
+      "steerStart": 0.5,
+      "route": null,
+      "why": "the outlaw beside him, head, before the train moves off",
+      "lever": false,
+      "skip": 0.6
+    },
+    {
+      "wait": 34.8,
+      "angle": 8,
+      "draw": 1,
+      "steerGoal": {
+        "X": 60.4,
+        "Y": 13.5
+      },
+      "steerStart": 0.3,
+      "route": null,
+      "why": "Calloway, head, at the second stop under the tank: 70 to 33",
+      "lever": false,
+      "skip": 0.6
+    },
+    {
+      "wait": 0.1,
+      "angle": 9,
+      "draw": 0.9,
+      "steerGoal": {
+        "X": 60.4,
+        "Y": 13.5
+      },
+      "steerStart": 0.5,
+      "route": null,
+      "why": "Calloway again, head, as the train pulls out: the kill",
+      "lever": false,
+      "skip": 0.6
+    }
+  ]
+}

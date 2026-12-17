@@ -1,23 +1,51 @@
 {
   "mission": "medieval_06",
-  "stars": 2,
-  "arrows": 1,
+  "stars": 3,
+  "arrows": 2,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
+    {
+      "wait": 1.5,
+      "angle": 50,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.3091667,
+      "route": [
+        {
+          "X": 56.712265,
+          "Y": 30.664976
+        },
+        {
+          "X": 64.75,
+          "Y": 27.461538
+        },
+        {
+          "X": 98.75,
+          "Y": 21.25
+        },
+        {
+          "X": 101.5,
+          "Y": 21.3
+        }
+      ],
+      "why": "relic (routed)",
+      "lever": true
+    },
     {
       "wait": 1.5,
       "angle": 9.5,
       "draw": 0.9,
       "steerGoal": null,
-      "steerStart": 1.0483334,
+      "steerStart": 1.0625001,
       "route": [
         {
-          "X": 43.781914,
-          "Y": 7.847749
+          "X": 44.284176,
+          "Y": 7.707118
         },
         {
-          "X": 49.733925,
+          "X": 50.180355,
           "Y": 6.548214
         },
         {

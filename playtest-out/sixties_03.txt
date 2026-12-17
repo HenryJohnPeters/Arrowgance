@@ -1,0 +1,24 @@
+sixties_03 "Goods Inwards" [Siege] quiver 4
+SOLVED in 2 arrows, 16.3s game time, score 2340, 2 stars (opt1 True, opt2 False)
+  shot 1: 24.5° draw 1.00 [oil_drum]
+  shot 2: 17.0° draw 0.80 route 3 legs@1.40s via (49,7) (99,16) (102,14) [objective crate_large (lit)]
+events:
+  3.6s oil_drum destroyed (shot 1 +0)
+  3.6s EXPLOSION r4.2 at (66,6) shot 1 +0
+  3.6s OBJECTIVE crate_large destroyed (shot 1 +1)
+  3.7s oil_drum destroyed (shot 1 +1)
+  3.7s EXPLOSION r4.2 at (69,6) shot 1 +1
+  3.7s oil_drum destroyed (shot 1 +2)
+  3.7s EXPLOSION r4.2 at (71,6) shot 1 +2
+  3.9s oil_drum destroyed (shot 1 +3)
+  3.9s EXPLOSION r4.2 at (74,6) shot 1 +3
+  3.9s oil_drum destroyed (shot 1 +4)
+  3.9s EXPLOSION r4.2 at (76,6) shot 1 +4
+  4.0s OBJECTIVE crate_large destroyed (shot 1 +6)
+  4.0s oil_drum destroyed (shot 1 +7)
+  4.0s EXPLOSION r4.2 at (80,6) shot 1 +7
+  12.7s oil_drum destroyed (shot 2 +0)
+  12.7s EXPLOSION r4.2 at (100,14) shot 2 +0
+  12.7s OBJECTIVE crate_large destroyed (shot 2 +1)
+  12.8s oil_drum destroyed (shot 2 +1)
+  12.8s EXPLOSION r4.2 at (104,14) shot 2 +1

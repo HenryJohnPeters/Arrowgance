@@ -1,0 +1,89 @@
+{
+  "mission": "sixties_07",
+  "stars": 2,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Cut the hopper rope onto the foreman, slip under the frame and cut the girder's rope so it drops onto the fuel drum by the enforcer, then blow the scaffold drum under the goon.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 45.5,
+      "draw": 1.0,
+      "steerGoal": {
+        "X": 98.0,
+        "Y": 32.0
+      },
+      "steerStart": 1.09,
+      "route": null,
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 2.5,
+      "angle": 15.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 40.0,
+          "Y": 16.5
+        },
+        {
+          "X": 75.0,
+          "Y": 17.3
+        },
+        {
+          "X": 90.0,
+          "Y": 17.3
+        },
+        {
+          "X": 95.5,
+          "Y": 17.3
+        },
+        {
+          "X": 96.0,
+          "Y": 19.0
+        },
+        {
+          "X": 93.0,
+          "Y": 20.3
+        },
+        {
+          "X": 90.0,
+          "Y": 20.3
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 15.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.5,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 14.5
+        },
+        {
+          "X": 44.3,
+          "Y": 14.5
+        },
+        {
+          "X": 64.0,
+          "Y": 7.0
+        },
+        {
+          "X": 66.0,
+          "Y": 6.6
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

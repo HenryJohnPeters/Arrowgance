@@ -1,0 +1,131 @@
+{
+  "mission": "west_10",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Three arrows down the incline at mid-tunnel height: one into each slab's near pit prop (crushing the foreman, then the gunslinger, whose slab also catches Dan) and one level at the outlaw's head.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.6,
+      "route": [
+        {
+          "X": 45.0,
+          "Y": 23.0
+        },
+        {
+          "X": 60.0,
+          "Y": 20.8
+        },
+        {
+          "X": 75.0,
+          "Y": 17.2
+        },
+        {
+          "X": 90.0,
+          "Y": 13.4
+        },
+        {
+          "X": 100.0,
+          "Y": 11.0
+        },
+        {
+          "X": 112.0,
+          "Y": 10.8
+        },
+        {
+          "X": 125.25,
+          "Y": 10.75
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.6,
+      "route": [
+        {
+          "X": 45.0,
+          "Y": 23.0
+        },
+        {
+          "X": 60.0,
+          "Y": 20.8
+        },
+        {
+          "X": 75.0,
+          "Y": 17.2
+        },
+        {
+          "X": 90.0,
+          "Y": 13.4
+        },
+        {
+          "X": 100.0,
+          "Y": 11.0
+        },
+        {
+          "X": 112.0,
+          "Y": 11.0
+        },
+        {
+          "X": 140.0,
+          "Y": 11.0
+        },
+        {
+          "X": 155.25,
+          "Y": 10.75
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.6,
+      "route": [
+        {
+          "X": 45.0,
+          "Y": 23.0
+        },
+        {
+          "X": 60.0,
+          "Y": 20.8
+        },
+        {
+          "X": 75.0,
+          "Y": 17.2
+        },
+        {
+          "X": 90.0,
+          "Y": 13.2
+        },
+        {
+          "X": 97.0,
+          "Y": 10.0
+        },
+        {
+          "X": 104.0,
+          "Y": 9.55
+        },
+        {
+          "X": 112.0,
+          "Y": 9.55
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

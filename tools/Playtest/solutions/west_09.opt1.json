@@ -1,0 +1,80 @@
+{
+  "mission": "west_09",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "One arrow cuts the sign rope onto the doorman, breaks in through the window, cuts the piano rope over the card sharp and finishes at the book-keeper's head; a second flies in through the door at head height for the bouncer.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 6.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 13.5
+        },
+        {
+          "X": 70.5,
+          "Y": 14.2
+        },
+        {
+          "X": 84.0,
+          "Y": 18.5
+        },
+        {
+          "X": 91.0,
+          "Y": 19.0
+        },
+        {
+          "X": 100.0,
+          "Y": 18.2
+        },
+        {
+          "X": 104.0,
+          "Y": 18.2
+        },
+        {
+          "X": 108.3,
+          "Y": 15.4
+        },
+        {
+          "X": 112.0,
+          "Y": 15.55
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 3.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 9.5
+        },
+        {
+          "X": 64.0,
+          "Y": 8.95
+        },
+        {
+          "X": 72.0,
+          "Y": 8.86
+        },
+        {
+          "X": 82.0,
+          "Y": 8.86
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

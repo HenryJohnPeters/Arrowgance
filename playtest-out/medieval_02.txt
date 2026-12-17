@@ -1,0 +1,5 @@
+medieval_02 "Steering Committee" [Assassination] quiver 4
+SOLVED in 1 arrows, 7.8s game time, score 1922, 3 stars (opt1 True, opt2 True)
+  shot 1: 66.5° draw 1.00 [med_noble head]
+events:
+  5.8s Target med_noble down (Arrow, shot 1 +0)

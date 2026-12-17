@@ -1,0 +1,13 @@
+west_17 "Dam and Blast" [Sabotage] quiver 5 (+2), kit fair: Legion Composite; Fletching 5, Focus 4, Draw Weight 5, Quiver 2, Composure 4, Arrowheads 3
+SOLVED in 3 arrows, 29.2s game time, score 4500, 2 stars (opt1 False, opt2 True)
+  shot 1: 39.5° draw 1.00 route 4 legs@3.34s via (105,57) (120,44) (176,43) (176,41) [switch Lever (routed)]
+  shot 2: 39.5° draw 1.00 route 5 legs@3.39s via (106,56) (121,43) (131,43) (166,29) (166,27) [switch Lever (routed)]
+  shot 3: 36.5° draw 1.00 route 4 legs@3.57s via (114,47) (130,31) (172,11) (174,11) [switch Lever (routed)]
+events:
+  7.3s switch Lever s3
+  7.3s Guard west_heavy down (Drown, shot 1 +2)
+  7.3s Guard west_outlaw down (Drown, shot 1 +2)
+  7.3s Guard west_outlaw down (Drown, shot 1 +2)
+  7.3s Guard west_heavy down (Drown, shot 1 +2)
+  17.2s switch Lever s4
+  26.7s switch Lever s5

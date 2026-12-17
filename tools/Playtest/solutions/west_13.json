@@ -1,6 +1,6 @@
 {
   "mission": "west_13",
-  "stars": 2,
+  "stars": 3,
   "arrows": 3,
   "by": "bot",
   "note": null,
@@ -21,36 +21,36 @@
     },
     {
       "wait": 1.5,
-      "angle": 72.5,
-      "draw": 0.9,
+      "angle": 11,
+      "draw": 1,
       "steerGoal": null,
       "steerStart": 0,
       "route": null,
-      "why": "west_gunslinger head",
-      "lever": false
+      "why": "weak support beam",
+      "lever": true
     },
     {
       "wait": 1.5,
       "angle": 45.5,
       "draw": 1,
       "steerGoal": null,
-      "steerStart": 2.89,
+      "steerStart": 2.0700002,
       "route": [
         {
-          "X": 77.65999,
-          "Y": 25.686325
+          "X": 57.99685,
+          "Y": 34.345913
         },
         {
-          "X": 90.611595,
-          "Y": 16.630463
+          "X": 91.61721,
+          "Y": 15.547352
         },
         {
           "X": 160,
-          "Y": 17.75
+          "Y": 15.75
         }
       ],
-      "why": "west_heavy head (routed)",
-      "lever": false
+      "why": "flammable  (routed)",
+      "lever": true
     }
   ]
 }

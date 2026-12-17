@@ -1,0 +1,12 @@
+sixties_09 "Mirror, Signal, Manoeuvre" [Ambush] quiver 5
+SOLVED in 1 arrows, 19.1s game time, score 4300, 3 stars (opt1 True, opt2 True)
+  shot 1: 45.5° draw 0.90 route 5 legs@2.90s via (74,31) (85,22) (123,22) (135,18) (140,19) after 5.0s [rope r7 (routed)]
+events:
+  10.7s rope r7 cut (shot 1)
+  12.2s car destroyed (shot 1 +2)
+  12.2s EXPLOSION r4.2 at (143,6) shot 1 +2
+  12.2s Target six_enforcer down (Blast, shot 1 +3)
+  15.6s car destroyed (shot 1 +5)
+  15.6s EXPLOSION r4.2 at (138,6) shot 1 +5
+  15.6s Target six_driver down (Blast, shot 1 +6)
+  15.6s Target six_goon down (Blast, shot 1 +6)

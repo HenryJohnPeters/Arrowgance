@@ -1,0 +1,9 @@
+future_16 "Scattered Showers" [Sabotage] quiver 5
+SOLVED in 3 arrows, 32.0s game time, score 1800, 3 stars (opt1 True, opt2 True)
+  shot 1: 35.0° draw 0.90 steer→(225.6,30.6)@1.97s [switch Button (steered)]
+  shot 2: 9.5° draw 0.80 route 4 legs@1.52s via (55,14) (222,55) (225,55) (226,55) [switch Button (routed)]
+  shot 3: 19.1° draw 1.00 route 4 legs@0.05s via (8,21) (212,76) (224,80) (226,79) [switch Button (routed)]
+events:
+  7.2s switch Button s1
+  18.0s switch Button s3
+  29.4s switch Button s5

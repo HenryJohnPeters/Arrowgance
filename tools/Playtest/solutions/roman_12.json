@@ -3,9 +3,19 @@
   "stars": 3,
   "arrows": 3,
   "by": "bot",
-  "note": null,
+  "note": "multisol run 0 Chosen because it also wins with both optionals in the Unity runtime.",
   "kit": "base",
   "shots": [
+    {
+      "wait": 1.5,
+      "angle": 57.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "long shot",
+      "lever": false
+    },
     {
       "wait": 1.5,
       "angle": 8,
@@ -25,16 +35,6 @@
       "route": null,
       "why": "objective Wood",
       "lever": false
-    },
-    {
-      "wait": 8,
-      "angle": 59,
-      "draw": 1,
-      "steerGoal": null,
-      "steerStart": 0,
-      "route": null,
-      "why": "oil_amphora (timed)",
-      "lever": true
     }
   ]
 }

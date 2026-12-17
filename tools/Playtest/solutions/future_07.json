@@ -1,12 +1,40 @@
 {
   "mission": "future_07",
-  "stars": 2,
-  "arrows": 2,
+  "stars": 3,
+  "arrows": 3,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
-      "wait": 17,
+      "wait": 5,
+      "angle": 47,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 2.4933333,
+      "route": [
+        {
+          "X": 60.77536,
+          "Y": 44.157707
+        },
+        {
+          "X": 69.7625,
+          "Y": 38.876564
+        },
+        {
+          "X": 71.75,
+          "Y": 39.25
+        },
+        {
+          "X": 108,
+          "Y": 40.5
+        }
+      ],
+      "why": "rope r16 (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
       "angle": 48.5,
       "draw": 1,
       "steerGoal": {

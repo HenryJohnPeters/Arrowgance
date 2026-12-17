@@ -1,0 +1,6 @@
+prehistoric_11 "Bone Idle" [Assassination] quiver 4
+SOLVED in 1 arrows, 9.6s game time, score 2090, 2 stars (opt1 True, opt2 False)
+  shot 1: 20.0° draw 1.00 steer→(103.7,18.3)@2.22s [rope r7 (steered)]
+events:
+  4.8s rope r7 cut (shot 1)
+  5.7s Target pre_brute down (Crush, shot 1 +5)

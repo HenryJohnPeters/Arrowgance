@@ -1,0 +1,49 @@
+{
+  "mission": "sixties_17",
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "Wait for the three walkers to reach the lifting bridge, then fly flat under the car, through the hut window and into the bridge lever; all three drop into the lock.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 31.0,
+      "angle": 2.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 40.0,
+          "Y": 17.5
+        },
+        {
+          "X": 82.0,
+          "Y": 14.2
+        },
+        {
+          "X": 98.0,
+          "Y": 14.4
+        },
+        {
+          "X": 120.0,
+          "Y": 14.8
+        },
+        {
+          "X": 128.3,
+          "Y": 14.8
+        },
+        {
+          "X": 130.0,
+          "Y": 13.6
+        },
+        {
+          "X": 131.5,
+          "Y": 12.3
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

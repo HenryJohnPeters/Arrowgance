@@ -1,0 +1,8 @@
+future_01 "Penalty Fare" [Assassination] quiver 4
+SOLVED in 1 arrows, 9.5s game time, score 2220, 3 stars (opt1 True, opt2 True)
+  shot 1: 24.5° draw 1.00 route 4 legs@1.57s via (54,12) (62,10) (78,11) (78,9) after 3.5s [power_cell (routed) (timed)]
+events:
+  6.0s Target fut_worker down (Shock, shot 1 +2)
+  6.0s Target fut_worker down (Shock, shot 1 +2)
+  6.0s power_cell destroyed (shot 1 +2)
+  6.0s EXPLOSION r4.5 at (78,9) shot 1 +2

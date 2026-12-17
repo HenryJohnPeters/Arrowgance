@@ -1,0 +1,7 @@
+medieval_03 "The Chandelier Clause" [Assassination] quiver 4
+SOLVED in 1 arrows, 6.6s game time, score 2435, 3 stars (opt1 True, opt2 True)
+  shot 1: 38.0° draw 1.00 [rope r2 (over target)]
+events:
+  3.6s rope r2 cut (shot 1)
+  4.3s Guard med_guard down (Arrow, shot 1 +0)
+  4.6s Target med_knight down (Crush, shot 1 +2)

@@ -1,0 +1,12 @@
+roman_11 "House Rules" [Assassination] quiver 5
+SOLVED in 3 arrows, 19.6s game time, score 2270, 3 stars (opt1 True, opt2 True)
+  shot 1: 8.0° draw 1.00 [rom_senator head]
+  shot 2: 21.5° draw 1.00 [rope r13 (over target)]
+  shot 3: 30.5° draw 0.50 steer→(71.2,7.6)@2.47s [rom_senator head (steered)]
+events:
+  2.4s Target rom_senator down (Arrow, shot 1 +0)
+  8.2s rope r13 cut (shot 2)
+  8.8s Target rom_gladiator down (Crush, shot 2 +2)
+  16.7s Target rom_senator down (Arrow, shot 3 +0)
+  17.4s amphora destroyed (shot 3 +1)
+  17.6s amphora destroyed (shot 3 +2)

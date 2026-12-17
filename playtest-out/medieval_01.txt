@@ -1,0 +1,7 @@
+medieval_01 "A Modest Proposal" [Assassination] quiver 4
+SOLVED in 2 arrows, 12.5s game time, score 1646, 3 stars (opt1 True, opt2 True)
+  shot 1: 12.5° draw 1.00 [med_guard head]
+  shot 2: 65.0° draw 1.00 [med_guard head]
+events:
+  2.4s Target med_guard down (Arrow, shot 1 +0)
+  10.5s Target med_guard down (Arrow, shot 2 +0)

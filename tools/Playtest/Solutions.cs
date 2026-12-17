@@ -21,6 +21,9 @@ namespace ArrowDynamics.Playtest
     /// tools/Playtest/solutions/&lt;mission&gt;.json: one known way to win every mission. `play --record`
     /// saves the bot's wins (keeping whichever has more stars, then fewer arrows); `verify` replays
     /// them all, so a level change that breaks the way through fails the build.
+    /// &lt;mission&gt;.opt1.json and .opt2.json: a win that meets that optional, where the main one does
+    /// not. Optionals add up across runs (Profile.CompleteMission), so between them every star is shown
+    /// to be there for the taking.
     /// </summary>
     public static class Solutions
     {
@@ -37,13 +40,37 @@ namespace ArrowDynamics.Playtest
         }
 
         public static Solution Load(string id) => LoadFile(Path.Combine(Dir, id + ".json"));
+        private static string OptFile(string id, int k) => Path.Combine(Dir, $"{id}.opt{k}.json");
 
         public static Solution LoadFile(string f) => File.Exists(f) ? System.Text.Json.JsonSerializer.Deserialize<Solution>(File.ReadAllText(f), Json) : null;
 
-        public static void Save(Solution s)
+        public static void Save(Solution s, string file = null)
         {
             Directory.CreateDirectory(Dir);
-            File.WriteAllText(Path.Combine(Dir, s.mission + ".json"), System.Text.Json.JsonSerializer.Serialize(s, Json) + "\n");
+            File.WriteAllText(file ?? Path.Combine(Dir, s.mission + ".json"), System.Text.Json.JsonSerializer.Serialize(s, Json) + "\n");
+        }
+
+        /// <summary>
+        /// A win that meets an optional the recorded win misses is kept beside it, as &lt;mission&gt;.optN.json
+        /// (fewer arrows replace more). Returns which optionals it was kept for.
+        /// </summary>
+        public static string OfferOptional(MissionResult r, EraDef era)
+        {
+            if (!r.solved || r.solution == null || r.solution.Count == 0) return "";
+            var kit = Play.Kit;
+            var main = Load(r.def.id) != null ? Verify(r.def, era, null, false) : null;
+            Play.Kit = kit;
+            string kept = "";
+            for (int k = 1; k <= 2; k++)
+            {
+                bool met = k == 1 ? r.opt1 : r.opt2;
+                if (!met || (main != null && main.solved && (k == 1 ? main.opt1 : main.opt2))) continue;
+                var old = LoadFile(OptFile(r.def.id, k));
+                if (old != null && old.arrows <= r.shots) continue;
+                Save(new Solution { mission = r.def.id, stars = r.stars, arrows = r.shots, shots = r.solution, by = "bot", kit = Play.Kit.name, note = $"meets optional {k}" + (Play.Kit.name == "base" ? "" : "; " + Play.Kit.summary) }, OptFile(r.def.id, k));
+                kept += k;
+            }
+            return kept;
         }
 
         /// <summary>Keeps the better of the recorded win and this one. Hand-found wins are only replaced by better ones.</summary>
@@ -68,7 +95,7 @@ namespace ArrowDynamics.Playtest
             return s.Complete && !s.failed;
         }
 
-        private static ShotPlan Copy(ShotPlan p) => new ShotPlan { wait = p.wait, angle = p.angle, draw = p.draw, steerGoal = p.steerGoal, steerStart = p.steerStart, route = p.route != null ? new List<System.Numerics.Vector2>(p.route) : null, why = p.why, lever = p.lever };
+        private static ShotPlan Copy(ShotPlan p) => p.Clone();
 
         /// <summary>
         /// How forgiving is each shot? Each one in turn is loosed a little off (aim, draw, timing,
@@ -100,8 +127,11 @@ namespace ArrowDynamics.Playtest
             return lines;
         }
 
-        /// <summary>Replays the recorded win from a fresh level.</summary>
-        public static MissionResult Verify(MissionDef def, EraDef era, string file = null)
+        /// <summary>
+        /// Replays the recorded win from a fresh level, then (with optionals) each optional's own run:
+        /// the stars are those the player can collect between them.
+        /// </summary>
+        public static MissionResult Verify(MissionDef def, EraDef era, string file = null, bool optionals = true)
         {
             var sol = file != null ? LoadFile(file) : Load(def.id);
             Play.Kit = Kit.For(sol?.kit ?? "base", def);
@@ -120,6 +150,18 @@ namespace ArrowDynamics.Playtest
             if (!res.solved && res.failReason == "out of arrows") res.failReason = "the recorded shots no longer win";
             if (res.solved && res.stars < sol.stars) res.plans.Add($"(recorded with {sol.stars}★, now {res.stars}★)");
             res.log.AddRange(s.log);
+            if (file != null || !optionals) return res;
+            for (int k = 1; k <= 2 && k <= def.optionals.Count; k++)
+            {
+                if (!File.Exists(OptFile(def.id, k))) continue;
+                var o = Verify(def, era, OptFile(def.id, k), false);
+                bool met = o.solved && (k == 1 ? o.opt1 : o.opt2);
+                if (!met) res.optIssues.Add($"optional {k} ({Objectives.Describe(def.optionals[k - 1])}): its recorded run {(o.solved ? "wins without it" : "no longer wins")}");
+                else res.plans.Add($"optional {k} ({Objectives.Describe(def.optionals[k - 1])}) in its own run: {o.shots} arrows; " + string.Join("; ", o.plans));
+                if (k == 1) res.opt1 |= met; else res.opt2 |= met;
+            }
+            Play.Kit = Kit.For(sol.kit ?? "base", def);
+            if (res.solved) res.stars = 1 + (res.opt1 ? 1 : 0) + (res.opt2 ? 1 : 0);
             return res;
         }
     }

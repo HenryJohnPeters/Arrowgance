@@ -1,0 +1,17 @@
+west_16 "Tied Up at Present" [Rescue] quiver 5 (+2), kit fair: Legion Composite; Fletching 5, Focus 4, Draw Weight 5, Quiver 2, Composure 4, Arrowheads 3
+SOLVED in 3 arrows, 49.2s game time, score 5658, 2 stars (opt1 True, opt2 False)
+  shot 1: 18.5° draw 0.90 [west_gunslinger head]
+  shot 2: 8.0° draw 0.80 after 17.0s [west_outlaw head]
+  shot 3: 33.5° draw 1.00 after 11.0s [rope r11 (over target) (timed)]
+events:
+  3.7s Target west_gunslinger down (Arrow, shot 1 +0)
+  5.0s mine_support destroyed (shot 1 +1)
+  27.4s Target west_outlaw down (Arrow, shot 2 +0)
+  27.5s crate destroyed (shot 2 +1)
+  44.4s rope r11 cut (shot 3)
+  45.2s Target west_heavy down (Crush, shot 3 +2)
+  45.3s Target west_bomber down (Crush, shot 3 +4)
+  45.3s captive west_miner freed
+  45.3s captive west_miner freed
+  45.3s captive west_miner freed
+  45.6s EXPLOSION r3.5 at (118,7) shot 3 +4

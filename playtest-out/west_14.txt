@@ -1,0 +1,15 @@
+west_14 "Claim Jumper" [Hunt] quiver 5
+SOLVED in 3 arrows, 35.1s game time, score 2950, 3 stars (opt1 True, opt2 True)
+  shot 1: 21.5° draw 0.90 route 3 legs@1.45s via (51,45) (59,43) (106,45) [rope r17 (routed)]
+  shot 2: 21.5° draw 0.80 route 4 legs@1.56s via (54,44) (61,41) (102,41) (140,24) [rope r12 (routed)]
+  shot 3: 21.5° draw 1.00 route 4 legs@1.12s via (42,47) (63,41) (133,41) (165,27) after 5.0s [weak support mine_support (routed)]
+events:
+  4.5s rope r17 cut (shot 1)
+  5.4s oil_lamp destroyed (shot 1 +1)
+  17.5s rope r12 cut (shot 2)
+  18.2s Wood destroyed (shot 2 +1)
+  18.6s Target west_bear down (Drown, shot 2 +1)
+  18.7s Wood destroyed (shot 2 +1)
+  18.8s Wood destroyed (shot 2 +2)
+  32.4s mine_support destroyed (shot 3 +0)
+  33.1s Target west_bear down (Crush, shot 3 +2)

@@ -1,0 +1,10 @@
+medieval_04 "Liquid Assets" [Sabotage] quiver 4
+SOLVED in 1 arrows, 7.5s game time, score 2200, 3 stars (opt1 True, opt2 True)
+  shot 1: 26.0° draw 0.65 route 3 legs@1.82s via (57,10) (75,11) (75,9) [powder_keg (lit)]
+events:
+  4.0s powder_keg destroyed (shot 1 +0)
+  4.0s EXPLOSION r4.5 at (75,9) shot 1 +0
+  4.0s OBJECTIVE barrel destroyed (shot 1 +1)
+  4.0s OBJECTIVE barrel destroyed (shot 1 +2)
+  4.0s OBJECTIVE barrel destroyed (shot 1 +2)
+  4.1s crate destroyed (shot 1 +2)

@@ -1,0 +1,9 @@
+medieval_15 "Ringing Endorsement" [Assassination] quiver 5
+SOLVED in 2 arrows, 20.2s game time, score 2721, 3 stars (opt1 True, opt2 True)
+  shot 1: 27.0° draw 1.00 route 8 legs@0.10s via (36,22) (58,26) (80,22) (84,21) (100,20) (112,18) (146,25) (156,21) [focus at (36,22), rose window, nave boost, over the crates onto the steward]
+  shot 2: 32.0° draw 1.00 route 6 legs@0.20s via (36,22) (56,30) (92,40) (110,45) (120,46) (125,46) [boost at (56,30), up along the roof, in at the louvre, cut the bell rope]
+events:
+  4.2s glass_pane destroyed (shot 1 +0)
+  7.3s Target med_noble down (Arrow, shot 1 +0)
+  16.0s rope r4 cut (shot 2)
+  18.2s Target med_knight down (Crush, shot 2 +2)

@@ -23,7 +23,18 @@ namespace ArrowDynamics.Playtest
 
         public void Wake(SimPiece p)
         {
-            if (p.Dynamic) p.body.IsAwake = true;
+            if (!p.Dynamic) return;
+            p.body.IsAwake = true;
+            // And whatever rests on it. Box2D wakes a sleeper when a contact it rests on stops touching.
+            // In the game the props have touched since the level loaded (LevelBuild steps, then sleeps
+            // them), but here they are made asleep and their contacts never register as touching: a
+            // released trapdoor would swing away and leave its load hanging in the air.
+            foreach (var c in world.ContactManager.ContactList)
+            {
+                Body a = c.FixtureA.Body, b = c.FixtureB.Body;
+                if (a == p.body && b.BodyType == BodyType.DynamicBody) b.IsAwake = true;
+                else if (b == p.body && a.BodyType == BodyType.DynamicBody) a.IsAwake = true;
+            }
         }
 
         private static float Resistance(Mat m, DamageKind k) => m switch

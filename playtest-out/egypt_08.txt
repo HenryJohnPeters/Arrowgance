@@ -1,0 +1,18 @@
+egypt_08 "Sealed Bid" [Rescue] quiver 4
+SOLVED in 3 arrows, 23.7s game time, score 1740, 2 stars (opt1 False, opt2 True)
+  shot 1: 11.0° draw 1.00 [rope r5]
+  shot 2: 45.5° draw 1.00 steer→(96.0,6.5)@2.02s [oil_jar (steered)]
+  shot 3: 20.0° draw 1.00 [no viable shot found]
+events:
+  2.2s rope r5 cut (shot 1)
+  2.9s switch PressurePlate s6
+  2.9s captive egy_labourer freed
+  3.0s sand_hopper destroyed (shot 1 +1)
+  11.3s oil_jar destroyed (shot 2 +0)
+  11.3s EXPLOSION r2.8 at (96,6) shot 2 +0
+  11.3s oil_jar destroyed (shot 2 +1)
+  11.3s EXPLOSION r2.8 at (97,6) shot 2 +1
+  11.3s fire_bowl destroyed (shot 2 +2)
+  20.5s precarious sphinx_head drops
+  21.2s switch PressurePlate s11
+  21.2s captive egy_labourer freed

@@ -1,0 +1,10 @@
+prehistoric_10 "Stake Holders" [Siege] quiver 5
+SOLVED in 5 arrows, 46.8s game time, score 250, 2 stars (opt1 False, opt2 True)
+  shot 1: 5.0° draw 0.80 steer→(92.5,10.3)@1.61s [objective Wood (lit)]
+  shot 2: 39.5° draw 1.00 route 5 legs@2.69s via (72,30) (83,22) (106,22) (123,13) (136,10) [objective Cloth (routed)]
+  shot 3: 39.5° draw 1.00 route 5 legs@2.69s via (72,30) (83,22) (106,22) (123,13) (136,10) [objective Cloth (routed)]
+  shot 4: 39.5° draw 1.00 route 5 legs@2.69s via (72,30) (83,22) (106,22) (123,13) (136,10) [objective Cloth (routed)]
+  shot 5: 39.5° draw 1.00 route 5 legs@2.69s via (72,30) (83,22) (106,22) (123,13) (136,10) [objective Cloth (routed)]
+events:
+  13.5s OBJECTIVE Wood destroyed
+  44.8s OBJECTIVE Cloth destroyed (shot 5 +0)

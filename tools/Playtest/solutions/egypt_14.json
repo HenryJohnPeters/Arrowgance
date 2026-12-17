@@ -1,82 +1,32 @@
 {
   "mission": "egypt_14",
-  "stars": 1,
-  "arrows": 3,
-  "by": "bot",
-  "note": null,
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Skim the ledge into the statue as the barge comes under it (it takes the overseer and his guard), press Next arrow, then a low shot for the scribe.",
   "kit": "base",
   "shots": [
     {
-      "wait": 10,
-      "angle": -2.5,
-      "draw": 1,
       "steerGoal": null,
       "steerStart": 0,
       "route": null,
-      "why": "egy_overseer head",
-      "lever": false
+      "lever": true,
+      "wait": 7.0,
+      "angle": 5.5,
+      "draw": 1.0,
+      "why": "the ledge statue, onto the overseer and the guard",
+      "skip": 0.6
     },
     {
-      "wait": 1.5,
-      "angle": 63.5,
-      "draw": 0.65,
       "steerGoal": null,
-      "steerStart": 3.7683334,
-      "route": [
-        {
-          "X": 56.052334,
-          "Y": 28.986917
-        },
-        {
-          "X": 64,
-          "Y": 11.25
-        },
-        {
-          "X": 80.25,
-          "Y": 9.25
-        },
-        {
-          "X": 93.75,
-          "Y": 15.25
-        },
-        {
-          "X": 98.958755,
-          "Y": 7.6715
-        }
-      ],
-      "why": "egy_overseer body (routed)",
-      "lever": false
-    },
-    {
-      "wait": 10,
-      "angle": 63.5,
-      "draw": 0.65,
-      "steerGoal": null,
-      "steerStart": 3.7683334,
-      "route": [
-        {
-          "X": 56.052334,
-          "Y": 28.986917
-        },
-        {
-          "X": 64,
-          "Y": 11.25
-        },
-        {
-          "X": 80.25,
-          "Y": 9.25
-        },
-        {
-          "X": 96.25,
-          "Y": 15.75
-        },
-        {
-          "X": 144.59045,
-          "Y": 7.6715
-        }
-      ],
-      "why": "egy_overseer body (routed)",
-      "lever": false
+      "steerStart": 0,
+      "route": null,
+      "lever": false,
+      "wait": 2.5,
+      "angle": 1.25,
+      "draw": 0.8,
+      "why": "egy_scribe",
+      "skip": 0
     }
   ]
 }

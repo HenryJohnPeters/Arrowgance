@@ -7,7 +7,7 @@
   "kit": "base",
   "shots": [
     {
-      "wait": 23,
+      "wait": 26,
       "angle": 18.5,
       "draw": 0.8,
       "steerGoal": null,
@@ -26,16 +26,13 @@
           "Y": 7.25
         },
         {
-          "X": 250.75,
-          "Y": 9.75
-        },
-        {
-          "X": 250.62987,
-          "Y": 7.146251
+          "X": 142,
+          "Y": 16
         }
       ],
-      "why": "powder_keg (routed) (timed)",
-      "lever": true
+      "why": "rope r12 (routed)",
+      "lever": true,
+      "skip": 0
     }
   ]
 }

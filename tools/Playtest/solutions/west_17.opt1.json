@@ -1,0 +1,153 @@
+{
+  "mission": "west_17",
+  "stars": 2,
+  "arrows": 5,
+  "by": "bot",
+  "note": "meets optional 1",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 41,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.7483337,
+      "route": [
+        {
+          "X": 71.73548,
+          "Y": 53.115067
+        },
+        {
+          "X": 82.41586,
+          "Y": 44.391617
+        },
+        {
+          "X": 175.75,
+          "Y": 43.25
+        },
+        {
+          "X": 176,
+          "Y": 40.6
+        }
+      ],
+      "why": "switch Lever (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 41,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 2.7625003,
+      "route": [
+        {
+          "X": 71.748634,
+          "Y": 52.54991
+        },
+        {
+          "X": 82.51393,
+          "Y": 43.75328
+        },
+        {
+          "X": 130.75,
+          "Y": 42.75
+        },
+        {
+          "X": 165.75,
+          "Y": 29.25
+        },
+        {
+          "X": 166,
+          "Y": 26.6
+        }
+      ],
+      "why": "switch Lever (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 41,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 2.7766669,
+      "route": [
+        {
+          "X": 72.0931,
+          "Y": 52.28549
+        },
+        {
+          "X": 82.520004,
+          "Y": 43.7275
+        },
+        {
+          "X": 128.75,
+          "Y": 42.75
+        },
+        {
+          "X": 161.75,
+          "Y": 30.75
+        },
+        {
+          "X": 162,
+          "Y": 27.581001
+        }
+      ],
+      "why": "west_gunslinger head (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 41,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 2.7766669,
+      "route": [
+        {
+          "X": 72.0931,
+          "Y": 52.28549
+        },
+        {
+          "X": 82.50096,
+          "Y": 43.648212
+        },
+        {
+          "X": 176.94678,
+          "Y": 41.55
+        }
+      ],
+      "why": "west_bomber head (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 42.5,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 2.8475,
+      "route": [
+        {
+          "X": 72.03157,
+          "Y": 52.891777
+        },
+        {
+          "X": 82.61737,
+          "Y": 43.703156
+        },
+        {
+          "X": 103.75,
+          "Y": 43.25
+        },
+        {
+          "X": 171.75,
+          "Y": 11.25
+        },
+        {
+          "X": 174,
+          "Y": 11.200001
+        }
+      ],
+      "why": "switch Lever (routed)",
+      "lever": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+future_09 "Server Not Found" [Sabotage] quiver 4
+SOLVED in 2 arrows, 15.7s game time, score 2820, 2 stars (opt1 True, opt2 False)
+  shot 1: 5.0° draw 1.00 route 4 legs@0.20s via (60,9) (80,10) (86,11) (90,5) after 2.4s [through the laser corridor with the gap, dive onto the power cell at 87.5: Hall A goes]
+  shot 2: 50.0° draw 0.35 [lob into the service portal at (40,20); it exits in Hall B onto a power cell]
+events:
+  5.3s power_cell destroyed (shot 1 +2)
+  5.3s EXPLOSION r4.5 at (88,7) shot 1 +2
+  5.3s OBJECTIVE server_rack destroyed (shot 1 +3)
+  5.3s OBJECTIVE server_rack destroyed (shot 1 +4)
+  5.3s power_cell destroyed (shot 1 +5)
+  5.3s EXPLOSION r4.5 at (91,7) shot 1 +5
+  5.3s OBJECTIVE server_rack destroyed (shot 1 +6)
+  12.1s power_cell destroyed (shot 2 +2)
+  12.1s EXPLOSION r4.5 at (148,7) shot 2 +2
+  12.1s OBJECTIVE server_rack destroyed (shot 2 +3)
+  12.1s OBJECTIVE server_rack destroyed (shot 2 +4)
+  12.1s power_cell destroyed (shot 2 +4)
+  12.1s EXPLOSION r4.5 at (151,7) shot 2 +4
+  12.1s OBJECTIVE server_rack destroyed (shot 2 +5)

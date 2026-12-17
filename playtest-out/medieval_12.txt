@@ -1,0 +1,15 @@
+medieval_12 "Siege Mentality" [Siege] quiver 5
+SOLVED in 3 arrows, 33.9s game time, score 1940, 3 stars (opt1 True, opt2 True)
+  shot 1: 42.0° draw 1.00 route 4 legs@1.30s via (48,29) (65,44) (108,36) (116,27) [boost at (46,28), climb above the wind, drop onto the keep keg]
+  shot 2: 48.0° draw 1.00 steer→(82.6,25.4)@1.00s [home onto the gatehouse keg]
+  shot 3: 18.0° draw 1.00 route 9 legs@0.22s via (20,13) (40,18) (60,25) (80,25) (88,22) (94,18) (92,15) (86,9) (82,8) [lit at the camp torch, over the gatehouse, focus pickup in the bailey, back into the gate]
+events:
+  5.9s powder_keg destroyed (shot 1 +0)
+  5.9s EXPLOSION r4.5 at (116,27) shot 1 +0
+  5.9s OBJECTIVE Wood destroyed (shot 1 +1)
+  14.6s powder_keg destroyed (shot 2 +0)
+  14.6s EXPLOSION r4.5 at (83,25) shot 2 +0
+  14.6s OBJECTIVE Wood destroyed (shot 2 +1)
+  25.1s cauldron destroyed (shot 3 +1)
+  25.1s EXPLOSION r3.2 at (78,7) shot 3 +1
+  31.9s OBJECTIVE gate destroyed (shot 3 +2)

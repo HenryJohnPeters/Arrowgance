@@ -1,0 +1,11 @@
+sixties_01 "Door Policy" [Assassination] quiver 4
+SOLVED in 2 arrows, 12.6s game time, score 2040, 3 stars (opt1 True, opt2 True)
+  shot 1: 14.0° draw 1.00 [six_goon head]
+  shot 2: 23.0° draw 0.90 route 4 legs@1.47s via (52,11) (59,9) (63,12) (64,12) [rope r2 (over target) (routed)]
+events:
+  2.6s Target six_goon down (Arrow, shot 1 +0)
+  8.4s rope r2 cut (shot 2)
+  9.0s neon_sign destroyed (shot 2 +1)
+  9.0s Target six_enforcer down (Shock, shot 2 +2)
+  9.1s oil_drum destroyed (shot 2 +2)
+  9.1s EXPLOSION r4.2 at (66,6) shot 2 +2

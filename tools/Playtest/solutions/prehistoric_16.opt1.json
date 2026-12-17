@@ -1,0 +1,73 @@
+{
+  "mission": "prehistoric_16",
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "The known route over the mountain through both Boosts, down the fumarole and along the tunnel, then a climb across the chamber into the stalactite over the Firekeeper: it drops on him (2-link chain), and the flight passes 120 m.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 17.605957,
+      "draw": 0.9002943,
+      "steerGoal": null,
+      "steerStart": 0.31964508,
+      "route": [
+        {
+          "X": 26.857447,
+          "Y": 66.889595
+        },
+        {
+          "X": 48.0,
+          "Y": 68.0
+        },
+        {
+          "X": 78.0,
+          "Y": 68.0
+        },
+        {
+          "X": 90.0,
+          "Y": 68.0
+        },
+        {
+          "X": 101.149025,
+          "Y": 61.589016
+        },
+        {
+          "X": 99.16003,
+          "Y": 33.288868
+        },
+        {
+          "X": 100.140564,
+          "Y": 17.057386
+        },
+        {
+          "X": 99.658875,
+          "Y": 11.637451
+        },
+        {
+          "X": 120.57204,
+          "Y": 14.923024
+        },
+        {
+          "X": 140.0,
+          "Y": 20.0
+        },
+        {
+          "X": 154.0,
+          "Y": 24.0
+        },
+        {
+          "X": 160.0,
+          "Y": 30.0
+        },
+        {
+          "X": 162.5,
+          "Y": 34.5
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

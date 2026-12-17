@@ -1,0 +1,49 @@
+{
+  "mission": "sixties_05",
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "One arrow over the busy civilian, under the arch, flattened out to part the plank's bridle (both couriers fall onto the live rail), then on across the platform into the traction lever, which electrifies the puddle under the look-out.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 10.5,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.55,
+      "route": [
+        {
+          "X": 27.0,
+          "Y": 11.2
+        },
+        {
+          "X": 41.0,
+          "Y": 10.9
+        },
+        {
+          "X": 55.0,
+          "Y": 11.5
+        },
+        {
+          "X": 63.3,
+          "Y": 14.0
+        },
+        {
+          "X": 75.0,
+          "Y": 13.5
+        },
+        {
+          "X": 90.0,
+          "Y": 13.0
+        },
+        {
+          "X": 97.5,
+          "Y": 12.6
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

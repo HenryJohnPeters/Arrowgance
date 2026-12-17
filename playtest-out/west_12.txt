@@ -1,0 +1,8 @@
+west_12 "Cross Purposes" [Assassination] quiver 4
+SOLVED in 3 arrows, 69.5s game time, score 1687, 2 stars (opt1 True, opt2 False)
+  shot 1: 45.5° draw 1.00 route 4 legs@2.98s via (71,26) (80,16) (82,16) (102,7) after 5.0s [tnt_barrel (routed) (timed)]
+  shot 2: 38.0° draw 1.00 steer→(90.9,6.9)@2.05s after 14.0s [tnt_barrel (steered) (timed)]
+  shot 3: 33.5° draw 1.00 steer→(93.1,6.9)@2.03s after 5.0s [tnt_barrel (steered) (timed)]
+events:
+  9.4s Target west_gunslinger down (Arrow, shot 1 +0)
+  55.5s Target west_heavy down (Arrow, shot 3 +0)

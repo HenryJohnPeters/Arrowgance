@@ -1,0 +1,7 @@
+roman_19 "Closing Remarks" [Assassination] quiver 5 (+3), kit fair: Mammoth-Rib Recurve; Fletching 4, Focus 4, Draw Weight 4, Quiver 2, Composure 4, Arrowheads 3
+SOLVED in 2 arrows, 17.4s game time, score 4593, 2 stars (opt1 True, opt2 False)
+  shot 1: 32.0° draw 1.00 [rom_senator head]
+  shot 2: 39.5° draw 1.00 route 5 legs@2.32s via (76,47) (114,22) (137,21) (151,14) (171,11) [rom_senator head (routed)]
+events:
+  5.1s Target rom_senator down (Arrow, shot 1 +0)
+  14.3s Target rom_senator down (Arrow, shot 2 +0)

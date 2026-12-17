@@ -1,0 +1,9 @@
+prehistoric_01 "Overhead Costs" [Assassination] quiver 4
+SOLVED in 3 arrows, 22.6s game time, score 2338, 2 stars (opt1 False, opt2 True)
+  shot 1: 35.0° draw 0.65 [pre_caveman head]
+  shot 2: 35.0° draw 0.90 steer→(87.2,9.6)@0.96s [pre_spearman head (steered)]
+  shot 3: 32.0° draw 1.00 after 5.0s [pre_brute body]
+events:
+  3.9s Target pre_caveman down (Arrow, shot 1 +0)
+  10.8s Target pre_spearman down (Arrow, shot 2 +0)
+  20.6s Target pre_brute down (Arrow, shot 3 +0)

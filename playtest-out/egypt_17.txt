@@ -1,0 +1,7 @@
+egypt_17 "Lap of Honour" [Assassination] quiver 4
+SOLVED in 1 arrows, 35.4s game time, score 1750, 3 stars (opt1 True, opt2 True)
+  shot 1: 18.5° draw 1.00 steer→(56.0,16.3)@0.54s after 27.5s [rope r4 (steered) (timed)]
+events:
+  29.0s rope r4 cut (shot 1)
+  29.8s sand_hopper destroyed (shot 1 +1)
+  29.8s Target egy_bodyguard down (Crush, shot 1 +2)

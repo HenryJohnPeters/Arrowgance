@@ -1,40 +1,142 @@
 {
   "mission": "west_16",
-  "stars": 2,
-  "arrows": 3,
-  "by": "bot",
-  "note": "Legion Composite; Fletching 5, Focus 4, Draw Weight 5, Quiver 2, Composure 4, Arrowheads 3",
-  "kit": "fair",
+  "stars": 3,
+  "arrows": 4,
+  "by": "hand",
+  "note": "Cut the signal weight onto the stove-plated man first while Dan is up by the hut, then head-height arrows for the trolley outlaw and (over the shutter) the hut gunslinger, and finally a level head-height arrow for Dan as he walks back towards the hut; all done by about 28 s, inside the 38 s limit.",
+  "kit": "base",
   "shots": [
     {
-      "wait": 1.5,
-      "angle": 18.5,
-      "draw": 0.9,
+      "wait": 0.5,
+      "angle": 12.0,
+      "draw": 1.0,
       "steerGoal": null,
-      "steerStart": 0,
-      "route": null,
-      "why": "west_gunslinger head",
+      "steerStart": 0.8,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 18.5
+        },
+        {
+          "X": 80.0,
+          "Y": 17.2
+        },
+        {
+          "X": 100.0,
+          "Y": 17.0
+        },
+        {
+          "X": 112.0,
+          "Y": 16.5
+        },
+        {
+          "X": 116.4,
+          "Y": 16.5
+        },
+        {
+          "X": 118.5,
+          "Y": 19.8
+        }
+      ],
+      "why": "the signal weight onto the heavy, then up into the roof, clear of the Hadleys",
       "lever": false
     },
     {
-      "wait": 17,
-      "angle": 8,
-      "draw": 0.8,
+      "wait": 0.9,
+      "angle": 5.0,
+      "draw": 1.0,
       "steerGoal": null,
-      "steerStart": 0,
-      "route": null,
-      "why": "west_outlaw head",
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 30.0,
+          "Y": 11.0
+        },
+        {
+          "X": 38.0,
+          "Y": 8.7
+        },
+        {
+          "X": 45.0,
+          "Y": 8.45
+        },
+        {
+          "X": 85.0,
+          "Y": 8.45
+        }
+      ],
+      "why": "hand",
       "lever": false
     },
     {
-      "wait": 11,
-      "angle": 33.5,
-      "draw": 1,
+      "wait": 0.9,
+      "angle": 12.0,
+      "draw": 1.0,
       "steerGoal": null,
-      "steerStart": 0,
-      "route": null,
-      "why": "rope r11 (over target) (timed)",
-      "lever": true
+      "steerStart": 0.8,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 18.5
+        },
+        {
+          "X": 80.0,
+          "Y": 16.8
+        },
+        {
+          "X": 87.5,
+          "Y": 16.2
+        },
+        {
+          "X": 90.4,
+          "Y": 13.4
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 3.0,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.8,
+      "route": [
+        {
+          "X": 50.0,
+          "Y": 17.5
+        },
+        {
+          "X": 80.0,
+          "Y": 14.5
+        },
+        {
+          "X": 90.0,
+          "Y": 10.5
+        },
+        {
+          "X": 95.0,
+          "Y": 8.0
+        },
+        {
+          "X": 98.0,
+          "Y": 7.55
+        },
+        {
+          "X": 112.0,
+          "Y": 7.55
+        },
+        {
+          "X": 114.0,
+          "Y": 9.0
+        },
+        {
+          "X": 116.0,
+          "Y": 14.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
     }
   ]
 }

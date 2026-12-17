@@ -1,0 +1,14 @@
+egypt_19 "Inspection Day" [Siege] quiver 5
+SOLVED in 3 arrows, 23.4s game time, score 1850, 3 stars (opt1 True, opt2 True)
+  shot 1: -13.0° draw 1.00 [the lamp oil stacked against the false casing stone]
+  shot 2: 8.0° draw 1.00 [through the chapel torch into the cedar false door]
+  shot 3: 32.0° draw 1.00 [the capstone's rope on the tomb crane, over the gate]
+events:
+  2.4s oil_jar destroyed (shot 1 +0)
+  2.4s EXPLOSION r2.8 at (38,6) shot 1 +0
+  2.4s OBJECTIVE casing_block destroyed (shot 1 +1)
+  2.4s oil_jar destroyed (shot 1 +2)
+  2.4s EXPLOSION r2.8 at (39,6) shot 1 +2
+  13.3s OBJECTIVE Wood destroyed (shot 2 +0)
+  19.7s rope r8 cut (shot 3)
+  20.9s OBJECTIVE Stone destroyed (shot 3 +2)

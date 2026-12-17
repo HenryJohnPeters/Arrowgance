@@ -1,0 +1,20 @@
+future_18 "Crushing It" [Assassination] quiver 5
+SOLVED in 3 arrows, 42.2s game time, score 3590, 2 stars (opt1 False, opt2 True)
+  shot 1: 4.0° draw 1.00 route 4 legs@0.40s via (30,28) (70,21) (100,17) (110,17) [low through the booth window onto the crusher release lever]
+  shot 2: 12.0° draw 1.00 route 6 legs@0.30s via (30,30) (54,32) (96,34) (140,30) (160,33) (171,33) [boosts at 54/96/140, then under the shelf into the precarious container over the belt mech]
+  shot 3: 8.0° draw 1.00 route 9 legs@0.30s via (30,30) (54,32) (96,34) (140,30) (180,24) (226,26) (254,22) (290,17) (306,15) [boosts at 140/180/226/254 down the plant to the end-wall button: the pad sinks into the smelter]
+events:
+  4.1s glass_pane destroyed (shot 1 +0)
+  4.3s switch Lever s7
+  4.3s chain r2 cut (shot 1)
+  4.3s chain r3 cut (shot 1)
+  5.9s Target fut_mech down (Crush, shot 1 +3)
+  6.2s EXPLOSION r3.0 at (94,7) shot 1 +3
+  17.6s precarious container drops
+  19.3s Target fut_mech down (Crush, shot 2 +2)
+  19.7s EXPLOSION r3.0 at (172,11) shot 2 +2
+  35.1s switch Button s24
+  38.0s Target fut_mech down (Fire, shot 3 +2)
+  38.1s plasma_barrel destroyed (shot 3 +2)
+  38.1s EXPLOSION r5.5 at (285,4) shot 3 +2
+  38.3s EXPLOSION r3.0 at (284,7) shot 3 +2

@@ -1,0 +1,76 @@
+{
+  "mission": "prehistoric_08",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Through the clear-ice window and level into the sitting clubman's head; then, as the spearman turns under the cage, through the window again, under the clubman's stalactite and along the ceiling across the cage's vine and the ice block's vine.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5421059,
+      "angle": 24.646147,
+      "draw": 0.97087026,
+      "steerGoal": null,
+      "steerStart": 1.8984132,
+      "route": [
+        {
+          "X": 65.91156,
+          "Y": 13.249667
+        },
+        {
+          "X": 70.12641,
+          "Y": 14.79584
+        },
+        {
+          "X": 80.0,
+          "Y": 11.0
+        },
+        {
+          "X": 86.0,
+          "Y": 9.6
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 5.25,
+      "angle": 25.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 1.9,
+      "route": [
+        {
+          "X": 66.0,
+          "Y": 13.8
+        },
+        {
+          "X": 70.0,
+          "Y": 14.5
+        },
+        {
+          "X": 80.0,
+          "Y": 17.0
+        },
+        {
+          "X": 85.0,
+          "Y": 18.5
+        },
+        {
+          "X": 89.0,
+          "Y": 19.8
+        },
+        {
+          "X": 92.0,
+          "Y": 20.6
+        },
+        {
+          "X": 112.0,
+          "Y": 20.6
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

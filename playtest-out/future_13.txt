@@ -1,0 +1,11 @@
+future_13 "Weightless Expectations" [Sabotage] quiver 5
+SOLVED in 3 arrows, 31.2s game time, score 1930, 2 stars (opt1 False, opt2 True)
+  shot 1: 40.5° draw 1.00 route 7 legs@1.30s via (46,24) (60,24) (80,30) (110,41) (127,51) (130,58) (130,68) [boost at (60,24), up into the inverted-gravity half; it falls up through the alcove mouth (beam off) onto regulator two]
+  shot 2: 49.0° draw 1.00 route 4 legs@3.50s via (84,31) (87,31) (93,27) (96,26) [ride the zero-g line just over the garden parapet, then dip onto regulator one behind it]
+  shot 3: 48.5° draw 1.00 route 7 legs@7.00s via (140,34) (160,35) (172,49) (182,58) (183,59) (212,29) (212,7) [straight through zero-g to x~160, turn up past the block through the focus into the service portal (182,58); out at (208,28), take the focus and turn down onto the end-chamber rack: the shock sets off its power cell]
+events:
+  5.7s OBJECTIVE server_rack destroyed (shot 1 +0)
+  13.0s OBJECTIVE server_rack destroyed (shot 2 +0)
+  27.7s power_cell destroyed (shot 3 +2)
+  27.7s EXPLOSION r4.5 at (214,7) shot 3 +2
+  27.7s OBJECTIVE server_rack destroyed (shot 3 +3)

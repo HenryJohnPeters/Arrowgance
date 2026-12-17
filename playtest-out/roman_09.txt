@@ -1,0 +1,21 @@
+roman_09 "Hard Labour" [Rescue] quiver 5
+SOLVED in 3 arrows, 25.2s game time, score 3810, 3 stars (opt1 True, opt2 True)
+  shot 1: 8.0° draw 1.00 [rope r2 (over target)]
+  shot 2: -5.5° draw 1.00 [precarious boulder (uphill)]
+  shot 3: 50.0° draw 0.90 [weak support beam]
+events:
+  2.1s rope r2 cut (shot 1)
+  2.9s Target rom_gladiator down (Crush, shot 1 +2)
+  8.8s precarious boulder drops
+  12.5s Target rom_legionary down (Crush, shot 2 +2)
+  12.9s crate destroyed (shot 2 +3)
+  21.7s beam destroyed (shot 3 +0)
+  22.4s beam destroyed (shot 3 +3)
+  22.4s beam destroyed (shot 3 +2)
+  22.5s beam destroyed (shot 3 +1)
+  22.9s scaffold destroyed (shot 3 +2)
+  23.0s scaffold destroyed (shot 3 +4)
+  23.0s Target rom_legionary down (Crush, shot 3 +7)
+  23.0s captive rom_citizen freed
+  23.0s captive rom_citizen freed
+  23.2s beam destroyed (shot 3 +6)

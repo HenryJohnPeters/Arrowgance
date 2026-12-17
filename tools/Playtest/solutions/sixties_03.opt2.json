@@ -1,0 +1,53 @@
+{
+  "mission": "sixties_03",
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "One arrow in low through the shed door, climbing to cut the engine block's hoist rope (it drops on the middle drum and the floor drums chain), then on over the mezzanine edge into the drum beside crate B.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 5.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 40.0,
+          "Y": 8.0
+        },
+        {
+          "X": 56.0,
+          "Y": 8.5
+        },
+        {
+          "X": 63.0,
+          "Y": 11.0
+        },
+        {
+          "X": 69.0,
+          "Y": 16.0
+        },
+        {
+          "X": 71.1,
+          "Y": 17.0
+        },
+        {
+          "X": 80.0,
+          "Y": 16.0
+        },
+        {
+          "X": 90.0,
+          "Y": 15.0
+        },
+        {
+          "X": 100.3,
+          "Y": 13.7
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+roman_03 "Taking the Waters" [Assassination] quiver 4
+SOLVED in 1 arrows, 5.5s game time, score 1645, 2 stars (opt1 False, opt2 True)
+  shot 1: 11.0° draw 1.00 route 4 legs@0.79s via (34,8) (39,8) (66,10) (70,7) [rom_senator body (routed)]
+events:
+  3.5s Target rom_senator down (Arrow, shot 1 +0)

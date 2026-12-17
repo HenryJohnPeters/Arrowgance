@@ -1,0 +1,9 @@
+egypt_15 "Pest Control" [Hunt] quiver 5
+SOLVED in 2 arrows, 14.6s game time, score 4250, 3 stars (opt1 True, opt2 True)
+  shot 1: 57.5° draw 0.65 [switch Lever]
+  shot 2: 9.5° draw 1.00 [rope r6 (over target)]
+events:
+  5.4s switch Lever s11
+  6.1s Target egy_croc down (Hazard, shot 1 +13)
+  11.6s rope r6 cut (shot 2)
+  12.1s Target egy_croc down (Crush, shot 2 +2)

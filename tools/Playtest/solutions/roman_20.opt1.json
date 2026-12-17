@@ -1,0 +1,88 @@
+{
+  "mission": "roman_20",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Two lit arrows: lob high so each falls through the wall torch by the imperial box, then steer over the column into Brutus as he walks the sand; each sets him burning (about 42 hp a time).",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 56.0,
+      "angle": 82.0,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 3.6,
+      "route": [
+        {
+          "X": 26.0,
+          "Y": 30.0
+        },
+        {
+          "X": 26.0,
+          "Y": 14.0
+        },
+        {
+          "X": 31.0,
+          "Y": 17.0
+        },
+        {
+          "X": 35.0,
+          "Y": 17.0
+        },
+        {
+          "X": 38.0,
+          "Y": 15.0
+        },
+        {
+          "X": 50.0,
+          "Y": 7.4
+        },
+        {
+          "X": 60.0,
+          "Y": 7.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 6.0,
+      "angle": 82.0,
+      "draw": 0.65,
+      "steerGoal": null,
+      "steerStart": 3.6,
+      "route": [
+        {
+          "X": 26.0,
+          "Y": 30.0
+        },
+        {
+          "X": 26.0,
+          "Y": 14.0
+        },
+        {
+          "X": 31.0,
+          "Y": 17.0
+        },
+        {
+          "X": 35.0,
+          "Y": 17.0
+        },
+        {
+          "X": 38.0,
+          "Y": 15.0
+        },
+        {
+          "X": 50.0,
+          "Y": 7.4
+        },
+        {
+          "X": 60.0,
+          "Y": 7.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

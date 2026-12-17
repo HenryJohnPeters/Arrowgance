@@ -391,7 +391,9 @@ namespace ArrowDynamics.Content
              .Decor("bones", 112, 12).Decor("rock_small", 50, 14.5f).Decor("bush", 154, 12).Decor("well", 252, 12, 0.9f, -1);
             m.Wildlife("crow", 120, 30, 5).Wildlife("rabbit", 24, 20, 2).Wildlife("chicken", 240, 12, 2);
 
-            m.Optional(OptKind.ArrowsAtMost, 2).Optional(OptKind.SpareGuards);
+            // One arrow a keg: a keg stops the arrow that lights it, so two arrows for three kegs is a
+            // centimetre ricochet, not a plan.
+            m.Optional(OptKind.ArrowsAtMost, 3).Optional(OptKind.SpareGuards);
             return m.Build();
         }
 

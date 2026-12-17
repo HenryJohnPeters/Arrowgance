@@ -1,0 +1,11 @@
+sixties_17 "Dock Leave" [Ambush] quiver 4
+SOLVED in 2 arrows, 15.1s game time, score 2664, 2 stars (opt1 False, opt2 True)
+  shot 1: 8.0° draw 0.90 [six_enforcer head]
+  shot 2: 42.5° draw 1.00 steer→(88.0,23.0)@1.17s [rope r3 (steered)]
+events:
+  3.3s Target six_enforcer down (Arrow, shot 1 +0)
+  10.4s rope r3 cut (shot 2)
+  11.6s Target six_goon down (Crush, shot 2 +2)
+  11.6s car destroyed (shot 2 +3)
+  11.6s EXPLOSION r4.2 at (88,9) shot 2 +3
+  11.6s Target six_goon down (Blast, shot 2 +4)

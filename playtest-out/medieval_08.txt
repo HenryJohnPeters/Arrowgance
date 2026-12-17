@@ -1,0 +1,8 @@
+medieval_08 "Moat Point" [Ambush] quiver 5
+SOLVED in 1 arrows, 10.7s game time, score 3455, 3 stars (opt1 True, opt2 True)
+  shot 1: 33.5° draw 0.50 after 5.0s [rope r7 (over target)]
+events:
+  7.1s rope r7 cut (shot 1)
+  7.7s Target med_guard down (Hazard, shot 1 +2)
+  8.1s Target med_noble down (Hazard, shot 1 +4)
+  8.7s Target med_guard down (Hazard, shot 1 +4)

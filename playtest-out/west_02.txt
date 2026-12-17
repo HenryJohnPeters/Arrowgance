@@ -1,0 +1,42 @@
+west_02 "Proof Positive" [Sabotage] quiver 4
+SOLVED in 2 arrows, 18.5s game time, score 2990, 3 stars (opt1 True, opt2 True)
+  shot 1: 24.5° draw 0.90 steer→(64.0,9.6)@1.40s [whiskey_barrel (steered)]
+  shot 2: 33.5° draw 0.80 route 3 legs@1.67s via (52,18) (59,17) (76,17) [whiskey_barrel (routed)]
+events:
+  3.4s whiskey_barrel destroyed (shot 1 +0)
+  3.4s EXPLOSION r2.6 at (64,10) shot 1 +0
+  3.6s whiskey_barrel destroyed (shot 1 +1)
+  3.6s EXPLOSION r2.6 at (66,10) shot 1 +1
+  3.6s OBJECTIVE whiskey_barrel destroyed (shot 1 +2)
+  3.6s EXPLOSION r2.6 at (65,10) shot 1 +2
+  3.6s whiskey_barrel destroyed (shot 1 +3)
+  3.6s EXPLOSION r2.6 at (68,10) shot 1 +3
+  3.7s whiskey_barrel destroyed (shot 1 +4)
+  3.7s EXPLOSION r2.6 at (70,10) shot 1 +4
+  3.9s whiskey_barrel destroyed (shot 1 +5)
+  3.9s EXPLOSION r2.6 at (73,10) shot 1 +5
+  4.1s whiskey_barrel destroyed (shot 1 +6)
+  4.1s EXPLOSION r2.6 at (75,10) shot 1 +6
+  4.2s whiskey_barrel destroyed (shot 1 +7)
+  4.2s EXPLOSION r2.6 at (77,10) shot 1 +7
+  4.3s whiskey_barrel destroyed (shot 1 +8)
+  4.3s EXPLOSION r2.6 at (79,10) shot 1 +8
+  4.5s whiskey_barrel destroyed (shot 1 +9)
+  4.5s EXPLOSION r2.6 at (81,10) shot 1 +9
+  4.7s whiskey_barrel destroyed (shot 1 +10)
+  4.7s EXPLOSION r2.6 at (84,10) shot 1 +10
+  4.8s whiskey_barrel destroyed (shot 1 +11)
+  4.8s EXPLOSION r2.6 at (86,10) shot 1 +11
+  4.9s OBJECTIVE whiskey_barrel destroyed (shot 1 +12)
+  4.9s EXPLOSION r2.6 at (88,10) shot 1 +12
+  4.9s whiskey_barrel destroyed (shot 1 +13)
+  4.9s EXPLOSION r2.6 at (89,10) shot 1 +13
+  13.0s OBJECTIVE whiskey_barrel destroyed (shot 2 +0)
+  13.0s EXPLOSION r2.6 at (76,17) shot 2 +0
+  13.0s oil_lamp destroyed (shot 2 +1)
+  13.0s rope r23 cut (shot 2)
+  13.0s crate destroyed (shot 2 +1)
+  13.1s whiskey_barrel destroyed (shot 2 +2)
+  13.1s EXPLOSION r2.6 at (77,16) shot 2 +2
+  13.2s whiskey_barrel destroyed (shot 2 +3)
+  13.2s EXPLOSION r2.6 at (75,16) shot 2 +3

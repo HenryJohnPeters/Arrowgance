@@ -1,0 +1,18 @@
+egypt_10 "Ramp Up" [Siege] quiver 5
+SOLVED in 3 arrows, 29.9s game time, score 2600, 3 stars (opt1 True, opt2 True)
+  shot 1: 8.0° draw 1.00 [the lamp oil beside the first crib]
+  shot 2: 22.0° draw 1.00 after 3.0s [the fire bowl on its post: it tips onto the second crib]
+  shot 3: 34.0° draw 1.00 after 3.0s [the crane rope over the third crib]
+events:
+  2.7s oil_jar destroyed (shot 1 +0)
+  2.7s EXPLOSION r2.8 at (48,5) shot 1 +0
+  2.7s OBJECTIVE Wood destroyed (shot 1 +1)
+  2.9s oil_jar destroyed (shot 1 +1)
+  2.9s EXPLOSION r2.8 at (48,5) shot 1 +1
+  11.5s precarious fire_bowl drops
+  14.7s reed_bundle destroyed (shot 2 +3)
+  14.8s Guard egy_overseer down (Fire, shot 2 +4)
+  14.9s OBJECTIVE Wood destroyed (shot 2 +4)
+  15.5s fire_bowl destroyed (shot 2 +5)
+  26.9s rope r9 cut (shot 3)
+  27.6s OBJECTIVE Wood destroyed (shot 3 +2)

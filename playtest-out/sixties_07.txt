@@ -1,0 +1,14 @@
+sixties_07 "Topping Out" [Assassination] quiver 4
+SOLVED in 3 arrows, 52.6s game time, score 2415, 2 stars (opt1 False, opt2 True)
+  shot 1: 32.0° draw 1.00 [six_goon head]
+  shot 2: 38.0° draw 0.90 steer→(91.2,15.9)@1.03s [six_enforcer head (steered)]
+  shot 3: 45.5° draw 1.00 steer→(98.0,32.0)@1.09s after 5.0s [rope r15 (steered)]
+events:
+  3.5s Target six_goon down (Arrow, shot 1 +0)
+  4.8s beam destroyed (shot 1 +1)
+  4.9s scaffold_board destroyed (shot 1 +2)
+  12.0s Target six_enforcer down (Arrow, shot 2 +0)
+  12.2s oil_drum destroyed (shot 2 +1)
+  12.2s EXPLOSION r4.2 at (93,15) shot 2 +1
+  35.8s rope r15 cut (shot 3)
+  36.6s Target six_hardhat down (Crush, shot 3 +2)

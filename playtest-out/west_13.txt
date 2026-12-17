@@ -1,0 +1,23 @@
+west_13 "Dead Quiet" [Assassination] quiver 5
+SOLVED in 3 arrows, 34.2s game time, score 4204, 2 stars (opt1 False, opt2 True)
+  shot 1: 47.0° draw 1.00 steer→(122.0,14.1)@1.28s [west_outlaw head (steered)]
+  shot 2: 72.5° draw 0.90 [west_gunslinger head]
+  shot 3: 45.5° draw 1.00 route 3 legs@2.89s via (78,26) (91,17) (160,18) [west_heavy head (routed)]
+events:
+  5.9s Target west_outlaw down (Arrow, shot 1 +0)
+  7.1s beam destroyed (shot 1 +3)
+  7.5s Target west_outlaw down (Fall, shot 1 +4)
+  7.9s Wood destroyed (shot 1 +4)
+  8.0s beam destroyed (shot 1 +4)
+  8.8s Wood destroyed (shot 1 +5)
+  17.1s Target west_gunslinger down (Arrow, shot 2 +0)
+  17.1s beam destroyed (shot 2 +2)
+  17.4s beam destroyed (shot 2 +4)
+  17.4s Wood destroyed (shot 2 +5)
+  17.7s Wood destroyed (shot 2 +7)
+  17.7s beam destroyed (shot 2 +7)
+  27.4s Target west_heavy down (Arrow, shot 3 +0)
+  29.2s beam destroyed (shot 3 +2)
+  31.2s beam destroyed (shot 3 +4)
+  31.2s beam destroyed (shot 3 +6)
+  31.7s Wood destroyed (shot 3 +8)

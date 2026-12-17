@@ -1,0 +1,15 @@
+egypt_09 "Paper Trail" [Sabotage] quiver 4
+SOLVED in 3 arrows, 31.5s game time, score 1420, 3 stars (opt1 True, opt2 True)
+  shot 1: 75.5° draw 0.50 [high onto the lamp oil beside the market stall]
+  shot 2: 15.0° draw 1.00 after 3.0s [through the torch at the scriptorium window and into the shelf]
+  shot 3: 27.0° draw 1.00 after 3.0s [skip off the scriptorium roof into the quay lamp's rope: the lamp lands in the reeds]
+events:
+  5.7s oil_jar destroyed (shot 1 +0)
+  5.7s EXPLOSION r2.8 at (36,6) shot 1 +0
+  5.7s OBJECTIVE papyrus_shelf destroyed (shot 1 +1)
+  5.9s oil_jar destroyed (shot 1 +1)
+  5.9s EXPLOSION r2.8 at (36,6) shot 1 +1
+  15.1s OBJECTIVE papyrus_shelf destroyed (shot 2 +0)
+  24.7s rope r10 cut (shot 3)
+  26.0s reed_bundle destroyed (shot 3 +2)
+  29.5s OBJECTIVE papyrus_shelf destroyed (shot 3 +4)

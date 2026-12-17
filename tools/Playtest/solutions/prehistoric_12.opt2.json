@@ -1,0 +1,136 @@
+{
+  "mission": "prehistoric_12",
+  "stars": 2,
+  "arrows": 4,
+  "by": "bot",
+  "note": "meets optional 2",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 11,
+      "draw": 1,
+      "steerGoal": {
+        "X": 80,
+        "Y": 15.5
+      },
+      "steerStart": 0.665,
+      "route": null,
+      "why": "objective beam (steered)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 11,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.4591668,
+      "route": [
+        {
+          "X": 53.90211,
+          "Y": 22.486576
+        },
+        {
+          "X": 61.416664,
+          "Y": 19.583332
+        },
+        {
+          "X": 75.75,
+          "Y": 17.25
+        },
+        {
+          "X": 79.75,
+          "Y": 15.75
+        },
+        {
+          "X": 103.75,
+          "Y": 15.25
+        },
+        {
+          "X": 112,
+          "Y": 12
+        }
+      ],
+      "why": "objective beam (routed)",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 11,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.4591668,
+      "route": [
+        {
+          "X": 53.90211,
+          "Y": 22.486576
+        },
+        {
+          "X": 61.416664,
+          "Y": 19.583332
+        },
+        {
+          "X": 75.75,
+          "Y": 17.25
+        },
+        {
+          "X": 79.75,
+          "Y": 15.75
+        },
+        {
+          "X": 103.75,
+          "Y": 15.25
+        },
+        {
+          "X": 112.25,
+          "Y": 12.25
+        },
+        {
+          "X": 124,
+          "Y": 14.500001
+        }
+      ],
+      "why": "precarious stalactite (routed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 11,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.4591668,
+      "route": [
+        {
+          "X": 53.90211,
+          "Y": 22.486576
+        },
+        {
+          "X": 61.416664,
+          "Y": 19.583332
+        },
+        {
+          "X": 75.75,
+          "Y": 17.25
+        },
+        {
+          "X": 79.75,
+          "Y": 15.75
+        },
+        {
+          "X": 103.75,
+          "Y": 15.25
+        },
+        {
+          "X": 112.25,
+          "Y": 12.25
+        },
+        {
+          "X": 146,
+          "Y": 8.710526
+        }
+      ],
+      "why": "objective beam (routed)",
+      "lever": false
+    }
+  ]
+}

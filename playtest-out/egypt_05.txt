@@ -1,0 +1,6 @@
+egypt_05 "Feeding Time" [Hunt] quiver 4
+SOLVED in 1 arrows, 12.6s game time, score 2020, 3 stars (opt1 True, opt2 True)
+  shot 1: 48.5° draw 1.00 after 5.0s [precarious obelisk]
+events:
+  8.5s precarious obelisk drops
+  10.6s Target egy_croc down (Crush, shot 1 +2)

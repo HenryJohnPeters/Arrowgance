@@ -1,0 +1,9 @@
+medieval_14 "Going Whole Hog" [Hunt] quiver 6
+SOLVED in 2 arrows, 28.5s game time, score 3700, 3 stars (opt1 True, opt2 True)
+  shot 1: 20.1° draw 1.00 route 5 legs@0.05s via (10,17) (53,30) (102,26) (129,10) (132,12) [precarious stone_block (routed)]
+  shot 2: 35.0° draw 0.65 route 4 legs@1.69s via (52,28) (76,12) (77,12) (81,11) after 10.0s [switch Lever (routed)]
+events:
+  6.5s precarious stone_block drops
+  7.5s Target med_boar down (Crush, shot 1 +2)
+  22.9s switch Lever s5
+  26.5s Target med_boar down (Hazard, shot 2 +5)

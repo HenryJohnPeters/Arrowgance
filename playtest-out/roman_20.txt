@@ -1,0 +1,30 @@
+roman_20 "Thumbs Down" [Boss] quiver 8 (+3), kit fair: Mammoth-Rib Recurve; Fletching 4, Focus 4, Draw Weight 4, Quiver 2, Composure 4, Arrowheads 3
+SOLVED in 8 arrows, 152.4s game time, score 4180, 2 stars (opt1 False, opt2 True)
+  shot 1: 21.5° draw 1.00 [rom_champion head]
+  shot 2: 15.5° draw 1.00 [rom_champion body]
+  shot 3: 11.0° draw 1.00 [rom_champion head]
+  shot 4: 84.5° draw 1.00 [cage]
+  shot 5: 68.0° draw 0.65 [rom_champion body]
+  shot 6: 84.5° draw 1.00 [cage]
+  shot 7: 44.0° draw 1.00 steer→(115.0,37.3)@1.39s after 41.0s [rope r2 (steered) (timed)]
+  shot 8: 84.5° draw 0.65 route 2 legs@5.72s via (26,19) (184,6) after 20.0s [oil_amphora (lit) (timed)]
+events:
+  86.7s rope r2 cut (shot 7)
+  140.3s boss: The crowd wants beasts. Editor! Open the cage.
+  140.3s boss phase 1 (0.70)
+  140.5s boss: Draw the awnings. Let him shoot into the wind.
+  140.5s boss phase 2 (0.45)
+  142.7s boss: My chariot. I shall finish this from the chariot.
+  142.7s boss phase 3 (0.20)
+  144.3s Boss rom_champion down (Fire, shot 8 +0)
+  146.2s oil_amphora destroyed (shot 8 +1)
+  146.2s EXPLOSION r2.8 at (186,6) shot 8 +1
+  146.2s brazier destroyed (shot 8 +2)
+  146.2s chariot destroyed (shot 8 +3)
+  146.3s oil_amphora destroyed (shot 8 +2)
+  146.3s EXPLOSION r2.8 at (184,6) shot 8 +2
+  146.3s oil_amphora destroyed (shot 8 +3)
+  146.3s EXPLOSION r2.8 at (185,6) shot 8 +3
+  146.4s oil_amphora destroyed (shot 8 +4)
+  146.4s EXPLOSION r2.8 at (186,6) shot 8 +4
+  146.8s Guard rom_auxiliary down (Fall, shot 8 +6)

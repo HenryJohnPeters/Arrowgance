@@ -1,0 +1,21 @@
+future_15 "Hive Mentality" [Siege] quiver 6 (+3), kit fair: The Carnaby; Fletching 6, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4
+SOLVED in 4 arrows, 63.8s game time, score 4000, 2 stars (opt1 False, opt2 True)
+  shot 1: -1.0° draw 0.50 route 3 legs@1.66s via (64,19) (74,13) (178,11) after 3.5s [power_cell (routed) (timed)]
+  shot 2: -1.0° draw 0.50 route 6 legs@1.64s via (64,19) (73,13) (101,15) (121,15) (119,27) (82,25) [power_cell (routed)]
+  shot 3: 47.0° draw 1.00 route 5 legs@3.15s via (90,64) (102,55) (159,53) (161,41) (178,39) [power_cell (routed)]
+  shot 4: 47.0° draw 1.00 route 5 legs@3.15s via (90,64) (102,55) (159,53) (161,27) (174,25) after 17.0s [power_cell (routed)]
+events:
+  8.2s power_cell destroyed (shot 1 +2)
+  8.2s EXPLOSION r4.5 at (178,11) shot 1 +2
+  8.2s OBJECTIVE drone_dock destroyed (shot 1 +3)
+  19.4s power_cell destroyed (shot 2 +2)
+  19.4s EXPLOSION r4.5 at (82,25) shot 2 +2
+  19.4s OBJECTIVE drone_dock destroyed (shot 2 +3)
+  31.8s power_cell destroyed (shot 3 +2)
+  31.8s EXPLOSION r4.5 at (178,39) shot 3 +2
+  31.8s OBJECTIVE drone_dock destroyed (shot 3 +3)
+  59.9s Guard fut_drone down (Shock, shot 4 +2)
+  59.9s power_cell destroyed (shot 4 +2)
+  59.9s EXPLOSION r4.5 at (174,25) shot 4 +2
+  59.9s OBJECTIVE drone_dock destroyed (shot 4 +3)
+  60.2s EXPLOSION r1.8 at (172,28) shot 4 +2

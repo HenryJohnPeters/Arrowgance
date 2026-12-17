@@ -1,0 +1,13 @@
+medieval_20 "Filed Under B" [Boss] quiver 8
+SOLVED in 3 arrows, 67.2s game time, score 3750, 3 stars (opt1 True, opt2 True)
+  shot 1: 2.8° draw 1.00 route 3 legs@0.05s via (10,15) (135,13) (139,10) [med_baron head (routed)]
+  shot 2: 2.9° draw 1.00 route 3 legs@0.05s via (10,15) (119,13) (124,9) after 26.0s [med_baron body (routed)]
+  shot 3: 2.9° draw 1.00 route 3 legs@0.05s via (10,15) (148,13) (153,10) [med_baron head (routed)]
+events:
+  11.0s boss: Close ranks. Light the hearth. Let him see what he is about to lose.
+  11.0s boss phase 1 (0.70)
+  13.1s boss: Throw down the powder. Now.
+  13.1s boss phase 2 (0.40)
+  64.1s boss: Open the shutters. Blackthorne does not die in the dark.
+  64.1s boss phase 3 (0.15)
+  65.2s Boss med_baron down (Fire, shot 3 +0)

@@ -1,0 +1,6 @@
+future_02 "Please Hold" [Rescue] quiver 3
+SOLVED in 1 arrows, 6.3s game time, score 1300, 3 stars (opt1 True, opt2 True)
+  shot 1: 32.0° draw 0.50 [switch Lever]
+events:
+  3.8s switch Lever s4
+  3.8s captive fut_clerk freed

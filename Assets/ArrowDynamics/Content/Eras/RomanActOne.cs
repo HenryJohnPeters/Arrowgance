@@ -88,7 +88,9 @@ namespace ArrowDynamics.Content
             m.Prop("oil_amphora", 45.6f, 6);
             m.Prop("awning", 42, 9.4f);
             m.Prop("awning", 45.4f, 9.4f);
-            m.Prop("brazier", 47.4f, 6);
+            // The brazier stands on the far side of the press from the jars and the street: when the
+            // jars go up it is thrown back against the wall, not into the man walking past.
+            m.Prop("brazier", 39.4f, 6);
             m.Civilian("rom_citizen", 53, 6).Patrol(51, 56);
 
             // Store two: the vat shed. Sealed front, smoke hole in the roof with torches under it.

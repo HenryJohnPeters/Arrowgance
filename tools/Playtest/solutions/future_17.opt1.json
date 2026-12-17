@@ -1,0 +1,49 @@
+{
+  "mission": "future_17",
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "One arrow: through the boost into the service portal, out inside Traffic Control over the security unit's head and onto the master lever, which stops the cars and releases all three pods; loosed after 3.5 s so no pod lands on a patrolling guard.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 3.5,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 34.0,
+          "Y": 38.0
+        },
+        {
+          "X": 60.0,
+          "Y": 36.0
+        },
+        {
+          "X": 100.0,
+          "Y": 40.0
+        },
+        {
+          "X": 112.0,
+          "Y": 41.0
+        },
+        {
+          "X": 277.0,
+          "Y": 45.5
+        },
+        {
+          "X": 285.0,
+          "Y": 43.5
+        },
+        {
+          "X": 292.0,
+          "Y": 40.8
+        }
+      ],
+      "why": "boost at (60,36) into the service portal at (112,41); out in Traffic Control above the security unit, down onto the master lever",
+      "lever": false
+    }
+  ]
+}

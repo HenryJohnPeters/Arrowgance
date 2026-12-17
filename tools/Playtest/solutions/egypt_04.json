@@ -1,10 +1,50 @@
 {
-  "mission": "egypt_04", "stars": 3, "arrows": 4, "by": "hand", "kit": "base",
+  "mission": "egypt_04",
+  "stars": 3,
+  "arrows": 4,
+  "by": "hand",
+  "kit": "base",
   "note": "One arrow each for the hopper rope and the rotten staging, two for the near mudbrick pier.",
   "shots": [
-    { "wait": 1.5, "angle": 37, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the rope holding the sand hopper over the third granary", "lever": true },
-    { "wait": 3, "angle": 10, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "a rotten upright under the first granary's staging", "lever": true },
-    { "wait": 3, "angle": 15, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the near mudbrick pier under the second granary", "lever": true },
-    { "wait": 1.5, "angle": 15, "draw": 1, "steerGoal": null, "steerStart": 0, "route": null, "why": "the same pier again: two good hits", "lever": true }
+    {
+      "wait": 1.5,
+      "angle": 37,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "the rope holding the sand hopper over the third granary",
+      "lever": true
+    },
+    {
+      "wait": 3,
+      "angle": 10,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "a rotten upright under the first granary's staging",
+      "lever": true
+    },
+    {
+      "wait": 3,
+      "angle": 15,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "the near mudbrick pier under the second granary",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 16.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "the same pier again, higher: the slab must tip hard enough to break the granary",
+      "lever": true
+    }
   ]
 }

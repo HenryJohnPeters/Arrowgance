@@ -1,0 +1,20 @@
+roman_07 "Launch Party" [Sabotage] quiver 4
+SOLVED in 2 arrows, 18.4s game time, score 4292, 3 stars (opt1 True, opt2 True)
+  shot 1: 15.5° draw 1.00 [rope r6 (over target)]
+  shot 2: 69.5° draw 0.65 [objective Wood]
+events:
+  3.0s rope r6 cut (shot 1)
+  4.6s scaffold destroyed (shot 1 +0)
+  4.7s switch Button s9
+  4.7s sluice_gate destroyed (shot 1 +2)
+  4.7s Guard rom_legionary down (Drown, shot 1 +3)
+  4.7s Guard rom_gladiator down (Drown, shot 1 +3)
+  4.8s scaffold destroyed (shot 1 +0)
+  4.9s Guard rom_auxiliary down (Fall, shot 1 +2)
+  5.0s beam destroyed (shot 1 +5)
+  5.0s Guard rom_legionary down (Crush, shot 1 +6)
+  13.8s OBJECTIVE Wood destroyed (shot 1 +1)
+  14.9s oil_amphora destroyed (shot 1 +2)
+  14.9s EXPLOSION r2.8 at (53,2) shot 1 +2
+  14.9s oil_amphora destroyed (shot 1 +2)
+  14.9s EXPLOSION r2.8 at (59,2) shot 1 +2

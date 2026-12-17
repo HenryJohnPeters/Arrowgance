@@ -1,0 +1,99 @@
+{
+  "mission": "prehistoric_20",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Shot 1 takes both boosts and flies in flat at head height under the arch, fast enough to beat his bone helmet (about 60 damage; all three phases fire and the lava takes the three guards); shot 2 flies in at knee height to finish him; shot 3 is a spare copy of shot 2.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 2.0,
+      "angle": 40.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.2,
+      "route": [
+        {
+          "X": 29.0,
+          "Y": 39.6
+        },
+        {
+          "X": 33.0,
+          "Y": 40.0
+        },
+        {
+          "X": 54.0,
+          "Y": 30.0
+        },
+        {
+          "X": 75.0,
+          "Y": 17.0
+        },
+        {
+          "X": 85.0,
+          "Y": 16.1
+        },
+        {
+          "X": 112.0,
+          "Y": 16.1
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 3.0,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 60.0,
+          "Y": 22.0
+        },
+        {
+          "X": 78.0,
+          "Y": 15.5
+        },
+        {
+          "X": 86.0,
+          "Y": 14.6
+        },
+        {
+          "X": 112.0,
+          "Y": 14.6
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 60.0,
+          "Y": 22.0
+        },
+        {
+          "X": 78.0,
+          "Y": 15.5
+        },
+        {
+          "X": 86.0,
+          "Y": 14.6
+        },
+        {
+          "X": 112.0,
+          "Y": 14.6
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

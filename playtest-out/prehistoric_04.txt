@@ -1,0 +1,13 @@
+prehistoric_04 "Branch Office" [Rescue] quiver 4
+SOLVED in 1 arrows, 8.6s game time, score 3600, 3 stars (opt1 True, opt2 True)
+  shot 1: 27.5° draw 0.80 route 4 legs@1.71s via (55,13) (64,11) (100,13) (100,8) [switch Lever (routed)]
+events:
+  5.1s switch Lever s10
+  5.1s rope r2 cut (shot 1)
+  5.1s rope r5 cut (shot 1)
+  6.4s bone_cage destroyed (shot 1 +2)
+  6.4s captive pre_gatherer freed
+  6.4s Guard pre_caveman down (Crush, shot 1 +3)
+  6.6s bone_cage destroyed (shot 1 +2)
+  6.6s captive pre_gatherer freed
+  6.6s Guard pre_brute down (Crush, shot 1 +3)

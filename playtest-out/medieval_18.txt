@@ -1,0 +1,17 @@
+medieval_18 "Hostile Takeover" [Siege] quiver 6
+SOLVED in 3 arrows, 46.7s game time, score 2550, 3 stars (opt1 True, opt2 True)
+  shot 1: 66.0° draw 1.00 [onto the cauldron over the barbican gate]
+  shot 2: 2.0° draw 1.00 route 11 legs@0.10s via (22,16) (30,16) (40,13) (58,11) (70,11) (80,11) (96,12) (118,13) (128,11) (138,11) (141,11) [camp torch, through the barbican, boost, over the bailey focus, into the gatehouse gate]
+  shot 3: 1.5° draw 1.00 route 15 legs@1.00s via (30,16) (50,12) (64,11) (110,11) (138,11) (147,11) (149,13) (156,22) (164,28) (172,31) (180,31) (186,29) (196,28) (203,26) (205,25) [bailey focus, through the gatehouse, up the motte via focus and boost, lit at the inner torch into the gate]
+events:
+  6.0s cauldron destroyed (shot 1 +0)
+  6.0s EXPLOSION r3.2 at (63,14) shot 1 +0
+  15.4s OBJECTIVE gate destroyed
+  22.7s chain r21 cut (shot 2)
+  23.7s powder_keg destroyed (shot 2 +1)
+  23.7s EXPLOSION r4.5 at (138,9) shot 2 +1
+  23.7s powder_keg destroyed (shot 2 +2)
+  23.7s EXPLOSION r4.5 at (139,9) shot 2 +2
+  23.7s OBJECTIVE gate destroyed (shot 2 +3)
+  39.6s hay_bale destroyed (shot 3 +1)
+  44.7s OBJECTIVE gate destroyed (shot 3 +0)

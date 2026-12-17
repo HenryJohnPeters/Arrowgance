@@ -1,0 +1,14 @@
+sixties_13 "Up on the Tiles" [Assassination] quiver 4
+SOLVED in 3 arrows, 27.0s game time, score 2305, 3 stars (opt1 True, opt2 True)
+  shot 1: 44.0° draw 0.50 steer→(72.0,25.0)@2.70s [look-out: short lob over the pigeon loft, steered down onto him]
+  shot 2: 53.0° draw 1.00 [rope r11: safe onto the minder on the fire escape]
+  shot 3: 50.0° draw 1.00 route 8 legs@0.80s via (56,52) (100,54) (140,54) (168,44) (185,32) (192,25) (197,24) (202,23) [high road tailwind, down through the glasshouse pane into the oil drum]
+events:
+  5.1s Target six_goon down (Arrow, shot 1 +0)
+  12.7s rope r11 cut (shot 2)
+  13.5s Target six_enforcer down (Crush, shot 2 +2)
+  23.5s oil_drum destroyed (shot 3 +0)
+  23.5s EXPLOSION r4.2 at (202,23) shot 3 +0
+  23.5s Target six_driver down (Blast, shot 3 +1)
+  23.5s glass_pane destroyed (shot 3 +1)
+  23.6s Wood destroyed (shot 3 +2)

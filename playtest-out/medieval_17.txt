@@ -1,0 +1,12 @@
+medieval_17 "Barge Pole" [Ambush] quiver 6
+SOLVED in 1 arrows, 33.8s game time, score 4604, 3 stars (opt1 True, opt2 True)
+  shot 1: 18.5° draw 0.80 route 5 legs@1.91s via (66,13) (75,8) (76,7) (251,10) (251,7) after 23.0s [powder_keg (routed) (timed)]
+events:
+  28.3s Target med_archer down (Arrow, shot 1 +0)
+  28.6s powder_keg destroyed (shot 1 +1)
+  28.6s EXPLOSION r4.5 at (156,7) shot 1 +1
+  28.6s Target med_guard down (Blast, shot 1 +2)
+  28.8s powder_keg destroyed (shot 1 +2)
+  28.8s EXPLOSION r4.5 at (157,7) shot 1 +2
+  29.0s hay_bale destroyed (shot 1 +5)
+  29.5s Target med_knight down (Drown, shot 1 +6)

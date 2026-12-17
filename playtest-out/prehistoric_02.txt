@@ -1,0 +1,8 @@
+prehistoric_02 "Well Done" [Sabotage] quiver 4
+SOLVED in 2 arrows, 19.1s game time, score 1600, 3 stars (opt1 True, opt2 True)
+  shot 1: 33.5° draw 1.00 route 3 legs@1.15s via (39,19) (71,16) (75,12) [objective meat_rack (lit)]
+  shot 2: 33.5° draw 1.00 route 3 legs@1.15s via (39,19) (89,19) (90,18) [objective meat_rack (lit)]
+events:
+  5.3s OBJECTIVE meat_rack destroyed (shot 1 +0)
+  14.3s OBJECTIVE meat_rack destroyed (shot 2 +0)
+  17.1s OBJECTIVE meat_rack destroyed (shot 2 +1)

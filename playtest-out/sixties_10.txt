@@ -1,0 +1,10 @@
+sixties_10 "Going to the Dogs" [Hunt] quiver 4
+SOLVED in 2 arrows, 22.6s game time, score 2240, 3 stars (opt1 True, opt2 True)
+  shot 1: 39.5° draw 1.00 steer→(78.0,14.5)@0.99s [rope r2 (steered)]
+  shot 2: 39.5° draw 1.00 steer→(94.0,15.0)@1.10s after 8.0s [rope r4 (steered) (timed)]
+events:
+  4.3s rope r2 cut (shot 1)
+  5.0s neon_sign destroyed (shot 1 +1)
+  5.0s Target six_dog down (Shock, shot 1 +2)
+  19.3s rope r4 cut (shot 2)
+  20.1s Target six_dog down (Crush, shot 2 +2)

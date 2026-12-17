@@ -1,0 +1,41 @@
+{
+  "mission": "medieval_11",
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "Light at the herald's torch, come in low over the palisade and strike Sir Lucan square in the breastplate: the arrow drops dead off the plate but he burns, and nothing else in the stand catches.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 7.5,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 40.0,
+          "Y": 16.5
+        },
+        {
+          "X": 65.0,
+          "Y": 15.5
+        },
+        {
+          "X": 73.0,
+          "Y": 15.6
+        },
+        {
+          "X": 82.0,
+          "Y": 15.9
+        },
+        {
+          "X": 90.0,
+          "Y": 15.9
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+medieval_13 "Planning Permission" [Sabotage] quiver 4
+SOLVED in 1 arrows, 11.8s game time, score 2640, 3 stars (opt1 True, opt2 True)
+  shot 1: 44.0° draw 1.00 steer→(97.8,29.0)@1.16s [rope r21 (over target) (steered)]
+events:
+  5.4s rope r21 cut (shot 1)
+  6.3s OBJECTIVE siege_tower_wall destroyed (shot 1 +2)
+  6.4s Guard med_archer down (Crush, shot 1 +3)
+  6.4s Wood destroyed (shot 1 +4)
+  6.7s beam destroyed (shot 1 +6)
+  6.7s siege_tower_wall destroyed (shot 1 +8)
+  7.0s Wood destroyed (shot 1 +10)
+  7.9s powder_keg destroyed (shot 1 +6)
+  7.9s EXPLOSION r4.5 at (104,9) shot 1 +6
+  7.9s beam destroyed (shot 1 +11)
+  7.9s beam destroyed (shot 1 +7)
+  7.9s powder_keg destroyed (shot 1 +7)
+  7.9s EXPLOSION r4.5 at (105,9) shot 1 +7
+  7.9s OBJECTIVE Wood destroyed (shot 1 +8)
+  8.0s Wood destroyed (shot 1 +13)
+  8.6s beam destroyed (shot 1 +12)
+  9.8s beam destroyed (shot 1 +14)

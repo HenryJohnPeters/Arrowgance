@@ -1,0 +1,7 @@
+egypt_07 "Avenue of Opportunity" [Ambush] quiver 4
+SOLVED in 2 arrows, 9.3s game time, score 1260, 2 stars (opt1 False, opt2 True)
+  shot 1: -2.5° draw 1.00 [egy_overseer head]
+  shot 2: 0.5° draw 1.00 [egy_overseer head]
+events:
+  2.3s Target egy_overseer down (Arrow, shot 1 +0)
+  7.2s Target egy_overseer down (Arrow, shot 2 +0)

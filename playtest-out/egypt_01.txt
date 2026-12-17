@@ -1,0 +1,7 @@
+egypt_01 "Site Visit" [Assassination] quiver 4
+SOLVED in 1 arrows, 5.3s game time, score 2161, 2 stars (opt1 False, opt2 True)
+  shot 1: 9.5° draw 1.00 [rope r6 (over target)]
+events:
+  2.3s rope r6 cut (shot 1)
+  3.0s Target egy_overseer down (Arrow, shot 1 +0)
+  3.1s Target egy_overseer down (Crush, shot 1 +2)

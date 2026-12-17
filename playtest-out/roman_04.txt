@@ -1,0 +1,5 @@
+roman_04 "Cat Among the Doves" [Hunt] quiver 4
+SOLVED in 1 arrows, 4.3s game time, score 1930, 3 stars (opt1 True, opt2 True)
+  shot 1: 5.0° draw 1.00 [rom_lion]
+events:
+  2.3s Target rom_lion down (Arrow, shot 1 +0)

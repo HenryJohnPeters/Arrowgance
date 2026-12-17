@@ -1,0 +1,6 @@
+prehistoric_03 "A Mammoth Undertaking" [Hunt] quiver 5
+SOLVED in 1 arrows, 17.6s game time, score 2820, 3 stars (opt1 True, opt2 True)
+  shot 1: 42.5° draw 1.00 steer→(93.2,21.3)@1.20s [precarious boulder_large (uphill) (steered)]
+events:
+  5.0s precarious boulder_large drops
+  15.6s Target pre_mammoth down (Crush, shot 1 +2)

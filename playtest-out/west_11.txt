@@ -1,0 +1,19 @@
+west_11 "Beef With the Management" [Siege] quiver 5
+SOLVED in 4 arrows, 66.8s game time, score 1410, 2 stars (opt1 False, opt2 True)
+  shot 1: 39.5° draw 1.00 route 4 legs@2.72s via (73,20) (83,11) (106,11) (106,7) [dynamite (routed)]
+  shot 2: 18.5° draw 1.00 [objective Wood]
+  shot 3: 18.5° draw 1.00 [objective Wood]
+  shot 4: 41.0° draw 1.00 route 4 legs@2.82s via (73,20) (84,11) (141,9) (142,8) after 3.0s [objective Wood (routed)]
+events:
+  5.6s dynamite destroyed (shot 1 +0)
+  5.6s EXPLOSION r5.5 at (106,7) shot 1 +0
+  5.6s crate destroyed (shot 1 +1)
+  5.6s OBJECTIVE Wood destroyed (shot 1 +1)
+  40.4s OBJECTIVE Wood destroyed (shot 3 +0)
+  63.3s dynamite destroyed (shot 4 +0)
+  63.3s EXPLOSION r5.5 at (141,8) shot 4 +0
+  63.3s wagon destroyed (shot 4 +1)
+  63.3s crate destroyed (shot 4 +2)
+  63.3s OBJECTIVE Wood destroyed (shot 4 +1)
+  63.3s beam destroyed (shot 4 +2)
+  64.1s Wood destroyed (shot 4 +4)

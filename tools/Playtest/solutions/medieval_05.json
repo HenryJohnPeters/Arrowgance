@@ -1,31 +1,19 @@
 {
   "mission": "medieval_05",
-  "stars": 2,
+  "stars": 3,
   "arrows": 1,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
-      "wait": 1.5,
-      "angle": 44,
+      "wait": 5,
+      "angle": 56,
       "draw": 0.5,
       "steerGoal": null,
-      "steerStart": 2.1958334,
-      "route": [
-        {
-          "X": 53.054977,
-          "Y": 17.76074
-        },
-        {
-          "X": 60.583336,
-          "Y": 13.416667
-        },
-        {
-          "X": 66,
-          "Y": 14.25
-        }
-      ],
-      "why": "rope r2 (cage) (routed)",
+      "steerStart": 0,
+      "route": null,
+      "why": "switch Lever",
       "lever": true
     }
   ]

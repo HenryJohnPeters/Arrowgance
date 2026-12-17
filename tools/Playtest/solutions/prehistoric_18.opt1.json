@@ -1,0 +1,170 @@
+{
+  "mission": "prehistoric_18",
+  "stars": 3,
+  "arrows": 4,
+  "by": "hand",
+  "note": "Shot 1 cuts the boulder onto the gate and carries on into the Brute's head; shot 2 lights at the bonfire, takes the spear-thrower's legs at his turn and drops over the hall onto the clubman; shot 3 lights and flies over the store onto the shaman; shot 4 lights, clips the hall's top corner and sticks in the meat rack.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 38.0,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.19,
+      "route": [
+        {
+          "X": 116.0,
+          "Y": 33.5
+        },
+        {
+          "X": 129.0,
+          "Y": 33.6
+        },
+        {
+          "X": 140.0,
+          "Y": 20.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 14.5,
+      "angle": 30.0,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.0,
+      "route": [
+        {
+          "X": 110.0,
+          "Y": 40.0
+        },
+        {
+          "X": 134.0,
+          "Y": 38.5
+        },
+        {
+          "X": 150.0,
+          "Y": 24.0
+        },
+        {
+          "X": 158.0,
+          "Y": 19.5
+        },
+        {
+          "X": 162.0,
+          "Y": 17.9
+        },
+        {
+          "X": 170.0,
+          "Y": 18.0
+        },
+        {
+          "X": 178.0,
+          "Y": 23.0
+        },
+        {
+          "X": 190.0,
+          "Y": 27.5
+        },
+        {
+          "X": 204.0,
+          "Y": 25.5
+        },
+        {
+          "X": 210.0,
+          "Y": 19.4
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 30.0,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.0,
+      "route": [
+        {
+          "X": 110.0,
+          "Y": 40.0
+        },
+        {
+          "X": 134.0,
+          "Y": 38.5
+        },
+        {
+          "X": 150.0,
+          "Y": 25.0
+        },
+        {
+          "X": 160.0,
+          "Y": 21.0
+        },
+        {
+          "X": 175.0,
+          "Y": 24.0
+        },
+        {
+          "X": 215.0,
+          "Y": 28.0
+        },
+        {
+          "X": 230.0,
+          "Y": 28.2
+        },
+        {
+          "X": 236.0,
+          "Y": 19.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 30.0,
+      "draw": 0.9,
+      "steerGoal": null,
+      "steerStart": 1.0,
+      "route": [
+        {
+          "X": 110.0,
+          "Y": 40.0
+        },
+        {
+          "X": 134.0,
+          "Y": 38.5
+        },
+        {
+          "X": 150.0,
+          "Y": 25.0
+        },
+        {
+          "X": 160.0,
+          "Y": 21.0
+        },
+        {
+          "X": 175.0,
+          "Y": 21.5
+        },
+        {
+          "X": 194.0,
+          "Y": 22.2
+        },
+        {
+          "X": 200.0,
+          "Y": 24.8
+        },
+        {
+          "X": 225.5,
+          "Y": 25.5
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

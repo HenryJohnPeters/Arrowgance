@@ -1,0 +1,7 @@
+egypt_02 "Counterweight" [Rescue] quiver 4
+SOLVED in 1 arrows, 8.6s game time, score 1760, 3 stars (opt1 True, opt2 True)
+  shot 1: 45.5° draw 1.00 steer→(80.6,16.7)@1.14s [rope r7 (steered)]
+events:
+  4.7s rope r7 cut (shot 1)
+  6.1s cage destroyed (shot 1 +1)
+  6.1s captive egy_scribe freed

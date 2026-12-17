@@ -31,8 +31,8 @@ thread-safe. `--serial` runs everything in one process, which is easier to debug
 | `idle` | **Stability.** (1) The level as built, untouched for 8 s: nothing may break, fall, explode or die by itself. (2) Every body woken at once for 3 s: what settles more than 0.6 m is reported as *disturbed*. (3) Every march left alone for up to 3 minutes: no wall or drop across the route, no hazard in it, no prop shoved along it, nobody dying on the way, and everyone either arrives or fails the mission. Runs in CI with `--strict`. |
 | `play` | **The bot plays every mission.** It sees what a player sees. It plans arcs, steered routes through gaps, lit shots through fire, and shots at ropes, loose rocks, weak supports and explosives. It waits for the moment: it plans each shot at several waits, and re-fires the best lever shots (ropes, kegs, rocks, switches) at every moment of the next 45 s, so a drop can be timed onto a walker. It fires until the mission ends or the quiver is empty. Reports solved or not, arrows used and stars. It uses standard arrows only, so it is a lower bound: an unsolved mission is not necessarily unsolvable. |
 | `mech` | **Mechanism audit.** One at a time, every rope is cut, every loose rock dropped, every explosive set off, every weak support broken, every flammable lit and every switch thrown. Each is tried every 1.5 s over the first minute and compared with doing nothing. The report says what each one achieves: targets, objectives, captives freed, guards, boss wounds, civilians hurt, mission completed or failed. It also says whether the kills were credited to the shot. A mechanism that never does anything is either a red herring or broken. |
-| `verify` | **Replays every recorded solution** (`tools/Playtest/solutions/<mission>.json`) from a fresh level, with the kit it was recorded with. A level change that breaks the known way through shows up here. With `--strict` it exits 1 if any mission does not win. |
-| `try <m> <file.json>` | Replays one candidate solution file: the way to check a hand-written one before saving it in `solutions/`. |
+| `verify` | **Replays every recorded solution** (`tools/Playtest/solutions/<mission>.json`) from a fresh level, with the kit it was recorded with, then each optional's own run (`<mission>.opt1.json`, `.opt2.json`) where there is one. The stars are those a player can collect between them: optionals add up across wins (`Profile.CompleteMission`), so every star only has to be shown in some winning run. A level change that breaks the known way through, or an optional's run, shows up here. With `--strict` it exits 1 if any mission does not win or an optional's run no longer meets its optional. |
+| `try <m> <file.json>` | Replays one candidate solution file and says which optionals it meets: the way to check a hand-written one before saving it in `solutions/`. |
 | `robust <m>... [--file f.json]` | How forgiving each recorded shot is. Every shot in turn is loosed a little off (angle ±0.5/1/2°, draw ±0.03, wait −0.25/+0.25/+0.5 s, steering start ±0.15 s) with the rest as recorded, and the wins are counted. Aim for every shot to survive ±1° and ±0.25 s. |
 | `settle <m>` | Wakes every loose piece, lets it come to rest and prints where it ends up and how it is turned, so the level can place it there. |
 | `reach` | Plain-arrow reach against the distance to the farthest objective. |
@@ -54,6 +54,7 @@ thread-safe. `--serial` runs everything in one process, which is easier to debug
 | `--serial` | No child processes. |
 | `--record` | With `play`: save each win to `solutions/`. It keeps whichever has more stars, then fewer arrows. A win at base stats is never replaced by one that needed the fair kit. |
 | `--deep` | With `play`: plan from 12 candidates a shot instead of 6, at 11 waits, and sweep levers to 70 s in 1 s steps. About five times slower. |
+| `--want 1\|2\|12` | With `play`: play for the mission's first and/or second optional as well as the win. Each optional counts like a kill up to what it asks, winning without it counts against the shot while arrows remain, an arrow limit caps the quiver, and the goals widen to suit (guards for *every hostile*, ropes for *cut ropes*, kegs for *chain reaction*, the relic, long shots for *distance*; kills by the world before arrows to the body for *environment kills*). With `--record`, a win that meets an optional the main solution misses is saved as `solutions/<mission>.opt<k>.json`. |
 | `--kit fair` | With `play`: play with what a player who cleared every earlier mission could have bought (about 300 coins a mission plus boss bonuses, spent cheapest level first) and the previous era's bow. The default is `base`: no upgrades, the Old Yew. See `Kit.cs`. |
 
 Watching a piece frame by frame is a debugging aid. Set `PT_WATCH=p18,p16` before `pull` to print
@@ -73,6 +74,16 @@ physics step instead.
 - A mission the bot fails needs checking by hand with `fly`/`shot`/`pull`. Decide whether it is a
   level bug or a shot only a person would find. Write the shots as a solution file (the format
   `play --record` writes; set `"by": "hand"`), check it with `try`, and save it in `solutions/` so
-  `verify` keeps it working.
+  `verify` keeps it working. Each shot waits `wait` seconds of world time before it is loosed. After
+  it lands, the sim waits for the level to calm down (up to 14 s), as the game does. A shot with
+  `"skip": s` presses *Next arrow* after `s` seconds instead (the button does nothing before 0.6 s).
+  You need this when a prop rides a moving barge or platform, because the level never calms and two
+  timed shots would otherwise be 14 s apart.
+- A mission's time limit counts, as in the game (`MissionSession.TickClock`). The clock runs from
+  the first aim through every flight and aftermath, and a win that comes after it is *Out of time*.
+- Every mission should be 3-star-able: `verify` should show 3★ for each. A missing star needs a
+  win that meets that optional: try `play <m> --want <k> --record`, then by hand (the level's hint
+  usually describes the trick), saved as `<mission>.opt<k>.json`. If it cannot be done, fix the
+  level or the optional.
 
 The latest results and what was fixed because of them are in `PLAYTEST_REPORT.md`.

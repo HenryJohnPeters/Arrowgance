@@ -1,0 +1,14 @@
+west_15 "Stage Fright" [Ambush] quiver 5
+SOLVED in 2 arrows, 37.7s game time, score 5650, 3 stars (opt1 True, opt2 True)
+  shot 1: 57.5° draw 1.00 [west_gunslinger head]
+  shot 2: 3.3° draw 1.00 route 3 legs@0.05s via (8,41) (92,40) (154,12) [rope r13 (routed)]
+events:
+  6.4s Target west_gunslinger down (Arrow, shot 1 +0)
+  27.0s Target west_heavy down (Arrow, shot 2 +0)
+  27.3s Wood destroyed (shot 2 +6)
+  27.3s rope r13 cut (shot 2)
+  27.3s Target west_gunslinger down (Crush, shot 2 +8)
+  28.1s Wood destroyed (shot 2 +7)
+  28.2s Guard west_bomber down (Fall, shot 2 +9)
+  28.4s Wood destroyed (shot 2 +8)
+  28.5s EXPLOSION r3.5 at (150,1) shot 2 +9

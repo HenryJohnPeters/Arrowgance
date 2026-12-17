@@ -1,0 +1,37 @@
+{
+  "mission": "west_12",
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "Wait for the ferry to set out, then one long arrow through the boost over the river cuts the ore bucket's rope as the ferry docks: the bucket flattens both land agents and the ferryman stays dry.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 16.0,
+      "angle": 30.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 1.5,
+      "route": [
+        {
+          "X": 80.0,
+          "Y": 18.0
+        },
+        {
+          "X": 96.0,
+          "Y": 15.0
+        },
+        {
+          "X": 120.0,
+          "Y": 17.0
+        },
+        {
+          "X": 148.9,
+          "Y": 19.5
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

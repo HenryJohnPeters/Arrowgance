@@ -1,0 +1,30 @@
+{
+  "mission": "roman_15",
+  "stars": 2,
+  "arrows": 2,
+  "by": "bot",
+  "note": "meets optional 1",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 14,
+      "angle": -2.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "precarious statue (timed)",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 9.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "rom_legionary head",
+      "lever": false
+    }
+  ]
+}

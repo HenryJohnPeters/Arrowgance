@@ -1,0 +1,18 @@
+prehistoric_08 "Cold Storage" [Rescue] quiver 5
+SOLVED in 2 arrows, 19.2s game time, score 4220, 2 stars (opt1 True, opt2 False)
+  shot 1: 24.6° draw 0.97 route 4 legs@1.90s via (66,13) (70,15) (84,21) (87,21) [through the window, up onto the stalactite over the clubman]
+  shot 2: 25.0° draw 1.00 route 5 legs@1.90s via (66,14) (70,15) (80,20) (88,21) (112,21) after 4.2s [through the window, along the ceiling across both vines (cage, then ice block)]
+events:
+  3.5s Ice destroyed (shot 1 +0)
+  4.5s precarious stalactite drops
+  5.7s stalactite destroyed (shot 1 +1)
+  5.7s Target pre_caveman down (Hazard, shot 1 +2)
+  15.4s rope r7 cut (shot 2)
+  16.2s rope r11 cut (shot 2)
+  16.4s bone_cage destroyed (shot 2 +1)
+  16.4s captive pre_gatherer freed
+  16.4s Target pre_spearman down (Crush, shot 2 +2)
+  17.2s Target pre_brute down (Crush, shot 2 +2)
+  17.2s captive pre_gatherer freed
+  17.2s captive pre_gatherer freed
+  17.2s ice_block destroyed (shot 2 +3)

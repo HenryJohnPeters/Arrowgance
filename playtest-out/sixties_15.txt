@@ -1,0 +1,15 @@
+sixties_15 "Breaking Even" [Rescue] quiver 5
+SOLVED in 2 arrows, 16.8s game time, score 4196, 3 stars (opt1 True, opt2 True)
+  shot 1: 12.0° draw 1.00 route 5 legs@0.40s via (30,10) (45,13) (56,13) (62,7) (62,5) [up through the door, then dive steeply onto the gunman at 62]
+  shot 2: 16.5° draw 1.00 route 10 legs@0.50s via (27,8) (36,15) (48,20) (58,20) (86,23) (122,23) (140,24) (146,23) (184,19) (200,17) [ropes r12 and r17 in one line, then through the office glass onto the cage release lever]
+events:
+  3.4s Target six_goon down (Arrow, shot 1 +0)
+  9.7s rope r12 cut (shot 2)
+  10.3s glass_pane destroyed (shot 2 +0)
+  11.1s Target six_enforcer down (Crush, shot 2 +2)
+  11.4s rope r17 cut (shot 2)
+  12.8s Target six_driver down (Crush, shot 2 +2)
+  12.8s captive six_civilian freed
+  13.3s glass_pane destroyed (shot 2 +0)
+  13.7s switch Lever s23
+  13.7s captive six_civilian freed

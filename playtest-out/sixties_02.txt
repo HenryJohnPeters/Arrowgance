@@ -1,0 +1,7 @@
+sixties_02 "A Safe Pair of Hands" [Assassination] quiver 3
+SOLVED in 2 arrows, 14.4s game time, score 1945, 2 stars (opt1 False, opt2 True)
+  shot 1: 30.5° draw 0.90 [six_enforcer head]
+  shot 2: 50.0° draw 1.00 route 5 legs@2.34s via (55,27) (63,24) (73,27) (91,20) (88,14) [six_goon head (routed)]
+events:
+  3.9s Target six_enforcer down (Arrow, shot 1 +0)
+  12.4s Target six_goon down (Arrow, shot 2 +0)

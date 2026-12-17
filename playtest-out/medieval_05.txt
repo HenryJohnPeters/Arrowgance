@@ -1,0 +1,7 @@
+medieval_05 "Suspended Sentence" [Rescue] quiver 4
+SOLVED in 1 arrows, 7.3s game time, score 2060, 2 stars (opt1 False, opt2 True)
+  shot 1: 44.0° draw 0.50 route 3 legs@2.20s via (53,18) (61,13) (66,14) [rope r2 (cage) (routed)]
+events:
+  4.3s rope r2 cut (shot 1)
+  5.2s cage destroyed (shot 1 +1)
+  5.2s captive med_monk freed

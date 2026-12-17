@@ -1,0 +1,5 @@
+prehistoric_16 "Fire Drill" [Assassination] quiver 4
+SOLVED in 1 arrows, 9.6s game time, score 2397, 2 stars (opt1 True, opt2 False)
+  shot 1: 17.6° draw 0.90 route 11 legs@0.32s via (27,67) (48,68) (78,68) (90,68) (101,62) (99,33) (100,17) (100,12) (121,15) (149,13) (163,11) [over the top via both Boosts, down the fumarole, along the tunnel, into the Firekeeper]
+events:
+  7.5s Target pre_shaman down (Arrow, shot 1 +0)

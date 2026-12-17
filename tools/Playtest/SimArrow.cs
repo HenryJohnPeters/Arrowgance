@@ -23,6 +23,7 @@ namespace ArrowDynamics.Playtest
         public readonly List<Touch> touches = new List<Touch>();
         public readonly List<Vector2> path = new List<Vector2>();
         private readonly HashSet<Fixture> _ignored = new HashSet<Fixture>();
+        private const float WalkInReach = 0.25f;   // ArrowController.WalkInReach
         private readonly Sim _s; public Sim World => _s;
         public bool Flying => end == ArrowEnd.Flying;
         public Vector2 Position => Sim.V(flight.pos);
@@ -80,6 +81,14 @@ namespace ArrowDynamics.Playtest
                     if (h.frac < bestT) { bestT = h.frac; bestF = h.f; bestP = h.point; bestN = h.normal; }
                     break;
                 }
+                // ArrowController.Sweep: someone who walked over the point this step starts from.
+                if (iter == 0)
+                    foreach (var h in _s.RayAll(from - dir * WalkInReach, from, Cat.Actor))
+                    {
+                        if (_ignored.Contains(h.f)) continue;
+                        bestT = 0f; bestF = h.f; bestP = h.point; bestN = h.normal;
+                        break;
+                    }
                 // Switches (trigger volumes; Game/World/Contraptions.cs SwitchObj).
                 SimSwitch sw = null; float swT = 2f;
                 foreach (var s in _s.switches)

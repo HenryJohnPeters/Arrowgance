@@ -1,0 +1,18 @@
+west_08 "Night Mail" [Ambush] quiver 5 (+2), kit fair: Legion Composite; Fletching 5, Focus 4, Draw Weight 4, Quiver 2, Composure 4, Arrowheads 3
+SOLVED in 1 arrows, 23.7s game time, score 6330, 3 stars (opt1 True, opt2 True)
+  shot 1: 41.0° draw 1.00 steer→(130.0,18.3)@1.47s [rope r19 (steered)]
+events:
+  5.7s rope r19 cut (shot 1)
+  6.7s tnt_barrel destroyed (shot 1 +2)
+  6.7s EXPLOSION r4.5 at (130,8) shot 1 +2
+  6.9s dynamite destroyed (shot 1 +3)
+  6.9s EXPLOSION r5.5 at (133,8) shot 1 +3
+  6.9s crate destroyed (shot 1 +4)
+  6.9s Target west_heavy down (Blast, shot 1 +4)
+  6.9s Guard west_bomber down (Blast, shot 1 +4)
+  7.0s dynamite destroyed (shot 1 +4)
+  7.0s EXPLOSION r5.5 at (126,8) shot 1 +4
+  7.0s crate destroyed (shot 1 +5)
+  7.0s Target west_gunslinger down (Blast, shot 1 +5)
+  7.2s EXPLOSION r3.5 at (136,12) shot 1 +4
+  10.1s Guard west_outlaw down (Crush, shot 1 +7)

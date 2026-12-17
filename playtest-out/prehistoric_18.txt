@@ -1,0 +1,15 @@
+prehistoric_18 "Winter Quarters" [Siege] quiver 6 (+2), kit fair: Blackthorne's Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 3
+SOLVED in 6 arrows, 62.7s game time, score 1590, 1 stars (opt1 False, opt2 False)
+  shot 1: 38.0° draw 0.90 steer→(124.0,33.5)@1.19s [rope r9 (over target) (steered)]
+  shot 2: 38.0° draw 0.90 route 3 legs@3.16s via (114,35) (134,25) (226,26) [objective meat_rack (routed)]
+  shot 3: 38.0° draw 0.90 route 4 legs@3.20s via (116,34) (136,23) (194,23) (200,21) [objective Cloth (routed)]
+  shot 4: 38.0° draw 0.90 route 4 legs@3.20s via (116,34) (136,23) (194,23) (200,21) [objective Cloth (routed)]
+  shot 5: 38.0° draw 0.90 route 4 legs@3.20s via (116,34) (136,23) (194,23) (200,21) [objective Cloth (routed)]
+  shot 6: 38.0° draw 0.90 route 4 legs@3.20s via (116,34) (136,23) (194,23) (200,21) [objective Cloth (routed)]
+events:
+  4.8s rope r9 cut (shot 1)
+  5.8s OBJECTIVE Wood destroyed (shot 1 +2)
+  18.3s beam destroyed
+  18.3s Wood destroyed
+  18.5s OBJECTIVE meat_rack destroyed (shot 2 +0)
+  59.0s OBJECTIVE Cloth destroyed (shot 6 +0)

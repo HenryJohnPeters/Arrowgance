@@ -17,9 +17,19 @@ namespace ArrowDynamics.Playtest
         internal int leg;              // flight state: next waypoint
         public string why = "";
         public bool lever;             // aimed at a mechanism, not a target: worth timing
+        public float skip;             // seconds of aftermath before pressing "Next arrow" (0: wait for calm)
+        /// <summary>A fresh copy (route included) that can be nudged or fired without touching this one.</summary>
+        public ShotPlan Clone()
+        {
+            var c = (ShotPlan)MemberwiseClone();
+            c.route = route != null ? new List<Vector2>(route) : null;
+            c.leg = 0;
+            return c;
+        }
+
         public override string ToString() => $"{angle:0.0}° draw {draw:0.00}"
             + (route != null ? $" route {route.Count} legs@{steerStart:0.00}s via " + string.Join(" ", route.Select(w => $"({w.X:0},{w.Y:0})")) : steerGoal != null ? $" steer→({steerGoal.Value.X:0.0},{steerGoal.Value.Y:0.0})@{steerStart:0.00}s" : "")
-            + (wait > 1.6f ? $" after {wait:0.0}s" : "") + (why.Length > 0 ? " [" + why + "]" : "");
+            + (wait > 1.6f ? $" after {wait:0.0}s" : "") + (skip > 0f ? $" next arrow at +{skip:0.0}s" : "") + (why.Length > 0 ? " [" + why + "]" : "");
     }
 
     public static class Play
@@ -132,7 +142,8 @@ namespace ArrowDynamics.Playtest
                 s.Step();
             }
             s.score.EndShot(a.flight.distance);
-            Aftermath(s);
+            // MissionSession.SkipAftermath: the button does nothing in the first 0.6 s.
+            Aftermath(s, p.skip > 0f ? MathF.Max(0.6f, p.skip) : 14f);
             return a;
         }
 
@@ -176,6 +187,7 @@ namespace ArrowDynamics.Playtest
         public readonly List<string> log = new List<string>();
         public readonly List<string> idleIssues = new List<string>();
         public readonly List<string> unstable = new List<string>();
+        public readonly List<string> optIssues = new List<string>();
         public int targetsLeft, objectivesLeft, captivesLeft;
         public double seconds;
         public string error;
@@ -191,8 +203,23 @@ namespace ArrowDynamics.Playtest
         private readonly Dictionary<string, int> _fails = new Dictionary<string, int>();
         public int candidatesPerShot = 6;
         public static bool Verbose;
+        /// <summary>
+        /// --want 1, 2 or 12: play for the mission's first and/or second optional as well as the win.
+        /// Optionals add up across runs, so each one only has to be met in some winning run.
+        /// </summary>
+        public static string Want = "";
+        private readonly List<OptionalDef> _want = new List<OptionalDef>();
+        private readonly int _cap;
 
-        public Bot(MissionDef def, EraDef era) { _def = def; _era = era; }
+        public Bot(MissionDef def, EraDef era)
+        {
+            _def = def; _era = era;
+            foreach (char c in Want) { int i = c - '1'; if (i >= 0 && i < def.optionals.Count) _want.Add(def.optionals[i]); }
+            _cap = Play.Quiver(def);
+            foreach (var o in _want) if (o.kind == OptKind.ArrowsAtMost) _cap = Math.Min(_cap, o.n);
+        }
+
+        private bool Wants(OptKind k) => _want.Any(o => o.kind == k);
 
         private static readonly float[] Waits = { 1.5f, 5f, 10f, 17f, 26f };
         private static readonly float[] DeepWaits = { 1.5f, 3f, 5f, 7.5f, 10f, 13f, 17f, 21f, 26f, 32f, 40f };
@@ -210,7 +237,7 @@ namespace ArrowDynamics.Playtest
             return s;
         }
 
-        private static float Progress(Sim s)
+        private float Progress(Sim s)
         {
             float v = (s.targetsTotal - s.targetsLeft) * 100f + (s.objectivesTotal - s.objectivesLeft) * 100f + (s.captivesTotal - s.captivesLeft) * 100f;
             if (s.boss != null && s.boss.Alive) v += (1f - s.boss.Health01) * 90f;
@@ -219,8 +246,34 @@ namespace ArrowDynamics.Playtest
             foreach (var a in s.actors) if (a.Alive && a.def.role == ActorRole.Target) v += (1f - a.Health01) * 50f;
             v -= s.score.stats.civiliansHarmed * 150f;
             if (s.failed) v -= 1000f;
-            if (s.Complete) v += 500f;
-            return v;
+            if (s.Complete) v += _want.Count == 0 || WantMet(s) ? 500f : _cap > s.score.stats.arrowsFired ? -250f : 300f;
+            return v + WantBonus(s);
+        }
+
+        private bool WantMet(Sim s) => _want.All(o => Objectives.Met(o, s.score.stats, _def));
+
+        /// <summary>Headway on the optionals being played for: each one counts like a kill, up to what it asks.</summary>
+        private float WantBonus(Sim s)
+        {
+            var st = s.score.stats; float b = 0f;
+            foreach (var o in _want)
+                switch (o.kind)
+                {
+                    case OptKind.EnvironmentKills: b += 130f * Math.Min(st.environmentKills, o.n); break;
+                    case OptKind.Headshots: b += 130f * Math.Min(st.headshots, o.n); break;
+                    case OptKind.RicochetKills: b += 130f * Math.Min(st.ricochetKills, o.n); break;
+                    case OptKind.MultiKill: b += 90f * Math.Min(st.bestMultiKill, o.n); break;
+                    case OptKind.ChainReaction: b += 90f * Math.Min(st.bestChain, o.n); break;
+                    case OptKind.CutRopes: b += 60f * Math.Min(st.ropesCut, o.n); break;
+                    case OptKind.Pickups: b += 60f * Math.Min(st.pickups, o.n); break;
+                    case OptKind.DestroyPieces: b += 20f * Math.Min(st.piecesDestroyed, o.n); break;
+                    case OptKind.AllHostiles: b += 100f * Math.Min(st.kills, _def.CountHostiles()); break;
+                    case OptKind.FindRelic: if (st.relicFound) b += 150f; break;
+                    case OptKind.Distance: b += 150f * Math.Min(1f, st.longestShot / Math.Max(1, o.n)); break;
+                    case OptKind.NoCivilianHarm: b -= 400f * st.civiliansHarmed; break;
+                    case OptKind.SpareGuards: b -= 400f * st.guardKills; break;
+                }
+            return b;
         }
 
         // ------------------------------------------------------------------ goals
@@ -231,22 +284,36 @@ namespace ArrowDynamics.Playtest
             var goals = new List<Goal>();
             var targets = s.actors.Where(a => a.Alive && !a.Escaped && (a.def.role == ActorRole.Target || a.def.role == ActorRole.Boss)).ToList();
             var captives = s.actors.Where(a => a.Alive && a.def.role == ActorRole.Hostage && !a.Freed).ToList();
-            foreach (var a in targets)
+            var guards = s.actors.Where(a => a.Alive && !a.Escaped && a.def.role == ActorRole.Guard).ToList();
+            // Played for an optional that wants guards dead too: they are targets, and what falls on them counts.
+            bool huntGuards = Wants(OptKind.AllHostiles) || Wants(OptKind.MultiKill) || Wants(OptKind.ChainReaction) || (Wants(OptKind.EnvironmentKills) && !Wants(OptKind.SpareGuards));
+            // Played for kills by the world: shoot what falls, burns and blows up, not the people.
+            float direct = Wants(OptKind.EnvironmentKills) || Wants(OptKind.ChainReaction) ? 0.3f : 1f;
+            foreach (var a in huntGuards ? targets.Concat(guards) : targets)
             {
-                float sc = a.info.scale;
+                float sc = a.info.scale, w = (a.def.role == ActorRole.Guard ? 0.9f : 1f) * direct;
                 if (a.info.rig == Rig.Humanoid)
                 {
-                    goals.Add(new Goal { at = a.Position + new Vector2(0, 1.55f * sc), what = a, weight = 100, label = a.def.kind + " head" });
-                    goals.Add(new Goal { at = a.Position + new Vector2(0, 1.05f * sc), what = a, weight = 70, label = a.def.kind + " body" });
+                    goals.Add(new Goal { at = a.Position + new Vector2(0, 1.55f * sc), what = a, weight = 100 * w, label = a.def.kind + " head" });
+                    goals.Add(new Goal { at = a.Position + new Vector2(0, 1.05f * sc), what = a, weight = 70 * w, label = a.def.kind + " body" });
                 }
-                else goals.Add(new Goal { at = a.Centre, what = a, weight = 80, label = a.def.kind });
+                else goals.Add(new Goal { at = a.Centre, what = a, weight = 80 * w, label = a.def.kind });
             }
+            if (Wants(OptKind.FindRelic))
+                foreach (var pk in s.pickups.Where(p => !p.taken && p.def.kind == PickupKind.Relic))
+                    goals.Add(new Goal { at = Sim.V(pk.def.pos), what = pk, weight = 120, label = "relic" });
+            if (huntGuards) targets = targets.Concat(guards).ToList();
             bool Threatens(Vector2 p, float r) => targets.Any(t => Vector2.Distance(t.Centre, p) < r) || s.pieces.Any(o => !o.destroyed && o.Has(PieceFlags.Objective) && Vector2.Distance(o.Position, p) < r);
             foreach (var r in s.ropes)
             {
                 if (r.cut || r.def.chain) continue;
                 var load = r.a != null && r.a.Dynamic ? r.a : r.b != null && r.b.Dynamic ? r.b : null;
-                if (load == null) continue;
+                if (load == null && !Wants(OptKind.CutRopes)) continue;
+                if (load == null)
+                {
+                    goals.Add(new Goal { at = Vector2.Lerp(r.EndB(s), r.EndA(s), 0.5f), what = r, weight = 95, label = "rope " + r.def.id });
+                    continue;
+                }
                 var lp = load.Position;
                 bool overTarget = targets.Any(t => MathF.Abs(t.Position.X - lp.X) < 3.5f && t.Position.Y < lp.Y) || s.pieces.Any(o => !o.destroyed && o.Has(PieceFlags.Objective) && MathF.Abs(o.Position.X - lp.X) < 3.5f && o.Position.Y < lp.Y);
                 bool cage = load.occupants.Count > 0;
@@ -254,14 +321,14 @@ namespace ArrowDynamics.Playtest
                 foreach (float k in new[] { 0.5f, 0.2f, 0.8f })
                 {
                     var at = Vector2.Lerp(r.EndB(s), r.EndA(s), k);
-                    goals.Add(new Goal { at = at, what = r, weight = (cage ? 90 : overTarget ? 85 : 25) - (k == 0.5f ? 0 : 1), label = "rope " + r.def.id + (cage ? " (cage)" : overTarget ? " (over target)" : "") });
+                    goals.Add(new Goal { at = at, what = r, weight = (cage ? 90 : overTarget ? 85 : Wants(OptKind.CutRopes) ? 95 : 25) - (k == 0.5f ? 0 : 1), label = "rope " + r.def.id + (cage ? " (cage)" : overTarget ? " (over target)" : "") });
                 }
             }
             foreach (var p in s.pieces)
             {
                 if (p.destroyed) continue;
                 float rad = p.def.blastRadius > 0f ? p.def.blastRadius : 4f;
-                if (p.Has(PieceFlags.Explosive)) goals.Add(new Goal { at = p.Position, what = p, weight = Threatens(p.Position, rad * 1.1f) ? 90 : 20, label = (p.def.skin ?? "explosive") });
+                if (p.Has(PieceFlags.Explosive)) goals.Add(new Goal { at = p.Position, what = p, weight = Threatens(p.Position, rad * 1.1f) ? 90 : Wants(OptKind.ChainReaction) ? 70 : 20, label = (p.def.skin ?? "explosive") });
                 else if (p.Has(PieceFlags.Objective)) goals.Add(new Goal { at = p.Position, what = p, weight = 75, label = "objective " + (p.def.skin ?? p.def.mat.ToString()) });
                 else if (p.Has(PieceFlags.Precarious) && !p.dropped && targets.Any(t => MathF.Abs(t.Position.X - p.Position.X) < 3f && t.Position.Y < p.Position.Y)) goals.Add(new Goal { at = p.Position, what = p, weight = 80, label = "precarious " + p.def.skin });
                 // Uphill of something: it will roll there.
@@ -296,6 +363,7 @@ namespace ArrowDynamics.Playtest
 
         private static bool TouchMatches(SimArrow a, Goal g)
         {
+            if (g.what is SimPickup) return a.touches.Any(t => t.kind == "pickup" && t.what == g.what);
             foreach (var t in a.touches)
             {
                 if (t.kind == "pickup" || t.kind == "lit" || t.kind == "portal") continue;
@@ -365,7 +433,14 @@ namespace ArrowDynamics.Playtest
                 plan.lever = g != null && !(g.what is SimActor) && !(g.what is SimPiece op && op.Has(PieceFlags.Objective));
             }
             // One candidate per goal object, best first.
-            return picks.OrderByDescending(x => x.value).GroupBy(x => GoalKey(x.plan.why)).Select(g => g.First().plan).Take(candidatesPerShot).ToList();
+            var cands = picks.OrderByDescending(x => x.value).GroupBy(x => GoalKey(x.plan.why)).Select(g => g.First().plan).Take(candidatesPerShot).ToList();
+            // Played for a long shot: the arcs that fly furthest, and a few plain long ones.
+            if (Wants(OptKind.Distance))
+            {
+                foreach (var f in fan.OrderByDescending(f => f.arrow.flight.distance).Take(3)) cands.Add(new ShotPlan { angle = f.plan.angle, draw = f.plan.draw, wait = wait, why = "long shot" });
+                foreach (float ang in new[] { 5f, 30f, 45f, 55f }) cands.Add(new ShotPlan { angle = ang, draw = 1f, wait = wait, why = "long shot" });
+            }
+            return cands;
         }
 
         /// <summary>Arcs that pass through a flame, steered (or routed) from there onto a flammable goal.</summary>
@@ -520,7 +595,7 @@ namespace ArrowDynamics.Playtest
             var sw = System.Diagnostics.Stopwatch.StartNew();
             Sim current = new Sim(_def, _era);
             int stalls = 0;
-            for (int shot = 0; shot < Play.Quiver(_def); shot++)
+            for (int shot = 0; shot < _cap; shot++)
             {
                 float baseValue = Progress(current);
                 ShotPlan bestPlan = null; float bestValue = float.MinValue; Sim bestSim = null;
@@ -555,7 +630,7 @@ namespace ArrowDynamics.Playtest
                 if (bestValue < 100f)
                     foreach (var l in levers.Take(Deep ? 10 : 5))
                         for (float wait = 2f; wait <= (Deep ? 70f : 46f) && bestValue < 100f; wait += Deep ? 1f : 1.5f)
-                            Try(new ShotPlan { angle = l.angle, draw = l.draw, steerGoal = l.steerGoal, steerStart = l.steerStart, route = l.route, wait = wait, why = l.why + " (timed)", lever = true });
+                            { var t = l.Clone(); t.wait = wait; t.why = l.why + " (timed)"; t.lever = true; Try(t); }
                 if (bestPlan == null)
                 {
                     // Nothing hits anything useful: loose the flattest long shot and see what the world does.

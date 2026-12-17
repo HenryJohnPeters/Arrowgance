@@ -1,0 +1,12 @@
+sixties_14 "Difficult Second Album" [Sabotage] quiver 4 (+5), kit fair: Calloway Repeater; Fletching 5, Focus 4, Draw Weight 5, Quiver 3, Composure 4, Arrowheads 4
+SOLVED in 3 arrows, 38.7s game time, score 3350, 2 stars (opt1 False, opt2 True)
+  shot 1: 15.5° draw 0.80 route 10 legs@0.91s via (42,10) (48,11) (98,16) (100,21) (149,24) (153,15) (131,9) (126,11) (112,9) (112,8) [explosive (routed)]
+  shot 2: 15.5° draw 0.80 route 5 legs@0.91s via (42,10) (48,11) (98,16) (96,22) (70,18) [objective Cloth (routed)]
+  shot 3: 15.5° draw 0.80 route 7 legs@0.92s via (43,10) (48,11) (98,16) (100,21) (144,24) (173,9) (173,6) after 5.0s [objective Cloth (routed)]
+events:
+  10.1s Metal destroyed (shot 1 +0)
+  10.1s EXPLOSION r3.5 at (112,8) shot 1 +0
+  10.1s Wood destroyed (shot 1 +1)
+  10.1s OBJECTIVE Cloth destroyed (shot 1 +2)
+  19.7s OBJECTIVE Cloth destroyed (shot 2 +0)
+  36.7s OBJECTIVE Cloth destroyed (shot 3 +0)

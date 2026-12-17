@@ -1,0 +1,6 @@
+west_04 "Grin and Bear It" [Hunt] quiver 5
+SOLVED in 1 arrows, 8.8s game time, score 2570, 3 stars (opt1 True, opt2 True)
+  shot 1: 74.0° draw 0.80 [precarious boulder (uphill)]
+events:
+  5.8s precarious boulder drops
+  6.8s Target west_bear down (Crush, shot 1 +2)

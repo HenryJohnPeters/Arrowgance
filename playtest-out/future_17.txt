@@ -1,0 +1,15 @@
+future_17 "Valet Parking" [Rescue] quiver 5 (+3), kit fair: The Carnaby; Fletching 6, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4
+SOLVED in 3 arrows, 78.0s game time, score 3640, 2 stars (opt1 False, opt2 True)
+  shot 1: 3.5° draw 1.00 after 2.0s [flying_car (timed)]
+  shot 2: 42.5° draw 1.00 route 3 legs@3.50s via (104,45) (119,31) (225,31) after 5.0s [cage (routed)]
+  shot 3: 39.5° draw 1.00 route 3 legs@3.32s via (104,43) (119,31) (272,31) after 10.0s [cage (routed)]
+events:
+  3.8s flying_car destroyed (shot 1 +0)
+  3.8s EXPLOSION r4.0 at (78,23) shot 1 +0
+  3.8s cryo_pod destroyed (shot 1 +1)
+  3.8s captive fut_clerk freed
+  3.8s switch Button s4
+  33.6s cryo_pod destroyed (shot 2 +0)
+  33.6s captive fut_clerk freed
+  71.8s cryo_pod destroyed (shot 3 +0)
+  71.8s captive fut_clerk freed

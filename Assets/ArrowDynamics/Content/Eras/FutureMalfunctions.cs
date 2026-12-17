@@ -26,9 +26,13 @@ namespace ArrowDynamics.Content
             m.Block(Mat.Metal, 126, 6, 130, 46);
             m.Platform(Mat.Metal, 98, 126, 22);
             m.Block(Mat.Metal, 80, 6, 82, 22);
-            m.Block(Mat.Metal, 89.4f, 6, 89.9f, 21.7f);
+            // Both leaves hinge on their left edge, so nothing may stand under the seam: a post
+            // there props the first leaf shut and the lever drops only half the meeting.
             var leafA = m.Trapdoor(82, 90, 22, Mat.Metal);
             var leafB = m.Trapdoor(90, 98, 22, Mat.Metal);
+            // The service rail live under the hatch, and nothing to land on but it: a robot that drops
+            // onto a crate, the swinging leaf or a colleague would otherwise get up again.
+            m.Electric(82.2f, 6, 97.8f, 6.9f);
 
             m.Target("fut_worker", 83.4f, 22);
             m.Target("fut_bot", 88.8f, 22);
@@ -47,8 +51,8 @@ namespace ArrowDynamics.Content
             m.Guard("fut_bot", 108, 6).Patrol(100, 122);
             m.Guard("fut_drone", 66, 31).Patrol(58, 76);
             m.Prop("coolant_tank", 112, 6);
-            m.Prop("crate_large", 96, 6);
-            m.Prop("crate", 94.4f, 6);
+            m.Prop("crate_large", 75, 6);
+            m.Prop("crate", 76.8f, 6);
             m.Prop("barrel", 70, 6);
 
             m.Focus(44, 22).Focus(70, 27.5f).Focus(100, 25).Focus(112, 24.5f);

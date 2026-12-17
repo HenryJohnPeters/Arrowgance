@@ -1,0 +1,77 @@
+{
+  "mission": "west_11",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Three timed arrows: steer onto the first wagon's powder keg while it pauses at gate one, dive onto the dynamite by gate two, then catch the second wagon's dynamite at gate three (its blast also brings the yard tank down).",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 5.0,
+      "angle": 17.5,
+      "draw": 1.0,
+      "steerGoal": {
+        "X": 64.6,
+        "Y": 8.4
+      },
+      "steerStart": 1.2,
+      "route": null,
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 39.5,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 2.72,
+      "route": [
+        {
+          "X": 72.73643,
+          "Y": 19.691044
+        },
+        {
+          "X": 83.22653,
+          "Y": 11.348469
+        },
+        {
+          "X": 106.25,
+          "Y": 10.75
+        },
+        {
+          "X": 105.7,
+          "Y": 7.35
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 12.75,
+      "angle": 41.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 2.819167,
+      "route": [
+        {
+          "X": 73.46399,
+          "Y": 19.784334
+        },
+        {
+          "X": 84.207146,
+          "Y": 10.7
+        },
+        {
+          "X": 141.25,
+          "Y": 8.75
+        },
+        {
+          "X": 142.0,
+          "Y": 7.8
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

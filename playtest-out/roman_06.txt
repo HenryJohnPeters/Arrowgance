@@ -1,0 +1,10 @@
+roman_06 "Rank and File" [Assassination] quiver 4
+SOLVED in 1 arrows, 9.2s game time, score 2080, 3 stars (opt1 True, opt2 True)
+  shot 1: 65.0° draw 0.50 [oil_amphora]
+events:
+  5.6s oil_amphora destroyed (shot 1 +0)
+  5.6s EXPLOSION r2.8 at (53,6) shot 1 +0
+  5.6s Guard rom_legionary down (Blast, shot 1 +1)
+  5.7s oil_amphora destroyed (shot 1 +1)
+  5.7s EXPLOSION r2.8 at (54,6) shot 1 +1
+  5.7s Target rom_legionary down (Blast, shot 1 +2)

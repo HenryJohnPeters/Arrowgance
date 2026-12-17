@@ -1,0 +1,75 @@
+west_19 "Everything Must Go" [Siege] quiver 5
+SOLVED in 1 arrows, 11.9s game time, score 7230, 3 stars (opt1 True, opt2 True)
+  shot 1: 53.0° draw 1.00 [tnt_barrel]
+events:
+  6.2s tnt_barrel destroyed (shot 1 +0)
+  6.2s EXPLOSION r4.5 at (92,7) shot 1 +0
+  6.2s OBJECTIVE crate_large destroyed (shot 1 +1)
+  6.3s tnt_barrel destroyed (shot 1 +1)
+  6.3s EXPLOSION r4.5 at (95,7) shot 1 +1
+  6.4s tnt_barrel destroyed (shot 1 +2)
+  6.4s EXPLOSION r4.5 at (98,7) shot 1 +2
+  6.5s tnt_barrel destroyed (shot 1 +3)
+  6.5s EXPLOSION r4.5 at (101,9) shot 1 +3
+  6.6s tnt_barrel destroyed (shot 1 +4)
+  6.6s EXPLOSION r4.5 at (103,11) shot 1 +4
+  6.7s tnt_barrel destroyed (shot 1 +5)
+  6.7s EXPLOSION r4.5 at (106,13) shot 1 +5
+  6.7s tnt_barrel destroyed (shot 1 +6)
+  6.7s EXPLOSION r4.5 at (108,15) shot 1 +6
+  6.8s tnt_barrel destroyed (shot 1 +7)
+  6.8s EXPLOSION r4.5 at (112,19) shot 1 +7
+  6.8s tnt_barrel destroyed (shot 1 +8)
+  6.8s EXPLOSION r4.5 at (110,17) shot 1 +8
+  6.9s tnt_barrel destroyed (shot 1 +9)
+  6.9s EXPLOSION r4.5 at (115,21) shot 1 +9
+  6.9s tnt_barrel destroyed (shot 1 +10)
+  6.9s EXPLOSION r4.5 at (118,21) shot 1 +10
+  7.1s tnt_barrel destroyed (shot 1 +11)
+  7.1s EXPLOSION r4.5 at (126,21) shot 1 +11
+  7.1s dynamite destroyed (shot 1 +12)
+  7.1s rope r16 cut (shot 1)
+  7.1s EXPLOSION r5.5 at (122,26) shot 1 +12
+  7.2s tnt_barrel destroyed (shot 1 +13)
+  7.2s EXPLOSION r4.5 at (128,21) shot 1 +13
+  7.3s OBJECTIVE crate_large destroyed (shot 1 +15)
+  7.3s tnt_barrel destroyed (shot 1 +16)
+  7.3s EXPLOSION r4.5 at (134,21) shot 1 +16
+  7.3s crate destroyed (shot 1 +17)
+  7.4s tnt_barrel destroyed (shot 1 +17)
+  7.4s EXPLOSION r4.5 at (137,21) shot 1 +17
+  7.4s Guard west_gunslinger down (Blast, shot 1 +18)
+  7.5s tnt_barrel destroyed (shot 1 +18)
+  7.5s EXPLOSION r4.5 at (140,21) shot 1 +18
+  7.5s crate destroyed (shot 1 +2)
+  7.5s tnt_barrel destroyed (shot 1 +19)
+  7.5s EXPLOSION r4.5 at (144,21) shot 1 +19
+  7.6s tnt_barrel destroyed (shot 1 +20)
+  7.6s EXPLOSION r4.5 at (147,21) shot 1 +20
+  7.6s tnt_barrel destroyed (shot 1 +21)
+  7.6s EXPLOSION r4.5 at (149,23) shot 1 +21
+  7.7s tnt_barrel destroyed (shot 1 +22)
+  7.7s EXPLOSION r4.5 at (151,25) shot 1 +22
+  7.8s tnt_barrel destroyed (shot 1 +23)
+  7.8s EXPLOSION r4.5 at (154,27) shot 1 +23
+  7.9s tnt_barrel destroyed (shot 1 +24)
+  7.9s EXPLOSION r4.5 at (158,31) shot 1 +24
+  7.9s tnt_barrel destroyed (shot 1 +25)
+  7.9s EXPLOSION r4.5 at (156,29) shot 1 +25
+  7.9s tnt_barrel destroyed (shot 1 +26)
+  7.9s EXPLOSION r4.5 at (160,33) shot 1 +26
+  8.0s tnt_barrel destroyed (shot 1 +27)
+  8.0s EXPLOSION r4.5 at (163,35) shot 1 +27
+  8.0s tnt_barrel destroyed (shot 1 +28)
+  8.0s EXPLOSION r4.5 at (166,35) shot 1 +28
+  8.1s dynamite destroyed (shot 1 +29)
+  8.1s rope r35 cut (shot 1)
+  8.1s EXPLOSION r5.5 at (170,40) shot 1 +29
+  8.2s tnt_barrel destroyed (shot 1 +30)
+  8.2s EXPLOSION r4.5 at (177,35) shot 1 +30
+  8.2s OBJECTIVE crate_large destroyed (shot 1 +31)
+  8.3s tnt_barrel destroyed (shot 1 +31)
+  8.3s EXPLOSION r4.5 at (174,35) shot 1 +31
+  8.4s tnt_barrel destroyed (shot 1 +31)
+  8.4s EXPLOSION r4.5 at (182,35) shot 1 +31
+  8.4s crate destroyed (shot 1 +32)

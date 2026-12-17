@@ -116,7 +116,8 @@ namespace ArrowDynamics.Content
             m.Target("pre_mammoth", 56, 4).Patrol(42, 68);
 
             // The great rock, perched where the far slope breaks. One touch and the gully is swept end to end.
-            m.Prop("boulder_large", 93.2f, Roll(g, 93.2f, 1.5f)).Precarious();
+            // Dense enough that it finishes the mammoth in one pass (about 140 against its 120).
+            m.Prop("boulder_large", 93.2f, Roll(g, 93.2f, 1.5f)).Precarious().Density(4f);
             // A smaller one near at hand: an easy hit that hurts, but does not finish the job.
             m.Ball(Mat.Stone, 23.6f, Roll(g, 23.6f, 0.6f), 0.6f).Heavy().Unbreakable().Precarious();
 

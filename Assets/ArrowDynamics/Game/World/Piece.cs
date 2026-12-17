@@ -551,7 +551,10 @@ namespace ArrowDynamics.Game
 
             if (Has(PieceFlags.Precarious) && !_dropped && speed > 2f) Drop(other != null ? other.CurrentCause : Cause.None);
 
-            float otherMass = other != null ? other.Mass : (c.rigidbody != null ? c.rigidbody.mass : 50f);
+            // The ground, and a body nothing can shove (a character on their feet is kinematic, with
+            // Unity's placeholder mass of 1), stop a piece dead: a weakened scaffold that drops onto a
+            // guard breaks on him.
+            float otherMass = other != null ? other.Mass : (c.rigidbody != null && c.rigidbody.bodyType == RigidbodyType2D.Dynamic ? c.rigidbody.mass : 50f);
             float knock = Impact.CrushDamage(speed, Mathf.Min(otherMass, Mass + 6f), other != null && other.Has(PieceFlags.Heavy));
             if (knock > 0f)
             {

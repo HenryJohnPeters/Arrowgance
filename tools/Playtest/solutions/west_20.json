@@ -1,49 +1,67 @@
 {
   "mission": "west_20",
-  "stars": 2,
-  "arrows": 2,
+  "stars": 3,
+  "arrows": 4,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
-      "wait": 33.5,
-      "angle": 65,
+      "wait": 31,
+      "angle": 59,
       "draw": 0.9,
-      "steerGoal": {
-        "X": 69.42803,
-        "Y": 9.594355
-      },
-      "steerStart": 4.492667,
+      "steerGoal": null,
+      "steerStart": 0,
       "route": null,
-      "why": "tnt_barrel (steered) (timed)",
+      "why": "tnt_barrel (timed)",
       "lever": true
     },
     {
-      "wait": 30.5,
+      "wait": 37,
       "angle": 6.5,
-      "draw": 0.9,
+      "draw": 1,
       "steerGoal": null,
-      "steerStart": 1.2183334,
+      "steerStart": 0,
+      "route": null,
+      "why": "support/load water_tank (timed)",
+      "lever": true
+    },
+    {
+      "wait": 2,
+      "angle": 6.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "support/load water_tank (timed)",
+      "lever": true
+    },
+    {
+      "wait": 5,
+      "angle": 41,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 2.9183335,
       "route": [
         {
-          "X": 49.533543,
-          "Y": 22.05452
+          "X": 77.5231,
+          "Y": 32.075863
         },
         {
-          "X": 56,
-          "Y": 20
+          "X": 88.197365,
+          "Y": 22.25
         },
         {
-          "X": 57.75,
-          "Y": 21.25
+          "X": 97.75,
+          "Y": 16.75
         },
         {
-          "X": 59,
-          "Y": 21.5
+          "X": 180.02234,
+          "Y": 12.3025
         }
       ],
-      "why": "rope r2 (routed) (timed)",
-      "lever": true
+      "why": "west_baron body (routed)",
+      "lever": false
     }
   ]
 }

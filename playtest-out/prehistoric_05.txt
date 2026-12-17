@@ -1,0 +1,5 @@
+prehistoric_05 "Bad Omen" [Assassination] quiver 4
+SOLVED in 1 arrows, 8.3s game time, score 2070, 2 stars (opt1 True, opt2 False)
+  shot 1: 45.5° draw 1.00 route 5 legs@2.51s via (63,47) (72,41) (93,35) (93,12) (97,6) [pre_shaman body (routed)]
+events:
+  6.3s Target pre_shaman down (Arrow, shot 1 +0)

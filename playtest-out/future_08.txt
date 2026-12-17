@@ -1,0 +1,12 @@
+future_08 "Shelf Life" [Rescue] quiver 5
+SOLVED in 3 arrows, 26.3s game time, score 2560, 2 stars (opt1 False, opt2 True)
+  shot 1: 48.5° draw 1.00 steer→(85.5,23.3)@1.90s [cage (steered)]
+  shot 2: 48.5° draw 1.00 route 4 legs@2.38s via (57,27) (66,23) (82,27) (102,23) [cage (routed)]
+  shot 3: 50.0° draw 1.00 route 4 legs@2.48s via (58,27) (66,23) (85,28) (118,23) [cage (routed)]
+events:
+  5.2s cryo_pod destroyed (shot 1 +0)
+  5.2s captive fut_clerk freed
+  13.8s cryo_pod destroyed (shot 2 +0)
+  13.8s captive fut_clerk freed
+  24.3s cryo_pod destroyed (shot 3 +0)
+  24.3s captive fut_clerk freed

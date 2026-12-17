@@ -1,0 +1,11 @@
+sixties_19 "Pay and Display" [Sabotage] quiver 4
+SOLVED in 2 arrows, 41.6s game time, score 2430, 3 stars (opt1 True, opt2 True)
+  shot 1: 44.0° draw 1.00 route 5 legs@2.61s via (71,47) (83,41) (93,42) (192,40) (197,38) after 5.0s [car (routed)]
+  shot 2: 3.5° draw 0.90 route 4 legs@1.56s via (62,22) (70,17) (192,16) (197,14) after 17.0s [car (routed)]
+events:
+  11.3s OBJECTIVE car destroyed (shot 1 +0)
+  11.3s EXPLOSION r4.2 at (197,38) shot 1 +0
+  11.5s OBJECTIVE car destroyed (shot 1 +1)
+  11.5s EXPLOSION r4.2 at (204,38) shot 1 +1
+  38.1s OBJECTIVE car destroyed (shot 2 +0)
+  38.1s EXPLOSION r4.2 at (197,14) shot 2 +0

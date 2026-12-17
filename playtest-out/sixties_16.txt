@@ -1,0 +1,14 @@
+sixties_16 "Streets in the Sky" [Siege] quiver 5 (+5), kit fair: Calloway Repeater; Fletching 5, Focus 5, Draw Weight 5, Quiver 3, Composure 4, Arrowheads 4
+SOLVED in 4 arrows, 98.8s game time, score 3580, 2 stars (opt1 True, opt2 False)
+  shot 1: 77.0° draw 0.90 [rope r3]
+  shot 2: 47.0° draw 1.00 route 3 legs@3.00s via (87,53) (98,45) (150,54) [rope r23 (over target) (routed)]
+  shot 3: 20.0° draw 1.00 [no viable shot found]
+  shot 4: 38.0° draw 1.00 route 4 legs@2.32s via (80,48) (118,22) (164,19) (165,17) after 26.0s [explosive (routed)]
+events:
+  7.4s rope r3 cut (shot 1)
+  9.7s OBJECTIVE Wood destroyed (shot 1 +2)
+  29.1s rope r23 cut (shot 2)
+  30.1s OBJECTIVE Wood destroyed (shot 2 +2)
+  50.3s chain r2 cut (shot 3)
+  90.6s OBJECTIVE Metal destroyed (shot 4 +0)
+  90.6s EXPLOSION r4.5 at (165,17) shot 4 +0

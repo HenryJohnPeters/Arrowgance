@@ -1,0 +1,17 @@
+egypt_04 "Building Regulations" [Siege] quiver 5
+SOLVED in 4 arrows, 27.1s game time, score 1360, 3 stars (opt1 True, opt2 True)
+  shot 1: 37.0° draw 1.00 [the rope holding the sand hopper over the third granary]
+  shot 2: 10.0° draw 1.00 after 3.0s [a rotten upright under the first granary's staging]
+  shot 3: 15.0° draw 1.00 after 3.0s [the near mudbrick pier under the second granary]
+  shot 4: 15.0° draw 1.00 [the same pier again: two good hits]
+events:
+  4.2s rope r17 cut (shot 1)
+  4.7s sand_hopper destroyed (shot 1 +1)
+  4.7s OBJECTIVE granary destroyed (shot 1 +2)
+  11.5s beam destroyed (shot 2 +0)
+  12.2s Wood destroyed (shot 2 +2)
+  12.4s beam destroyed (shot 2 +4)
+  12.6s OBJECTIVE granary destroyed (shot 2 +5)
+  12.8s beam destroyed (shot 2 +6)
+  23.8s mudbrick_pier destroyed (shot 4 +0)
+  25.1s OBJECTIVE granary destroyed (shot 4 +1)

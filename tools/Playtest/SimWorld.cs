@@ -530,7 +530,6 @@ namespace ArrowDynamics.Playtest
 
         private readonly List<(Body body, SimPiece piece, float until)> _ignore = new List<(Body, SimPiece, float)>();
 
-        /// <summary>Lets a piece carry on past a character it has just hit (Actor.OnCollisionEnter2D).</summary>
         /// <summary>Whether a piece is carrying on past this character (Physics2D.IgnoreCollision in the runtime).</summary>
         public bool Ignoring(Body body, SimPiece piece)
         {
@@ -538,6 +537,7 @@ namespace ArrowDynamics.Playtest
             return false;
         }
 
+        /// <summary>Lets a piece carry on past a character it has just hit (Actor.OnCollisionEnter2D).</summary>
         public void IgnorePair(Body body, SimPiece piece, float seconds)
         {
             _ignore.RemoveAll(x => x.until < time);
@@ -580,6 +580,8 @@ namespace ArrowDynamics.Playtest
             foreach (var a in actors) a.PostStep();
             RunDeferred();
             if (AnythingHappening()) _calmSince = time;
+            // MissionSession.TickClock: the clock runs from the first aim, through flight and aftermath.
+            if (def.timeLimit > 0f && time >= def.timeLimit && !Complete) Fail("Out of time.");
         }
 
         private void RunDeferred()

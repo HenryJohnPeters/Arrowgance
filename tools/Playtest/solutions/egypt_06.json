@@ -1,21 +1,11 @@
 {
   "mission": "egypt_06",
-  "stars": 2,
+  "stars": 3,
   "arrows": 3,
   "by": "bot",
   "note": null,
   "kit": "base",
   "shots": [
-    {
-      "wait": 1.5,
-      "angle": 2,
-      "draw": 0.5,
-      "steerGoal": null,
-      "steerStart": 0,
-      "route": null,
-      "why": "egy_overseer head",
-      "lever": false
-    },
     {
       "wait": 1.5,
       "angle": 32,
@@ -28,16 +18,26 @@
     },
     {
       "wait": 1.5,
+      "angle": 75.5,
+      "draw": 1,
+      "steerGoal": null,
+      "steerStart": 0,
+      "route": null,
+      "why": "precarious casing_block",
+      "lever": true
+    },
+    {
+      "wait": 1.5,
       "angle": 48.5,
       "draw": 1,
       "steerGoal": {
-        "X": 74.6,
-        "Y": 26.5965
+        "X": 72.4,
+        "Y": 25.45
       },
-      "steerStart": 1.8800001,
+      "steerStart": 1.0966667,
       "route": null,
-      "why": "egy_overseer head (steered)",
-      "lever": false
+      "why": "oil_jar (steered)",
+      "lever": true
     }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "mission": "prehistoric_05",
+  "stars": 3,
+  "arrows": 1,
+  "by": "hand",
+  "note": "One routed arrow over the hill and down the smoke-hole, then a turn right into the side of the stalactite over the shaman: it drops on him (2-link chain) and the flight passes 70 m.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 45.5,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 2.5,
+      "route": [
+        {
+          "X": 62.8,
+          "Y": 46.87
+        },
+        {
+          "X": 71.84,
+          "Y": 41.29
+        },
+        {
+          "X": 93.25,
+          "Y": 34.75
+        },
+        {
+          "X": 92.75,
+          "Y": 13.0
+        },
+        {
+          "X": 97.0,
+          "Y": 14.5
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

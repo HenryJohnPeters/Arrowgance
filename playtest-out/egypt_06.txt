@@ -1,0 +1,11 @@
+egypt_06 "Chain of Command" [Assassination] quiver 4
+SOLVED in 3 arrows, 18.5s game time, score 1959, 2 stars (opt1 False, opt2 True)
+  shot 1: 2.0° draw 0.50 [egy_overseer head]
+  shot 2: 32.0° draw 1.00 [rope r4 (over target)]
+  shot 3: 48.5° draw 1.00 steer→(74.6,26.6)@1.88s [egy_overseer head (steered)]
+events:
+  2.7s Target egy_overseer down (Arrow, shot 1 +0)
+  8.5s rope r4 cut (shot 2)
+  9.2s sand_hopper destroyed (shot 2 +1)
+  9.2s Target egy_overseer down (Crush, shot 2 +2)
+  16.5s Target egy_overseer down (Arrow, shot 3 +0)

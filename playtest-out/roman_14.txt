@@ -1,0 +1,10 @@
+roman_14 "Pride Before a Fall" [Hunt] quiver 6 (+3), kit fair: Mammoth-Rib Recurve; Fletching 4, Focus 4, Draw Weight 4, Quiver 2, Composure 3, Arrowheads 3
+SOLVED in 2 arrows, 32.3s game time, score 4640, 3 stars (opt1 True, opt2 True)
+  shot 1: 63.5° draw 0.90 [rope r3 (over target)]
+  shot 2: 44.0° draw 1.00 route 5 legs@3.12s via (90,60) (103,51) (186,49) (187,16) (196,18) after 11.0s [rope r14 (over target) (routed) (timed)]
+events:
+  6.5s rope r3 cut (shot 1)
+  7.5s Target rom_lion down (Crush, shot 1 +2)
+  7.5s stone_slab destroyed (shot 1 +3)
+  29.3s rope r14 cut (shot 2)
+  30.2s Target rom_lion down (Crush, shot 2 +2)

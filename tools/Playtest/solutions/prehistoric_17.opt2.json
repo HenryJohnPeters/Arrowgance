@@ -1,0 +1,121 @@
+{
+  "mission": "prehistoric_17",
+  "stars": 3,
+  "arrows": 3,
+  "by": "hand",
+  "note": "Shot 1 takes the first boost over the tall pillar, shatters egg 4 low and skims over the gas pod to the second boost and the egg under the hanging rock; shot 2 steers onto egg 1; shot 3 drops in from above and lines up eggs 2 and 3.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.5,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 52.0,
+          "Y": 26.0
+        },
+        {
+          "X": 58.0,
+          "Y": 25.5
+        },
+        {
+          "X": 70.0,
+          "Y": 23.0
+        },
+        {
+          "X": 100.0,
+          "Y": 30.0
+        },
+        {
+          "X": 120.0,
+          "Y": 35.0
+        },
+        {
+          "X": 130.0,
+          "Y": 38.45
+        },
+        {
+          "X": 138.5,
+          "Y": 38.4
+        },
+        {
+          "X": 142.6,
+          "Y": 40.3
+        },
+        {
+          "X": 150.0,
+          "Y": 40.5
+        },
+        {
+          "X": 158.0,
+          "Y": 39.0
+        },
+        {
+          "X": 160.0,
+          "Y": 40.0
+        },
+        {
+          "X": 176.0,
+          "Y": 22.0
+        },
+        {
+          "X": 184.0,
+          "Y": 13.0
+        },
+        {
+          "X": 191.5,
+          "Y": 10.5
+        },
+        {
+          "X": 193.0,
+          "Y": 10.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 8.0,
+      "draw": 1.0,
+      "steerGoal": {
+        "X": 81.0,
+        "Y": 14.5
+      },
+      "steerStart": 0.5,
+      "route": null,
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 1.5,
+      "angle": 13.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 57.0,
+          "Y": 25.0
+        },
+        {
+          "X": 95.0,
+          "Y": 29.0
+        },
+        {
+          "X": 108.6,
+          "Y": 24.2
+        },
+        {
+          "X": 115.0,
+          "Y": 23.0
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

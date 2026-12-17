@@ -80,8 +80,9 @@ namespace ArrowDynamics.Content
             // The shrine at its feet: a screen at the front and a timber roof.
             m.Block(Mat.Stone, 51.4f, 6, 52, 9.3f);
             m.Box(Mat.Wood, 54.5f, 9.3f, 5f, 0.4f).Static().Hp(12).Flammable();
-            m.Target("egy_priest", 55.2f, 6).Busy();
-            m.Prop("fire_bowl", 53, 6);
+            // He kneels where the head comes down: it tips off the left shoulder and lands short of the colossus.
+            m.Target("egy_priest", 53.9f, 6).Busy();
+            m.Prop("fire_bowl", 52.6f, 6);
 
             // The deputy's balcony across the court, and the temple's lamp oil.
             m.Block(Mat.Stone, 82, 6, 83, 12);
@@ -179,10 +180,11 @@ namespace ArrowDynamics.Content
             m.Guard("egy_medjay", 31.2f, barge.Top).On(barge);
             m.Prop("grain_jar", 24.8f, barge.Top).On(barge);
 
-            // A ledge on the cliff with a statue of the Pharaoh at its very edge.
+            // A ledge on the cliff with a statue of the Pharaoh at its very edge. Not fragile: an arrow
+            // should tip it onto the deck, not shatter it on the ledge.
             m.Backdrop(Mat.Stone, 44, 17, 44, 30, 52, 30, 52, 17);
             m.Block(Mat.Stone, 44, 17, 52, 18);
-            EgyptKit.Loose(m, "pharaoh_statue", 52, 18, 1, 0.35f);
+            EgyptKit.Loose(m, "pharaoh_statue", 52, 18, 1, 0.35f).Unflag(PieceFlags.Fragile);
 
             // A rope bridge between two crags, with a hopper hung under it.
             m.Block(Mat.Stone, 62, 16, 65, 30);

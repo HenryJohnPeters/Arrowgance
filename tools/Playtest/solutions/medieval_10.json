@@ -1,32 +1,20 @@
 {
   "mission": "medieval_10",
-  "stars": 2,
+  "stars": 3,
   "arrows": 3,
   "by": "bot",
   "note": null,
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
-      "angle": 56,
-      "draw": 0.9,
+      "angle": 54.5,
+      "draw": 1,
       "steerGoal": null,
       "steerStart": 0,
       "route": null,
-      "why": "med_guard head",
-      "lever": false
-    },
-    {
-      "wait": 1.5,
-      "angle": 41,
-      "draw": 1,
-      "steerGoal": {
-        "X": 107.5,
-        "Y": 13.05
-      },
-      "steerStart": 3.2506669,
-      "route": null,
-      "why": "med_noble head (steered)",
-      "lever": false
+      "why": "switch Lever",
+      "lever": true
     },
     {
       "wait": 1.5,
@@ -40,6 +28,19 @@
       "route": null,
       "why": "rope r18 (over target) (steered)",
       "lever": true
+    },
+    {
+      "wait": 1.5,
+      "angle": 41,
+      "draw": 1,
+      "steerGoal": {
+        "X": 107.5,
+        "Y": 13.05
+      },
+      "steerStart": 3.2506669,
+      "route": null,
+      "why": "med_noble head (steered)",
+      "lever": false
     }
   ]
 }

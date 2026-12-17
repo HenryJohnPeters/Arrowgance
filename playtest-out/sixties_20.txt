@@ -1,0 +1,15 @@
+sixties_20 "Closing the Books" [Boss] quiver 6
+SOLVED in 2 arrows, 49.8s game time, score 4922, 3 stars (opt1 True, opt2 True)
+  shot 1: 19.8° draw 1.00 route 3 legs@0.05s via (12,41) (77,60) (120,61) after 18.5s [rope r30 (routed) (timed)]
+  shot 2: 9.7° draw 1.00 route 4 legs@0.05s via (12,41) (86,49) (120,46) (125,31) after 5.0s [six_boss body (routed)]
+events:
+  24.1s rope r30 cut (shot 1)
+  25.4s Glass destroyed (shot 1 +2)
+  26.9s boss: Shutters. Nobody leaves till I've had my say.
+  26.9s boss phase 1 (0.70)
+  28.0s boss: Torch the bar. It's insured. And let the dog out.
+  28.0s boss phase 2 (0.40)
+  28.3s Guard six_goon down (Fire, shot 1 +8)
+  29.3s bar_shelf destroyed (shot 1 +7)
+  34.7s Wood destroyed (shot 1 +7)
+  46.8s Boss six_boss down (Arrow, shot 2 +0)

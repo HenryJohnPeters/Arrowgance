@@ -1,0 +1,17 @@
+prehistoric_13 "Pecking Order" [Siege] quiver 5 (+2), kit fair: Blackthorne's Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 2
+SOLVED in 2 arrows, 31.7s game time, score 3600, 2 stars (opt1 False, opt2 True)
+  shot 1: 48.5° draw 1.00 route 4 legs@3.41s via (93,56) (107,50) (141,47) (139,38) [rope r4 (over target) (routed)]
+  shot 2: 47.0° draw 1.00 route 4 legs@3.26s via (92,56) (105,50) (113,52) (174,50) [objective totem (routed)]
+events:
+  7.3s rope r4 cut (shot 1)
+  8.5s Wood destroyed (shot 1 +2)
+  8.5s rope r5 cut (shot 1)
+  9.0s Guard pre_caveman down (Crush, shot 1 +5)
+  9.0s Wood destroyed (shot 1 +6)
+  9.0s rope r9 cut (shot 1)
+  9.0s rope r10 cut (shot 1)
+  10.6s OBJECTIVE totem destroyed (shot 1 +7)
+  10.7s OBJECTIVE totem destroyed (shot 1 +8)
+  26.0s OBJECTIVE totem destroyed (shot 2 +0)
+  28.6s totem destroyed (shot 2 +1)
+  29.7s totem destroyed (shot 2 +2)

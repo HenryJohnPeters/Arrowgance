@@ -1,34 +1,44 @@
 {
   "mission": "future_06",
   "stars": 3,
-  "arrows": 2,
-  "by": "bot",
-  "note": null,
+  "arrows": 1,
+  "by": "hand",
+  "note": "Up through the boost and along the focus pickups, under the duct and through the laser while it is off, onto the hatch lever: the whole meeting drops onto the live rail.",
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
-      "angle": 47,
-      "draw": 1,
-      "steerGoal": {
-        "X": 90.2,
-        "Y": 32
-      },
-      "steerStart": 1.1025,
-      "route": null,
-      "why": "precarious container (steered)",
-      "lever": true
-    },
-    {
-      "wait": 1.5,
-      "angle": 47,
-      "draw": 1,
-      "steerGoal": {
-        "X": 83.75699,
-        "Y": 23.54
-      },
-      "steerStart": 1.1141666,
-      "route": null,
-      "why": "fut_worker head (steered)",
+      "angle": 26.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.3,
+      "route": [
+        {
+          "X": 44.0,
+          "Y": 22.5
+        },
+        {
+          "X": 60.0,
+          "Y": 26.0
+        },
+        {
+          "X": 70.0,
+          "Y": 27.5
+        },
+        {
+          "X": 100.0,
+          "Y": 25.5
+        },
+        {
+          "X": 112.0,
+          "Y": 24.6
+        },
+        {
+          "X": 119.5,
+          "Y": 23.2
+        }
+      ],
+      "why": "hatch lever, through the boost and the focus line, between laser blinks",
       "lever": false
     }
   ]

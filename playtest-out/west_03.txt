@@ -1,0 +1,7 @@
+west_03 "Tall Drink of Water" [Assassination] quiver 4
+SOLVED in 2 arrows, 19.0s game time, score 2309, 2 stars (opt1 False, opt2 True)
+  shot 1: 60.5° draw 0.90 [west_heavy head]
+  shot 2: 54.5° draw 0.65 after 5.0s [west_gunslinger head]
+events:
+  5.8s Target west_heavy down (Arrow, shot 1 +0)
+  16.9s Target west_gunslinger down (Arrow, shot 2 +0)

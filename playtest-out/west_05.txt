@@ -1,0 +1,7 @@
+west_05 "The Fuse Is Mightier" [Rescue] quiver 4
+SOLVED in 1 arrows, 7.1s game time, score 1760, 2 stars (opt1 False, opt2 True)
+  shot 1: 23.0° draw 0.80 route 5 legs@1.74s via (58,16) (66,13) (67,13) (69,22) (71,22) [rope r2 (cage) (routed)]
+events:
+  3.9s rope r2 cut (shot 1)
+  5.1s cage destroyed (shot 1 +1)
+  5.1s captive west_miner freed

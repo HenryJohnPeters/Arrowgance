@@ -1,21 +1,25 @@
 {
   "mission": "future_03",
-  "stars": 2,
+  "stars": 3,
   "arrows": 2,
   "by": "bot",
-  "note": "The Carnaby; Fletching 5, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4",
-  "kit": "fair",
+  "note": null,
+  "kit": "base",
   "shots": [
     {
       "wait": 1.5,
-      "angle": 7.757406,
+      "angle": 44,
       "draw": 1,
       "steerGoal": null,
-      "steerStart": 0.05,
+      "steerStart": 2.6775002,
       "route": [
         {
-          "X": 10.15,
-          "Y": 11.3
+          "X": 69.5524,
+          "Y": 23.3212
+        },
+        {
+          "X": 79.61,
+          "Y": 15.861667
         },
         {
           "X": 100.75,
@@ -34,16 +38,30 @@
       "lever": false
     },
     {
-      "wait": 1.5,
-      "angle": 41,
+      "wait": 5,
+      "angle": 42.5,
       "draw": 1,
-      "steerGoal": {
-        "X": 128,
-        "Y": 11.55
-      },
-      "steerStart": 1.4116668,
-      "route": null,
-      "why": "fut_worker head (steered)",
+      "steerGoal": null,
+      "steerStart": 2.6066668,
+      "route": [
+        {
+          "X": 69.60083,
+          "Y": 22.649805
+        },
+        {
+          "X": 79.564,
+          "Y": 15.750501
+        },
+        {
+          "X": 110.75,
+          "Y": 17.75
+        },
+        {
+          "X": 128,
+          "Y": 11.55
+        }
+      ],
+      "why": "fut_worker head (routed)",
       "lever": false
     }
   ]

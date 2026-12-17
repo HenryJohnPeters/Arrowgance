@@ -21,6 +21,7 @@ namespace ArrowDynamics.Playtest
             Bot.Verbose = args.Contains("--verbose");
             Record = args.Contains("--record");
             Bot.Deep = args.Contains("--deep");
+            Bot.Want = Arg(args, "--want") ?? "";
             KitName = Arg(args, "--kit") ?? "base";
             Sim.TraceCollisions = args.Contains("--trace"); if (args.Contains("--trace")) Idle.TraceFrames = 90;
             string cmd = args.Length > 0 ? args[0] : "play";
@@ -120,6 +121,7 @@ namespace ArrowDynamics.Playtest
                 foreach (var p in r.plans) Console.WriteLine("  " + p);
                 foreach (var l in r.log) Console.WriteLine("   " + l);
                 Console.WriteLine($"left: targets {r.targetsLeft}, objectives {r.objectivesLeft}, captives {r.captivesLeft}");
+                if (r.solved) Console.WriteLine($"optional 1 ({(m.optionals.Count > 0 ? Objectives.Describe(m.optionals[0]) : "-")}): {(r.opt1 ? "met" : "missed")}; optional 2 ({(m.optionals.Count > 1 ? Objectives.Describe(m.optionals[1]) : "-")}): {(r.opt2 ? "met" : "missed")}");
                 return r.solved ? 0 : 1;
             }
             if (cmd == "robust")
@@ -180,7 +182,7 @@ namespace ArrowDynamics.Playtest
             }
             string outDir = Arg(args, "--out") ?? "playtest-out";
             string report = Arg(args, "--report");
-            var missions = Select(args.Skip(1).Where(a => !a.StartsWith("--") && a != outDir && a != report).ToArray());
+            var missions = Select(args.Skip(1).Where(a => !a.StartsWith("--") && a != outDir && a != report && a != Bot.Want).ToArray());
             Directory.CreateDirectory(outDir);
             var results = new ConcurrentDictionary<string, MissionResult>();
             var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -243,11 +245,12 @@ namespace ArrowDynamics.Playtest
             // --strict (for CI): a level that misbehaves untouched, or a crash, fails the run.
             // "Disturbed" settling is reported but tolerated: see docs/PLAYTEST.md.
             // With verify, a mission whose recorded win no longer wins (or has none) fails too.
-            bool Bad(MissionResult r) => r.error != null || r.idleIssues.Count > 0 || (cmd == "verify" && !r.solved);
+            // So does a recorded optional run that no longer meets its optional.
+            bool Bad(MissionResult r) => r.error != null || r.idleIssues.Count > 0 || (cmd == "verify" && (!r.solved || r.optIssues.Count > 0));
             if (args.Contains("--strict") && ordered.Any(Bad))
             {
                 foreach (var r in ordered.Where(Bad))
-                    Console.Error.WriteLine($"{r.def.id}: {r.error ?? (r.idleIssues.Count > 0 ? string.Join("; ", r.idleIssues) : r.failReason)}");
+                    Console.Error.WriteLine($"{r.def.id}: {r.error ?? (r.idleIssues.Count > 0 ? string.Join("; ", r.idleIssues) : !r.solved ? r.failReason : string.Join("; ", r.optIssues))}");
                 return 1;
             }
             return 0;
@@ -274,6 +277,7 @@ namespace ArrowDynamics.Playtest
                 catch (Exception e) { r = new MissionResult { def = m, error = e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace }; }
                 results[m.id] = r;
                 if (cmd == "play" && Record && Solutions.Offer(r)) r.plans.Add("(recorded as the mission's solution)");
+                if (cmd == "play" && Record && Bot.Want != "" && Solutions.OfferOptional(r, era) is var kept && kept != "") r.plans.Add($"(recorded as the run for optional {string.Join(" and ", kept.ToCharArray())})");
                 File.WriteAllText(Path.Combine(outDir, m.id + ".txt"), Detail(r));
                 if (json != null)
                 {
@@ -317,6 +321,7 @@ namespace ArrowDynamics.Playtest
             sb.AppendLine("events:"); foreach (var l in r.log) sb.AppendLine("  " + l);
             if (r.idleIssues.Count > 0) { sb.AppendLine("idle issues:"); foreach (var l in r.idleIssues) sb.AppendLine("  " + l); }
             if (r.unstable.Count > 0) { sb.AppendLine("unstable when disturbed:"); foreach (var l in r.unstable) sb.AppendLine("  " + l); }
+            if (r.optIssues.Count > 0) { sb.AppendLine("optional runs:"); foreach (var l in r.optIssues) sb.AppendLine("  " + l); }
             return sb.ToString();
         }
 
@@ -355,6 +360,7 @@ namespace ArrowDynamics.Playtest
                 foreach (var p in r.plans) sb.AppendLine("  - " + p);
                 foreach (var l in r.idleIssues) sb.AppendLine("- idle: " + l);
                 foreach (var l in r.unstable) sb.AppendLine("- disturbed: " + l);
+                foreach (var l in r.optIssues) sb.AppendLine("- **optional run broken**: " + l);
             }
             return sb.ToString();
         }

@@ -1,0 +1,84 @@
+{
+  "mission": "sixties_06",
+  "stars": 3,
+  "arrows": 2,
+  "by": "hand",
+  "note": "Arrow 1 cuts the engine-hoist rope as the car dwells under it (the block crushes the driver), then dives through the burning door alight into the paraffin floor (the drum blows the first goon); arrow 2 goes through the door alight into the second board, which burns the patrolling goon and frees the witness.",
+  "kit": "base",
+  "shots": [
+    {
+      "wait": 1.0,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 40.0,
+          "Y": 12.0
+        },
+        {
+          "X": 80.0,
+          "Y": 13.4
+        },
+        {
+          "X": 88.0,
+          "Y": 13.7
+        },
+        {
+          "X": 91.5,
+          "Y": 13.4
+        },
+        {
+          "X": 96.0,
+          "Y": 9.5
+        },
+        {
+          "X": 99.5,
+          "Y": 7.0
+        },
+        {
+          "X": 104.5,
+          "Y": 5.3
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    },
+    {
+      "wait": 2.0,
+      "angle": 10.0,
+      "draw": 1.0,
+      "steerGoal": null,
+      "steerStart": 0.4,
+      "route": [
+        {
+          "X": 40.0,
+          "Y": 11.0
+        },
+        {
+          "X": 80.0,
+          "Y": 9.0
+        },
+        {
+          "X": 95.0,
+          "Y": 7.5
+        },
+        {
+          "X": 100.0,
+          "Y": 7.0
+        },
+        {
+          "X": 110.0,
+          "Y": 6.5
+        },
+        {
+          "X": 116.5,
+          "Y": 5.1
+        }
+      ],
+      "why": "hand",
+      "lever": false
+    }
+  ]
+}

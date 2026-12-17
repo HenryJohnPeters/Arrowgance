@@ -78,11 +78,11 @@ namespace ArrowDynamics.Content
             EgyptKit.Crane(m, 52, 58, 6, 17);
             m.Hang("sand_hopper", 56, 17, 1.4f);
 
-            // The gateway and its Pharaoh.
+            // The gateway and its Pharaoh, who tips rather than shatters when hit.
             m.Backdrop(Mat.Stone, 81, 6, 81, 13, 82, 13, 82, 6);
             m.Backdrop(Mat.Stone, 87, 6, 87, 13, 88, 13, 88, 6);
             m.Block(Mat.Stone, 80.6f, 13, 88.4f, 14);
-            EgyptKit.Loose(m, "pharaoh_statue", 80.6f, 14, -1, 0.35f);
+            EgyptKit.Loose(m, "pharaoh_statue", 80.6f, 14, -1, 0.35f).Unflag(PieceFlags.Fragile);
 
             // The turning post and the lamp oil kept beside it.
             m.Block(Mat.Stone, 123.5f, 6, 124.5f, 10);

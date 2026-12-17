@@ -1,0 +1,19 @@
+roman_16 "School of Hard Knocks" [Rescue] quiver 5
+SOLVED in 3 arrows, 29.1s game time, score 5175, 2 stars (opt1 True, opt2 False)
+  shot 1: 2.9° draw 1.00 route 5 legs@0.05s via (8,31) (137,29) (157,15) (163,18) (164,18) [rope r25 (cage) (routed)]
+  shot 2: 71.0° draw 1.00 [weak support beam]
+  shot 3: 36.5° draw 1.00 steer→(118.0,13.6)@3.60s [rom_senator head (steered)]
+events:
+  7.5s rope r25 cut (shot 1)
+  8.5s lion_cage destroyed (shot 1 +1)
+  8.5s captive rom_citizen freed
+  8.5s Target rom_gladiator down (Crush, shot 1 +2)
+  17.6s beam destroyed (shot 2 +0)
+  18.2s beam destroyed (shot 2 +5)
+  18.2s beam destroyed (shot 2 +2)
+  18.3s scaffold destroyed (shot 2 +7)
+  18.3s scaffold destroyed (shot 2 +8)
+  18.8s Target rom_gladiator down (Fall, shot 2 +10)
+  27.1s Target rom_senator down (Arrow, shot 3 +0)
+  27.1s captive rom_citizen freed
+  27.1s captive rom_citizen freed

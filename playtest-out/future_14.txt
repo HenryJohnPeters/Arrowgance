@@ -1,0 +1,11 @@
+future_14 "Rail Replacement Service" [Ambush] quiver 5 (+3), kit fair: The Carnaby; Fletching 5, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4
+SOLVED in 2 arrows, 34.8s game time, score 4950, 3 stars (opt1 True, opt2 True)
+  shot 1: 30.5° draw 1.00 route 4 legs@2.62s via (95,16) (109,8) (172,9) (172,8) after 10.0s [fut_bot head (routed)]
+  shot 2: 30.5° draw 1.00 route 4 legs@2.56s via (93,17) (106,10) (220,13) (224,18) [rope r16 (routed)]
+events:
+  15.3s Target fut_worker down (Arrow, shot 1 +0)
+  17.7s Target fut_bot down (Arrow, shot 1 +0)
+  29.6s rope r16 cut (shot 2)
+  30.3s plasma_barrel destroyed (shot 2 +1)
+  30.3s EXPLOSION r5.5 at (224,7) shot 2 +1
+  30.3s Target fut_bot down (Blast, shot 2 +2)

@@ -1,0 +1,6 @@
+prehistoric_09 "Catnap" [Hunt] quiver 4
+SOLVED in 1 arrows, 7.4s game time, score 2570, 3 stars (opt1 True, opt2 True)
+  shot 1: 15.5° draw 0.80 steer→(80.4,7.6)@1.86s [switch Lever (steered)]
+events:
+  3.9s switch Lever s6
+  4.5s Target pre_sabretooth down (Hazard, shot 1 +7)

@@ -1,0 +1,20 @@
+egypt_20 "Final Resting Place" [Boss] quiver 8
+SOLVED in 3 arrows, 109.5s game time, score 3640, 3 stars (opt1 True, opt2 True)
+  shot 1: -5.5° draw 1.00 after 8.0s [switch Button (timed)]
+  shot 2: 20.0° draw 0.50 after 44.0s [rope r8 (timed)]
+  shot 3: -25.0° draw 1.00 after 39.5s [rope r2 (timed)]
+events:
+  9.4s switch Button s6
+  9.4s dyke_sluice destroyed (shot 1 +1)
+  10.0s boss: Open the sand chutes. I want him buried by sundown.
+  10.0s boss phase 1 (0.70)
+  59.7s rope r8 cut (shot 2)
+  60.6s sand_hopper destroyed (shot 2 +1)
+  60.6s boss: Bring my statue. I shall stand behind myself.
+  60.6s boss phase 2 (0.45)
+  73.6s boss: Lower the capstone. Gently. It goes on the tomb, not on me.
+  73.6s boss phase 3 (0.20)
+  75.1s rope r10 cut
+  103.7s rope r2 cut (shot 3)
+  105.0s sand_hopper destroyed (shot 3 +1)
+  106.7s Boss egy_vizier down (Crush, not the player)

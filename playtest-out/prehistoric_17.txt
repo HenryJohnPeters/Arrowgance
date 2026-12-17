@@ -1,0 +1,14 @@
+prehistoric_17 "Egg Timer" [Sabotage] quiver 5 (+2), kit fair: Blackthorne's Warbow; Fletching 3, Focus 3, Draw Weight 3, Quiver 2, Composure 3, Arrowheads 3
+SOLVED in 4 arrows, 32.6s game time, score 2580, 2 stars (opt1 False, opt2 True)
+  shot 1: 17.0° draw 0.80 route 5 legs@1.28s via (57,26) (65,25) (119,29) (134,41) (143,39) [gas_pod (routed)]
+  shot 2: 21.5° draw 0.50 [objective dino_egg]
+  shot 3: 17.0° draw 0.80 steer→(107.4,24.5)@0.88s [objective dino_egg (steered)]
+  shot 4: 17.0° draw 0.80 route 6 legs@1.28s via (57,26) (65,25) (119,29) (134,41) (151,39) (192,11) [objective dino_egg (routed)]
+events:
+  5.1s gas_pod destroyed (shot 1 +0)
+  5.1s EXPLOSION r3.8 at (143,39) shot 1 +0
+  5.1s OBJECTIVE dino_egg destroyed (shot 1 +1)
+  12.8s OBJECTIVE dino_egg destroyed (shot 2 +0)
+  19.5s OBJECTIVE dino_egg destroyed (shot 3 +0)
+  19.5s OBJECTIVE dino_egg destroyed (shot 3 +1)
+  30.6s OBJECTIVE dino_egg destroyed (shot 4 +0)

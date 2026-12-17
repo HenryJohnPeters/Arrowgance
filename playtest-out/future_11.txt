@@ -1,0 +1,13 @@
+future_11 "Fetch" [Hunt] quiver 5
+SOLVED in 3 arrows, 67.1s game time, score 3250, 3 stars (opt1 True, opt2 True)
+  shot 1: 26.0° draw 0.65 [switch Lever]
+  shot 2: 30.5° draw 1.00 route 3 legs@2.48s via (74,21) (85,13) (169,9) [switch Button (routed)]
+  shot 3: 66.5° draw 0.50 steer→(98.4,30.6)@2.03s after 41.0s [power_cell (steered) (timed)]
+events:
+  3.3s switch Lever s7
+  3.4s Target fut_hound down (Shock, shot 1 +2)
+  13.1s switch Button s3
+  13.4s Target fut_hound down (Shock, shot 2 +2)
+  63.5s Target fut_hound down (Shock, shot 3 +2)
+  63.6s power_cell destroyed (shot 3 +2)
+  63.6s EXPLOSION r4.5 at (98,31) shot 3 +2

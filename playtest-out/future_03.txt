@@ -1,0 +1,7 @@
+future_03 "Reflective Practice" [Assassination] quiver 4 (+3), kit fair: The Carnaby; Fletching 5, Focus 5, Draw Weight 5, Quiver 3, Composure 5, Arrowheads 4
+SOLVED in 2 arrows, 17.6s game time, score 3504, 2 stars (opt1 False, opt2 True)
+  shot 1: 7.8° draw 1.00 route 4 legs@0.05s via (10,11) (101,17) (99,12) (93,12) [fut_worker head (routed)]
+  shot 2: 41.0° draw 1.00 steer→(128.0,11.6)@1.41s [fut_worker head (steered)]
+events:
+  4.2s Target fut_worker down (Arrow, shot 1 +0)
+  13.7s Target fut_worker down (Arrow, shot 2 +0)
