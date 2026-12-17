@@ -177,8 +177,11 @@ async function htmlShot(html, w, h, out) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   return L.render(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject x="0" y="0" width="${w}" height="${h}"><div style="width:${w}px;height:${h}px;font:11px sans-serif;color:#fff;overflow:hidden">${html}</div></foreignObject></svg>`, out);
 }
-/** A div showing `file` stretched to w×h the way a 9-slice renderer would. */
-const nineSlice = (file, border, w, h, extra = '') => `<div style="box-sizing:border-box;width:${w}px;height:${h}px;border:${border}px solid transparent;border-image:url(${dataUri(file)}) ${border} fill stretch;${extra}"></div>`;
+/**
+ * A div showing `file` stretched to w×h the way a 9-slice renderer would. `border` is the drawn border
+ * width; `slice` the border in image pixels (larger for frames drawn at 2×).
+ */
+const nineSlice = (file, border, w, h, extra = '', slice = border) => `<div style="box-sizing:border-box;width:${w}px;height:${h}px;border:${border}px solid transparent;border-image:url(${dataUri(file)}) ${slice} fill stretch;${extra}"></div>`;
 
 /** Runs the spec table against the files on disk. Returns printable lines and a failure count. */
 function checkSpec(folder, spec) {

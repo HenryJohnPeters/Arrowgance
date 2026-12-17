@@ -209,18 +209,29 @@ namespace ArrowDynamics.EditorTools
             ti.textureCompression = packed ? TextureImporterCompression.Uncompressed : TextureImporterCompression.Compressed;
             ti.wrapMode = folder == "Tiles" || folder == "Backgrounds" || assetPath.EndsWith("/rope.png") || assetPath.EndsWith("/chain.png") || assetPath.EndsWith("_top.png") || assetPath.EndsWith("/laser.png") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
 
+            // Menu chrome is drawn with hairline edges and thin glyph strokes that 6x6 blocks smear. The
+            // 9-slice frames (small, and stretched) and the arrow divider stay uncompressed, as does the app icon,
+            // which player settings read; icons, the logo and the wax seal use the finer 4x4 blocks; painted art keeps 6x6.
+            string file = Path.GetFileNameWithoutExtension(assetPath);
+            bool raw = folder == "UI" && (Array.IndexOf(UiFrames, file) >= 0 || file == "icon" || file == "rule_arrow");
+            bool fine = folder == "UI" && (file.StartsWith("icon_", StringComparison.Ordinal) || file == "logo" || file == "seal");
+            if (raw) ti.textureCompression = TextureImporterCompression.Uncompressed;
+            if (file == "icon" && folder == "UI") ti.maxTextureSize = 1024;
             if (!packed)
             {
-                var android = ti.GetPlatformTextureSettings("Android");
-                android.overridden = true; android.format = TextureImporterFormat.ASTC_6x6; android.maxTextureSize = ti.maxTextureSize;
-                ti.SetPlatformTextureSettings(android);
-                var ios = ti.GetPlatformTextureSettings("iPhone");
-                ios.overridden = true; ios.format = TextureImporterFormat.ASTC_6x6; ios.maxTextureSize = ti.maxTextureSize;
-                ti.SetPlatformTextureSettings(ios);
+                var format = fine ? TextureImporterFormat.ASTC_4x4 : TextureImporterFormat.ASTC_6x6;
+                foreach (string platform in new[] { "Android", "iPhone" })
+                {
+                    var p = ti.GetPlatformTextureSettings(platform);
+                    p.overridden = !raw; p.format = format; p.maxTextureSize = ti.maxTextureSize;
+                    ti.SetPlatformTextureSettings(p);
+                }
             }
-            // The app icon is read by player settings and must not be compressed into mush.
-            if (assetPath.EndsWith("/UI/icon.png")) { ti.textureCompression = TextureImporterCompression.Uncompressed; ti.maxTextureSize = 1024; }
         }
+
+        /// <summary>The menu's 9-slice frames (tools/art/ui_frames.cjs).</summary>
+        private static readonly string[] UiFrames =
+            { "panel", "panel_dark", "button", "button_gold", "button_red", "button_dark", "chip", "bar_bg", "bar_fill", "tooltip", "keyline" };
     }
 
     /// <summary>Command-line builds for CI: -executeMethod ArrowDynamics.EditorTools.Builds.Android (or IOS).</summary>

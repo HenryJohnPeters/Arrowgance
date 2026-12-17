@@ -1,36 +1,92 @@
 // Main-menu mock-up from the real UI art, laid out with the coordinates in Game/UI/Menus.cs
-// (MainMenuScreen) on a 1920×1080 reference canvas. Not an engine screenshot.
+// (MainMenuScreen, with WarrantUi.MenuCard and CoinPurse) on the 1920×1080 reference canvas.
+// Not an engine screenshot: the browser sets the type, so best-fit sizes can differ slightly.
 //   node tools/art/preview_menu.cjs <out.png> [eraId]
+//
+// Unity's At(ax, ay, x, y, w, h) puts the pivot at the anchor and measures y upwards, which is
+// CSS left/bottom; Fill(l, b, r, t) is CSS inset; a 9-sliced frame is a border-image whose slice is
+// in file pixels (frames are drawn at 2×) and whose width is the logical border.
 const fs = require('node:fs');
 const path = require('node:path');
 const L = require('./lib.cjs');
 const W = 1920, H = 1080, era = process.argv[3] || 'medieval';
-const ERA = { medieval: ['2E5C9E', '86B8E0', 'F3E2B8', 'D7E4EC'], west: ['3A6AA8', 'F0A860', 'FFE0A0', 'F8D8B0'], future: ['081428', '183C6C', '40C8D8', '2C6A90'] }[era];
-const defs = []; let n = 0;
-const img = rel => { const f = path.join(L.ROOT, rel + '.png'); const b = fs.readFileSync(f); const id = 'm' + (n++); const w = b.readUInt32BE(16), h = b.readUInt32BE(20); defs.push(`<image id="${id}" width="${w}" height="${h}" href="data:image/png;base64,${b.toString('base64')}"/>`); return { id, w, h }; };
-const nine = (name, x, y, w, h, b = 32) => { const im = img('UI/' + name); let s = ''; const xs = [0, b, im.w - b, im.w], ys = [0, b, im.h - b, im.h], dx = [x, x + b, x + w - b, x + w], dy = [y, y + b, y + h - b, y + h];
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) s += `<svg x="${dx[i]}" y="${dy[j]}" width="${dx[i + 1] - dx[i]}" height="${dy[j + 1] - dy[j]}" viewBox="${xs[i]} ${ys[j]} ${xs[i + 1] - xs[i]} ${ys[j + 1] - ys[j]}" preserveAspectRatio="none"><use href="#${im.id}"/></svg>`; return s; };
-const icon = (name, x, y, s) => { const im = img('UI/' + name); return `<use href="#${im.id}" transform="translate(${x} ${y}) scale(${s / im.w})"/>`; };
-const font = f => fs.readFileSync(path.join(path.dirname(L.ROOT), 'Fonts', f)).toString('base64');
-const css = `<style>@font-face{font-family:Almendra;src:url(data:font/ttf;base64,${font('Almendra-Bold.ttf')})}@font-face{font-family:AX;src:url(data:font/ttf;base64,${font('AlegreyaSans-ExtraBold.ttf')})}@font-face{font-family:AM;src:url(data:font/ttf;base64,${font('AlegreyaSans-Medium.ttf')})}</style>`;
-let s = `<rect width="${W}" height="${H}" fill="url(#sky)"/>`;
-defs.push(L.linearGradient('sky', [[0, '#' + ERA[0]], [0.5, '#' + ERA[1]], [1, '#' + ERA[2]]]));
-// Backdrop: three parallax layers anchored to the bottom (Backdrop.Create: 62% / 50% / 36% of the height).
-[['far', 0.62], ['mid', 0.5], ['near', 0.36]].forEach(([k, hf], i) => { const im = img(`Backgrounds/${era}_${k}`); const h = H * hf, sc = h / im.h, tw = im.w * sc;
-  for (let x = -((i * 377) % tw); x < W; x += tw) s += `<use href="#${im.id}" transform="translate(${x} ${H - h}) scale(${sc})"${i === 0 ? ' opacity="0.9"' : ''}/>`; });
-const logo = img('UI/logo'); s += `<use href="#${logo.id}" transform="translate(70 30) scale(${860 / 1024})"/>`;
-// Coin purse and settings (top right).
-s += `<rect x="${W - 350}" y="30" width="320" height="96" rx="48" fill="rgba(26,20,15,0.85)" stroke="#2a1b12" stroke-width="3"/>` + icon('icon_coin', W - 336, 43, 70) + `<text x="${W - 56}" y="96" font-family="AX" font-size="40" fill="#e8c060" text-anchor="end">12,480</text>`;
-s += nine('button_dark', W - 474, 26, 104, 104) + icon('icon_settings', W - 456, 44, 68);
-// Button column (bottom left, 620 × 560 at (90, 70)).
-const bx = 90, by = H - 70 - 560;
-const label = (t, x, y, sz, col) => `<text x="${x}" y="${y}" font-family="AX" font-size="${sz}" fill="${col}" text-anchor="middle">${t}</text>`;
-s += nine('button_gold', bx, by, 620, 150) + icon('icon_play', bx + 22, by + 44, 64) + label('Continue', bx + 330, by + 82, 54, '#2a1b12') + `<text x="${bx + 330}" y="${by + 124}" font-family="AM" font-size="26" fill="rgba(42,27,18,0.75)" text-anchor="middle">Medieval Mayhem · 7. Fire Sale</text>`;
-const btn = (t, ic, x, y, w, style = 'button') => nine(style, x, y, w, style === 'button_dark' ? 110 : 120) + icon(ic, x + 18, y + (style === 'button_dark' ? 26 : 32), 56) + label(t, x + w / 2 + 28, y + (style === 'button_dark' ? 70 : 76), 40, '#f4efe4');
-s += btn('Timeline', 'icon_trophy', bx, by + 170, 300) + btn('Armoury', 'icon_bow', bx + 320, by + 170, 300);
-s += btn('Daily', 'icon_daily', bx, by + 310, 300) + btn('Records', 'icon_star', bx + 320, by + 310, 300);
-s += `<circle cx="${bx + 296}" cy="${by + 314}" r="20" fill="#c8352c" stroke="#2a1b12" stroke-width="3"/>`;
-s += btn('Tailor & Trader', 'icon_shop', bx, by + 450, 620, 'button_dark');
-s += `<text x="${W - 40}" y="${H - 104}" font-family="Almendra" font-size="40" fill="#f4efe4" text-anchor="end" style="paint-order:stroke;stroke:rgba(0,0,0,0.45);stroke-width:5px">Fire recklessly. Steer responsibly.</text>`;
-s += `<text x="${W - 40}" y="${H - 44}" font-family="AX" font-size="34" fill="#f4efe4" text-anchor="end" style="paint-order:stroke;stroke:rgba(0,0,0,0.45);stroke-width:5px">17 / 360 ★     4 relics</text>`;
-(async () => { await L.render(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${css}${defs.join('')}</defs>${s}</svg>`, path.resolve(process.argv[2])); await L.close(); console.log(process.argv[2]); })();
+const SKY = { medieval: ['2E5C9E', '86B8E0', 'F3E2B8'], west: ['3A6AA8', 'F0A860', 'FFE0A0'], future: ['081428', '183C6C', '40C8D8'] }[era];
+
+const file = rel => path.join(L.ROOT, rel + '.png');
+const dims = rel => { const b = fs.readFileSync(file(rel)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+const uris = {};
+const uri = rel => (uris[rel] = uris[rel] || 'data:image/png;base64,' + fs.readFileSync(file(rel)).toString('base64'));
+const fontFace = (name, f) => `@font-face{font-family:${name};src:url(data:font/ttf;base64,${fs.readFileSync(path.join(path.dirname(L.ROOT), 'Fonts', f)).toString('base64')})}`;
+
+// Colours from UiKit.
+const INK = '#1F170F', CREAM = '#F4EFE4', SOFT = 'rgba(244,239,228,0.66)', GOLD = '#EDC265', CORAL = '#F47C6C';
+const ink = a => `rgba(31,23,15,${a})`, gold = a => `rgba(237,194,101,${a})`, cream = a => `rgba(244,239,228,${a})`;
+
+const at = (ax, ay, x, y, w, h) => `position:absolute;left:calc(${ax * 100}% + ${x - ax * w}px);bottom:calc(${ay * 100}% + ${y - ay * h}px);width:${w}px;height:${h}px;`;
+const fill = (l = 0, b = 0, r = 0, t = 0) => `position:absolute;left:${l}px;bottom:${b}px;right:${r}px;top:${t}px;`;
+const box = (pos, inner = '', extra = '') => `<div style="${pos}${extra}">${inner}</div>`;
+
+const LOGICAL = { chip: 64, tooltip: 64, bar_bg: 64, bar_fill: 64 };
+const frame = (name, border, pos, inner = '') => {
+  const scale = Math.max(1, Math.round(dims('UI/' + name)[0] / (LOGICAL[name] || 96)));
+  return box(pos, box(fill(), '', `border:${border}px solid transparent;box-sizing:border-box;border-image:url(${uri('UI/' + name)}) ${border * scale} fill / ${border}px stretch;`) + inner);
+};
+const glyph = (name, colour, pos) => box(pos, '', `background:${colour};-webkit-mask:url(${uri('UI/' + name)}) center/contain no-repeat;mask:url(${uri('UI/' + name)}) center/contain no-repeat;`);
+const picture = (name, pos) => `<img src="${uri('UI/' + name)}" style="${pos}object-fit:contain">`;
+const disc = (colour, pos, inner = '') => box(pos, inner, `border-radius:50%;background:${colour};`);
+const JUSTIFY = { left: 'flex-start', center: 'center', right: 'flex-end' };
+const text = (s, size, colour, family, pos, align = 'center', valign = 'center') =>
+  box(pos, s, `display:flex;align-items:${valign === 'top' ? 'flex-start' : 'center'};justify-content:${JUSTIFY[align]};text-align:${align};font:${size}px/${1.05} ${family};color:${colour};white-space:${valign === 'top' ? 'normal' : 'pre'};`);
+const caps = s => [...s.toUpperCase()].join(' ');   // UiKit.Caps: a space between letters, so three between words
+
+// ---------------------------------------------------------------- backdrop (Backdrop.Create, no dim)
+let s = box(fill(), '', `background:linear-gradient(to top,#${SKY[2]},#${SKY[1]} 50%,#${SKY[0]});`);
+[['far', 0.62], ['mid', 0.5], ['near', 0.36]].forEach(([k, hf], i) => {
+  const rel = `Backgrounds/${era}_${k}`, [iw, ih] = dims(rel), h = H * hf, tw = iw * (h / ih);
+  for (let x = -((i * 377) % tw); x < W; x += tw) s += `<img src="${uri(rel)}" style="position:absolute;left:${x}px;bottom:0;width:${tw}px;height:${h}px${i === 0 ? ';opacity:0.9' : ''}">`;
+});
+// Scrims (UiKit.Scrim): shade fading to nothing by smoothstep over the extent.
+const ramp = (alpha, dir) => `linear-gradient(${dir},${Array.from({ length: 13 }, (_, i) => { const k = i / 12; return `rgba(5,8,14,${(alpha * (1 - k * k * (3 - 2 * k))).toFixed(3)}) ${(k * 100).toFixed(1)}%`; }).join(',')})`;
+s += box(at(0, 0, 0, 0, 1180, H), '', `background:${ramp(0.85, 'to right')};`);
+s += box(at(0, 0, 0, 0, W, 240), '', `background:${ramp(0.5, 'to top')};`);
+
+// ---------------------------------------------------------------- MainMenuScreen.Build
+const Left = 96, Measure = 656, ColumnBottom = 110, logoW = Measure * 1024 / 840;
+s += picture('logo', at(0, 0, Left - (logoW - Measure) / 2, ColumnBottom + 398, logoW, logoW / 2));
+s += frame('button_dark', 32, at(1, 1, -352, -32, 88, 88), glyph('icon_settings', CREAM, at(0.5, 0.5, 0, 0, 44, 44)));
+s += frame('button_dark', 32, at(1, 1, -36, -32, 300, 88),                                       // CoinPurse
+  picture('icon_coin', at(0, 0.5, 18, 0, 52, 52)) + text('12,480', 36, CREAM, 'AX', fill(84, 0, 28, 0), 'right'));
+
+let col = '';
+col += frame('button_gold', 32, at(0.5, 1, 0, 0, Measure, 132),                                    // ContinueButton
+  disc(ink(0.12), at(0, 0.5, 28, 0, 76, 76)) + glyph('icon_play', INK, at(0, 0.5, 52, 0, 34, 34)) +
+  text('Continue', 46, INK, 'AX', fill(128, 54, 24, 14), 'left') +
+  text('Medieval Mayhem  ·  7. Fire Sale', 24, ink(0.72), 'AM', fill(130, 22, 24, 78), 'left'));
+const gap = 16, tileW = (Measure - gap * 3) / 4;
+[['Timeline', 'icon_timeline'], ['Armoury', 'icon_bow'], ['Daily', 'icon_daily'], ['Records', 'icon_trophy']].forEach(([label, icon], i) =>
+  col += frame('button', 32, at(0, 1, (tileW + gap) * i, -148, tileW, 132),                       // UiKit.Tile
+    glyph(icon, CREAM, at(0.5, 1, 0, -20, 50, 50)) + text(label, 28, CREAM, 'AX', 'position:absolute;left:8px;right:8px;bottom:14px;height:38px;') +
+    (label === 'Daily' ? disc(CORAL, at(1, 1, -14, -14, 22, 22)) : '')));                         // MainMenuScreen.Badge
+col += frame('button_dark', 32, at(0.5, 1, 0, -296, Measure, 84),
+  glyph('icon_shop', CREAM, at(0, 0.5, 22, 0, 46, 46)) + text('Tailor &amp; Trader', 30, CREAM, 'AX', fill(74, 6, 20, 6)));
+s += box(at(0, 0, Left, ColumnBottom, Measure, 380), col);
+
+// WarrantUi.MenuCard, as a free player sees it.
+s += frame('panel', 32, at(1, 0.5, -40, 60, 580, 300),
+  box(fill(10, 10, 10, 10), '', `border:1.5px solid ${gold(0.22)};border-radius:16px;`) +            // UiKit.Keyline
+  picture('seal', at(0, 1, 22, -22, 104, 104)) +
+  text(caps('Royal Warrant'), 20, GOLD, 'AX', at(0, 1, 140, -34, 410, 30), 'left') +
+  text('The full game', 42, CREAM, 'AL', at(0, 1, 138, -60, 420, 60), 'left') +
+  text('All 7 eras, no adverts, double coins and a royal bow.', 24, SOFT, 'AM', at(0, 1, 32, -138, 516, 64), 'left', 'top') +
+  frame('button_gold', 32, at(0.5, 0, 0, 26, 516, 84), glyph('icon_crown', INK, at(0, 0.5, 22, 0, 46, 46)) + text('Unlock  ·  $4.99', 32, INK, 'AX', fill(74, 6, 20, 6))));
+
+// Progress: the glass stats pill (UiKit.Stats in a ContentSizeFitter), and the tagline above it.
+const stat = (icon, t) => `<img src="${uri('UI/' + icon)}" style="width:36px;height:36px;object-fit:contain"><span style="font:28px AX;color:${CREAM}">${t}</span>`;
+s += frame('button_dark', 32, 'position:absolute;right:36px;bottom:40px;height:64px;',
+  `<div style="position:relative;height:64px;display:flex;align-items:center;gap:8px;padding:0 26px 0 22px;white-space:nowrap">${stat('icon_star', '17 / 360')}` +
+  `<div style="width:22px;display:flex;justify-content:center"><div style="width:2px;height:31px;background:${cream(0.22)}"></div></div>${stat('icon_relic', '4 relics')}</div>`);
+s += text(caps('Fire recklessly.  Steer responsibly.'), 22, cream(0.72), 'AX', at(1, 0, -44, 118, 1000, 36), 'right');
+
+const html = `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden"><svg width="${W}" height="${H}" style="display:none"></svg>` +
+  `<style>${fontFace('AX', 'AlegreyaSans-ExtraBold.ttf')}${fontFace('AM', 'AlegreyaSans-Medium.ttf')}${fontFace('AL', 'Almendra-Bold.ttf')}</style>${s}</div>`;
+(async () => { await L.render(html, path.resolve(process.argv[2])); await L.close(); console.log(process.argv[2]); })();

@@ -13,7 +13,7 @@ namespace ArrowDynamics.Game
         private int _tab;
         private readonly Button[] _tabs = new Button[5];
         private static readonly string[] TabNames = { "Upgrades", "Bows", "Arrows", "Outfits", "Trails" };
-        private static readonly string[] TabIcons = { "icon_up_power", "icon_bow", "icon_arrow_standard", "icon_outfit", "icon_trail" };
+        private static readonly string[] TabIcons = { "icon_upgrade", "icon_bow", "icon_quiver", "icon_outfit", "icon_trail" };
 
         protected override void Build()
         {
@@ -23,8 +23,12 @@ namespace ArrowDynamics.Game
             for (int i = 0; i < TabNames.Length; i++)
             {
                 int t = i;
-                _tabs[i] = UiKit.Btn(Root, TabNames[i], BtnStyle.Wood, () => ShowTab(t), TabIcons[i], 32);
-                _tabs[i].RT().At(0f, 1f, 40f, -170f - i * 130f, 330f, 116f);
+                _tabs[i] = UiKit.Btn(Root, TabNames[i], BtnStyle.Dark, () => ShowTab(t), TabIcons[i], 32);
+                _tabs[i].RT().At(0f, 1f, 40f, -180f - i * 108f, 330f, 96f);
+                var label = _tabs[i].transform.Find("text").GetComponent<Text>();
+                label.alignment = TextAnchor.MiddleLeft;
+                label.RT().Fill(84f, 6f, 20f, 6f);
+                _tabs[i].transform.Find(TabIcons[i]).RT().anchoredPosition = new Vector2(26f, 0f);
             }
             CoinOffer();
             _body = UiKit.Frame(Root, "panel", 32).RT().At(1f, 0f, -40f, 40f, 1460f, 860f);
@@ -49,14 +53,14 @@ namespace ArrowDynamics.Game
                     Game.Audio.Play(Sfx.PickupCoin); Haptics.Play(Haptic.Success); Game.Save.Flush();
                     if (b != null) { b.SetLabel("Stipend collected"); b.SetEnabled(false); }
                 }, "icon_crown", 30);
-                b.RT().At(0f, 0f, 40f, 40f, 330f, 100f);
+                b.RT().At(0f, 0f, 40f, 40f, 330f, 96f);
                 if (!due) b.SetEnabled(false);
                 return;
             }
             if (Game.Ads.CanOfferRewarded)
                 UiKit.Btn(Root, "+" + Balance.RewardedAdCoins + " coins", BtnStyle.Dark, () =>
                     Game.Ads.ShowRewarded("armoury_coins", ok => { if (ok) { Game.Profile.AddCoins(Balance.RewardedAdCoins); Game.Audio.Play(Sfx.PickupCoin); Game.Save.Flush(); } }), "icon_ad", 30)
-                    .RT().At(0f, 0f, 40f, 40f, 330f, 100f);
+                    .RT().At(0f, 0f, 40f, 40f, 330f, 96f);
         }
 
         private void ShowTab(int t)
@@ -64,9 +68,7 @@ namespace ArrowDynamics.Game
             _tab = t;
             for (int i = 0; i < _tabs.Length; i++)
             {
-                var img = _tabs[i].GetComponent<Image>();
-                img.sprite = SpriteBank.UiSliced(i == t ? "button_gold" : "button", 32);
-                _tabs[i].GetComponentInChildren<Text>().color = i == t ? UiKit.Ink : UiKit.Cream;
+                _tabs[i].Restyle(i == t ? BtnStyle.Gold : BtnStyle.Dark);
             }
             foreach (Transform c in _body) Destroy(c.gameObject);
             switch (t)
@@ -94,13 +96,13 @@ namespace ArrowDynamics.Game
                 int col = i % 2, row = i / 2;
                 var card = UiKit.Frame(_body, "panel_dark", 32).RT().At(0f, 1f, 30f + col * 705f, -30f - row * 205f, 690f, 190f);
                 UiKit.Icon(card, IconFor(u.track), 100f).RT().At(0f, 0.5f, 20f, 0f, 100f, 100f);
-                UiKit.Txt(card, u.name, 38, UiKit.Gold, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 140f, -14f, 330f, 52f);
-                UiKit.Txt(card, u.desc, 22, UiKit.Cream.WithA(0.8f), Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 140f, -68f, 330f, 70f);
+                UiKit.Txt(card, u.name, 34, UiKit.Cream, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 140f, -16f, 330f, 50f);
+                UiKit.Txt(card, u.desc, 22, UiKit.Soft, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 140f, -68f, 330f, 70f);
                 // Level pips.
                 for (int k = 0; k < u.MaxLevel; k++)
-                    UiKit.Block(card, k < lvl ? UiKit.Gold : UiKit.Cream.WithA(0.2f), "pip").RT().At(0f, 0f, 140f + k * 34f, 20f, 26f, 14f);
+                    UiKit.Block(card, k < lvl ? UiKit.Gold : UiKit.Cream.WithA(0.16f), "pip").RT().At(0f, 0f, 140f + k * 36f, 26f, 30f, 8f);
                 string now = Num(u.values[lvl], u.unit);
-                string next = lvl < u.MaxLevel ? "  →  " + Num(u.values[lvl + 1], u.unit) : "  (max)";
+                string next = lvl < u.MaxLevel ? "  →  <color=#EDC265>" + Num(u.values[lvl + 1], u.unit) + "</color>" : "  <color=#F4EFE4A8>max</color>";
                 UiKit.Txt(card, now + next, 26, UiKit.Cream, Font3.Bold, TextAnchor.MiddleRight).RT().At(1f, 1f, -20f, -14f, 220f, 40f);
                 if (cost >= 0)
                 {
@@ -147,23 +149,24 @@ namespace ArrowDynamics.Game
                 bool teaser = b.premium && !owned; // shown in full colour: it is for sale, not a secret
                 var card = UiKit.Frame(grid, "panel_dark", 32, owned || teaser ? Color.white : new Color(0.6f, 0.6f, 0.6f)).RT().At(0f, 1f, 30f + (i % 4) * 352f, -30f - (i / 4) * 400f, 335f, 385f);
                 var art = UiKit.Img(card, SpriteBank.Get("Gear/bow_" + b.id, 0.5f, 0.5f, 100f, 64, 192), owned || teaser ? Color.white : new Color(0.1f, 0.1f, 0.12f), "bow");
-                art.RT().At(0.5f, 1f, 0f, -20f, 64f, 192f);
+                art.RT().At(0.5f, 1f, 0f, -14f, 58f, 174f);
                 art.RT().localRotation = Quaternion.Euler(0f, 0f, -20f);
                 if (b.premium) WarrantUi.Badge(card, 64f, -10f);
-                UiKit.Txt(card, b.name, 28, UiKit.Gold, Font3.Title).RT().At(0.5f, 1f, 0f, -220f, 320f, 44f);
+                UiKit.Txt(card, b.name, 28, UiKit.Cream, Font3.Title).RT().At(0.5f, 1f, 0f, -196f, 320f, 44f);
                 var from = EraCatalog.Get(b.era);
                 string where = from == null ? "" : (from.Premium && !p.Owns(from) ? "The Extended Warranty: " : "") + "Defeat the boss of " + from.name;
-                UiKit.Txt(card, owned || teaser ? b.perk : where, 22, UiKit.Cream.WithA(0.85f), Font3.Body).RT().At(0.5f, 1f, 0f, -262f, 310f, 56f);
+                // Two lines of perk sit between the name and the button.
+                UiKit.Txt(card, owned || teaser ? b.perk : where, 22, UiKit.Soft, Font3.Body, TextAnchor.UpperCenter).RT().At(0.5f, 1f, 0f, -240f, 310f, 58f);
                 if (teaser)
                 {
-                    UiKit.Btn(card, "Royal Warrant", BtnStyle.Gold, () => Game.Flow.Warrant(() => Game.Flow.Armoury(back)), "icon_crown", 26).RT().At(0.5f, 0f, 0f, 16f, 280f, 70f);
+                    UiKit.Btn(card, "Royal Warrant", BtnStyle.Gold, () => Game.Flow.Warrant(() => Game.Flow.Armoury(back)), "icon_crown", 26).RT().At(0.5f, 0f, 0f, 14f, 280f, 66f);
                     continue;
                 }
                 if (owned)
                 {
                     var id = b.id;
                     var btn = UiKit.Btn(card, equipped ? "Equipped" : "Equip", equipped ? BtnStyle.Gold : BtnStyle.Wood, () => { p.Equip("bow:" + id); Game.Audio.Play(Sfx.UiEquip); Refresh(); }, null, 28);
-                    btn.RT().At(0.5f, 0f, 0f, 16f, 260f, 70f);
+                    btn.RT().At(0.5f, 0f, 0f, 14f, 260f, 66f);
                     if (equipped) btn.interactable = false;
                     var info = b;
                     UiKit.IconBtn(card, "icon_info", () => UiKit.Modal(info.name, info.desc + "\n\n<b>" + info.perk + "</b>", ("Close", BtnStyle.Gold, null)), 64f).RT().At(1f, 1f, -10f, -10f, 64f, 64f);
@@ -174,7 +177,7 @@ namespace ArrowDynamics.Game
         private void Arrows()
         {
             var p = Game.Profile;
-            UiKit.Txt(_body, "Specials are packed per contract on the mission card. You carry " + p.SpecialSlots + " of them (Bandolier upgrade for more).", 28, UiKit.Ink, Font3.Body, TextAnchor.MiddleLeft).RT().At(0f, 1f, 40f, -20f, 1380f, 60f);
+            UiKit.Txt(_body, "Specials are packed per contract on the mission card. You carry " + p.SpecialSlots + " of them (Bandolier upgrade for more).", 28, UiKit.Soft, Font3.Body, TextAnchor.MiddleLeft).RT().At(0f, 1f, 40f, -20f, 1380f, 60f);
             for (int i = 0; i < Balance.Arrows.Length; i++)
             {
                 var a = Balance.Arrows[i];
@@ -182,7 +185,7 @@ namespace ArrowDynamics.Game
                 var card = UiKit.Frame(_body, "panel_dark", 32).RT().At(0f, 1f, 30f + (i % 2) * 705f, -100f - (i / 2) * 185f, 690f, 172f);
                 UiKit.Icon(card, "icon_arrow_" + a.id, 110f, owned ? Color.white : new Color(0.25f, 0.25f, 0.3f)).RT().At(0f, 0.5f, 16f, 0f, 110f, 110f);
                 UiKit.Txt(card, a.name, 36, owned ? U.Hex(a.colour) : UiKit.Muted, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 140f, -12f, 520f, 50f);
-                UiKit.Txt(card, owned ? a.desc : "Locked. " + WhereFrom(a.id), 24, UiKit.Cream.WithA(0.85f), Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 140f, -64f, 530f, 100f);
+                UiKit.Txt(card, owned ? a.desc : "Locked. " + WhereFrom(a.id), 24, UiKit.Soft, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 140f, -64f, 530f, 100f);
             }
         }
 
@@ -205,11 +208,11 @@ namespace ArrowDynamics.Game
                 var card = UiKit.Frame(_body, "panel_dark", 32).RT().At(0f, 1f, 30f + (i % 4) * 352f, -30f - (i / 4) * 400f, 335f, 385f);
                 // Portrait: the outfit's head cell from its character sheet.
                 var head = UiKit.Img(card, SpriteBank.Cell("Actors/hero_" + o.id, 0, 0, 192, 192, 96, 150, 100f, 512, 256), Color.white, "head");
-                head.RT().At(0.5f, 1f, 0f, -10f, 170f, 170f);
+                head.RT().At(0.5f, 1f, 0f, -6f, 158f, 158f);
                 var torso = UiKit.Img(card, SpriteBank.Cell("Actors/hero_" + o.id, 192, 0, 128, 128, 64, 82, 100f, 512, 256), Color.white, "torso");
-                torso.RT().At(0.5f, 1f, 0f, -150f, 110f, 110f);
+                torso.RT().At(0.5f, 1f, 0f, -136f, 100f, 100f);
                 torso.transform.SetAsFirstSibling();
-                UiKit.Txt(card, o.name, 28, UiKit.Gold, Font3.Title).RT().At(0.5f, 1f, 0f, -262f, 320f, 44f);
+                UiKit.Txt(card, o.name, 28, UiKit.Cream, Font3.Title).RT().At(0.5f, 1f, 0f, -244f, 320f, 44f);
                 Button btn;
                 if (owned) btn = UiKit.Btn(card, equipped ? "Wearing" : "Wear", equipped ? BtnStyle.Gold : BtnStyle.Wood, () => { p.Equip(uid); Game.Audio.Play(Sfx.UiEquip); Refresh(); }, null, 28);
                 else if (o.premium) btn = UiKit.Btn(card, "Wardrobe", BtnStyle.Dark, () => Game.Flow.Shop(() => Game.Flow.Armoury(back)), "icon_shop", 26);
@@ -237,7 +240,7 @@ namespace ArrowDynamics.Game
                 var swatch2 = UiKit.Img(card, SpriteBank.Get("Fx/trail", 0.5f, 0.5f, 100f, 128, 16), U.Hex(t.colour2), "trail2");
                 swatch2.RT().At(0.5f, 1f, 0f, -150f, 220f, 30f);
                 swatch2.preserveAspect = false;
-                UiKit.Txt(card, t.name, 30, UiKit.Gold, Font3.Title).RT().At(0.5f, 1f, 0f, -230f, 320f, 44f);
+                UiKit.Txt(card, t.name, 28, UiKit.Cream, Font3.Title).RT().At(0.5f, 1f, 0f, -230f, 320f, 44f);
                 Button btn;
                 if (owned) btn = UiKit.Btn(card, equipped ? "Fitted" : "Fit", equipped ? BtnStyle.Gold : BtnStyle.Wood, () => { p.Equip(uid); Game.Audio.Play(Sfx.UiEquip); Refresh(); }, null, 28);
                 else if (t.premium) btn = UiKit.Btn(card, "Wardrobe", BtnStyle.Dark, () => Game.Flow.Shop(() => Game.Flow.Armoury(back)), "icon_shop", 26);
@@ -274,13 +277,13 @@ namespace ArrowDynamics.Game
             if (!store.Available)
             {
                 UiKit.Frame(Root, "panel", 32).RT().At(0.5f, 0.45f, 0f, 0f, 1100f, 360f);
-                UiKit.Txt(Root, "The trader is not taking orders at the moment.\nPlease check your connection and try again later.", 40, UiKit.Ink).RT().At(0.5f, 0.45f, 0f, 0f, 1000f, 300f);
+                UiKit.Txt(Root, "The trader is not taking orders at the moment.\nPlease check your connection and try again later.", 36, UiKit.Cream).RT().At(0.5f, 0.45f, 0f, 0f, 1000f, 300f);
                 return;
             }
             var profile = Game.Profile;
             Hero(store, profile);
 
-            // Middle row: the other one-off purchases (parchment), three across. Bottom row: coin purses (dark).
+            // Middle row: the other one-off purchases, three across. Bottom row: coin purses, a shade darker.
             var products = Balance.Products;
             int mid = 0, low = 0;
             for (int i = 0; i < products.Length; i++)
@@ -292,7 +295,6 @@ namespace ArrowDynamics.Game
                 var card = UiKit.Frame(Root, big ? "panel" : "panel_dark", 32).RT();
                 if (big) card.At(0.5f, 1f, (mid++ - 1) * 590f, -475f, 570f, 250f);
                 else card.At(0.5f, 0f, (low++ - 1) * 590f, 40f, 560f, 290f);
-                Color ink = big ? UiKit.Ink : UiKit.Cream;
                 string icon = pr.id == Balance.ProductWarranty ? "icon_warranty" : pr.id == Balance.ProductRemoveAds ? "icon_ad" : pr.id == Balance.ProductWardrobe ? "icon_outfit" : "icon_coin";
                 string id = pr.id;
                 // Only what the warrant actually includes reads "In your warrant"; the Extended Warranty is separate.
@@ -301,17 +303,20 @@ namespace ArrowDynamics.Game
                 Button b;
                 if (big)
                 {
-                    UiKit.Icon(card, icon, 90f).RT().At(0f, 1f, 22f, -20f, 90f, 90f);
-                    UiKit.Txt(card, pr.name, 34, UiKit.Red, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 126f, -22f, 424f, 56f);
-                    UiKit.Txt(card, pr.desc, 22, ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 126f, -80f, 424f, 80f);
+                    // Glyphs (ads, wardrobe) sit a size smaller and gold, centred where the illustrated icons go.
+                    bool glyph = UiKit.IsGlyph(icon);
+                    float size = glyph ? 64f : 90f, inset = (90f - size) * 0.5f;
+                    UiKit.Icon(card, icon, size, glyph ? UiKit.Gold : (Color?)null).RT().At(0f, 1f, 22f + inset, -20f - inset, size, size);
+                    UiKit.Txt(card, pr.name, 32, UiKit.Cream, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 126f, -24f, 424f, 52f);
+                    UiKit.Txt(card, pr.desc, 22, UiKit.Soft, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 126f, -80f, 424f, 80f);
                     b = UiKit.Btn(card, label, owned ? BtnStyle.Dark : BtnStyle.Gold, () => Buy(id), viaWarrant ? "icon_crown" : null, 30);
                     b.RT().At(1f, 0f, -22f, 16f, 250f, 74f);
                 }
                 else
                 {
                     UiKit.Icon(card, icon, 100f).RT().At(0f, 1f, 26f, -24f, 100f, 100f);
-                    UiKit.Txt(card, pr.name, 36, UiKit.Gold, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 150f, -26f, 380f, 64f);
-                    UiKit.Txt(card, pr.desc, 26, ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 150f, -96f, 380f, 120f);
+                    UiKit.Txt(card, pr.name, 34, UiKit.Cream, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 150f, -28f, 380f, 60f);
+                    UiKit.Txt(card, pr.desc, 24, UiKit.Soft, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 150f, -96f, 380f, 120f);
                     b = UiKit.Btn(card, label, owned ? BtnStyle.Dark : BtnStyle.Gold, () => Buy(id), null, 34);
                     b.RT().At(1f, 0f, -26f, 22f, 280f, 92f);
                 }
@@ -321,7 +326,7 @@ namespace ArrowDynamics.Game
             {
                 var veil = UiKit.Veil("Restoring…");
                 store.Restore(ok => { if (veil != null) Destroy(veil); UiKit.Toast(ok ? "Purchases restored." : "Nothing to restore.", ok ? "icon_check" : "icon_info"); });
-            }, "icon_replay", 28).RT().At(1f, 1f, -380f, -30f, 380f, 90f);
+            }, "icon_replay", 28).RT().At(1f, 1f, -356f, -34f, 360f, 84f);
         }
 
         /// <summary>The Royal Warrant, across the top: what it is, six reasons, one price.</summary>
@@ -329,23 +334,27 @@ namespace ArrowDynamics.Game
         {
             var w = Balance.Product(Balance.ProductPremium);
             bool owned = profile.IsPremium;
-            var card = UiKit.Frame(Root, "panel", 32, new Color(1f, 0.93f, 0.72f)).RT().At(0.5f, 1f, 0f, -150f, 1760f, 310f);
-            var crown = UiKit.Icon(card, "icon_crown", 150f);
-            crown.RT().At(0f, 0.5f, 30f, 10f, 150f, 150f);
-            if (!owned) crown.gameObject.AddComponent<Pulse>().amount = 0.04f;
-            UiKit.Txt(card, w.name, 50, UiKit.Red, Font3.Title, TextAnchor.MiddleLeft).RT().At(0f, 1f, 210f, -22f, 640f, 70f);
-            UiKit.Txt(card, w.desc, 26, UiKit.Ink, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 212f, -96f, 560f, 120f);
+            var card = UiKit.Frame(Root, "panel", 32).RT().At(0.5f, 1f, 0f, -150f, 1760f, 310f);
+            // A charter: the keyline, the warrant's wax seal in a warm glow, and plain type.
+            UiKit.Keyline(card);
+            UiKit.Img(card, SpriteBank.Get("Fx/glow", 0.5f, 0.5f, 100f, 256, 256), UiKit.Gold.WithA(0.16f), "glow").RT().At(0f, 0.5f, -40f, 0f, 300f, 300f);
+            UiKit.Seal(card, 150f).RT().At(0f, 0.5f, 36f, 4f, 150f, 150f);
+            float top = -34f;
             if (!owned)
             {
-                var ribbon = UiKit.Frame(card, "button_red", 32).RT().At(0f, 1f, -14f, 20f, 230f, 64f);
-                UiKit.Txt(ribbon, "Best value", 28, UiKit.Cream, Font3.Bold).RT().Fill();
-                ribbon.localRotation = Quaternion.Euler(0f, 0f, 8f);
+                var pill = UiKit.Frame(card, "chip", 28, UiKit.Gold.WithA(0.16f)).RT().At(0f, 1f, 208f, -30f, 186f, 40f);
+                UiKit.Overline(pill, "Best value", 18, UiKit.Gold, TextAnchor.MiddleCenter).RT().Fill();
+                top = -78f;
             }
+            UiKit.Title(card, w.name, 50).RT().At(0f, 1f, 208f, top + 2f, 500f, 68f).GetComponent<Text>().alignment = TextAnchor.MiddleLeft;
+            UiKit.Txt(card, w.desc, 24, UiKit.Soft, Font3.Body, TextAnchor.UpperLeft).RT().At(0f, 1f, 210f, top - 70f, 490f, 110f);
+            // Two columns of reasons between the pitch and the price; the second ends short of the buy button.
+            UiKit.Block(card, UiKit.Cream.WithA(0.1f), "rule").RT().At(0f, 0.5f, 730f, 0f, 2f, 230f);
             for (int i = 0; i < w.perks.Length; i++)
             {
-                float x = 800f + (i / 3) * 330f, y = -34f - (i % 3) * 62f;
-                UiKit.Icon(card, "icon_check", 40f).RT().At(0f, 1f, x, y - 4f, 40f, 40f);
-                UiKit.Txt(card, w.perks[i], 24, UiKit.Ink, Font3.Bold, TextAnchor.MiddleLeft).RT().At(0f, 1f, x + 48f, y, 280f, 52f);
+                float x = 760f + (i / 3) * 320f, y = -40f - (i % 3) * 66f;
+                UiKit.Icon(card, "icon_check", 28f, UiKit.Gold).RT().At(0f, 1f, x, y - 14f, 28f, 28f);
+                UiKit.Txt(card, w.perks[i], 22, UiKit.Cream, Font3.Bold, TextAnchor.MiddleLeft).RT().At(0f, 1f, x + 40f, y, 270f, 56f);
             }
             if (owned)
             {
@@ -355,12 +364,11 @@ namespace ArrowDynamics.Game
                 return;
             }
             var buy = UiKit.Btn(card, store.Price(Balance.ProductPremium), BtnStyle.Gold, () => Buy(Balance.ProductPremium), "icon_crown", 40);
-            buy.RT().At(1f, 0f, -30f, 70f, 300f, 104f);
-            buy.gameObject.AddComponent<Pulse>().amount = 0.025f;
-            UiKit.Btn(card, "What's included", BtnStyle.Wood, () => Game.Flow.Warrant(() => Game.Flow.Shop(back)), "icon_info", 24).RT().At(1f, 0f, -30f, 10f, 300f, 60f);
+            buy.RT().At(1f, 0f, -30f, 98f, 300f, 100f);
+            UiKit.Btn(card, "What's included", BtnStyle.Dark, () => Game.Flow.Warrant(() => Game.Flow.Shop(back)), "icon_info", 24).RT().At(1f, 0f, -30f, 24f, 300f, 64f);
             int saving = store.PremiumSavingPercent();
             if (saving > 0)
-                UiKit.Txt(card, "Save " + saving + "% on what it includes, plus " + (EraCatalog.LaunchEraCount - Balance.FreeEras) + " more eras", 24, UiKit.Red, Font3.Bold, TextAnchor.MiddleLeft).RT().At(0f, 0f, 212f, 16f, 560f, 44f);
+                UiKit.Txt(card, "Save " + saving + "% on what it includes, plus " + (EraCatalog.LaunchEraCount - Balance.FreeEras) + " more eras", 24, UiKit.Gold, Font3.Bold, TextAnchor.MiddleLeft).RT().At(0f, 0f, 210f, 22f, 500f, 40f);
         }
 
         private void Buy(string id)
@@ -407,43 +415,51 @@ namespace ArrowDynamics.Game
             Header("Settings", () => { Game.Save.Flush(); (back ?? Game.Flow.MainMenu)(); }, false);
             var panel = UiKit.Frame(Root, "panel", 32).RT().At(0.5f, 0f, 0f, 40f, 1700f, 860f);
 
-            void Label(string t, float x, float y) => UiKit.Txt(panel, t, 36, UiKit.Ink, Font3.Bold, TextAnchor.MiddleLeft).RT().At(0f, 1f, x, y, 360f, 60f);
-            Label("Music", 60f, -50f);
-            UiKit.Slider(panel, s.music, v => { s.music = v; Game.ApplySettings(); }).RT().At(0f, 1f, 340f, -40f, 440f, 80f);
-            Label("Effects", 60f, -150f);
-            UiKit.Slider(panel, s.sfx, v => { s.sfx = v; Game.ApplySettings(); Game.Audio.Play(Sfx.UiClick, 0.6f); }).RT().At(0f, 1f, 340f, -140f, 440f, 80f);
-            Label("Steering", 60f, -250f);
-            UiKit.Slider(panel, Mathf.InverseLerp(0.5f, 2f, s.steerSensitivity), v => { s.steerSensitivity = Mathf.Lerp(0.5f, 2f, v); Game.Save.MarkDirty(); }).RT().At(0f, 1f, 340f, -240f, 440f, 80f);
+            // Two columns of rows on one grid: sound and quality on the left, switches on the right.
+            const float colL = 60f, colR = 900f, colW = 740f, rowH = 84f, pitch = 98f, first = -96f;
+            UiKit.Overline(panel, "Sound and steering", 22, UiKit.Gold).RT().At(0f, 1f, colL + 4f, -40f, colW, 34f);
+            void SliderRow(string label, int row, float value, Action<float> changed)
+            {
+                var r = UiKit.Frame(panel, "button_dark", 32).RT().At(0f, 1f, colL, first - row * pitch, colW, rowH);
+                UiKit.Txt(r, label, 32, UiKit.Cream, Font3.Bold, TextAnchor.MiddleLeft).RT().Fill(28f, 6f, 460f, 6f);
+                UiKit.Slider(r, value, changed).RT().At(1f, 0.5f, -36f, 0f, 420f, 60f);
+            }
+            SliderRow("Music", 0, s.music, v => { s.music = v; Game.ApplySettings(); });
+            SliderRow("Effects", 1, s.sfx, v => { s.sfx = v; Game.ApplySettings(); Game.Audio.Play(Sfx.UiClick, 0.6f); });
+            SliderRow("Steering", 2, Mathf.InverseLerp(0.5f, 2f, s.steerSensitivity), v => { s.steerSensitivity = Mathf.Lerp(0.5f, 2f, v); Game.Save.MarkDirty(); });
 
             string[] tiers = { "Battery saver", "Balanced", "Spectacular" };
-            Label("Quality", 60f, -350f);
+            UiKit.Overline(panel, "Quality", 22, UiKit.Gold).RT().At(0f, 1f, colL + 4f, first - 3f * pitch - 14f, colW, 34f);
+            float segW = (colW - 20f) / 3f;
             for (int i = 0; i < 3; i++)
             {
                 int tier = i;
-                var b = UiKit.Btn(panel, tiers[i], s.quality == i ? BtnStyle.Gold : BtnStyle.Wood, () => { s.quality = tier; Game.ApplySettings(); Game.Flow.Settings(back); }, null, 26);
-                b.RT().At(0f, 1f, 340f + i * 150f, -340f, 144f, 80f);
+                var b = UiKit.Btn(panel, tiers[i], s.quality == i ? BtnStyle.Gold : BtnStyle.Dark, () => { s.quality = tier; Game.ApplySettings(); Game.Flow.Settings(back); }, null, 28);
+                b.RT().At(0f, 1f, colL + i * (segW + 10f), first - 3f * pitch - 60f, segW, rowH);
             }
 
-            float x2 = 900f;
-            UiKit.Toggle(panel, "Haptics", s.haptics, v => { s.haptics = v; Game.ApplySettings(); Haptics.Play(Haptic.Medium); }).RT().At(0f, 1f, x2, -40f, 340f, 90f);
-            UiKit.Toggle(panel, "Aim guide", s.showTrajectory, v => { s.showTrajectory = v; Game.Save.MarkDirty(); }).RT().At(0f, 1f, x2 + 360f, -40f, 340f, 90f);
-            UiKit.Toggle(panel, "Invert steer", s.invertSteer, v => { s.invertSteer = v; Game.Save.MarkDirty(); }).RT().At(0f, 1f, x2, -150f, 340f, 90f);
-            UiKit.Toggle(panel, "Left-handed", s.leftHanded, v => { s.leftHanded = v; Game.Save.MarkDirty(); }).RT().At(0f, 1f, x2 + 360f, -150f, 340f, 90f);
-            UiKit.Toggle(panel, "Calmer effects", s.reduceFlashes, v => { s.reduceFlashes = v; Game.Save.MarkDirty(); }).RT().At(0f, 1f, x2, -260f, 340f, 90f);
+            UiKit.Overline(panel, "Play", 22, UiKit.Gold).RT().At(0f, 1f, colR + 4f, -40f, colW, 34f);
+            RectTransform Row(int row) => UiKit.Rect(panel, "row").At(0f, 1f, colR, first - row * pitch, colW, rowH);
+            UiKit.Toggle(Row(0), "Haptics", s.haptics, v => { s.haptics = v; Game.ApplySettings(); Haptics.Play(Haptic.Medium); }).RT().Fill();
+            UiKit.Toggle(Row(1), "Aim guide", s.showTrajectory, v => { s.showTrajectory = v; Game.Save.MarkDirty(); }).RT().Fill();
+            UiKit.Toggle(Row(2), "Invert steer", s.invertSteer, v => { s.invertSteer = v; Game.Save.MarkDirty(); }).RT().Fill();
+            UiKit.Toggle(Row(3), "Left-handed", s.leftHanded, v => { s.leftHanded = v; Game.Save.MarkDirty(); }).RT().Fill();
+            UiKit.Toggle(Row(4), "Calmer effects", s.reduceFlashes, v => { s.reduceFlashes = v; Game.Save.MarkDirty(); }).RT().Fill();
 
-            UiKit.Btn(panel, "Replay tutorial", BtnStyle.Wood, () => { Game.Save.Flush(); MissionCard.Open(EraCatalog.All[0].Missions[0], null); }, "icon_info", 30).RT().At(0f, 0f, 60f, 40f, 400f, 100f);
-            UiKit.Btn(panel, "Credits", BtnStyle.Wood, () => Game.Flow.Show<CreditsScreen>(), "icon_trophy", 30).RT().At(0f, 0f, 480f, 40f, 300f, 100f);
-            UiKit.Btn(panel, "Restore purchases", BtnStyle.Wood, () => Game.Store.Restore(ok => UiKit.Toast(ok ? "Purchases restored." : "Nothing to restore.")), "icon_shop", 28).RT().At(0f, 0f, 800f, 40f, 400f, 100f);
+            UiKit.Block(panel, UiKit.Cream.WithA(0.1f), "rule").RT().At(0.5f, 0f, 0f, 150f, 1580f, 2f);
+            UiKit.Btn(panel, "Replay tutorial", BtnStyle.Wood, () => { Game.Save.Flush(); MissionCard.Open(EraCatalog.All[0].Missions[0], null); }, "icon_info", 30).RT().At(0f, 0f, 60f, 44f, 360f, 84f);
+            UiKit.Btn(panel, "Credits", BtnStyle.Wood, () => Game.Flow.Show<CreditsScreen>(), "icon_trophy", 30).RT().At(0f, 0f, 436f, 44f, 260f, 84f);
+            UiKit.Btn(panel, "Restore purchases", BtnStyle.Wood, () => Game.Store.Restore(ok => UiKit.Toast(ok ? "Purchases restored." : "Nothing to restore.")), "icon_replay", 28).RT().At(0f, 0f, 712f, 44f, 380f, 84f);
             UiKit.Btn(panel, "Erase progress", BtnStyle.Red, () =>
                 UiKit.Confirm("Erase everything?", "Every contract, coin, upgrade and relic will be forgotten. Anything you bought, including the Royal Warrant, is kept. This cannot be undone.", "Erase", () =>
                 {
                     Game.Save.Wipe();
                     Game.ApplySettings();
                     Game.Flow.MainMenu();
-                }, BtnStyle.Red), "icon_cross", 28).RT().At(1f, 0f, -60f, 40f, 400f, 100f);
+                }, BtnStyle.Red), "icon_cross", 28).RT().At(1f, 0f, -60f, 44f, 340f, 84f);
             if (Game.Ads.PrivacyOptionsAvailable)
-                UiKit.Btn(panel, "Ad privacy choices", BtnStyle.Wood, () => Game.Ads.ShowPrivacyOptions?.Invoke(), "icon_info", 26).RT().At(0f, 0f, 60f, 160f, 400f, 90f);
-            UiKit.Txt(panel, "v" + Application.version + "  ·  progress saved on this device", 24, UiKit.Ink.WithA(0.6f), Font3.Body, TextAnchor.MiddleRight).RT().At(1f, 0f, -60f, 150f, 800f, 40f);
+                UiKit.Btn(panel, "Ad privacy choices", BtnStyle.Dark, () => Game.Ads.ShowPrivacyOptions?.Invoke(), "icon_info", 26).RT().At(0f, 0f, colR, 176f, 360f, 72f);
+            UiKit.Txt(panel, "v" + Application.version + "  ·  progress saved on this device", 22, UiKit.Cream.WithA(0.42f), Font3.Body, TextAnchor.MiddleLeft).RT().At(0f, 0f, colL + 4f, 192f, 700f, 40f);
         }
     }
 }

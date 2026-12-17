@@ -29,7 +29,7 @@ namespace ArrowDynamics.Game
         private float _scorePunch, _objFlash, _bossLagHold, _bossHp = 1f;
         private ArrowType _lastSelected = (ArrowType)(-1);
         private string _scoutLabel;
-        private static readonly Color ChipColour = new Color(0.08f, 0.07f, 0.06f, 0.75f);
+        private static readonly Color ChipColour = UiKit.Glass;
         private static readonly Color FocusBlue = new Color(0.45f, 0.85f, 1f);
 
         // Touch indicators: the slingshot pull while aiming, the thumbstick while steering.
@@ -88,14 +88,10 @@ namespace ArrowDynamics.Game
             _bossRoot = UiKit.Rect(_chrome, "boss").At(0.5f, 1f, 0f, -180f, 900f, 90f);
             _bossName = UiKit.Txt(_bossRoot, "", 34, UiKit.Cream, Font3.Title, TextAnchor.MiddleCenter, true);
             _bossName.RT().At(0.5f, 1f, 0f, 0f, 900f, 44f);
-            _bossFill = UiKit.Bar(_bossRoot, UiKit.Red);
-            _bossFill.transform.parent.RT().At(0.5f, 0f, 0f, 0f, 860f, 36f);
-            // A pale chip trails the health bar so each hit shows how much it took.
-            _bossLag = UiKit.Img(_bossFill.transform.parent, _bossFill.sprite, new Color(1f, 0.92f, 0.75f, 0.9f), "lag");
-            _bossLag.type = Image.Type.Filled;
-            _bossLag.fillMethod = Image.FillMethod.Horizontal;
-            _bossLag.preserveAspect = false;
-            _bossLag.RT().Fill(4f, 4f, 4f, 4f);
+            _bossFill = UiKit.Bar(_bossRoot, UiKit.Coral);
+            _bossFill.transform.parent.RT().At(0.5f, 0f, 0f, 4f, 860f, 26f);
+            // A pale capsule trails the health bar so each hit shows how much it took.
+            _bossLag = UiKit.BarFill(_bossFill.transform.parent, new Color(1f, 0.92f, 0.8f, 0.85f), "lag");
             _bossLag.transform.SetSiblingIndex(0);
             _bossLag.fillAmount = _bossFill.fillAmount = 1f;
             _bossRoot.gameObject.SetActive(false);
@@ -388,7 +384,7 @@ namespace ArrowDynamics.Game
             kicker.RT().At(0.5f, 1f, 0f, 0f, 1500f, 40f);
             kicker.horizontalOverflow = HorizontalWrapMode.Overflow;
             Rules(rt, kicker, -20f, UiKit.Gold.WithA(0.85f));
-            var title = OneLine(UiKit.Title(rt, c.title, 96, UiKit.Cream), 56);
+            var title = OneLine(UiKit.CineTitle(rt, c.title, 96, UiKit.Cream), 56);
             var tr = title.RT().At(0.5f, 1f, 0f, -48f, 1600f, 120f);
             if (!string.IsNullOrEmpty(c.line))
                 UiKit.Txt(rt, c.line, 36, UiKit.Cream, Font3.Bold, TextAnchor.MiddleCenter, true).RT().At(0.5f, 1f, 0f, -172f, 1500f, 60f);
@@ -408,7 +404,7 @@ namespace ArrowDynamics.Game
             bar.sizeDelta = new Vector2(7f, 0f);
             var kicker = UiKit.Txt(rt, Spaced(c.kicker), 26, UiKit.Gold, Font3.Bold, TextAnchor.MiddleLeft, true);
             kicker.RT().At(0f, 1f, 34f, 0f, 1000f, 36f);
-            var title = UiKit.Title(rt, c.title, 70, UiKit.Cream);
+            var title = UiKit.CineTitle(rt, c.title, 70, UiKit.Cream);
             title.alignment = TextAnchor.MiddleLeft;
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
             title.RT().At(0f, 1f, 30f, -38f, 1060f, 92f);
@@ -439,7 +435,7 @@ namespace ArrowDynamics.Game
             kicker.RT().At(0.5f, 1f, 0f, 0f, 1200f, 46f);
             kicker.horizontalOverflow = HorizontalWrapMode.Overflow;
             Rules(rt, kicker, -23f, red.WithA(0.9f), 240f);
-            var name = OneLine(UiKit.Title(rt, c.title, 124, UiKit.Cream), 64);
+            var name = OneLine(UiKit.CineTitle(rt, c.title, 124, UiKit.Cream), 64);
             var nr = name.RT().At(0.5f, 1f, 0f, -56f, 1600f, 150f);
             if (!string.IsNullOrEmpty(c.line))
                 UiKit.Txt(rt, c.line, 40, UiKit.Gold, Font3.Bold, TextAnchor.MiddleCenter, true).RT().At(0.5f, 1f, 0f, -216f, 1700f, 60f);
@@ -467,7 +463,7 @@ namespace ArrowDynamics.Game
             kicker.RT().At(0.5f, 1f, 0f, 0f, 1600f, 40f);
             kicker.horizontalOverflow = HorizontalWrapMode.Overflow;
             Rules(rt, kicker, -20f, tone.WithA(0.85f), 200f);
-            var title = OneLine(UiKit.Title(rt, c.title, 128, tone), 64);
+            var title = OneLine(UiKit.CineTitle(rt, c.title, 128, tone), 64);
             var tr = title.RT().At(0.5f, 1f, 0f, -52f, 1600f, 150f);
             if (!string.IsNullOrEmpty(c.line))
                 UiKit.Txt(rt, c.line, 40, UiKit.Cream, Font3.Body, TextAnchor.MiddleCenter, true).RT().At(0.5f, 1f, 0f, -214f, 1600f, 60f);
@@ -521,7 +517,7 @@ namespace ArrowDynamics.Game
                 UiKit.Txt(b.transform, "×" + _s.Count(t), 30, sel ? UiKit.Ink : UiKit.Cream, Font3.Bold, TextAnchor.LowerRight).RT().Fill(0f, 6f, 12f, 0f);
                 x += (sel ? 130f : 112f) + 14f;
             }
-            if (types.Count == 0) UiKit.Txt(_quiver, "Quiver empty", 34, UiKit.Red, Font3.Bold, _left ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft).RT().Fill();
+            if (types.Count == 0) UiKit.Txt(_quiver, "Quiver empty", 34, UiKit.Coral, Font3.Bold, _left ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft).RT().Fill();
             else if (_s.Quiver.Count == 1)
             {
                 // Make the last arrow feel like the last arrow.
@@ -537,7 +533,7 @@ namespace ArrowDynamics.Game
         {
             Vector2 w = _s.Mission.wind.V() + _s.Rules.extraWind;
             if (w.magnitude < 0.5f) return;
-            var chip = UiKit.Frame(_chrome, "chip", 28, new Color(0.08f, 0.07f, 0.06f, 0.7f)).RT().At(1f, 1f, -34f, -110f, 230f, 70f);
+            var chip = UiKit.Frame(_chrome, "chip", 28, UiKit.Glass).RT().At(1f, 1f, -34f, -110f, 230f, 64f);
             var arrow = UiKit.Img(chip, SpriteBank.Get("Gear/arrow_standard", 0.5f, 0.5f, 100f, 128, 32), UiKit.Cream, "vane");
             arrow.RT().At(0f, 0.5f, 60f, 0f, 96f, 24f);
             arrow.RT().localRotation = Quaternion.Euler(0f, 0f, U.Angle(w));
@@ -601,7 +597,7 @@ namespace ArrowDynamics.Game
                     // The last ten seconds each land with a thump.
                     if (left < 10f && left > 0f) UiKit.Pop(_timerRt, 0.3f);
                 }
-                Color tc = left < 10f ? Color.Lerp(UiKit.Red, UiKit.Cream, Mathf.PingPong(Time.unscaledTime * 3f, 1f)) : UiKit.Gold;
+                Color tc = left < 10f ? Color.Lerp(UiKit.Coral, UiKit.Cream, Mathf.PingPong(Time.unscaledTime * 3f, 1f)) : UiKit.Gold;
                 if (_timer.color != tc) _timer.color = tc;
             }
             else if (_lastSecond != -1) { _lastSecond = -1; _timer.text = ""; }
@@ -670,8 +666,8 @@ namespace ArrowDynamics.Game
             var rt = UiKit.Rect(_popups, "popup");
             rt.sizeDelta = new Vector2(900f, 120f);
             int size = e.tier >= 2 ? 52 : e.tier == 1 ? 42 : 32;
-            Color c = e.points < 0 ? UiKit.Red : e.tier >= 2 ? new Color(1f, 0.85f, 0.35f) : e.tier == 1 ? UiKit.Gold : UiKit.Cream;
-            var t = UiKit.Title(rt, (e.points > 0 ? "+" : "") + e.points.ToString("N0") + "\n<size=" + (size * 0.62f).ToString("0") + ">" + e.label + "</size>", size, c);
+            Color c = e.points < 0 ? UiKit.Coral : e.tier >= 2 ? new Color(1f, 0.85f, 0.35f) : e.tier == 1 ? UiKit.Gold : UiKit.Cream;
+            var t = UiKit.CineTitle(rt, (e.points > 0 ? "+" : "") + e.points.ToString("N0") + "\n<size=" + (size * 0.62f).ToString("0") + ">" + e.label + "</size>", size, c);
             t.RT().Fill();
             if (world) Place(rt, e.worldPos.V());
             else rt.At(0.5f, 0.6f, 0f, 0f, 900f, 120f);
@@ -759,16 +755,28 @@ namespace ArrowDynamics.Game
             _pauseRoot = UiKit.Rect(Root, "pause");
             UiKit.Dim(_pauseRoot, 0.7f);
             var panel = UiKit.Frame(_pauseRoot, "panel", 32).RT().At(0.5f, 0.5f, 0f, 0f, 1200f, 800f);
+            UiKit.Keyline(panel);
             UiKit.Pop(panel);
-            UiKit.Title(panel, "Paused", 76).RT().At(0.5f, 1f, 0f, -30f, 900f, 100f);
             var m = _s.Mission;
-            string opts = "";
-            foreach (var o in m.optionals) opts += "☆ " + Objectives.Describe(o) + "\n";
-            UiKit.Txt(panel, "<b>" + m.title + "</b>\n" + Objectives.DescribePrimary(m) + "\n\n" + opts + "\n<i>" + m.hint + "</i>", 32, UiKit.Ink, Font3.Body, TextAnchor.UpperCenter).RT().Fill(70f, 220f, 70f, 140f);
-            UiKit.Btn(panel, "Resume", BtnStyle.Gold, Resume, "icon_play", 40).RT().At(0.5f, 0f, -380f, 50f, 340f, 130f);
-            UiKit.Btn(panel, "Restart", BtnStyle.Wood, () => { Resume(); Game.Flow.Retry(); }, "icon_retry", 36).RT().At(0.5f, 0f, 0f, 50f, 340f, 130f);
-            UiKit.Btn(panel, "Leave", BtnStyle.Red, () => { Resume(); Game.Flow.Quit(); }, "icon_home", 36).RT().At(0.5f, 0f, 380f, 50f, 340f, 130f);
-            UiKit.IconBtn(panel, "icon_settings", () => UiKit.Modal("Sound", null, ("Music " + (Game.Profile.data.settings.music > 0f ? "off" : "on"), BtnStyle.Wood, () => { var st = Game.Profile.data.settings; st.music = st.music > 0f ? 0f : 0.7f; Game.ApplySettings(); }), ("Effects " + (Game.Profile.data.settings.sfx > 0f ? "off" : "on"), BtnStyle.Wood, () => { var st = Game.Profile.data.settings; st.sfx = st.sfx > 0f ? 0f : 0.9f; Game.ApplySettings(); })), 90f).RT().At(1f, 1f, -24f, -24f, 90f, 90f);
+            UiKit.Overline(panel, m.title, 22, UiKit.Gold, TextAnchor.MiddleCenter).RT().At(0.5f, 1f, 0f, -44f, 1000f, 34f);
+            UiKit.Title(panel, "Paused", 68).RT().At(0.5f, 1f, 0f, -74f, 900f, 90f);
+            UiKit.ArrowRule(panel, 220f).RT().At(0.5f, 1f, 0f, -168f, 220f, 220f / 15f);
+            // The brief, left-aligned on one measure: the contract, then the stars still to earn.
+            const float x = 170f, w = 860f;
+            UiKit.Overline(panel, "Contract", 20, UiKit.Gold).RT().At(0f, 1f, x, -210f, w, 30f);
+            UiKit.Txt(panel, Objectives.DescribePrimary(m), 30, UiKit.Cream, Font3.Bold, TextAnchor.UpperLeft).RT().At(0f, 1f, x, -246f, w, 76f);
+            if (m.optionals.Count > 0) UiKit.Overline(panel, "For extra stars", 20, UiKit.Gold).RT().At(0f, 1f, x, -332f, w, 30f);
+            for (int i = 0; i < m.optionals.Count; i++)
+            {
+                UiKit.Icon(panel, "icon_star_empty", 32f).RT().At(0f, 1f, x, -372f - i * 50f, 32f, 32f);
+                UiKit.Txt(panel, Objectives.Describe(m.optionals[i]), 28, UiKit.Soft, Font3.Body, TextAnchor.MiddleLeft).RT().At(0f, 1f, x + 46f, -366f - i * 50f, w - 46f, 44f);
+            }
+            if (!string.IsNullOrEmpty(m.hint))
+                UiKit.Txt(panel, "<i>" + m.hint + "</i>", 26, UiKit.Soft, Font3.Body, TextAnchor.MiddleCenter).RT().At(0.5f, 0f, 0f, 178f, 1000f, 80f);
+            UiKit.Btn(panel, "Resume", BtnStyle.Gold, Resume, "icon_play", 40).RT().At(0.5f, 0f, -370f, 48f, 330f, 110f);
+            UiKit.Btn(panel, "Restart", BtnStyle.Wood, () => { Resume(); Game.Flow.Retry(); }, "icon_retry", 36).RT().At(0.5f, 0f, 0f, 48f, 330f, 110f);
+            UiKit.Btn(panel, "Leave", BtnStyle.Dark, () => { Resume(); Game.Flow.Quit(); }, "icon_home", 36).RT().At(0.5f, 0f, 370f, 48f, 330f, 110f);
+            UiKit.IconBtn(panel, "icon_settings", () => UiKit.Modal("Sound", null, ("Music " + (Game.Profile.data.settings.music > 0f ? "off" : "on"), BtnStyle.Wood, () => { var st = Game.Profile.data.settings; st.music = st.music > 0f ? 0f : 0.7f; Game.ApplySettings(); }), ("Effects " + (Game.Profile.data.settings.sfx > 0f ? "off" : "on"), BtnStyle.Wood, () => { var st = Game.Profile.data.settings; st.sfx = st.sfx > 0f ? 0f : 0.9f; Game.ApplySettings(); })), 80f).RT().At(1f, 1f, -28f, -28f, 80f, 80f);
         }
     }
 }

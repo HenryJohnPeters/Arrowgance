@@ -88,7 +88,7 @@ namespace ArrowDynamics.Game
         protected override void Build()
         {
             UiKit.Block(UiKit.Rect(Root, "bg").Fill(-400f, -400f, -400f, -400f), U.Hex("0E1220")).RT().Fill();
-            var glow = UiKit.Img(Root, SpriteBank.Get("Fx/glow", 0.5f, 0.5f, 100f, 256, 256), new Color(1f, 0.75f, 0.35f, 0.25f), "glow");
+            var glow = UiKit.Img(Root, SpriteBank.Get("Fx/glow", 0.5f, 0.5f, 100f, 256, 256), new Color(1f, 0.78f, 0.4f, 0.16f), "glow");
             glow.RT().At(0.5f, 0.55f, 0f, 0f, 1500f, 1500f);
             var logo = UiKit.Img(Root, SpriteBank.Ui("logo", 1024), Color.white, "logo");
             logo.RT().At(0.5f, 0.58f, 0f, 0f, 1000f, 500f);
@@ -100,13 +100,13 @@ namespace ArrowDynamics.Game
             Runner.Tween(0.6f, k => { if (art != null) art.anchoredPosition = new Vector2(Mathf.Lerp(-1600f, 1600f, k), 120f - Mathf.Sin(k * Mathf.PI) * 160f); }, () => { if (art != null) Destroy(art.gameObject); }, false);
             Runner.After(0.35f, () => Runner.Tween(0.7f, k => { if (cg != null) { cg.alpha = k; logo.RT().localScale = Vector3.one * Mathf.LerpUnclamped(1.15f, 1f, Runner.EaseOutBack(k)); } }));
 
-            var tag = UiKit.Txt(Root, "Fire recklessly. Steer responsibly.", 44, UiKit.Cream, Font3.Title);
-            tag.RT().At(0.5f, 0.25f, 0f, 0f, 1400f, 80f);
+            var tag = UiKit.Overline(Root, "Fire recklessly.  Steer responsibly.", 26, UiKit.Soft, TextAnchor.MiddleCenter);
+            tag.RT().At(0.5f, 0.25f, 0f, 0f, 1400f, 60f);
             _bar = UiKit.Bar(Root, UiKit.Gold);
-            _bar.transform.parent.RT().At(0.5f, 0.14f, 0f, 0f, 640f, 34f);
+            _bar.transform.parent.RT().At(0.5f, 0.15f, 0f, 0f, 520f, 20f);
             _bar.fillAmount = 0f;
-            _prompt = UiKit.Txt(Root, "", 36, UiKit.Muted, Font3.Body);
-            _prompt.RT().At(0.5f, 0.07f, 0f, 0f, 1200f, 60f);
+            _prompt = UiKit.Txt(Root, "", 30, UiKit.Soft, Font3.Bold);
+            _prompt.RT().At(0.5f, 0.08f, 0f, 0f, 1200f, 50f);
 
             if (Game.Save.RecoveredFromCorruption)
                 UiKit.Modal("A Small Mishap", "Your saved progress could not be read and has been started afresh. We are terribly sorry. The bow is unrepentant.", ("Understood", BtnStyle.Gold, null));
@@ -131,56 +131,88 @@ namespace ArrowDynamics.Game
 
     public sealed class MainMenuScreen : UiScreen
     {
+        // The logo's wordmark and the button column share one measure, set from the bottom-left so
+        // the group keeps its proportions on any safe area.
+        private const float Left = 96f, Measure = 656f, ColumnBottom = 110f;
+
         protected override void Build()
         {
             var profile = Game.Profile;
             var frontier = profile.Frontier();
             var era = frontier != null ? EraCatalog.Get(frontier.eraId) : EraCatalog.All[0];
             Backdrop.Create(Root, era);
+            // Calm ground under the column and along the bottom; the era's art stays bright on the right.
+            UiKit.Scrim(Root, Edge.Left, 1180f, 0.85f);
+            UiKit.Scrim(Root, Edge.Bottom, 240f, 0.5f);
 
+            // The wordmark fills 840 of the logo's 1024 px, centred: scale the box so it spans the measure.
+            float logoW = Measure * 1024f / 840f;
             var logo = UiKit.Img(Root, SpriteBank.Ui("logo", 1024), Color.white, "logo");
-            logo.RT().At(0f, 1f, 70f, -30f, 860f, 430f);
+            logo.RT().At(0f, 0f, Left - (logoW - Measure) * 0.5f, ColumnBottom + 398f, logoW, logoW * 0.5f);
 
-            CoinPurse.Create(Root).At(1f, 1f, -30f, -30f, 320f, 96f);
-            UiKit.IconBtn(Root, "icon_settings", () => Game.Flow.Settings(), 104f).RT().At(1f, 1f, -370f, -26f, 104f, 104f);
+            UiKit.IconBtn(Root, "icon_settings", () => Game.Flow.Settings(), 88f).RT().At(1f, 1f, -352f, -32f, 88f, 88f);
+            CoinPurse.Create(Root).At(1f, 1f, -36f, -32f, 300f, 88f);
 
-            var col = UiKit.Rect(Root, "buttons").At(0f, 0f, 90f, 70f, 620f, 560f);
-            string cont = frontier == null ? "Begin" : (profile.data.missions.Count == 0 ? "Begin" : "Continue");
-            var c = UiKit.Btn(col, cont, BtnStyle.Gold, () => Game.Flow.Continue(), "icon_play", 54);
-            c.RT().At(0.5f, 1f, 0f, 0f, 620f, 150f);
-            if (frontier != null)
-            {
-                string where = era.name + " · " + frontier.index + ". " + frontier.title;
-                if (profile.RequiresPremium(frontier)) where = "Next: " + frontier.title + " · Royal Warrant";
-                var sub = UiKit.Txt(c.transform, where, 26, UiKit.Ink.WithA(0.75f), Font3.Body);
-                sub.RT().At(0.5f, 0f, 20f, 8f, 520f, 36f);
-                c.transform.Find("text").RT().Fill(70f, 30f, 16f, 6f);
-            }
-            UiKit.Btn(col, "Timeline", BtnStyle.Wood, () => Game.Flow.Timeline(), "icon_trophy").RT().At(0f, 1f, 0f, -170f, 300f, 120f);
-            UiKit.Btn(col, "Armoury", BtnStyle.Wood, () => Game.Flow.Armoury(), "icon_bow").RT().At(1f, 1f, 0f, -170f, 300f, 120f);
-            var daily = UiKit.Btn(col, "Daily", BtnStyle.Wood, () => Game.Flow.Daily(), "icon_daily");
-            daily.RT().At(0f, 1f, 0f, -310f, 300f, 120f);
-            bool dailyOpen = DailyChallenge.For(DailyChallenge.DayNumber(System.DateTime.UtcNow), profile) != null;
-            if (!dailyOpen) daily.SetEnabled(false);
-            else if (!DailyChallenge.IsDoneToday(profile, DailyChallenge.DayNumber(System.DateTime.UtcNow))) Badge(daily.transform);
-            UiKit.Btn(col, "Records", BtnStyle.Wood, () => Game.Flow.Achievements(), "icon_star").RT().At(1f, 1f, 0f, -310f, 300f, 120f);
-            UiKit.Btn(col, "Tailor & Trader", BtnStyle.Dark, () => Game.Flow.Shop(), "icon_shop", 34).RT().At(0.5f, 1f, 0f, -450f, 620f, 110f);
-            UiKit.StaggerIn(col, new Vector2(-140f, 0f), 0.045f);
-            logo.gameObject.AddComponent<Pulse>().amount = 0.012f;
+            var col = UiKit.Rect(Root, "buttons").At(0f, 0f, Left, ColumnBottom, Measure, 380f);
+            ContinueButton(col, profile, frontier, era).RT().At(0.5f, 1f, 0f, 0f, Measure, 132f);
+
+            const float gap = 16f;
+            float tileW = (Measure - gap * 3f) / 4f;
+            UiKit.Tile(col, "Timeline", "icon_timeline", () => Game.Flow.Timeline()).RT().At(0f, 1f, 0f, -148f, tileW, 132f);
+            UiKit.Tile(col, "Armoury", "icon_bow", () => Game.Flow.Armoury()).RT().At(0f, 1f, (tileW + gap), -148f, tileW, 132f);
+            var daily = UiKit.Tile(col, "Daily", "icon_daily", () => Game.Flow.Daily());
+            daily.RT().At(0f, 1f, (tileW + gap) * 2f, -148f, tileW, 132f);
+            int today = DailyChallenge.DayNumber(System.DateTime.UtcNow);
+            if (DailyChallenge.For(today, profile) == null) daily.SetEnabled(false);
+            else if (!DailyChallenge.IsDoneToday(profile, today)) Badge(daily.transform);
+            UiKit.Tile(col, "Records", "icon_trophy", () => Game.Flow.Achievements()).RT().At(0f, 1f, (tileW + gap) * 3f, -148f, tileW, 132f);
+            var shop = UiKit.Btn(col, "Tailor & Trader", BtnStyle.Dark, () => Game.Flow.Shop(), "icon_shop", 30);
+            shop.RT().At(0.5f, 1f, 0f, -296f, Measure, 84f);
+            // A second pane of the same glass under the label, so the scenery behind (a spire, a cross) cannot read as part of it.
+            var pane = UiKit.Frame(shop.transform, "button_dark", 32);
+            pane.RT().Fill();
+            pane.transform.SetAsFirstSibling();
+            UiKit.StaggerIn(col, new Vector2(-60f, 0f), 0.045f);
+            UiKit.FadeIn(logo.gameObject.AddComponent<CanvasGroup>(), 0.5f);
 
             WarrantUi.MenuCard(Root);
-
-            int stars = profile.TotalStars, max = profile.OwnedMissionCount * 3;
-            var progress = UiKit.Txt(Root, stars + " / " + max + " ★     " + profile.RelicCount + " relics", 34, UiKit.Cream, Font3.Bold, TextAnchor.MiddleRight, true);
-            progress.RT().At(1f, 0f, -40f, 30f, 800f, 60f);
-            var tagline = UiKit.Txt(Root, "Fire recklessly. Steer responsibly.", 34, UiKit.Cream.WithA(0.85f), Font3.Title, TextAnchor.MiddleRight, true);
-            tagline.RT().At(1f, 0f, -40f, 90f, 900f, 60f);
+            Progress(profile);
+            UiKit.Overline(Root, "Fire recklessly.  Steer responsibly.", 22, UiKit.Cream.WithA(0.72f), TextAnchor.MiddleRight)
+                .RT().At(1f, 0f, -44f, 118f, 1000f, 36f);
         }
 
+        /// <summary>The gold button: a disc with the play glyph, "Continue", and where that leads underneath.</summary>
+        private static Button ContinueButton(RectTransform col, Profile profile, MissionDef frontier, EraDef era)
+        {
+            string cont = frontier == null || profile.data.missions.Count == 0 ? "Begin" : "Continue";
+            var c = UiKit.Btn(col, cont, BtnStyle.Gold, () => Game.Flow.Continue(), null, 46);
+            UiKit.Disc(c.transform, 76f, UiKit.Ink.WithA(0.12f)).RT().At(0f, 0.5f, 28f, 0f, 76f, 76f);
+            UiKit.Icon(c.transform, "icon_play", 34f, UiKit.Ink).RT().At(0f, 0.5f, 52f, 0f, 34f, 34f);
+            var title = c.transform.Find("text").GetComponent<Text>();
+            title.alignment = TextAnchor.MiddleLeft;
+            if (frontier == null) { title.RT().Fill(128f, 0f, 24f, 0f); return c; }
+            title.RT().Fill(128f, 54f, 24f, 14f);
+            string where = era.name + "  ·  " + frontier.index + ". " + frontier.title;
+            if (profile.RequiresPremium(frontier)) where = "Next: " + frontier.title + "  ·  Royal Warrant";
+            UiKit.Txt(c.transform, where, 24, UiKit.Ink.WithA(0.72f), Font3.Body, TextAnchor.MiddleLeft).RT().Fill(130f, 22f, 24f, 78f);
+            return c;
+        }
+
+        /// <summary>Bottom right: stars and relics on a glass pill that sizes itself to its numbers.</summary>
+        private void Progress(Profile profile)
+        {
+            var chip = UiKit.Frame(Root, "button_dark", 32).RT().At(1f, 0f, -36f, 40f, 300f, 64f);
+            UiKit.Stats(chip, 28, UiKit.Cream, TextAnchor.MiddleCenter,
+                ("icon_star", profile.TotalStars + " / " + profile.OwnedMissionCount * 3),
+                ("icon_relic", profile.RelicCount + " relics"));
+            chip.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(22, 26, 0, 0);
+            chip.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+        }
+
+        /// <summary>A small notification dot in a button's corner.</summary>
         public static void Badge(Transform t)
         {
-            var dot = UiKit.Img(t, SpriteBank.Fx("dot", 64), UiKit.Red, "badge");
-            dot.RT().At(1f, 1f, 8f, 8f, 40f, 40f);
+            UiKit.Disc(t, 22f, UiKit.Coral, "badge").RT().At(1f, 1f, -14f, -14f, 22f, 22f);
         }
     }
 
@@ -196,14 +228,16 @@ namespace ArrowDynamics.Game
         {
             var era = EraCatalog.Get(m.eraId);
             Backdrop.Create(Root, era, 0.45f);
-            UiKit.Img(Root, SpriteBank.Ui("era_" + era.id, 256), Color.white, "seal").RT().At(0.5f, 0.66f, 0f, 0f, 200f, 200f);
-            UiKit.Title(Root, m.title, 80).RT().At(0.5f, 0.47f, 0f, 0f, 1600f, 110f);
-            UiKit.Txt(Root, daily != null ? "Daily contract · " + daily.title : era.name + " · Contract " + m.index + " of " + era.Missions.Length, 38, UiKit.Cream, Font3.Bold, TextAnchor.MiddleCenter, true).RT().At(0.5f, 0.39f, 0f, 0f, 1400f, 60f);
+            UiKit.Scrim(Root, Edge.Bottom, 420f, 0.6f);
+            UiKit.Img(Root, SpriteBank.Ui("era_" + era.id, 256), Color.white, "seal").RT().At(0.5f, 0.68f, 0f, 0f, 180f, 180f);
+            UiKit.Overline(Root, daily != null ? "Daily contract  ·  " + daily.title : era.name + "  ·  Contract " + m.index + " of " + era.Missions.Length, 24, UiKit.Gold, TextAnchor.MiddleCenter)
+                .RT().At(0.5f, 0.53f, 0f, 0f, 1500f, 40f);
+            UiKit.Title(Root, m.title, 80).RT().At(0.5f, 0.45f, 0f, 0f, 1600f, 110f);
             _bar = UiKit.Bar(Root, UiKit.Gold);
-            _bar.transform.parent.RT().At(0.5f, 0.27f, 0f, 0f, 700f, 34f);
+            _bar.transform.parent.RT().At(0.5f, 0.31f, 0f, 0f, 520f, 20f);
             _bar.fillAmount = 0f;
-            _tip = UiKit.Txt(Root, m.hint ?? "", 36, UiKit.Cream, Font3.Body, TextAnchor.MiddleCenter, true);
-            _tip.RT().At(0.5f, 0.13f, 0f, 0f, 1500f, 120f);
+            _tip = UiKit.Txt(Root, m.hint ?? "", 32, UiKit.Soft, Font3.Body, TextAnchor.MiddleCenter, true);
+            _tip.RT().At(0.5f, 0.15f, 0f, 0f, 1400f, 120f);
         }
 
         private void Update()
@@ -228,19 +262,18 @@ namespace ArrowDynamics.Game
         protected override void Build()
         {
             var dim = UiKit.Dim(Root, 0.45f);
-            var skip = UiKit.Btn(Root, "Skip", BtnStyle.Dark, Finish, null, 32);
-            skip.RT().At(1f, 1f, -30f, -30f, 200f, 90f);
+            var skip = UiKit.Btn(Root, "Skip", BtnStyle.Dark, Finish, "icon_next", 30);
+            skip.RT().At(1f, 1f, -32f, -32f, 200f, 84f);
             _panel = UiKit.Frame(Root, "panel", 32).RT().At(0.5f, 0f, 0f, 40f, 1700f, 330f);
             var frame = UiKit.Frame(_panel, "panel_dark", 32);
             frame.RT().At(0f, 0.5f, 30f, 0f, 270f, 270f);
             _portrait = UiKit.Img(frame.transform, null, Color.white, "portrait");
             _portrait.RT().Fill(12f, 12f, 12f, 12f);
-            _name = UiKit.Txt(_panel, "", 44, UiKit.Red, Font3.Title, TextAnchor.UpperLeft);
-            _name.RT().Fill(340f, 230f, 40f, 26f);
-            _text = UiKit.Txt(_panel, "", 42, UiKit.Ink, Font3.Body, TextAnchor.UpperLeft);
-            _text.RT().Fill(340f, 30f, 60f, 100f);
-            var hint = UiKit.Txt(_panel, "▸", 48, UiKit.Ink.WithA(0.6f), Font3.Bold);
-            hint.RT().At(1f, 0f, -30f, 20f, 50f, 50f);
+            _name = UiKit.Txt(_panel, "", 42, UiKit.Gold, Font3.Display, TextAnchor.UpperLeft);
+            _name.RT().Fill(340f, 230f, 40f, 34f);
+            _text = UiKit.Txt(_panel, "", 40, UiKit.Cream, Font3.Body, TextAnchor.UpperLeft);
+            _text.RT().Fill(340f, 30f, 80f, 104f);
+            UiKit.Icon(_panel, "icon_next", 36f, UiKit.Soft).RT().At(1f, 0f, -34f, 30f, 36f, 36f);
             var hit = dim.gameObject.AddComponent<Button>();
             hit.transition = Selectable.Transition.None;
             hit.onClick.AddListener(Advance);
@@ -336,8 +369,8 @@ namespace ArrowDynamics.Game
             Backdrop.Create(Root, era, 0.2f).transform.SetSiblingIndex(1);
             var seal = UiKit.Img(Root, SpriteBank.Ui("era_" + era.id, 256), Color.white, "seal");
             seal.RT().At(0.5f, 0.62f, 0f, 0f, 260f, 260f);
-            UiKit.Title(Root, era.name, 110).RT().At(0.5f, 0.42f, 0f, 0f, 1700f, 140f);
-            UiKit.Txt(Root, era.period, 44, UiKit.Cream, Font3.Title, TextAnchor.MiddleCenter, true).RT().At(0.5f, 0.31f, 0f, 0f, 1400f, 70f);
+            UiKit.CineTitle(Root, era.name, 110).RT().At(0.5f, 0.42f, 0f, 0f, 1700f, 140f);
+            UiKit.Txt(Root, era.period, 44, UiKit.Cream, Font3.Display, TextAnchor.MiddleCenter, true).RT().At(0.5f, 0.31f, 0f, 0f, 1400f, 70f);
             UiKit.Txt(Root, era.tagline, 36, UiKit.Cream.WithA(0.85f), Font3.Body, TextAnchor.MiddleCenter, true).RT().At(0.5f, 0.24f, 0f, 0f, 1400f, 60f);
             flash.transform.SetAsLastSibling();
             Game.Audio.PlayMusic(era.id);
@@ -354,29 +387,47 @@ namespace ArrowDynamics.Game
     {
         public bool finale;
         private RectTransform _roll;
+        private Text _text;
+        private float _end;
 
         protected override void Build()
         {
             Backdrop.Create(Root, EraCatalog.LastLaunchEra, 0.55f);
-            _roll = UiKit.Rect(Root, "roll").At(0.5f, 0f, 0f, -200f, 1400f, 2600f);
-            string text =
-                "<size=90>Arrow Dynamics</size>\n<size=56>Hood Behaviour</size>\n\n\n" +
-                "A game about a man, a bow, and several thousand years of poor decisions.\n\n\n" +
-                "<b>Design, code, levels, art, music and sound</b>\nmade with code, by an unusually patient studio\n\n" +
-                "<b>Fonts</b>\nAlmendra by Ana Sanfelippo\nAlegreya Sans by Huerta Tipográfica\n(SIL Open Font License)\n\n" +
-                "<b>Engine</b>\nUnity\n\n\n" +
-                (finale ? "And so the mercenary lowered his bow.\nIt hummed.\nHe sighed.\n\nSomewhere, sometime, there was another list.\n\n\n" : "") +
-                "Thank you for playing.\n\nFire recklessly.\nSteer responsibly.";
-            var t = UiKit.Txt(_roll, text, 44, UiKit.Cream, Font3.Title, TextAnchor.UpperCenter, true);
-            t.RT().Fill();
-            UiKit.IconBtn(Root, "icon_back", () => Game.Flow.MainMenu(), 110f).RT().At(0f, 1f, 30f, -24f, 110f, 110f);
+            UiKit.Scrim(Root, Edge.Top, 220f, 0.55f);
+            // The roll hangs from its top edge, which starts just below the screen, and rises: the logo
+            // first, then the names with their roles in gold.
+            _roll = UiKit.Rect(Root, "roll");
+            _roll.anchorMin = _roll.anchorMax = new Vector2(0.5f, 0f);
+            _roll.pivot = new Vector2(0.5f, 1f);
+            _roll.sizeDelta = new Vector2(1400f, 2600f);
+            _roll.anchoredPosition = new Vector2(0f, -20f);
+            UiKit.Img(_roll, SpriteBank.Ui("logo", 1024), Color.white, "logo").RT().At(0.5f, 1f, 0f, 0f, 840f, 420f);
+            UiKit.IconBtn(Root, "icon_back", () => Game.Flow.MainMenu(), 92f).RT().At(0f, 1f, 36f, -30f, 92f, 92f);
             Game.Audio.PlayMusic("menu");
+        }
+
+        // The words wait for Start: the flow sets finale after the screen opens.
+        private void Start()
+        {
+            string text =
+                "A game about a man, a bow, and several thousand years of poor decisions.\n\n\n" +
+                "<color=#EDC265>Design, code, levels, art, music and sound</color>\nmade with code, by an unusually patient studio\n\n" +
+                "<color=#EDC265>Fonts</color>\nAlmendra by Ana Sanfelippo\nAlegreya Sans by Huerta Tipográfica\n(SIL Open Font License)\n\n" +
+                "<color=#EDC265>Engine</color>\nUnity\n\n\n" +
+                (finale ? "The mercenary lowered his bow.\nFor once, it was quiet.\n\nIt did not stay that way.\n\n\n" : "") +
+                "Thank you for playing.\n\nFire recklessly.\nSteer responsibly.";
+            _text = UiKit.Txt(_roll, text, 40, UiKit.Cream, Font3.Body, TextAnchor.UpperCenter, true);
+            _text.RT().Fill(0f, 0f, 0f, 470f);
+            _text.lineSpacing = 1.15f;
         }
 
         private void Update()
         {
             _roll.anchoredPosition += new Vector2(0f, 70f * Time.unscaledDeltaTime);
-            if (_roll.anchoredPosition.y > 3200f) Game.Flow.MainMenu();
+            // Done once the last line has cleared the top of the screen.
+            if (_text == null) return;
+            if (_end <= 0f) _end = 1200f + 470f + _text.preferredHeight;
+            if (_roll.anchoredPosition.y > _end) Game.Flow.MainMenu();
         }
     }
 }

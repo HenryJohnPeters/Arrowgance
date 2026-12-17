@@ -73,8 +73,8 @@ function narrator() {
   return portrait(T.ink, '', over.join(''), { fieldCol: '#2b3654', extra: extra.join('') });
 }
 
-// ---------------------------------------------------------------- medieval: Lord Pemberton
-function pemberton() {
+// ---------------------------------------------------------------- medieval: Lord Varley
+function varley() {
   const skin = '#f2d0ac', blue = ERA.medieval.a, body = [], over = [];
   body.push(pathD('M36,262 C40,214 70,190 104,184 H152 C186,190 216,214 220,262 Z', Pp(blue)), flat('M152,186 C186,192 214,216 220,262 H180 C180,230 170,204 152,186 Z', '#1c3c6c', 0.6));
   // ermine collar and chain of office
@@ -299,7 +299,7 @@ function khentet() {
 
 const PORTRAITS = {
   portrait_hero: { svg: hero, size: [256, 256] }, portrait_narrator: { svg: narrator, size: [256, 256] },
-  portrait_medieval: { svg: pemberton, size: [256, 256] }, portrait_prehistoric: { svg: oona, size: [256, 256] }, portrait_roman: { svg: cautus, size: [256, 256] },
+  portrait_medieval: { svg: varley, size: [256, 256] }, portrait_prehistoric: { svg: oona, size: [256, 256] }, portrait_roman: { svg: cautus, size: [256, 256] },
   portrait_west: { svg: thorne, size: [256, 256] }, portrait_sixties: { svg: hale, size: [256, 256] }, portrait_future: { svg: mabel, size: [256, 256] },
   portrait_egypt: { svg: khentet, size: [256, 256] },
 };

@@ -1,12 +1,12 @@
-// Brand pieces: logo (hand-built letterforms, no system fonts), app icon, splash arrow, time portal.
+// Brand pieces: logo (a typeset wordmark), app icon, splash arrow, time portal.
+const fs = require('node:fs');
+const path = require('node:path');
 const L = require('./lib.cjs');
 const K = require('./ui_kit.cjs');
 const { OUTLINE, shade, mix, rect, circle, ellipse, line, pathD, g, svg, n, rng, linearGradient, radialGradient } = L;
 const { T, P, oline, hi, flat, pts2d, starPts, tf } = K;
 
 // ---------------------------------------------------------------- geometry helpers
-const bez = (p0, p1, p2, p3, k = 24) => Array.from({ length: k + 1 }, (_, i) => { const t = i / k, u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]; });
-const arcPts = (cx, cy, r, a0, a1, k = 32, ry = r) => Array.from({ length: k + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / k) * Math.PI / 180; return [cx + Math.cos(a) * r, cy + Math.sin(a) * ry]; });
 const dedupe = pts => pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 1e-6);
 /** Closed outline of a stroke of varying width along a sampled centreline. wf(t) = full width at t in 0..1 (by arc length). */
 function ribbon(pts, wf) {
@@ -21,88 +21,8 @@ function ribbon(pts, wf) {
   }
   return pts2d(Lr.concat(Rr.reverse()));
 }
-/** Arc-length resample helper: point and tangent at distance s along a polyline. */
-function along(pts, s) {
-  let acc = 0;
-  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + d >= s) { const t = (s - acc) / d; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t, Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0])]; } acc += d; }
-  const a = pts[pts.length - 2], b = pts[pts.length - 1]; return [b[0], b[1], Math.atan2(b[1] - a[1], b[0] - a[0])];
-}
 
-// ---------------------------------------------------------------- display capitals (unit box: cap height 100, baseline y=100)
-/** A stem between two points with horizontally cut ends and gently flared (waisted) sides. */
-function bar(x1, y1, x2, y2, w, fl = 3.2, fl2 = fl) {
-  const len = Math.hypot(x2 - x1, y2 - y1), k = len / Math.abs(y2 - y1), h1 = (w / 2 + fl) * k, h2 = (w / 2 + fl2) * k, hm = (w / 2) * k, c = 2 * hm - (h1 + h2) / 2, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-  return `M${n(x1 - h1)},${n(y1)} Q${n(mx - c)},${n(my)} ${n(x2 - h2)},${n(y2)} L${n(x2 + h2)},${n(y2)} Q${n(mx + c)},${n(my)} ${n(x1 + h1)},${n(y1)} Z`;
-}
-const SW_ = 24, DW = 21;     // stem and diagonal weights
-const S_SPINE = [].concat(bez([72, 28], [66, 6], [23, 4], [21, 29], 18), bez([21, 29], [19, 54], [71, 46], [69, 73], 22), bez([69, 73], [67, 97], [24, 96], [15, 73], 18));
-const GLYPH = {
-  A: { w: 106, d: [bar(51, 0, 14, 100, DW, 0, 3.2), bar(55, 0, 92, 100, DW, 0, 3.2), ribbon([[30, 59], [53, 76], [76, 59]], () => 11)] },
-  R: { w: 94, d: [bar(18, 0, 18, 100, SW_), 'M18,0 H50 C78,0 90,13 90,29.5 C90,46 78,59 50,59 H18 Z M30,15 H50 C61,15 66,21.5 66,29.5 C66,37.5 61,44 50,44 H30 Z', bar(51, 54, 80, 100, DW + 1)] },
-  O: { w: 106, d: ['M53,-2 C22,-2 3,20 3,50 C3,80 22,102 53,102 C84,102 103,80 103,50 C103,20 84,-2 53,-2 Z M53,14 C68,14 78,28 78,50 C78,72 68,86 53,86 C38,86 28,72 28,50 C28,28 38,14 53,14 Z'] },
-  W: { w: 136, d: [bar(14, 0, 40, 100, DW), bar(68, 4, 40, 100, DW), bar(68, 4, 96, 100, DW), bar(122, 0, 96, 100, DW)] },
-  D: { w: 102, d: [bar(18, 0, 18, 100, SW_), 'M18,0 H44 C82,0 99,22 99,50 C99,78 82,100 44,100 H18 Z M30,15 H44 C63,15 73,29 73,50 C73,71 63,85 44,85 H30 Z'] },
-  Y: { w: 100, d: [bar(13, 0, 50, 56, DW), bar(87, 0, 50, 56, DW), bar(50, 48, 50, 100, SW_)] },
-  N: { w: 106, d: [bar(18, 0, 18, 100, DW), bar(88, 0, 88, 100, DW), bar(21, 0, 85, 100, DW)] },
-  M: { w: 128, d: [bar(18, 0, 18, 100, DW), bar(110, 0, 110, 100, DW), bar(22, 0, 64, 80, DW), bar(106, 0, 64, 80, DW)] },
-  I: { w: 36, d: [bar(18, 0, 18, 100, SW_)] },
-  C: { w: 96, d: [ribbon(arcPts(54, 50, 40.5, -47, -313, 48, 42.5), t => 16 + 10 * Math.sin(Math.PI * t) + 8 * Math.pow(Math.abs(2 * t - 1), 6))] },
-  S: { w: 90, d: [ribbon(S_SPINE, t => 15.5 + 9.5 * Math.pow(Math.sin(Math.PI * t), 2) + 7 * Math.pow(Math.abs(2 * t - 1), 8))] },
-};
-const TRACK = 10;
-const textWidth = s => [...s].reduce((a, c) => a + GLYPH[c].w + TRACK, -TRACK);
-/** One pass over a word: every glyph path with the given paint. `at` is the transform into pixel space (paths are emitted flat so the pass is valid inside a clipPath). */
-function word(s, at, paint) {
-  let x = 0; const out = [];
-  for (const c of s) { for (const d of GLYPH[c].d) out.push(pathD(d, { ...paint, transform: `${at} translate(${n(x)} 0)` })); x += GLYPH[c].w + TRACK; }
-  return out.join('');
-}
-/**
- * Fully dressed lettering: outline, extruded lip, gold face with a bevel (light top-left, shade low-right).
- * x,y = top-left of the cap box; sc = px per unit.
- */
-function lettering(s, x, y, sc, id, o = {}) {
-  const { face = T.gold, light = T.goldLight, dark = T.goldDark, lip = T.goldDeep, ow = 9, drop = 9, bev = 4 } = o;
-  const at = (dx, dy) => `translate(${n(x + dx)} ${n(y + dy)}) scale(${sc})`;
-  const solid = (col, grow) => ({ fill: col, fillRule: 'evenodd', stroke: col, strokeWidth: n(grow * 2 / sc), strokeLinejoin: 'round' });
-  const plain = col => ({ fill: col, fillRule: 'evenodd' }), clip = { clipRule: 'evenodd' };
-  const out = [];
-  out.push(word(s, at(0, drop), solid(OUTLINE, ow)), word(s, at(0, 0), solid(OUTLINE, ow)));
-  out.push(word(s, at(0, drop), solid(lip, 1.5)));
-  out.push(word(s, at(0, 0), solid(OUTLINE, 3)));
-  // bevel: the whole face in `light`; `dark` wherever the face shifted down-right covers (leaves light on
-  // the top-left edges); the face colour where both shifted copies overlap (leaves dark low-right).
-  out.push(`<clipPath id="${id}b">${word(s, at(bev * 0.8, bev), clip)}</clipPath><clipPath id="${id}c">${word(s, at(-bev * 0.8, -bev), clip)}</clipPath>`);
-  out.push(word(s, at(0, 0), plain(light)));
-  out.push(g(word(s, at(0, 0), plain(dark)), { 'clip-path': `url(#${id}b)` }));
-  out.push(g(g(word(s, at(0, 0), plain(face)), { 'clip-path': `url(#${id}b)` }), { 'clip-path': `url(#${id}c)` }));
-  return out.join('');
-}
-
-// ---------------------------------------------------------------- the italic hand (broad-nib strokes, unit box: baseline 100, x-height 50)
-const HAND = {
-  H: { w: 80, d: ['M3,12 Q6,3 14,5 V100', 'M62,4 V100', 'M14,54 H62'] },
-  B: { w: 72, d: ['M4,10 Q8,3 14,5 V100', 'M14,6 H34 C58,6 58,50 34,51 H14', 'M34,51 C66,52 66,100 34,100 H14'] },
-  o: { w: 56, d: ['M28,50 C13,50 7,62 7,75 C7,90 15,100 28,100 C41,100 49,90 49,75 C49,62 43,50 28,50 Z'] },
-  d: { w: 62, d: ['M47,62 C41,51 27,48 17,56 C5,66 5,90 17,98 C29,104 43,96 47,84', 'M47,2 V86 Q47,100 58,97'] },
-  e: { w: 54, d: ['M8,77 H45 C47,59 37,50 28,50 C15,50 7,62 7,76 C7,92 17,100 29,100 C37,100 43,96 47,90'] },
-  h: { w: 60, d: ['M3,9 Q7,1 12,3 V100', 'M12,68 C18,55 32,48 40,52 C48,56 48,64 48,72 V86 Q48,100 59,97'] },
-  a: { w: 62, d: ['M47,62 C41,51 27,48 17,56 C5,66 5,90 17,98 C29,104 43,96 47,84', 'M47,52 V86 Q47,100 58,97'] },
-  v: { w: 54, d: ['M3,56 Q6,50 10,53 L27,100 L47,52'] },
-  i: { w: 30, d: ['M4,57 Q8,50 13,53 V86 Q13,100 24,97', 'M12,29 L15,26'] },
-  u: { w: 62, d: ['M3,57 Q7,50 12,53 V80 C12,96 22,100 30,100 C40,100 47,90 47,80', 'M47,52 V86 Q47,100 58,97'] },
-  r: { w: 44, d: ['M3,57 Q7,50 12,53 V100', 'M12,68 C18,56 28,50 40,54'] },
-  ' ': { w: 30, d: [] },
-};
-/** Broad-nib calligraphy: each centreline is stroked several times, offset along the nib edge. */
-function hand(s, x, y, sc, { ink = T.parchLight, ow = 5, nib = 5.2, pen = 4.2, slant = -13, track = 0 } = {}) {
-  const offs = [-1, -0.5, 0, 0.5, 1].map(t => [0.74 * nib * t, -0.67 * nib * t]);
-  const pass = (col, w) => { let cx = 0; const out = []; for (const c of s) { const gl = HAND[c]; for (const d of gl.d) for (const [ox, oy] of offs) out.push(pathD(d, { fill: 'none', stroke: col, strokeWidth: n(w), strokeLinecap: 'round', strokeLinejoin: 'round', transform: `translate(${n(cx + ox)} ${n(oy)})` })); cx += gl.w + track; } return out.join(''); };
-  return g(pass(OUTLINE, pen + ow * 2 / sc) + pass(ink, pen), { transform: `translate(${n(x)} ${n(y)}) scale(${sc}) skewX(${slant})` });
-}
-const handWidth = (s, track = 0) => [...s].reduce((a, c) => a + HAND[c].w + track, 0);
-
-// ---------------------------------------------------------------- a big, properly drawn arrow (splash, logo)
+// ---------------------------------------------------------------- a big, properly drawn arrow (splash)
 /** Arrow pointing +x with its tip at (0,0); length len. Returns svg in local space. */
 function bigArrow(len, { shaftW = 9, sw = 4, fletch = T.wax, head = T.steelLight, scale = 1 } = {}) {
   const out = [], s = scale, hl = 54 * s, hw = 21 * s, fl = 76 * s, fw = 24 * s, x0 = -len;
@@ -125,41 +45,34 @@ function bigArrow(len, { shaftW = 9, sw = 4, fletch = T.wax, head = T.steelLight
 }
 
 // ---------------------------------------------------------------- logo, 1024×512
-/** Glyph's left edge (px) in a word set at x with scale sc. */
-const glyphX = (s, i, x, sc) => x + [...s].slice(0, i).reduce((a, c) => a + GLYPH[c].w + TRACK, 0) * sc;
+// A typeset wordmark in the interface's own face (Alegreya Sans, embedded so the render never depends
+// on installed fonts): ARROW over DYNAMICS, both set to one measure, a gold arrow in flight between
+// them, and HOOD BEHAVIOUR in tracked small capitals between hairlines. Flat colour, no outline, and a
+// soft shadow so it holds over any era's sky.
+const FONTS = path.join(path.dirname(L.ROOT), 'Fonts');
+const fontFace = (family, file) => `@font-face{font-family:'${family}';src:url(data:font/ttf;base64,${fs.readFileSync(path.join(FONTS, file)).toString('base64')})}`;
 function logo() {
-  const out = [], defs = [];
-  // ARROW flush left, DYNAMICS flush right. The arrow's flight path threads the lettering: it dives
-  // through the O of ARROW (behind its crown, in front of its foot), through the A of DYNAMICS the same
-  // way, skims along under the line, turns up through the C, and the arrow itself bursts out top-right.
-  const s1 = 1.32, s2 = 1.0, x1 = 46, y1 = 62, w2 = textWidth('DYNAMICS') * s2, x2 = 992 - w2, y2 = 250;
-  const oX = glyphX('ARROW', 3, x1, s1) + 53 * s1, aX = glyphX('DYNAMICS', 3, x2, s2) + 53 * s2, cX = glyphX('DYNAMICS', 6, x2, s2) + 54 * s2;
-  const dX = (oX + aX) / 2;
-  const ang = -64 * Math.PI / 180, dir = [Math.cos(ang), Math.sin(ang)], alen = 236, nock = [cX + 20, 240], tip = [nock[0] + dir[0] * alen, nock[1] + dir[1] * alen];
-  const o0 = [dX - 34, 38];
-  const pts = dedupe([].concat(
-    bez([26, 112], [80, 14], [dX - 120, -6], o0, 40),                                         // a long arc over A-R-R
-    bez(o0, [dX + 14, 66], [dX + 6, 240], [dX, 330], 40),                                     // diving through the O and the A
-    bez([dX, 330], [dX - 5, 418], [cX - 12, 420], [cX, 336], 40),                              // the swoop under the line
-    bez([cX, 336], [cX + 4, 300], [nock[0] - dir[0] * 34, nock[1] - dir[1] * 34], nock, 20)));  // up through the C to the nock
-  const trail = ribbon(pts, t => 1.8 + 11.5 * Math.pow(t, 0.7));
-  const core = ribbon(pts, t => Math.max(0, 4 * Math.pow(t, 1.2) - 0.4));
-  const trailPaint = () => pathD(trail, { fill: OUTLINE, stroke: OUTLINE, strokeWidth: 8, strokeLinejoin: 'round' }) + pathD(trail, { fill: T.waxLight }) + pathD(core, { fill: '#ffd7c0', opacity: 0.85 });
-  const nicks = [];
-  out.push(trailPaint(), ...nicks);                                         // the whole trail, behind the type
-  out.push(lettering('ARROW', x1, y1, s1, 'la'));
-  out.push(lettering('DYNAMICS', x2, y2, s2, 'lb', { ow: 8, drop: 8, bev: 3.5 }));
-  // ... and again, in front, only where it crosses the foot of the O, the bar of the A and the foot of the C
-  // (each zone starts and ends in open space or inside a counter, so the two passes meet invisibly)
-  const zones = [[dX - 44, 150, 88, 78], [dX - 44, 293, 88, 60], [cX - 44, 306, 88, 70]];
-  defs.push(`<clipPath id="front">${zones.map(([x, y, w, h]) => rect(x, y, w, h)).join('')}</clipPath>`);
-  out.push(g(trailPaint(), { 'clip-path': 'url(#front)' }));
-  out.push(tf(bigArrow(alen, { shaftW: 10, sw: 4, scale: 1.12 }), `translate(${n(tip[0])} ${n(tip[1])}) rotate(${n(ang * 180 / Math.PI)})`));
-  // a few sparks where it punched out of the C
-  for (const [x, y, r] of [[nock[0] - 26, nock[1] + 4, 9], [nock[0] + 28, nock[1] + 22, 7], [nock[0] - 6, nock[1] - 26, 6]]) out.push(pathD(pts2d(starPts(x, y, r, r * 0.38, 4)), P(T.goldLight, 2.5)));
-  const hs = 0.62, hw = handWidth('Hood Behaviour', 3) * hs;
-  out.push(hand('Hood Behaviour', 560 - hw / 2, 428, hs, { ow: 5, track: 3 }));
-  return svg(1024, 512, out, defs.join(''));
+  const W = 1024, cx = W / 2, measure = 840, x0 = cx - measure / 2, x1 = cx + measure / 2;
+  const defs = [
+    `<style>${fontFace('AD', 'AlegreyaSans-ExtraBold.ttf')}${fontFace('ADM', 'AlegreyaSans-Medium.ttf')}</style>`,
+    linearGradient('ink', [[0, '#fffaf0'], [1, '#eadcc2']]),
+    linearGradient('gold', [[0, '#ffdf8a'], [1, '#e2a63c']]),
+    `<linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3c453" stop-opacity="0"/><stop offset="0.55" stop-color="#f3c453" stop-opacity="0.85"/><stop offset="1" stop-color="#f3c453"/></linearGradient>`,
+    `<filter id="shadow" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#05080f" flood-opacity="0.5"/></filter>`,
+  ];
+  const word = (text, size, y) => `<text x="${x0}" y="${y}" font-family="AD" font-size="${size}" textLength="${measure}" lengthAdjust="spacing" fill="url(#ink)">${text}</text>`;
+  // The arrow: a fading streak, a slim shaft, a clean leaf head and two swept vanes, rising a few degrees.
+  const ay = 236, ang = -3.2, len = measure + 40, ax0 = x0 - 20;
+  const arrow = `<g transform="rotate(${ang} ${cx} ${ay})">` +
+    `<rect x="${ax0}" y="${ay - 3}" width="${len - 46}" height="6" rx="3" fill="url(#streak)"/>` +
+    `<path d="M${ax0 + len},${ay} L${ax0 + len - 54},${ay - 17} Q${ax0 + len - 44},${ay} ${ax0 + len - 54},${ay + 17} Z" fill="url(#gold)"/>` +
+    `<path d="M${ax0 + 150},${ay} L${ax0 + 108},${ay - 20} H${ax0 + 84} L${ax0 + 112},${ay} Z M${ax0 + 150},${ay} L${ax0 + 108},${ay + 20} H${ax0 + 84} L${ax0 + 112},${ay} Z" fill="#f3c453" fill-opacity="0.9"/>` +
+    '</g>';
+  const sub = 'HOOD BEHAVIOUR', subY = 446, rule = 118;
+  const body = `<g filter="url(#shadow)">${word('ARROW', 226, 204)}${word('DYNAMICS', 160, 394)}${arrow}` +
+    `<text x="${cx}" y="${subY}" font-family="ADM" font-size="38" letter-spacing="9" text-anchor="middle" fill="#f3c453">${sub}</text>` +
+    `<rect x="${x0}" y="${subY - 14}" width="${rule}" height="3" rx="1.5" fill="#f3c453" fill-opacity="0.7"/><rect x="${x1 - rule}" y="${subY - 14}" width="${rule}" height="3" rx="1.5" fill="#f3c453" fill-opacity="0.7"/></g>`;
+  return svg(W, 512, body, defs.join(''));
 }
 
 // ---------------------------------------------------------------- splash arrow, 512×128
@@ -271,10 +184,68 @@ function portal(size = 512, seed = 'portal', { ticks = true } = {}) {
   return svg(size, size, out, defs);
 }
 
+// ---------------------------------------------------------------- the Royal Warrant's wax seal, 256×256
+/**
+ * A pressed blob of crimson wax: an uneven rim, a stamped disc ringed with beads, and the Crown in
+ * gold leaf. Drawn flat-and-soft like the menus (no house outline), never tinted. It stands for the
+ * Royal Warrant wherever the warrant is offered or held; the copy already says "Seal it".
+ */
+function waxSeal() {
+  const C = 128, r = rng('royal-wax'), ph = [r.range(0, 6.3), r.range(0, 6.3), r.range(0, 6.3)];
+  const rim = [];
+  for (let i = 0; i < 200; i++) {
+    const a = i / 200 * Math.PI * 2, rad = 106 + 4.2 * Math.sin(5 * a + ph[0]) + 2.6 * Math.sin(9 * a + ph[1]) + 1.3 * Math.sin(19 * a + ph[2]);
+    rim.push(`${n(C + Math.cos(a) * rad)},${n(C - 2 + Math.sin(a) * rad)}`);
+  }
+  const defs = [
+    radialGradient('wax', [[0, '#d9503f'], [0.5, '#b42b22'], [1, '#7e1813']], 0.4, 0.34, 0.75),
+    radialGradient('stamp', [[0, '#a8271f'], [1, '#8c1c16']], 0.42, 0.38, 0.7),
+    linearGradient('leaf', [[0, '#ffe39a'], [0.55, '#efc463'], [1, '#c98f2e']]),
+    `<filter id="drop" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#05080f" flood-opacity="0.45"/></filter>`,
+  ];
+  const out = [];
+  out.push(pathD(`M${rim.join(' L')} Z`, { fill: 'url(#wax)', filter: 'url(#drop)' }));
+  // light on the raised wax, shadow in the dip round the stamp
+  out.push(pathD(`M${C - 90},${C - 40} A98,98 0 0 1 ${C - 38},${C - 92}`, { fill: 'none', stroke: '#ffffff', strokeWidth: 6, strokeLinecap: 'round', opacity: 0.2 }));
+  out.push(circle(C, C - 2, 79, { fill: 'url(#stamp)' }));
+  out.push(pathD(`M${C - 76},${C - 14} A78,78 0 0 1 ${C + 14},${C - 78}`, { fill: 'none', stroke: '#4d0b08', strokeWidth: 5, strokeLinecap: 'round', opacity: 0.5 }));
+  out.push(pathD(`M${C + 76},${C + 10} A78,78 0 0 1 ${C - 10},${C + 74}`, { fill: 'none', stroke: '#f08a75', strokeWidth: 3.5, strokeLinecap: 'round', opacity: 0.45 }));
+  // beaded border of the stamp
+  for (let i = 0; i < 36; i++) {
+    const a = i / 36 * Math.PI * 2;
+    out.push(circle(C + Math.cos(a) * 68, C - 2 + Math.sin(a) * 68, 2.3, { fill: '#d4503f', opacity: 0.75 }));
+  }
+  // the Crown, struck in gold leaf with a pressed shadow beneath
+  const G = require('./ui_glyphs.cjs').G;
+  const crown = fill => G.crown().replace(/fill="#fff"/g, `fill="${fill}"`);
+  const place = (dx, dy) => `translate(${n(C - 48 * 1.12 + dx)} ${n(C - 2 - 50 * 1.12 + dy)}) scale(1.12)`;
+  out.push(g(crown('#4d0b08'), { transform: place(1.5, 3), opacity: 0.55 }));
+  out.push(g(crown('url(#leaf)'), { transform: place(0, 0) }));
+  return svg(256, 256, out, defs.join(''));
+}
+
+// ---------------------------------------------------------------- divider, 720×48 (360×24 at runtime)
+/**
+ * The logo's arrow in miniature, for setting under a heading: a streak that fades in from the tail, a
+ * slim shaft, two swept vanes and a leaf head. White, tinted at runtime (gold, as a rule).
+ */
+function ruleArrow() {
+  const W = 720, y = 24, x0 = 24, x1 = W - 24;
+  const defs = `<linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff"/></linearGradient>`;
+  const body = [
+    `<rect x="${x0}" y="${y - 1.75}" width="${x1 - x0 - 24}" height="3.5" rx="1.75" fill="url(#streak)"/>`,
+    `<path d="M${x1},${y} L${x1 - 34},${y - 12} Q${x1 - 27},${y} ${x1 - 34},${y + 12} Z" fill="#fff"/>`,
+    `<path d="M${x0 + 100},${y} L${x0 + 72},${y - 13} H${x0 + 56} L${x0 + 75},${y} Z M${x0 + 100},${y} L${x0 + 72},${y + 13} H${x0 + 56} L${x0 + 75},${y} Z" fill="#fff" fill-opacity="0.85"/>`,
+  ];
+  return svg(W, 48, body, defs);
+}
+
 const BRAND = {
+  seal: { svg: waxSeal, size: [256, 256] },
+  rule_arrow: { svg: ruleArrow, size: [720, 48] },
   logo: { svg: logo, size: [1024, 512] },
   icon: { svg: appIcon, size: [1024, 1024] },
   splash_arrow: { svg: splashArrow, size: [512, 128] },
   portal: { svg: () => portal(512, 'portal'), size: [512, 512] },
 };
-module.exports = { BRAND, portal, ribbon, bez, arcPts, dedupe, along, bigArrow, lettering, hand, textWidth, handWidth };
+module.exports = { BRAND, portal, ribbon, dedupe, bigArrow };

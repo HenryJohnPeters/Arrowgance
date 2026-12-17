@@ -132,23 +132,51 @@ burst), `trail` (128×16 soft streak), `pickup_focus`, `pickup_coin`, `pickup_re
 `pickup_boost` (64 each), `target_marker` (64 chevron), `white` (4×4 solid white).
 
 ### `UI/`
-Theme: parchment, ink and tarnished gold — an illuminated contract ledger.
-* 9-slice frames (border 32 px unless noted): `panel` (96, parchment), `panel_dark` (96, ink
-  blue-black), `button`, `button_gold`, `button_red`, `button_dark` (96 each), `chip` (64, pill,
-  border 28), `bar_bg`, `bar_fill` (64×32, border 14), `tooltip` (64, border 20).
-* Icons, 96×96, bold and readable at 40 px: `icon_coin, icon_star, icon_star_empty, icon_lock,
-  icon_pause, icon_play, icon_settings, icon_replay, icon_share, icon_home, icon_shop, icon_relic,
-  icon_focus, icon_quiver, icon_check, icon_cross, icon_ad, icon_daily, icon_trophy, icon_music,
-  icon_sound, icon_vibrate, icon_next, icon_back, icon_retry, icon_info, icon_bow, icon_outfit,
-  icon_trail, icon_warranty` (an hourglass on a wax-sealed scroll: the premium Extended Warranty); one per arrow type `icon_arrow_<id>`; one per upgrade track `icon_up_quiver,
-  icon_up_power, icon_up_penetration, icon_up_steering, icon_up_focus, icon_up_regen,
-  icon_up_slots`; one per mission type `icon_type_assassination, icon_type_rescue,
-  icon_type_ambush, icon_type_siege, icon_type_hunt, icon_type_sabotage, icon_type_boss`.
-* `logo` (1024×512: "ARROW DYNAMICS" with "Hood Behaviour" beneath, an arrow curving through the
-  lettering), `icon` (1024×1024 app icon, no transparency, readable at 60 px), `splash_arrow`
-  (512×128 the arrow alone), `era_<id>` (256×256 medallion per era), `portal` (512×512 time portal),
-  `portrait_hero`, `portrait_narrator`, `portrait_<eraId>` (256×256 busts: the hero, an hourglass
-  emblem, and each era's client).
+Theme: dark glass over the painted eras, written up like the Crown's paperwork. Slate surfaces with
+hairline edges, flat gold for the one action that matters, single-colour glyphs tinted to whatever
+they sit on, and two faces: headings that name things (screens, contracts, eras, verdicts, dialogs,
+speakers) are set in Almendra (`UiKit.Title`), and everything you read or press is Alegreya Sans.
+Dialogs and other documents (the mission card, modals, the Daily card, pause, results, the
+warrant's charter and offers) carry a gold keyline just inside their edge (`UiKit.Keyline`), and
+centred headings sit over the logo's arrow in miniature (`UiKit.ArrowRule`). The Royal Warrant is
+always the wax seal. The in-game cinematic titles (chapter, cast, boss and verdict cards, the
+portal, score popups) use Almendra with an outline (`UiKit.CineTitle`).
+* 9-slice frames (`ui_frames.cjs`), drawn at 2× the logical size below; `UiKit.Sliced` passes the
+  logical size so the border is read at the same scale. Border 32 unless noted: `panel` (96, deep
+  slate glass), `panel_dark` (96, darker and more transparent), `button` (96, slate: secondary),
+  `button_gold` (96, flat gold: primary), `button_red` (96, destructive), `button_dark` (96, quiet
+  glass), `chip` (64, white and tinted at runtime, border 28: pills, and circles of any size through
+  `UiKit.Disc`), `bar_bg`, `bar_fill` (64×32 capsules, border 14), `tooltip` (64, the light
+  speech bubble, border 20), `keyline` (96, a lone white hairline with 16 px corners, tinted gold).
+* Glyph icons (`ui_glyphs.cjs`), 96×96, flat white, tinted at runtime: ink on gold, cream on
+  glass, gold for crowns. `icon_play, icon_pause, icon_back, icon_next, icon_retry, icon_replay,
+  icon_home, icon_settings, icon_share, icon_shop, icon_info, icon_check, icon_cross, icon_lock,
+  icon_music, icon_sound, icon_vibrate, icon_daily, icon_trophy, icon_bow, icon_outfit, icon_trail,
+  icon_ad, icon_quiver, icon_upgrade, icon_timeline, icon_crown`, and one per mission type
+  `icon_type_assassination, icon_type_rescue, icon_type_ambush, icon_type_siege, icon_type_hunt,
+  icon_type_sabotage, icon_type_boss`. `UiKit.Glyphs` lists the set: add a new glyph there too, or
+  it will not be tinted.
+* Coloured icons, never tinted: `icon_coin, icon_star, icon_star_empty` (also in `ui_glyphs.cjs`),
+  and the illustrated items (`ui_icons.cjs`): `icon_relic, icon_focus, icon_warranty` (an hourglass
+  on a wax-sealed scroll: the premium Extended Warranty), one per arrow type `icon_arrow_<id>`, one
+  per upgrade track `icon_up_quiver, icon_up_power, icon_up_penetration, icon_up_steering,
+  icon_up_focus, icon_up_regen, icon_up_slots`.
+* `logo` (1024×512: a typeset wordmark in Alegreya Sans ExtraBold, "ARROW" over "DYNAMICS" with a
+  gold arrow streak rising between them and "HOOD BEHAVIOUR" in spaced gold capitals beneath; the
+  words span the middle 840 px), `icon` (1024×1024 app icon, no transparency, readable at 60 px),
+  `splash_arrow` (512×128 the arrow alone), `seal` (256×256, in `ui_brand.cjs`: the Royal
+  Warrant's crimson wax seal with a gold-leaf crown, never tinted), `rule_arrow` (720×48, shown at
+  15:1: the logo's arrow as a divider, white and tinted), `era_<id>` (256×256 medallion per era), `portal`
+  (512×512 time portal), `portrait_hero`, `portrait_narrator`, `portrait_<eraId>` (256×256 busts:
+  the hero, an hourglass emblem, and each era's client).
+* Type: the fonts have no ★, ☆ or ▸, so counts pair with the star and relic icons (`UiKit.Stats`).
+  Almendra's line is 1.3 em tall; give a heading a box at least that high. `UiKit.Title` shrinks a
+  long name to fit its width instead of wrapping. Figures (scores, coins, counts) stay in the sans.
+  Alegreya Sans's thin and hair spaces are over 0.4 em wide; `UiKit.Caps` tracks its small capital
+  overlines with ordinary spaces (0.145 em).
+* Import (`ArtImporter` in `Editor/ProjectSetup.cs`): the frames, `rule_arrow` and the app icon are
+  uncompressed; `icon_*`, `logo` and `seal` use ASTC 4×4 so hairlines and glyph strokes stay clean;
+  the painted art keeps ASTC 6×6.
 
 ## Reviewing
 

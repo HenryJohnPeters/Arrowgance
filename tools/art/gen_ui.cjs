@@ -20,14 +20,16 @@ const SECTIONS = {
 // ---------------------------------------------------------------- the contract (mirrors docs/ART_PIPELINE.md, UI section)
 const ERAS = ['medieval', 'prehistoric', 'roman', 'west', 'sixties', 'future', 'egypt'];
 const ARROWS = ['standard', 'fire', 'split', 'pierce', 'explosive', 'frost', 'shock'];
-const SLICE = { panel: 32, panel_dark: 32, button: 32, button_gold: 32, button_red: 32, button_dark: 32, chip: 28, bar_bg: 14, bar_fill: 14, tooltip: 20 };
+// Frames are drawn at 2× (FRAME_SCALE): SLICE is the border in file pixels, so 64 here is the runtime's 32.
+const FRAME_SCALE = 2;
+const SLICE = { panel: 64, panel_dark: 64, button: 64, button_gold: 64, button_red: 64, button_dark: 64, chip: 56, bar_bg: 28, bar_fill: 28, tooltip: 40, keyline: 64 };
 const SPEC = {
-  panel: [96, 96], panel_dark: [96, 96], button: [96, 96], button_gold: [96, 96], button_red: [96, 96], button_dark: [96, 96],
-  chip: [64, 64], bar_bg: [64, 32], bar_fill: [64, 32], tooltip: [64, 64],
-  logo: [1024, 512], icon: [1024, 1024], splash_arrow: [512, 128], portal: [512, 512],
+  panel: [192, 192], panel_dark: [192, 192], button: [192, 192], button_gold: [192, 192], button_red: [192, 192], button_dark: [192, 192],
+  chip: [128, 128], bar_bg: [128, 64], bar_fill: [128, 64], tooltip: [128, 128], keyline: [192, 192],
+  logo: [1024, 512], icon: [1024, 1024], splash_arrow: [512, 128], portal: [512, 512], seal: [256, 256], rule_arrow: [720, 48],
   portrait_hero: [256, 256], portrait_narrator: [256, 256],
 };
-const ICON_NAMES = ['coin', 'star', 'star_empty', 'lock', 'pause', 'play', 'settings', 'replay', 'share', 'home', 'shop', 'relic', 'focus', 'quiver', 'check', 'cross', 'ad', 'daily', 'trophy', 'music', 'sound', 'vibrate', 'next', 'back', 'retry', 'info', 'bow', 'outfit', 'trail', 'crown', 'warranty',
+const ICON_NAMES = ['coin', 'star', 'star_empty', 'lock', 'pause', 'play', 'settings', 'replay', 'share', 'home', 'shop', 'relic', 'focus', 'quiver', 'check', 'cross', 'ad', 'daily', 'trophy', 'music', 'sound', 'vibrate', 'next', 'back', 'retry', 'info', 'bow', 'outfit', 'trail', 'crown', 'warranty', 'upgrade', 'timeline',
   ...ARROWS.map(a => 'arrow_' + a),
   'up_quiver', 'up_power', 'up_penetration', 'up_steering', 'up_focus', 'up_regen', 'up_slots',
   'type_assassination', 'type_rescue', 'type_ambush', 'type_siege', 'type_hunt', 'type_sabotage', 'type_boss'];
@@ -39,57 +41,55 @@ const BG = { parch: T.parch, dark: T.ink, grey: 'repeating-conic-gradient(#7f8c9
 const img = (name, w, h, extra = '') => `<img src="${K.dataUri('UI/' + name + '.png')}" style="width:${w}px;height:${h}px;${extra}">`;
 const label = s => `<div style="font:11px sans-serif;color:#fff;background:#222c;padding:2px 5px;display:inline-block">${s}</div>`;
 
+// Frames and the mock are shown at runtime size (half the 2× file), over a bright backdrop and over a
+// raised panel, the two things every frame has to sit on.
+const BACKDROP = 'linear-gradient(#2e5c9e,#86b8e0 55%,#c9d9a0 75%,#5f8f3c 76%,#4a7a30)';
+const ns9 = (name, w, h, extra = '') => K.nineSlice('UI/' + name + '.png', SLICE[name] / FRAME_SCALE, w, h, extra, SLICE[name]);
+const fontCss = () => ['Almendra-Bold', 'AlegreyaSans-ExtraBold', 'AlegreyaSans-Medium'].map(fnt =>
+  `@font-face{font-family:'${fnt}';src:url(data:font/ttf;base64,${fs.readFileSync(path.join(path.dirname(L.ROOT), 'Fonts', fnt + '.ttf')).toString('base64')})}`).join('');
+/** A white glyph tinted the way UiKit tints it. */
+const glyph = (name, size, colour) => `<div style="width:${size}px;height:${size}px;flex:none;background:${colour};-webkit-mask:url(${K.dataUri('UI/icon_' + name + '.png')}) center/contain no-repeat"></div>`;
+
 async function sheetFrames(has) {
-  const cells = [];
-  for (const name of Object.keys(SLICE)) {
-    if (!has(name)) continue;
-    const [w, h] = SPEC[name], b = SLICE[name], f = 'UI/' + name + '.png';
-    const wide = h === 32 ? [[400, 32], [150, 32], [400, 56]] : [[400, 160], [160, 400]];
-    cells.push(`<div style="position:relative;width:600px;height:${h === 32 ? 200 : 420}px;outline:1px solid #5a6672">
-      <div style="position:absolute;left:8px;top:6px">${label(`${name} ${w}x${h} b${b}`)}</div>
-      <div style="position:absolute;left:8px;top:30px">${img(name, w, h)}</div>
-      <div style="position:absolute;left:120px;top:30px">${img(name, w * 2, h * 2, 'image-rendering:pixelated')}</div>
-      <div style="position:absolute;left:8px;top:${h === 32 ? 110 : 240}px">${K.nineSlice(f, b, ...wide[0])}</div>
-      ${h === 32 ? `<div style="position:absolute;left:420px;top:30px">${K.nineSlice(f, b, ...wide[1])}</div><div style="position:absolute;left:8px;top:150px">${K.nineSlice(f, b, 400, 44)}</div>`
-        : `<div style="position:absolute;left:424px;top:10px">${K.nineSlice(f, b, ...wide[1])}</div>`}
-    </div>`);
-  }
-  const half = Math.ceil(cells.length / 2), H = 420 * 5 + 20;
-  await K.htmlShot(`<div style="background:${BG.grey};width:1200px;height:${H}px;display:grid;grid-template-columns:600px 600px;align-content:start">${cells.join('')}</div>`, 1200, H, path.join(K.SHEETS, 'frames.png'));
+  const names = Object.keys(SLICE).filter(has);
+  const cell = name => {
+    const bar = name.startsWith('bar_'), [w, h] = [SPEC[name][0] / FRAME_SCALE, SPEC[name][1] / FRAME_SCALE];
+    const sizes = bar ? [[420, 30], [160, 26]] : [[420, 130], [130, 130], [260, 84]];
+    const row = bg => `<div style="display:flex;gap:16px;align-items:center;padding:14px;background:${bg}">${img(name, w, h)}${sizes.map(([sw, sh]) => ns9(name, sw, sh, name === 'chip' ? 'filter:brightness(0.12) opacity(0.82)' : '')).join('')}</div>`;
+    return `<div style="outline:1px solid #5a6672">${label(`${name} ${SPEC[name].join('x')} b${SLICE[name]} (runtime ${w}x${h} b${SLICE[name] / FRAME_SCALE})`)}${row(BACKDROP)}${row('#141a26')}</div>`;
+  };
+  const H = names.length * 330;
+  await K.htmlShot(`<div style="background:#20242c;width:1200px;display:flex;flex-direction:column;gap:6px">${names.map(cell).join('')}</div>`, 1200, H, path.join(K.SHEETS, 'frames.png'));
 }
 
-/** A mocked-up screen: the fastest way to see whether frames, icons and portraits belong together. */
+/** A mocked-up dialog and a row of buttons: the fastest way to see whether frames, glyphs and type belong together. */
 async function sheetMock(has) {
   const need = ['panel', 'panel_dark', 'button', 'button_gold', 'button_red', 'button_dark', 'chip', 'bar_bg', 'bar_fill', 'tooltip'];
   if (!need.every(has)) return;
-  const ns = (name, w, h, inner = '', extra = '') => `<div style="position:relative;width:${w}px;height:${h}px;${extra}"><div style="position:absolute;inset:0">${K.nineSlice('UI/' + name + '.png', SLICE[name], w, h)}</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font:bold 22px Georgia,serif">${inner}</div></div>`;
-  const ic = (n, s = 40) => has('icon_' + n) ? img('icon_' + n, s, s) : '';
-  const btn = (kind, text, icon, w = 220, col = '#fff6dc') => ns(kind, w, 76, `${icon ? ic(icon, 40) : ''}<span style="color:${col};text-shadow:0 2px 0 #0006;margin-top:-8px">${text}</span>`);
-  const bar = (frac, tint, w = 300) => `<div style="position:relative;width:${w}px;height:32px"><div style="position:absolute;inset:0">${K.nineSlice('UI/bar_bg.png', 14, w, 32)}</div><div style="position:absolute;left:0;top:0;width:${Math.round(w * frac)}px;height:32px;background:${tint};-webkit-mask:url(${K.dataUri('UI/bar_fill.png')});mix-blend-mode:normal"></div><div style="position:absolute;left:0;top:0;width:${Math.round(w * frac)}px;height:32px;mix-blend-mode:multiply;opacity:1">${''}</div></div>`;
-  const fill = (frac, tint, w = 300) => `<div style="position:relative;width:${w}px;height:32px"><div style="position:absolute;inset:0">${K.nineSlice('UI/bar_bg.png', 14, w, 32)}</div><div style="position:absolute;left:0;top:0;isolation:isolate">${K.nineSlice('UI/bar_fill.png', 14, Math.max(30, Math.round(w * frac)), 32)}<div style="position:absolute;inset:0;background:${tint};mix-blend-mode:multiply;-webkit-mask:linear-gradient(#000,#000);clip-path:inset(5px 5px 5px 5px round 9px)"></div></div></div>`;
-  const chipEl = (text, icon, tint = '') => ns('chip', 150, 56, `${ic(icon, 36)}<span style="color:#2a1b12;font-size:20px">${text}</span>`, tint);
-  const left = `<div style="position:absolute;left:20px;top:20px">${ns('panel', 560, 520, '')}
-    <div style="position:absolute;left:40px;top:34px;font:bold 30px Georgia,serif;color:#2a1b12">Contract the Fourth</div>
-    <div style="position:absolute;left:40px;top:76px;font:italic 17px Georgia,serif;color:#4a3a2c;width:470px">Remove the Baron's tax collector from the battlements. Discretion is appreciated but not, apparently, expected.</div>
-    <div style="position:absolute;left:40px;top:150px;display:flex;gap:10px">${['type_assassination', 'star', 'star', 'star_empty', 'coin', 'relic', 'lock'].map(i => ic(i, 56)).join('')}</div>
-    <div style="position:absolute;left:40px;top:226px;display:flex;gap:8px">${ARROWS.map(a => ic('arrow_' + a, 60)).join('')}</div>
-    <div style="position:absolute;left:40px;top:300px;display:flex;gap:6px">${['up_quiver', 'up_power', 'up_penetration', 'up_steering', 'up_focus', 'up_regen', 'up_slots'].map(i => ic(i, 40)).join('')}${['settings', 'home', 'shop', 'info'].map(i => ic(i, 40)).join('')}</div>
-    <div style="position:absolute;left:40px;top:356px;display:flex;gap:14px">${btn('button_gold', 'Accept', 'check', 230, '#3a2408')}${btn('button', 'Loadout', 'quiver', 230)}</div>
-    <div style="position:absolute;left:40px;top:434px;display:flex;gap:14px">${btn('button_red', 'Decline', 'cross', 230)}${btn('button_dark', 'Later', 'back', 230)}</div>
-    ${has('portrait_medieval') ? `<div style="position:absolute;left:420px;top:120px">${img('portrait_medieval', 120, 120)}</div>` : ''}
+  // frameCss styles the frame layer only (a chip is tinted at runtime; a CSS filter stands in for that here).
+  const box = (name, w, h, inner = '', frameCss = '') => `<div style="position:relative;width:${w}px;height:${h}px;flex:none"><div style="position:absolute;inset:0;${frameCss}">${ns9(name, w, h)}</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;font:30px 'AlegreyaSans-ExtraBold'">${inner}</div></div>`;
+  const btn = (kind, text, icon, w = 260, h = 84) => {
+    const ink = kind === 'button_gold' ? '#2a1b12' : '#f4efe4';
+    return box(kind, w, h, `${icon ? glyph(icon, 40, ink) : ''}<span style="color:${ink}">${text}</span>`);
+  };
+  const meter = (frac, tint, w = 360) => `<div style="position:relative;width:${w}px;height:28px">${ns9('bar_bg', w, 28)}<div style="position:absolute;left:3px;top:3px;width:${Math.round((w - 6) * frac)}px;height:22px;border-radius:11px;background:${tint}"></div></div>`;
+  const body = `<div style="position:absolute;left:40px;top:40px">${box('panel', 1000, 560)}
+    <div style="position:absolute;left:48px;top:40px;font:58px 'AlegreyaSans-ExtraBold';color:#e8c060">Contract Fulfilled</div>
+    <div style="position:absolute;left:50px;top:112px;font:28px 'AlegreyaSans-Medium';color:#f4efe4b8">A Modest Proposal · Medieval Mayhem</div>
+    <div style="position:absolute;left:48px;top:170px;display:flex;gap:16px">${img('icon_star', 110, 110)}${img('icon_star', 110, 110)}${img('icon_star_empty', 110, 110)}</div>
+    <div style="position:absolute;left:470px;top:180px;display:flex;gap:14px;align-items:center">${img('icon_coin', 48, 48)}<span style="font:40px 'AlegreyaSans-ExtraBold';color:#f4efe4">+240</span></div>
+    <div style="position:absolute;left:470px;top:250px;display:flex;flex-direction:column;gap:10px">${meter(0.72, '#e8c060')}${meter(0.3, '#73d0ff')}</div>
+    <div style="position:absolute;left:48px;top:330px">${box('panel_dark', 904, 96, `<span style="font:26px 'AlegreyaSans-Medium';color:#f4efe4">Arrows used <b>3</b> · Eliminations <b>2</b> · Longest shot <b>41 m</b></span>`)}</div>
+    <div style="position:absolute;left:48px;top:450px;display:flex;gap:16px">${btn('button', 'Replay', 'replay', 200)}${btn('button', 'Retry', 'retry', 200)}${btn('button_dark', '', 'home', 84)}${btn('button_red', '', 'cross', 84)}${btn('button_gold', 'Next contract', 'next', 290)}</div>
   </div>`;
-  const right = `<div style="position:absolute;left:610px;top:20px">${ns('panel_dark', 560, 520, '')}
-    <div style="position:absolute;left:40px;top:34px;font:bold 30px Georgia,serif;color:#f6da7c">Paused</div>
-    <div style="position:absolute;left:40px;top:84px;display:flex;gap:10px">${['pause', 'play', 'replay', 'retry', 'next', 'back', 'share', 'music', 'sound', 'vibrate'].map(i => ic(i, 44)).join('')}</div>
-    <div style="position:absolute;left:40px;top:140px;display:flex;gap:8px">${ARROWS.map(a => ic('arrow_' + a, 56)).join('')}</div>
-    <div style="position:absolute;left:40px;top:206px;display:flex;gap:8px">${['type_assassination', 'type_rescue', 'type_ambush', 'type_siege', 'type_hunt', 'type_sabotage', 'type_boss', 'trophy', 'daily', 'ad'].map(i => ic(i, 44)).join('')}</div>
-    <div style="position:absolute;left:40px;top:262px;display:flex;flex-direction:column;gap:8px">${fill(0.72, '#58c8ff')}${fill(0.35, '#e0483a')}${fill(1, '#f0c040')}${fill(0.08, '#58c8ff')}</div>
-    <div style="position:absolute;left:360px;top:262px;display:flex;flex-direction:column;gap:8px">${chipEl('1,250', 'coin')}${chipEl('3 / 5', 'quiver')}</div>
-    <div style="position:absolute;left:40px;top:434px;display:flex;gap:14px">${btn('button_gold', 'Resume', 'play', 230, '#3a2408')}${btn('button_dark', 'Quit', 'home', 230)}</div>
-    <div style="position:absolute;left:330px;top:390px">${ns('tooltip', 200, 44, '<span style="font:14px Georgia,serif;color:#f7edcf">Hold to focus</span>')}</div>
-    ${has('portrait_hero') ? `<div style="position:absolute;left:420px;top:20px">${img('portrait_hero', 110, 110)}</div>` : ''}
+  const side = `<div style="position:absolute;left:1080px;top:40px;display:flex;flex-direction:column;gap:16px">
+    ${box('button_dark', 96, 96, glyph('settings', 52, '#f4efe4'))}
+    ${box('chip', 300, 84, `${img('icon_coin', 52, 52)}<span style="color:#f4efe4">12,480</span>`, 'filter:brightness(0.07) opacity(0.8)')}
+    ${box('tooltip', 300, 84, `<span style="font:26px 'AlegreyaSans-Medium';color:#2a1b12">Halt! Probably.</span>`)}
+    <div style="display:flex;flex-wrap:wrap;gap:10px;width:300px">${['play', 'pause', 'back', 'next', 'home', 'retry', 'replay', 'settings', 'share', 'shop', 'info', 'check', 'cross', 'lock', 'music', 'sound', 'vibrate', 'daily', 'trophy', 'bow', 'outfit', 'trail', 'ad', 'quiver', 'upgrade', 'timeline', 'crown'].map(i => glyph(i, 40, '#f4efe4')).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;width:300px">${['type_assassination', 'type_rescue', 'type_ambush', 'type_siege', 'type_hunt', 'type_sabotage', 'type_boss'].map(i => glyph(i, 40, '#e8c060')).join('')}</div>
   </div>`;
-  await K.htmlShot(`<div style="position:relative;width:1190px;height:560px;background:linear-gradient(#86b8e0,#f3e2b8)">${left}${right}</div>`, 1190, 560, path.join(K.SHEETS, 'mock.png'));
+  await K.htmlShot(`<style>${fontCss()}</style><div style="position:relative;width:1420px;height:640px;background:${BACKDROP}">${body}${side}</div>`, 1420, 640, path.join(K.SHEETS, 'mock.png'));
 }
 
 async function sheetIcons(has) {
@@ -119,6 +119,8 @@ async function sheetBrand(has) {
   }
   const bits = [];
   if (has('splash_arrow')) bits.push(`<div style="background:${BG.dark};padding:10px">${img('splash_arrow', 512, 128)}</div><div style="background:${BG.parch};padding:10px">${img('splash_arrow', 512, 128)}</div>`);
+  if (has('seal')) bits.push(`<div style="background:#141a26;padding:10px;display:flex;gap:10px;align-items:center">${img('seal', 256, 256)}${img('seal', 96, 96)}${img('seal', 48, 48)}</div><div style="background:${BG.parch};padding:10px">${img('seal', 128, 128)}</div>`);
+  if (has('rule_arrow')) bits.push(`<div style="background:#141a26;padding:16px;display:flex;flex-direction:column;gap:14px"><div style="width:360px;height:24px;background:#edc265;-webkit-mask:url(${K.dataUri('UI/rule_arrow.png')}) center/contain no-repeat"></div><div style="width:240px;height:16px;background:#edc265;-webkit-mask:url(${K.dataUri('UI/rule_arrow.png')}) center/contain no-repeat"></div></div>`);
   if (has('portal')) bits.push(`<div style="background:#0b1020;padding:10px">${img('portal', 512, 512)}</div><div style="background:linear-gradient(#86b8e0,#5f8f3c);padding:10px">${img('portal', 512, 512)}</div><div style="background:#0b1020;padding:10px">${img('portal', 128, 128)}</div>`);
   if (bits.length) await K.htmlShot(`<div style="background:#444;width:1260px;height:700px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start">${bits.join('')}</div>`, 1260, 700, path.join(K.SHEETS, 'splash_portal.png'));
 }

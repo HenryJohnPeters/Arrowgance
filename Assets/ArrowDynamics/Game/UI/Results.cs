@@ -29,11 +29,14 @@ namespace ArrowDynamics.Game
         private void BuildFailure()
         {
             var panel = UiKit.Frame(Root, "panel", 32).RT().At(0.5f, 0.5f, 0f, 0f, 1300f, 760f);
+            UiKit.Keyline(panel, 12f, 0.22f);
             UiKit.Pop(panel);
             UiKit.Shudder(panel);
-            UiKit.Title(panel, "Contract Failed", 80, UiKit.Red).RT().At(0.5f, 1f, 0f, -40f, 1100f, 110f);
-            UiKit.Txt(panel, _s.FailReason, 46, UiKit.Ink, Font3.Bold).RT().At(0.5f, 1f, 0f, -170f, 1100f, 70f);
-            UiKit.Txt(panel, "<i>" + _s.Mission.hint + "</i>", 34, UiKit.Ink.WithA(0.8f), Font3.Body).RT().At(0.5f, 1f, 0f, -270f, 1100f, 140f);
+            UiKit.Overline(panel, _s.Mission.title, 22, UiKit.Soft, TextAnchor.MiddleCenter).RT().At(0.5f, 1f, 0f, -48f, 1100f, 34f);
+            UiKit.Title(panel, "Contract Failed", 76, UiKit.Coral).RT().At(0.5f, 1f, 0f, -80f, 1100f, 100f);
+            UiKit.ArrowRule(panel, 240f, UiKit.Coral.WithA(0.7f)).RT().At(0.5f, 1f, 0f, -186f, 240f, 16f);
+            UiKit.Txt(panel, _s.FailReason, 40, UiKit.Cream, Font3.Bold).RT().At(0.5f, 1f, 0f, -214f, 1100f, 60f);
+            UiKit.Txt(panel, "<i>" + _s.Mission.hint + "</i>", 32, UiKit.Soft, Font3.Body).RT().At(0.5f, 1f, 0f, -290f, 1000f, 130f);
 
             bool canContinue = _s.FailReason == "Out of arrows." && !_s.ContinueUsed && Game.Ads.CanOfferRewarded;
             if (canContinue)
@@ -49,7 +52,7 @@ namespace ArrowDynamics.Game
             }
             UiKit.Btn(panel, "Try again", BtnStyle.Gold, () => { Close(0.1f); Game.Flow.Retry(); }, "icon_retry", 40).RT().At(0.5f, 0f, -300f, 50f, 380f, 130f);
             UiKit.Btn(panel, "Armoury", BtnStyle.Wood, () => { Game.Flow.Quit(() => Game.Flow.Armoury(() => Game.Flow.Timeline(_s.Mission.eraId))); Close(0.1f); }, "icon_bow", 36).RT().At(0.5f, 0f, 100f, 50f, 340f, 130f);
-            UiKit.IconBtn(panel, "icon_home", () => { Close(0.1f); Game.Flow.Quit(); }, 130f, BtnStyle.Red).RT().At(0.5f, 0f, 400f, 50f, 130f, 130f);
+            UiKit.IconBtn(panel, "icon_home", () => { Close(0.1f); Game.Flow.Quit(); }, 130f).RT().At(0.5f, 0f, 400f, 50f, 130f, 130f);
         }
 
         private IEnumerator BuildSuccess()
@@ -57,55 +60,65 @@ namespace ArrowDynamics.Game
             var st = _s.Score.stats;
             var m = _s.Mission;
             var panel = UiKit.Frame(Root, "panel", 32).RT().At(0.5f, 0.5f, 0f, 0f, 1600f, 920f);
+            UiKit.Keyline(panel);
             UiKit.Pop(panel);
-            UiKit.Title(panel, _s.Daily != null ? "Daily Contract Fulfilled" : "Contract Fulfilled", 72).RT().At(0.5f, 1f, 0f, -30f, 1300f, 100f);
-            UiKit.Txt(panel, m.title, 36, UiKit.Ink.WithA(0.75f), Font3.Title).RT().At(0.5f, 1f, 0f, -120f, 1300f, 50f);
+            UiKit.Overline(panel, m.title, 22, UiKit.Gold, TextAnchor.MiddleCenter).RT().At(0.5f, 1f, 0f, -40f, 1300f, 34f);
+            UiKit.Title(panel, _s.Daily != null ? "Daily Contract Fulfilled" : "Contract Fulfilled", 68).RT().At(0.5f, 1f, 0f, -72f, 1300f, 90f);
+            UiKit.ArrowRule(panel, 240f).RT().At(0.5f, 1f, 0f, -168f, 240f, 16f);
 
             // Stars.
             var stars = new Image[3];
             for (int i = 0; i < 3; i++)
             {
                 stars[i] = UiKit.Icon(panel, "icon_star_empty", 150f);
-                stars[i].RT().At(0.5f, 1f, (i - 1) * 170f, -180f - (i == 1 ? 0f : 24f), 150f, 150f);
+                stars[i].RT().At(0.5f, 1f, (i - 1) * 170f, -196f - (i == 1 ? 0f : 24f), 150f, 150f);
             }
+            // The optional objectives, each with a small star that fills when it is earned.
             var optRows = new Text[2];
+            var optStars = new Image[2];
             for (int i = 0; i < m.optionals.Count && i < 2; i++)
             {
-                optRows[i] = UiKit.Txt(panel, "☆  " + Objectives.Describe(m.optionals[i]), 30, UiKit.Ink.WithA(0.55f), Font3.Body, TextAnchor.MiddleLeft);
-                optRows[i].RT().At(0f, 1f, 80f, -370f - i * 48f, 700f, 46f);
+                optStars[i] = UiKit.Icon(panel, "icon_star_empty", 34f);
+                optStars[i].RT().At(0f, 1f, 80f, -392f - i * 52f, 34f, 34f);
+                optRows[i] = UiKit.Txt(panel, Objectives.Describe(m.optionals[i]), 28, UiKit.Soft, Font3.Body, TextAnchor.MiddleLeft);
+                optRows[i].RT().At(0f, 1f, 128f, -386f - i * 52f, 680f, 46f);
             }
 
             // Score and stats.
-            var score = UiKit.Title(panel, "0", 84, UiKit.Ink);
-            score.RT().At(1f, 1f, -80f, -370f, 640f, 100f).GetComponent<Text>().alignment = TextAnchor.MiddleRight;
+            var score = UiKit.Txt(panel, "0", 84, UiKit.Cream, Font3.Title, TextAnchor.MiddleRight, true);
+            score.RT().At(1f, 1f, -80f, -386f, 640f, 100f);
             Text newBest = null;
             if (_r.newBest && _r.firstClear == false)
             {
-                newBest = UiKit.Txt(panel, "New best!", 34, UiKit.Red, Font3.Bold, TextAnchor.MiddleRight);
-                newBest.RT().At(1f, 1f, -80f, -460f, 400f, 44f);
+                newBest = UiKit.Overline(panel, "New best", 24, UiKit.Gold, TextAnchor.MiddleRight);
+                newBest.RT().At(1f, 1f, -84f, -482f, 400f, 36f);
                 newBest.gameObject.SetActive(false);
             }
+            // Labels in the secondary tone, figures in full cream.
+            string B(string v) => "<color=#F4EFE4><b>" + v + "</b></color>";
             string stats =
-                "Arrows used  <b>" + st.arrowsFired + "</b>      Eliminations  <b>" + st.kills + "</b>      Headshots  <b>" + st.headshots + "</b>\n" +
-                "Longest shot  <b>" + (int)st.longestShot + " m</b>      Best chain  <b>" + st.bestChain + "</b>      Time  <b>" + U.TimeText(st.time) + "</b>" +
-                (st.relicFound ? "      <b>Relic found</b>" : "");
-            UiKit.Txt(panel, stats, 30, UiKit.Ink, Font3.Body).RT().At(0.5f, 0f, 0f, 260f, 1460f, 100f);
+                "Arrows used  " + B(st.arrowsFired.ToString()) + "      Eliminations  " + B(st.kills.ToString()) + "      Headshots  " + B(st.headshots.ToString()) + "\n" +
+                "Longest shot  " + B((int)st.longestShot + " m") + "      Best chain  " + B(st.bestChain.ToString()) + "      Time  " + B(U.TimeText(st.time)) +
+                (st.relicFound ? "      " + B("Relic found") : "");
+            UiKit.Txt(panel, stats, 28, UiKit.Soft, Font3.Body).RT().At(0.5f, 0f, 0f, 262f, 1460f, 96f).GetComponent<Text>().lineSpacing = 1.2f;
 
             // Coins.
             var coinRow = UiKit.Rect(panel, "coins").At(0.5f, 0f, 0f, 190f, 900f, 60f);
             UiKit.Icon(coinRow, "icon_coin", 56f).RT().At(0f, 0.5f, 0f, 0f, 56f, 56f);
-            var coins = UiKit.Txt(coinRow, "+0", 44, UiKit.Ink, Font3.Bold, TextAnchor.MiddleLeft);
+            var coins = UiKit.Txt(coinRow, "+0", 44, UiKit.Cream, Font3.Bold, TextAnchor.MiddleLeft);
             coins.RT().Fill(70f, 0f, 0f, 0f);
 
             // Buttons.
             var buttons = UiKit.Rect(panel, "buttons").At(0.5f, 0f, 0f, 40f, 1500f, 130f);
             var next = EraCatalog.NextMission(m);
             bool replay = _s.Recorder != null && _s.Recorder.HasReplay;
-            float x = -600f;
-            if (replay) { UiKit.Btn(buttons, "Replay", BtnStyle.Wood, () => ReplayViewer.Open(_s.Recorder.Best), "icon_replay", 32).RT().At(0.5f, 0.5f, x, 0f, 280f, 120f); x += 300f; }
-            UiKit.Btn(buttons, "Retry", BtnStyle.Wood, () => { Close(0.1f); Game.Flow.Retry(); }, "icon_retry", 32).RT().At(0.5f, 0.5f, x, 0f, 260f, 120f); x += 280f;
-            UiKit.Btn(buttons, "Armoury", BtnStyle.Wood, () => { Close(0.1f); Game.Flow.Quit(() => Game.Flow.Armoury(() => Game.Flow.Timeline(m.eraId))); }, "icon_bow", 32).RT().At(0.5f, 0.5f, x, 0f, 300f, 120f); x += 320f;
-            UiKit.IconBtn(buttons, "icon_home", () => { Close(0.1f); Game.Flow.Quit(); }, 120f).RT().At(0.5f, 0.5f, x - 80f, 0f, 120f, 120f);
+            // Secondary actions from the left, 20 apart; the way on sits alone at the right.
+            float x = 0f;
+            void Left(Button b, float w) { b.RT().At(0f, 0.5f, x, 0f, w, 120f); x += w + 20f; }
+            if (replay) Left(UiKit.Btn(buttons, "Replay", BtnStyle.Wood, () => ReplayViewer.Open(_s.Recorder.Best), "icon_replay", 32), 280f);
+            Left(UiKit.Btn(buttons, "Retry", BtnStyle.Wood, () => { Close(0.1f); Game.Flow.Retry(); }, "icon_retry", 32), 260f);
+            Left(UiKit.Btn(buttons, "Armoury", BtnStyle.Wood, () => { Close(0.1f); Game.Flow.Quit(() => Game.Flow.Armoury(() => Game.Flow.Timeline(m.eraId))); }, "icon_bow", 32), 300f);
+            Left(UiKit.IconBtn(buttons, "icon_home", () => { Close(0.1f); Game.Flow.Quit(); }, 120f), 120f);
             Button nextBtn = null;
             if (_r.eraCompleted && _s.Daily == null)
             {
@@ -124,7 +137,7 @@ namespace ArrowDynamics.Game
             bool[] got = { true, _r.opt1, _r.opt2 };
             for (int i = 0; i < 3; i++)
             {
-                if (i > 0 && optRows[i - 1] != null && got[i]) { optRows[i - 1].text = "★  " + Objectives.Describe(m.optionals[i - 1]); optRows[i - 1].color = UiKit.Ink; }
+                if (i > 0 && optRows[i - 1] != null && got[i]) { optStars[i - 1].sprite = SpriteBank.Ui("icon_star"); optRows[i - 1].color = UiKit.Cream; }
                 if (!got[i]) continue;
                 stars[i].sprite = SpriteBank.Ui("icon_star");
                 var rt = stars[i].RT();
@@ -150,16 +163,15 @@ namespace ArrowDynamics.Game
             {
                 newBest.gameObject.SetActive(true);
                 UiKit.Pop(newBest.RT(), 0.35f);
-                newBest.gameObject.AddComponent<Pulse>().amount = 0.05f;
             }
             yield return UiKit.CountUp(coins, 0, _r.TotalCoins, 0.6f, "+");
             if (_r.TotalCoins > 0) UiKit.Pop(coinRow, 0.3f);
 
             if (_r.coinsFromWarrant > 0)
             {
-                var chip = UiKit.Frame(coinRow, "chip", 28, new Color(0.1f, 0.08f, 0.06f, 0.85f)).RT().At(1f, 0.5f, 0f, 0f, 300f, 70f);
-                UiKit.Icon(chip, "icon_crown", 52f).RT().At(0f, 0.5f, 10f, 0f, 52f, 52f);
-                UiKit.Txt(chip, "×2 Royal Warrant", 26, UiKit.Gold, Font3.Bold, TextAnchor.MiddleLeft).RT().Fill(70f, 0f, 10f, 0f);
+                var chip = UiKit.Frame(coinRow, "chip", 28, UiKit.Gold.WithA(0.14f)).RT().At(1f, 0.5f, 0f, 0f, 300f, 64f);
+                UiKit.Icon(chip, "icon_crown", 36f, UiKit.Gold).RT().At(0f, 0.5f, 18f, 0f, 36f, 36f);
+                UiKit.Txt(chip, "×2 Royal Warrant", 26, UiKit.Gold, Font3.Bold, TextAnchor.MiddleLeft).RT().Fill(66f, 0f, 12f, 0f);
                 UiKit.Pop(chip);
             }
             else if (_r.TotalCoins > 0 && Game.Ads.CanOfferRewarded && !Game.Ads.RewardIsFree && _s.Daily == null)
@@ -206,7 +218,13 @@ namespace ArrowDynamics.Game
         {
             bool done = false;
             var m = UiKit.Modal(title, body, ("Splendid", BtnStyle.Gold, () => done = true));
-            UiKit.Icon(m.GetChild(1), icon, 140f).RT().At(0.5f, 1f, 0f, 90f, 140f, 140f);
+            // A medallion across the panel's top edge.
+            var crest = UiKit.ModalCrest(m, 148f);
+            var ring = UiKit.Disc(crest, 148f, UiKit.Gold).RT().At(0.5f, 0.5f, 0f, 0f, 148f, 148f);
+            var plate = UiKit.Disc(ring, 140f, U.Hex("161D2A")).RT().At(0.5f, 0.5f, 0f, 0f, 140f, 140f);
+            bool glyph = UiKit.IsGlyph(icon);
+            float size = glyph ? 72f : 104f;
+            UiKit.Icon(plate, icon, size, glyph ? UiKit.Gold : (Color?)null).RT().At(0.5f, 0.5f, 0f, 0f, size, size);
             while (!done && m != null) yield return null;
         }
     }

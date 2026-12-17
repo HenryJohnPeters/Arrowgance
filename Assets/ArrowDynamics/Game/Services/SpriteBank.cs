@@ -89,7 +89,13 @@ namespace ArrowDynamics.Game
                 if (Missing.Add(path)) Debug.LogWarning("[Art] Missing texture Art/" + path + " — using a placeholder.");
                 t = Placeholder(path, w, h);
             }
-            if (repeat) t.wrapMode = TextureWrapMode.Repeat;
+            if (repeat)
+            {
+                t.wrapMode = TextureWrapMode.Repeat;
+                // Parallax skylines scroll sideways only. Wrapping them vertically lets filtering pull
+                // the dark ground row into the top edge, which shows as a hairline across the sky.
+                if (path.StartsWith("Backgrounds/", System.StringComparison.Ordinal)) t.wrapModeV = TextureWrapMode.Clamp;
+            }
             Textures[path] = t;
             return t;
         }
@@ -273,14 +279,20 @@ namespace ArrowDynamics.Game
         public static Sprite Fx(string name, int size = 64) => Get("Fx/" + name, 0.5f, 0.5f, PPU, size, size);
         public static Sprite Ui(string name, int size = 96) => Get("UI/" + name, 0.5f, 0.5f, PPU, size, size);
 
-        /// <summary>9-slice UI sprite with a uniform border.</summary>
+        /// <summary>
+        /// 9-slice UI sprite with a uniform border. <paramref name="border"/>, <paramref name="w"/> and
+        /// <paramref name="h"/> are in UI reference pixels; a frame drawn at a multiple of that size (the
+        /// menu frames are drawn at 2×) gets the same multiple of pixels per unit, so it lays out the same
+        /// and only gets sharper.
+        /// </summary>
         public static Sprite UiSliced(string name, int border, int w = 96, int h = 96)
         {
             return Cached("UI9/" + name, () =>
             {
                 var t = Tex("UI/" + name, w, h);
-                int b = Mathf.Min(border, Mathf.Min(t.width, t.height) / 2 - 1);
-                var s = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), PPU, 0, SpriteMeshType.FullRect, new Vector4(b, b, b, b));
+                int scale = Mathf.Max(1, Mathf.RoundToInt(t.width / (float)w));
+                int b = Mathf.Min(border * scale, Mathf.Min(t.width, t.height) / 2 - 1);
+                var s = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), PPU * scale, 0, SpriteMeshType.FullRect, new Vector4(b, b, b, b));
                 s.name = name;
                 return s;
             });
